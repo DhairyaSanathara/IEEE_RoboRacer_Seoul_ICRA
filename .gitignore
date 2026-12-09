@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.cache/
+# ROS 2 build output
+build/
+install/
+log/
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+# CAD temp/backup files
+~$*
+*.bak
+*.f3d.lock
+# Secrets: never commit these
+.env
+*.env
+*.pem
+*.key
+credentials*.json
+secrets*.yaml

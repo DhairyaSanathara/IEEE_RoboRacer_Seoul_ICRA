@@ -1,0 +1,82 @@
+part_type,instance,kind,size_x,size_y,size_z,centre_x,centre_y,centre_z,note
+W01_tyre_110,tyre_FL,bought,108.4,45.0,108.4,162.5,127.5,55.0,
+W02_rim,rim_FL,bought,72.0,39.0,72.0,162.5,128.5,55.0,
+W01_tyre_110,tyre_FR,bought,108.4,45.0,108.4,162.5,-127.5,55.0,
+W02_rim,rim_FR,bought,72.0,39.0,72.0,162.5,-128.5,55.0,
+W01_tyre_110,tyre_RL,bought,108.4,45.0,108.4,-162.5,127.5,55.0,
+W02_rim,rim_RL,bought,72.0,39.0,72.0,-162.5,128.5,55.0,
+W01_tyre_110,tyre_RR,bought,108.4,45.0,108.4,-162.5,-127.5,55.0,
+W02_rim,rim_RR,bought,72.0,39.0,72.0,-162.5,-128.5,55.0,
+C01_chassis_tub,chassis_tub,chassis,430.0,110.0,30.0,0.0,0.0,53.0,
+C02_skid_plate_printed,skid_plate,fab,400.0,96.0,4.0,0.0,0.0,36.0,"NEW: 4 mm skid plate, protects tub on ramps and kerbs"
+C03_diff,diff_front,chassis,46.0,80.0,48.0,162.5,0.0,55.0,
+C04_cv_axle,axle_front_L,chassis,9.0,71.5,9.0,162.5,75.8,55.0,
+C05_hub_carrier,hub_front_L,chassis,20.0,16.0,48.0,162.5,107.5,55.0,
+C06_lower_arm,arm_front_L,chassis,60.0,63.5,8.0,162.5,71.8,40.0,
+C07_long_travel_shock,shock_front_L,chassis,30.3,46.4,109.8,143.8,70.6,98.0,CHANGED: long-travel oil shocks for ramps (BFMC: short on-road shocks)
+C04_cv_axle,axle_front_R,chassis,9.0,71.5,9.0,162.5,-75.8,55.0,
+C05_hub_carrier,hub_front_R,chassis,20.0,16.0,48.0,162.5,-107.5,55.0,
+C06_lower_arm,arm_front_R,chassis,60.0,63.5,8.0,162.5,-71.8,40.0,
+C07_long_travel_shock,shock_front_R,chassis,30.3,46.4,109.8,143.8,-70.6,98.0,CHANGED: long-travel oil shocks for ramps (BFMC: short on-road shocks)
+C08_shock_tower,shock_tower_front,chassis,5.0,140.0,70.0,136.5,0.0,117.0,
+C03_diff,diff_rear,chassis,46.0,80.0,48.0,-162.5,0.0,55.0,
+C04_cv_axle,axle_rear_L,chassis,9.0,71.5,9.0,-162.5,75.8,55.0,
+C05_hub_carrier,hub_rear_L,chassis,20.0,16.0,48.0,-162.5,107.5,55.0,
+C06_lower_arm,arm_rear_L,chassis,60.0,63.5,8.0,-162.5,71.8,40.0,
+C07_long_travel_shock,shock_rear_L,chassis,30.3,46.4,109.8,-143.8,70.6,98.0,CHANGED: long-travel oil shocks for ramps (BFMC: short on-road shocks)
+C04_cv_axle,axle_rear_R,chassis,9.0,71.5,9.0,-162.5,-75.8,55.0,
+C05_hub_carrier,hub_rear_R,chassis,20.0,16.0,48.0,-162.5,-107.5,55.0,
+C06_lower_arm,arm_rear_R,chassis,60.0,63.5,8.0,-162.5,-71.8,40.0,
+C07_long_travel_shock,shock_rear_R,chassis,30.3,46.4,109.8,-143.8,-70.6,98.0,CHANGED: long-travel oil shocks for ramps (BFMC: short on-road shocks)
+C08_shock_tower,shock_tower_rear,chassis,5.0,140.0,70.0,-136.5,0.0,117.0,
+C09_motor_brushless,motor,bought,36.0,60.0,36.0,30.0,0.0,62.0,"Velineon 3500 class, 4S"
+C10_spur_cover,spur_cover,chassis,60.0,8.0,60.0,18.0,34.0,58.0,
+C11_steering_servo_hv,servo,bought,22.0,42.0,40.0,92.5,0.0,70.0,CHANGED: high-torque metal-gear servo (off-road loads)
+C12_centre_driveshaft,centre_shaft,chassis,275.0,10.0,10.0,0.0,0.0,52.0,
+F01_front_bumper_foam_60mm,front_bumper_foam,fab,60.0,240.0,50.0,277.5,0.0,65.0,CHANGED: 60 mm EVA foam bumper (rule: soft >= 5 cm). BFMC had a hard printed bumper
+F02_front_bumper_mount,front_bumper_mount,fab,27.0,120.0,40.0,234.0,0.0,65.0,
+F03_rear_bumper_foam,rear_bumper_foam,fab,30.0,220.0,50.0,-257.5,0.0,65.0,NEW: rear bumper as high as front
+F04_rear_bumper_mount,rear_bumper_mount,fab,22.0,110.0,30.0,-231.5,0.0,65.0,
+E01_lipo_4S_hardcase,battery_4S,bought,155.0,47.0,40.0,-2.5,0.0,62.0,CHANGED: 4S hard-case LiPo low in the tub (rule: max 4S for drive)
+E02_battery_strap,battery_strap,bought,20.0,60.0,2.0,-10.0,0.0,83.0,
+B01_main_deck_cf3_or_printed,main_deck,fab,250.0,200.0,4.0,0.0,0.0,98.0,CHANGED: 250 x 200 deck between the shock towers (BFMC ~250 x 135)
+H01_standoff_M3_deck1,deck_standoff_1,fastener,6.4,5.5,54.0,110.0,45.0,69.0,
+H01_standoff_M3_deck1,deck_standoff_2,fastener,6.4,5.5,54.0,110.0,-45.0,69.0,
+H01_standoff_M3_deck1,deck_standoff_3,fastener,6.4,5.5,54.0,-110.0,45.0,69.0,
+H01_standoff_M3_deck1,deck_standoff_4,fastener,6.4,5.5,54.0,-110.0,-45.0,69.0,
+H01_standoff_M3_deck1,deck_standoff_5,fastener,6.4,5.5,54.0,30.0,50.0,69.0,
+H01_standoff_M3_deck1,deck_standoff_6,fastener,6.4,5.5,54.0,30.0,-50.0,69.0,
+E03_compute_board_from_BFMC,jetson_carrier,bought,100.0,80.0,2.0,-20.0,0.0,107.0,KEPT: BFMC compute board (100 x 80)
+E04_heatsink_fan,jetson_heatsink,bought,60.0,60.0,25.0,-20.0,0.0,120.5,
+E05_vesc,vesc,bought,70.0,42.0,16.0,80.0,0.0,108.0,"CHANGED: VESC with IMU replaces the BFMC motor driver (RoboRacer standard, ERPM odometry)"
+E06_power_board_12V_5V,power_board,bought,40.0,40.0,18.0,-100.0,-25.0,109.0,
+E07_imu_at_cog,imu,bought,20.0,20.0,8.0,90.0,55.0,104.0,NEW: separate IMU near CoG for 3D pose on ramps
+E08_wireless_estop_receiver,wifi_estop_rx,bought,30.0,30.0,15.0,-105.0,30.0,107.5,NEW: independent wireless e-stop receiver (rule: remote kill switch)
+B02_electronics_splash_cover,splash_cover,fab,167.0,190.0,50.0,-41.5,0.0,125.0,NEW: vented printed cover keeps turf and dust off the electronics
+B03_upper_front_deck,upper_front_deck,fab,150.0,160.0,4.0,125.0,0.0,163.0,
+B04_transmitter_spot_80x120_keep_clear,transmitter_spot,fab,120.0,80.0,0.5,125.0,0.0,165.2,"RULE (2D races): 8 x 12 cm free spot, front half, nothing above it"
+H02_standoff_M3_deck2,upper_standoff_1,fastener,6.4,5.5,61.0,60.0,70.0,130.5,
+H02_standoff_M3_deck2,upper_standoff_2,fastener,6.4,5.5,61.0,60.0,-70.0,130.5,
+H02_standoff_M3_deck2,upper_standoff_3,fastener,6.4,5.5,61.0,115.0,70.0,130.5,
+H02_standoff_M3_deck2,upper_standoff_4,fastener,6.4,5.5,61.0,115.0,-70.0,130.5,
+B05_stereo_camera_mount,camera_mount,fab,20.0,110.0,30.0,195.0,0.0,180.0,
+E09_stereo_camera,stereo_camera,bought,40.0,95.0,43.1,222.0,0.0,189.0,"CHANGED: stereo depth camera, pitched 12 deg down, for 3D visual SLAM (BFMC: mono camera)"
+B06_hoop_tube_10mm,hoop_rear_leg_L,fab,30.0,10.0,201.0,-110.0,85.0,200.0,
+B06_hoop_tube_10mm,hoop_front_leg_L,fab,30.0,10.0,201.0,30.0,85.0,200.0,
+B06_hoop_tube_10mm,hoop_top_L,fab,120.0,10.0,10.0,-40.0,85.0,300.0,
+B06_hoop_tube_10mm,hoop_rear_leg_R,fab,30.0,10.0,201.0,-110.0,-85.0,200.0,
+B06_hoop_tube_10mm,hoop_front_leg_R,fab,30.0,10.0,201.0,30.0,-85.0,200.0,
+B06_hoop_tube_10mm,hoop_top_R,fab,120.0,10.0,10.0,-40.0,-85.0,300.0,
+B06_hoop_tube_10mm,hoop_cross_-100,fab,10.0,170.0,10.0,-100.0,0.0,300.0,
+B06_hoop_tube_10mm,hoop_cross_20,fab,10.0,170.0,10.0,20.0,0.0,300.0,
+B07_hoop_foot_clamp,hoop_foot_1,fab,20.0,20.0,14.0,-120.0,85.0,107.0,
+B07_hoop_foot_clamp,hoop_foot_2,fab,20.0,20.0,14.0,-120.0,-85.0,107.0,
+B07_hoop_foot_clamp,hoop_foot_3,fab,20.0,20.0,14.0,40.0,85.0,107.0,
+B07_hoop_foot_clamp,hoop_foot_4,fab,20.0,20.0,14.0,40.0,-85.0,107.0,
+B08_lidar_top_plate,lidar_plate,fab,110.0,190.0,4.0,-40.0,0.0,307.0,
+E10_3D_lidar,lidar_3d,bought,65.0,65.0,65.0,-20.0,0.0,341.5,"NEW: 3D LiDAR on the hoop, 360 deg view above the cage (ICRA 2027: 3D race)"
+E11_status_led_bar,status_led_bar,bought,30.0,120.0,6.0,-75.0,0.0,312.0,
+B09_lidar_signature_box_120x120x200,lidar_signature_box,fab,120.0,120.0,200.0,-225.0,0.0,200.0,RULE (2D races): >= 12 x 12 cm at every plane 10-30 cm above ground
+B10_signature_box_bracket,signature_box_bracket,fab,45.0,80.0,32.0,-182.5,0.0,84.0,
+E12_onboard_estop_button,estop_button,bought,32.0,32.0,16.0,-225.0,0.0,304.0,NEW: red mushroom e-stop on top of the signature box
+E13_antenna,antenna,bought,5.0,5.0,120.0,70.0,-72.0,225.0,

@@ -1,0 +1,16 @@
+{
+ "samples": 549246,
+ "steer_rmse_deg": 2.2733211517333984,
+ "steer_mae_deg": 1.5431331396102905,
+ "speed_rmse": 1.0935221910476685,
+ "train_tracks": 42,
+ "held_out": [
+  "rr_technical",
+  "gen_900",
+  "gen_901",
+  "gen_902",
+  "gen_903",
+  "gen_904",
+  "gen_905"
+ ]
+}

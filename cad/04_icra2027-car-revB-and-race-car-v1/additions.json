@@ -1,0 +1,302 @@
+{
+ "envelope_lo": [
+  -187.0,
+  -100.86347656250001,
+  0.0
+ ],
+ "envelope_hi": [
+  248.07050814559082,
+  92.7117950439453,
+  202.0
+ ],
+ "X0": -59.7,
+ "Y0": -17.432828903198242,
+ "Z0": 260.45,
+ "parts": [
+  {
+   "name": "zed_bracket",
+   "type": "N02_ZED_X_Mini_bracket_PETG",
+   "note": "NEW printed bracket, 4x M3 into BFMC camera holder",
+   "lo": [
+    33.7,
+    -33.0,
+    141.7
+   ],
+   "hi": [
+    63.7,
+    33.0,
+    156.51620873600828
+   ]
+  },
+  {
+   "name": "zed_x_mini",
+   "type": "N01_ZED_X_Mini_stereo_camera",
+   "note": "NEW: organisers' 1/10 off-road RoboRacer sensor (3D visual SLAM)",
+   "lo": [
+    20.41170974620782,
+    -46.72578508706353,
+    152.6233666597941
+   ],
+   "hi": [
+    70.28033160622648,
+    46.72578508706353,
+    188.53610567602547
+   ]
+  },
+  {
+   "name": "zed_screw",
+   "type": "N09_screw_1-4-20x10",
+   "note": "1/4-20 x 10 camera screw",
+   "lo": [
+    43.20683693329593,
+    -5.498290501004489,
+    141.7
+   ],
+   "hi": [
+    54.2,
+    5.498290501004489,
+    154.7
+   ]
+  },
+  {
+   "name": "zed_bracket_screw_1",
+   "type": "N09_ISO7380_M3x8",
+   "note": "",
+   "lo": [
+    36.853542774526076,
+    -28.849114168702325,
+    135.89999999999998
+   ],
+   "hi": [
+    42.550000000000004,
+    -23.150885831297675,
+    145.54999999999998
+   ]
+  },
+  {
+   "name": "zed_bracket_screw_2",
+   "type": "N09_ISO7380_M3x8",
+   "note": "",
+   "lo": [
+    36.853542774526076,
+    23.150885831297675,
+    135.89999999999998
+   ],
+   "hi": [
+    42.550000000000004,
+    28.849114168702325,
+    145.54999999999998
+   ]
+  },
+  {
+   "name": "zed_bracket_screw_3",
+   "type": "N09_ISO7380_M3x8",
+   "note": "",
+   "lo": [
+    54.853542774526076,
+    -28.849114168702325,
+    135.89999999999998
+   ],
+   "hi": [
+    60.550000000000004,
+    -23.150885831297675,
+    145.54999999999998
+   ]
+  },
+  {
+   "name": "zed_bracket_screw_4",
+   "type": "N09_ISO7380_M3x8",
+   "note": "",
+   "lo": [
+    54.853542774526076,
+    23.150885831297675,
+    135.89999999999998
+   ],
+   "hi": [
+    60.550000000000004,
+    28.849114168702325,
+    145.54999999999998
+   ]
+  },
+  {
+   "name": "front_foam_bumper",
+   "type": "N03_front_bumper_EVA_foam_50mm",
+   "note": "RULE: soft front bumper >= 5 cm. Contact-glued to BFMC sponge holder face + 2 cable ties",
+   "lo": [
+    188.44335057481368,
+    -64.0,
+    24.0
+   ],
+   "hi": [
+    248.07050814559082,
+    62.0,
+    56.0
+   ]
+  },
+  {
+   "name": "front_bumper_tie_1",
+   "type": "N09_cable_tie_4.8mm",
+   "note": "",
+   "lo": [
+    182.127381736301,
+    -37.4,
+    22.8
+   ],
+   "hi": [
+    246.127381736301,
+    -32.6,
+    57.2
+   ]
+  },
+  {
+   "name": "front_bumper_tie_2",
+   "type": "N09_cable_tie_4.8mm",
+   "note": "",
+   "lo": [
+    183.66507199948933,
+    32.6,
+    22.8
+   ],
+   "hi": [
+    247.66507199948933,
+    37.4,
+    57.2
+   ]
+  },
+  {
+   "name": "rear_bumper_mount",
+   "type": "N04_rear_bumper_mount_PETG",
+   "note": "NEW: 2x M3 countersunk into the tub rear (drill 2 x 3.2 mm)",
+   "lo": [
+    -155.0,
+    -46.0,
+    20.739999999999995
+   ],
+   "hi": [
+    -118.0,
+    46.0,
+    56.0
+   ]
+  },
+  {
+   "name": "rear_foam_bumper",
+   "type": "N05_rear_bumper_EVA_foam_32mm",
+   "note": "RULE (ICRA 2025): rear bumper at least as high as the front",
+   "lo": [
+    -187.0,
+    -50.0,
+    22.74
+   ],
+   "hi": [
+    -155.0,
+    50.0,
+    54.739999999999995
+   ]
+  },
+  {
+   "name": "rear_mount_screw_1",
+   "type": "N09_ISO10642_M3x10",
+   "note": "",
+   "lo": [
+    -131.0,
+    -16.99906754600245,
+    20.74
+   ],
+   "hi": [
+    -125.00372923634323,
+    -11.000932453997551,
+    30.74
+   ]
+  },
+  {
+   "name": "rear_mount_screw_2",
+   "type": "N09_ISO10642_M3x10",
+   "note": "",
+   "lo": [
+    -131.0,
+    11.000932453997551,
+    20.74
+   ],
+   "hi": [
+    -125.00372923634323,
+    16.99906754600245,
+    30.74
+   ]
+  },
+  {
+   "name": "estop_plate",
+   "type": "N06_estop_plate_PETG",
+   "note": "NEW: slides over the 2 rear body posts, held by body clips",
+   "lo": [
+    -151.0,
+    -60.2,
+    114.0
+   ],
+   "hi": [
+    -111.0,
+    63.8,
+    128.0
+   ]
+  },
+  {
+   "name": "estop_head",
+   "type": "N07_estop_22mm_mushroom_head",
+   "note": "NEW: on-board latching e-stop (cuts motor power)",
+   "lo": [
+    -150.97513842437846,
+    -14.993783640016325,
+    128.0
+   ],
+   "hi": [
+    -111.0,
+    24.993783640016325,
+    150.0
+   ]
+  },
+  {
+   "name": "estop_legend",
+   "type": "N07_estop_legend_ring",
+   "note": "",
+   "lo": [
+    -153.47203072742576,
+    -17.493006595018365,
+    128.0
+   ],
+   "hi": [
+    -108.5,
+    27.493006595018365,
+    129.0
+   ]
+  },
+  {
+   "name": "estop_contact_block",
+   "type": "N07_estop_contact_block",
+   "note": "",
+   "lo": [
+    -146.0,
+    -10.0,
+    96.0
+   ],
+   "hi": [
+    -116.0,
+    20.0,
+    124.0
+   ]
+  },
+  {
+   "name": "wireless_estop_rx",
+   "type": "N08_wireless_estop_receiver",
+   "note": "NEW: independent wireless kill receiver (rule: remote e-stop)",
+   "lo": [
+    -148.0,
+    -50.0,
+    128.0
+   ],
+   "hi": [
+    -114.0,
+    -26.0,
+    202.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "zed_bracket": 0,
+ "zed_x_mini": 0,
+ "zed_screw": 0,
+ "zed_bracket_screw_1": 0,
+ "zed_bracket_screw_2": 0,
+ "zed_bracket_screw_3": 0,
+ "zed_bracket_screw_4": 0,
+ "front_foam_bumper": 0,
+ "front_bumper_tie_1": 0,
+ "front_bumper_tie_2": 0,
+ "rear_bumper_mount": 0,
+ "rear_foam_bumper": 0,
+ "rear_mount_screw_1": 0,
+ "rear_mount_screw_2": 0,
+ "estop_plate": 0,
+ "estop_head": 0,
+ "estop_legend": 0,
+ "estop_contact_block": 0,
+ "wireless_estop_rx": 0
+}

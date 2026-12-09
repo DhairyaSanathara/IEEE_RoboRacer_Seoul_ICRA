@@ -1,0 +1,180 @@
+{
+  "format_version": 1,
+  "event": {
+    "conference_name": "ICRA",
+    "conference_full_name": "IEEE International Conference on Robotics and Automation",
+    "year": "2027",
+    "race_number": "32nd",
+    "conference_dates": "May 24-28",
+    "conference_url": "https://2027.ieee-icra.org/",
+    "conference_logo": "images/ICRA2027_LOGOICRA-1-scaled.jpg",
+    "venue_name": "Coex – CONVENTION & EXHIBITION CENTER",
+    "location": "Seoul, the Republic of Korea",
+    "venue_url": "https://www.coex.co.kr/en/",
+    "contact_email": "contact@roboracer.ai",
+    "domain": "icra2027-race.roboracer.ai"
+  },
+  "home": {
+    "hero_video": true,
+    "intro": "**Fast cars, no drivers.** Teams build a 1:10 scale autonomous race car, program it themselves and race it at {{ conference }} in Seoul. The goal is simple: be the fastest, and don't crash.",
+    "format_text": "Teams bring their own RoboRacer car and race it on a real-world track.\n\n- **Qualify:** a solo time trial. Clean laps, no contact with the walls.\n- **Race:** head-to-head against the other teams, every move decided by the car's software.\n- **Win:** with the most robust perception, planning and control.\n\nNew to RoboRacer? The build manual and open-source software get you racing fast.\n\n[Rules, schedule and race resources →](race_resources.html)",
+    "about_image": "",
+    "about_image_alt": "",
+    "sponsors": []
+  },
+  "dates": {
+    "race_day": "2027-05-28",
+    "offsets": {
+      "qualification": -1,
+      "team_training": -2,
+      "track_setup": -3,
+      "orientation_2": -38,
+      "registration_closes": -40,
+      "orientation_1": -66,
+      "registration_open": -113
+    }
+  },
+  "competition_days": {
+    "track_setup": {
+      "enabled": true,
+      "date_override": "",
+      "time_display": ""
+    },
+    "team_training": {
+      "enabled": true,
+      "date_override": "",
+      "time_display": ""
+    },
+    "qualification": {
+      "enabled": true,
+      "date_override": "",
+      "time_display": ""
+    },
+    "race": {
+      "enabled": true,
+      "date_override": "",
+      "time_display": ""
+    }
+  },
+  "orientation_1": {
+    "description": "Roboracer Orientation 1 ( Competition Rules overview )",
+    "date_override": "",
+    "time_display": "11:00AM - 12:00PM ET",
+    "zoom_link": "",
+    "slides_link": "",
+    "video_link": ""
+  },
+  "orientation_2": {
+    "description": "Roboracer Orientation 2 ( Track set up, Track overview for in-person competition, Teams Training )",
+    "date_override": "",
+    "time_display": "11:00AM - 12:00PM ET",
+    "zoom_link": "",
+    "slides_link": "",
+    "video_link": ""
+  },
+  "registration": {
+    "status": "closed",
+    "form_link": "",
+    "video_demo_form_link": "",
+    "hardware_list_form_link": "",
+    "open_date_override": "",
+    "close_date_override": "",
+    "fee_note": "",
+    "show_participants": true
+  },
+  "sim_racing": {
+    "enabled": false,
+    "edition": "",
+    "website_url": "",
+    "registration_url": ""
+  },
+  "results": {
+    "show_placeholder": true,
+    "placeholder_text": "Results will be posted after the competition.",
+    "time_trial_sheet_link": "",
+    "intro_text": ""
+  },
+  "resources": {
+    "extra_markdown": ""
+  },
+  "organizers": [
+    {
+      "name": "Rahul Mangharam",
+      "title": "Associate Professor",
+      "department": "Department of Electrical and Systems Engineering",
+      "institution": "University of Pennsylvania",
+      "image": "images/organizers/rahul-mangharam.jpg",
+      "profile_url": "https://www.seas.upenn.edu/~rahulm/"
+    },
+    {
+      "name": "Johannes Betz",
+      "title": "Assistant Professor",
+      "department": "Professorship of Autonomous Vehicle Systems",
+      "institution": "Technical University of Munich",
+      "image": "images/organizers/johannes-betz.jpg",
+      "profile_url": "https://www.mos.ed.tum.de/en/avs/"
+    },
+    {
+      "name": "Ahmad Amine",
+      "title": "Ph.D. Candidate",
+      "department": "Department of Electrical and Systems Engineering",
+      "institution": "University of Pennsylvania",
+      "image": "images/organizers/ahmad-amine.jpg",
+      "profile_url": "https://ahmadamine998.github.io/"
+    },
+    {
+      "name": "Cedric Hollande",
+      "title": "Researcher",
+      "department": "Department of Electrical and Systems Engineering",
+      "institution": "University of Pennsylvania",
+      "image": "images/organizers/cedric-hollande.jpg",
+      "profile_url": "https://cedrichollande.com/"
+    },
+    {
+      "name": "Jin Hyun Kim",
+      "title": "Associate Professor",
+      "department": "Department of AI Information Engineering",
+      "institution": "Gyeongsang National University",
+      "image": "images/organizers/jin-hyun-kim.jpg",
+      "profile_url": "https://aix.gnu.ac.kr/about.html"
+    },
+    {
+      "name": "Seung-Hyun Kong",
+      "title": "Associate Professor",
+      "department": "Cho Chun Shik Graduate School of Mobility",
+      "institution": "KAIST",
+      "image": "images/organizers/seung-hyun-kong.jpeg",
+      "profile_url": "https://mo.kaist.ac.kr/en/professor/gong-seung-hyun/"
+    },
+    {
+      "name": "Cheolhyeon Kwon",
+      "title": "Associate Professor",
+      "department": "Department of Mechanical Engineering",
+      "institution": "UNIST",
+      "image": "images/organizers/cheolhyeon-kwon.jpg",
+      "profile_url": "https://hmc.unist.ac.kr/members/professor/"
+    },
+    {
+      "name": "Jeongsang Ryu",
+      "title": "Ph.D. Candidate",
+      "department": "Department of Mechanical Engineering",
+      "institution": "UNIST",
+      "image": "images/organizers/jeongsang-ryu.jpg",
+      "profile_url": "https://github.com/jeongsang-ryu"
+    },
+    {
+      "name": "Yon Vanommeslaeghe",
+      "title": "Postdoctoral Researcher",
+      "department": "",
+      "institution": "KTH Royal Institute of Technology",
+      "image": "images/organizers/yon-vanommeslaeghe.jpg",
+      "profile_url": "https://xlab.upenn.edu/team/yon/"
+    }
+  ],
+  "schedule": {
+    "timezone_label": "ET",
+    "group_size": 4,
+    "groups": {},
+    "days": []
+  }
+}

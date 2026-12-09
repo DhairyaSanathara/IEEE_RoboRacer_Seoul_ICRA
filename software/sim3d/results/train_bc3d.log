@@ -1,0 +1,9 @@
+plans ready 41s
+expert data 63733 samples, expert crashes 32/106  90s
+dagger 1: learner crashed 35/53, samples 85400, loss 0.0817  181s
+dagger 2: learner crashed 21/53, samples 113653, loss 0.1187  251s
+dagger 3: learner crashed 14/53, samples 145555, loss 0.1336  332s
+dagger 4: learner crashed 14/53, samples 178996, loss 0.1430  426s
+dagger 5: learner crashed 17/53, samples 208845, loss 0.1439  522s
+dagger 6: learner crashed 14/53, samples 240187, loss 0.1445  628s
+held-out: {'samples': 3320, 'steer_rmse_deg': 4.426765441894531, 'speed_rmse': 0.32137176394462585}

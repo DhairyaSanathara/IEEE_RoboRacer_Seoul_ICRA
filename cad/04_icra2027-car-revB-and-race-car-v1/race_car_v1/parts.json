@@ -1,0 +1,679 @@
+[
+ {
+  "name": "WFL tyre 85x35 off-road",
+  "file": "WFL_tyre_85x35_off_road",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.12,
+   0.12,
+   0.13
+  ],
+  "lo": [
+   73.17572479706547,
+   57.652452136623744,
+   -10.524275202934543
+  ],
+  "hi": [
+   158.22427520293454,
+   92.74754786337627,
+   74.52427520293455
+  ],
+  "volume_cm3": 102.5
+ },
+ {
+  "name": "WFL rim (prints, stock hex hub)",
+  "file": "WFL_rim_prints_stock_hex_hub",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.15,
+   0.15,
+   0.16
+  ],
+  "lo": [
+   88.69999989999998,
+   59.69160781402203,
+   4.991607814022022
+  ],
+  "hi": [
+   142.7000001,
+   90.70839218597798,
+   59.008392185977975
+  ],
+  "volume_cm3": 20.52
+ },
+ {
+  "name": "WFR tyre 85x35 off-road",
+  "file": "WFR_tyre_85x35_off_road",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.12,
+   0.12,
+   0.13
+  ],
+  "lo": [
+   73.1757247970656,
+   -92.74754786337627,
+   -8.624275202934518
+  ],
+  "hi": [
+   158.2242752029344,
+   -57.652452136623744,
+   76.42427520293441
+  ],
+  "volume_cm3": 102.5
+ },
+ {
+  "name": "WFR rim (prints, stock hex hub)",
+  "file": "WFR_rim_prints_stock_hex_hub",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.15,
+   0.15,
+   0.16
+  ],
+  "lo": [
+   88.69999989999998,
+   -90.70839218597798,
+   6.891607814022018
+  ],
+  "hi": [
+   142.7000001,
+   -59.69160781402202,
+   60.90839218597798
+  ],
+  "volume_cm3": 20.52
+ },
+ {
+  "name": "WRL tyre 85x35 off-road",
+  "file": "WRL_tyre_85x35_off_road",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.12,
+   0.12,
+   0.13
+  ],
+  "lo": [
+   -158.22427520293454,
+   57.65245213662377,
+   -10.524275202934529
+  ],
+  "hi": [
+   -73.17572479706547,
+   92.74754786337624,
+   74.52427520293453
+  ],
+  "volume_cm3": 102.5
+ },
+ {
+  "name": "WRL rim (prints, stock hex hub)",
+  "file": "WRL_rim_prints_stock_hex_hub",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.15,
+   0.15,
+   0.16
+  ],
+  "lo": [
+   -142.70000010000004,
+   59.69160781402202,
+   4.991607814022016
+  ],
+  "hi": [
+   -88.69999989999998,
+   90.70839218597798,
+   59.00839218597798
+  ],
+  "volume_cm3": 20.52
+ },
+ {
+  "name": "WRR tyre 85x35 off-road",
+  "file": "WRR_tyre_85x35_off_road",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.12,
+   0.12,
+   0.13
+  ],
+  "lo": [
+   -158.22427520293442,
+   -92.74754786337624,
+   -8.624275202934419
+  ],
+  "hi": [
+   -73.17572479706558,
+   -57.65245213662377,
+   76.42427520293441
+  ],
+  "volume_cm3": 102.5
+ },
+ {
+  "name": "WRR rim (prints, stock hex hub)",
+  "file": "WRR_rim_prints_stock_hex_hub",
+  "group": "W Wheels 85 mm off-road on stock Atom hubs",
+  "rgb": [
+   0.15,
+   0.15,
+   0.16
+  ],
+  "lo": [
+   -142.70000010000004,
+   -90.70839218597798,
+   6.891607814022011
+  ],
+  "hi": [
+   -88.69999989999998,
+   -59.691607814022014,
+   60.90839218597799
+  ],
+  "volume_cm3": 20.52
+ },
+ {
+  "name": "M1 ZED mount + roll guards + side ultrasonic pockets",
+  "file": "M1_ZED_mount_roll_guards_side_ultrasonic_pockets",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "rgb": [
+   0.1,
+   0.45,
+   0.85
+  ],
+  "lo": [
+   22.699999899999945,
+   -72.00254880759334,
+   141.69813499200487
+  ],
+  "hi": [
+   74.70000010000005,
+   72.00254880759334,
+   197.00000010000002
+  ],
+  "volume_cm3": 61.52
+ },
+ {
+  "name": "M2 Front foam carrier",
+  "file": "M2_Front_foam_carrier",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "rgb": [
+   0.1,
+   0.45,
+   0.85
+  ],
+  "lo": [
+   149.99999989999966,
+   -64.00037996054414,
+   25.9993782640016
+  ],
+  "hi": [
+   205.54072445173776,
+   64.0005850622697,
+   54.0009636357975
+  ],
+  "volume_cm3": 19.87
+ },
+ {
+  "name": "M3 Rear bumper mount",
+  "file": "M3_Rear_bumper_mount",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "rgb": [
+   0.1,
+   0.45,
+   0.85
+  ],
+  "lo": [
+   -155.0005284905986,
+   -46.00000010000003,
+   20.730943224173554
+  ],
+  "hi": [
+   -117.99999989999998,
+   46.00000010000003,
+   56.000000100000015
+  ],
+  "volume_cm3": 20.82
+ },
+ {
+  "name": "M4 Rear roll hoop + e-stop + rear ultrasonic mount",
+  "file": "M4_Rear_roll_hoop_e_stop_rear_ultrasonic_mount",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "rgb": [
+   0.1,
+   0.45,
+   0.85
+  ],
+  "lo": [
+   -166.0025488075933,
+   -60.20149505224212,
+   97.49999989999996
+  ],
+  "hi": [
+   -110.99850494775788,
+   63.80149505224212,
+   220.0000001
+  ],
+  "volume_cm3": 97.38
+ },
+ {
+  "name": "F1 Front foam 50 mm",
+  "file": "F1_Front_foam_50_mm",
+  "group": "F Soft bumpers (EVA foam)",
+  "rgb": [
+   0.98,
+   0.5,
+   0.08
+  ],
+  "lo": [
+   194.34100566884564,
+   -87.00474835680146,
+   23.99222945002038
+  ],
+  "hi": [
+   255.54116960008344,
+   87.0073121283709,
+   56.00777054997962
+  ],
+  "volume_cm3": 262.97
+ },
+ {
+  "name": "F2 Rear foam 32 mm",
+  "file": "F2_Rear_foam_32_mm",
+  "group": "F Soft bumpers (EVA foam)",
+  "rgb": [
+   0.98,
+   0.5,
+   0.08
+  ],
+  "lo": [
+   -187.0024095504304,
+   -50.00240955043039,
+   22.737590449569606
+  ],
+  "hi": [
+   -154.9975904495696,
+   50.00240955043039,
+   54.74240955043039
+  ],
+  "volume_cm3": 100.64
+ },
+ {
+  "name": "E1 ZED X Mini stereo camera",
+  "file": "E1_ZED_X_Mini_stereo_camera",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.55,
+   0.56,
+   0.6
+  ],
+  "lo": [
+   30.009560022166628,
+   -46.70361427564556,
+   152.44178148880135
+  ],
+  "hi": [
+   69.17166159978909,
+   46.70361427564557,
+   188.25390075583644
+  ],
+  "volume_cm3": 97.17
+ },
+ {
+  "name": "E1 ZED X Mini glass + lenses",
+  "file": "E1_ZED_X_Mini_glass_lenses",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.08,
+   0.08,
+   0.09
+  ],
+  "lo": [
+   60.355168204246084,
+   -43.60000010000003,
+   155.3621362664897
+  ],
+  "hi": [
+   69.82590568678309,
+   43.60000010000003,
+   180.86608943733
+  ],
+  "volume_cm3": 5.98
+ },
+ {
+  "name": "E1 ZED X Mini GMSL2 connector",
+  "file": "E1_ZED_X_Mini_GMSL2_connector",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.1,
+   0.3,
+   0.75
+  ],
+  "lo": [
+   20.0684076237517,
+   -12.000000100000028,
+   160.3150930244659
+  ],
+  "hi": [
+   32.80754191407157,
+   12.000000100000028,
+   178.55743776469444
+  ],
+  "volume_cm3": 3.17
+ },
+ {
+  "name": "E2 E-stop 22 mm mushroom head",
+  "file": "E2_E_stop_22_mm_mushroom_head",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.85,
+   0.06,
+   0.06
+  ],
+  "lo": [
+   -151.04688993319962,
+   -15.040673573215958,
+   127.99564844801141
+  ],
+  "hi": [
+   -110.95311006680036,
+   25.040673573215955,
+   150.04688993319962
+  ],
+  "volume_cm3": 18.8
+ },
+ {
+  "name": "E2 E-stop legend ring",
+  "file": "E2_E_stop_legend_ring",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   1.0,
+   0.85,
+   0.0
+  ],
+  "lo": [
+   -153.50699350498166,
+   -17.500000100000033,
+   127.99300649501834
+  ],
+  "hi": [
+   -108.49300649501834,
+   27.500000100000026,
+   129.00699350498166
+  ],
+  "volume_cm3": 1.2
+ },
+ {
+  "name": "E2 E-stop contact block",
+  "file": "E2_E_stop_contact_block",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.08,
+   0.08,
+   0.09
+  ],
+  "lo": [
+   -146.00000010000002,
+   -10.000000100000028,
+   95.9999999
+  ],
+  "hi": [
+   -115.99999989999998,
+   20.00000010000003,
+   124.00341909799104
+  ],
+  "volume_cm3": 22.08
+ },
+ {
+  "name": "E3 Wireless e-stop receiver",
+  "file": "E3_Wireless_e_stop_receiver",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.2,
+   0.22,
+   0.25
+  ],
+  "lo": [
+   -143.00060246260762,
+   -45.00060246260761,
+   213.99939753739238
+  ],
+  "hi": [
+   -118.9993975373924,
+   -12.999397537392385,
+   290.00037308159904
+  ],
+  "volume_cm3": 10.98
+ },
+ {
+  "name": "E4 HC-SR04 ultrasonic (left side)",
+  "file": "E4_HC_SR04_ultrasonic_left_side",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.1,
+   0.35,
+   0.65
+  ],
+  "lo": [
+   26.19999989999997,
+   55.99999989999999,
+   153.99999989999998
+  ],
+  "hi": [
+   71.20000010000004,
+   72.00248664399349,
+   182.00000010000002
+  ],
+  "volume_cm3": 6.62
+ },
+ {
+  "name": "E4 HC-SR04 ultrasonic (right side)",
+  "file": "E4_HC_SR04_ultrasonic_right_side",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.1,
+   0.35,
+   0.65
+  ],
+  "lo": [
+   26.19999989999997,
+   -72.0024866439935,
+   153.99999989999998
+  ],
+  "hi": [
+   71.20000010000004,
+   -55.99999989999999,
+   182.00000010000002
+  ],
+  "volume_cm3": 6.62
+ },
+ {
+  "name": "E4 HC-SR04 ultrasonic (rear left)",
+  "file": "E4_HC_SR04_ultrasonic_rear_left",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.1,
+   0.35,
+   0.65
+  ],
+  "lo": [
+   -166.00248664399348,
+   5.499999899999971,
+   92.99999989999998
+  ],
+  "hi": [
+   -149.99999989999998,
+   50.50000010000003,
+   121.00000010000002
+  ],
+  "volume_cm3": 6.62
+ },
+ {
+  "name": "E4 HC-SR04 ultrasonic (rear right)",
+  "file": "E4_HC_SR04_ultrasonic_rear_right",
+  "group": "E Sensors + e-stop (bought)",
+  "rgb": [
+   0.1,
+   0.35,
+   0.65
+  ],
+  "lo": [
+   -166.00248664399348,
+   -50.50000010000003,
+   92.99999989999998
+  ],
+  "hi": [
+   -149.99999989999998,
+   -5.499999899999971,
+   121.00000010000002
+  ],
+  "volume_cm3": 6.62
+ },
+ {
+  "name": "S1 ISO 7380 M3x8 (x4, M1)",
+  "file": "S1_ISO_7380_M3x8_x4_M1",
+  "group": "S Screws (bought)",
+  "rgb": [
+   0.72,
+   0.72,
+   0.75
+  ],
+  "lo": [
+   36.84911406870232,
+   -28.85000010000001,
+   135.8995336730012
+  ],
+  "hi": [
+   60.550885931297685,
+   28.850000100000006,
+   145.55088593129767
+  ],
+  "volume_cm3": 0.39
+ },
+ {
+  "name": "S2 1-4-20 x 10 camera screw",
+  "file": "S2_1_4_20_x_10_camera_screw",
+  "group": "S Screws (bought)",
+  "rgb": [
+   0.72,
+   0.72,
+   0.75
+  ],
+  "lo": [
+   43.198290401004485,
+   -5.5000001000000065,
+   145.69829040100447
+  ],
+  "hi": [
+   54.20170959899552,
+   5.500000100000006,
+   158.70096363579748
+  ],
+  "volume_cm3": 0.59
+ },
+ {
+  "name": "S3 ISO 7380 M3x12 (x2, M2)",
+  "file": "S3_ISO_7380_M3x12_x2_M2",
+  "group": "S Screws (bought)",
+  "rgb": [
+   0.72,
+   0.72,
+   0.75
+  ],
+  "lo": [
+   157.14911406870232,
+   -29.850000100000024,
+   41.9995336730012
+  ],
+  "hi": [
+   162.85088593129768,
+   29.85000010000002,
+   55.650885931297694
+  ],
+  "volume_cm3": 0.25
+ },
+ {
+  "name": "S4 ISO 10642 M3x10 (x2, M3)",
+  "file": "S4_ISO_10642_M3x10_x2_M3",
+  "group": "S Screws (bought)",
+  "rgb": [
+   0.72,
+   0.72,
+   0.75
+  ],
+  "lo": [
+   -131.00812116715989,
+   -17.007188713162332,
+   20.731878832840117
+  ],
+  "hi": [
+   -124.99187883284011,
+   17.007188713162332,
+   30.740466326998792
+  ],
+  "volume_cm3": 0.18
+ },
+ {
+  "name": "M5_PDB_tray_wheel_relief",
+  "file": "M5_PDB_tray_wheel_relief",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "lo": [
+   2.4830048084259033,
+   -97.86347961425781,
+   35.23705291748047
+  ],
+  "hi": [
+   80.6336669921875,
+   -40.86347579956055,
+   53.73968505859375
+  ],
+  "volume_cm3": 11.4,
+  "note": "mesh: team part minus wheel steering sweep"
+ },
+ {
+  "name": "M5b_PDB_lid_wheel_relief",
+  "file": "M5b_PDB_lid_wheel_relief",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "lo": [
+   -0.5169952511787415,
+   -100.86347961425781,
+   52.23968505859375
+  ],
+  "hi": [
+   85.48300170898438,
+   -37.86347579956055,
+   63.23968505859375
+  ],
+  "volume_cm3": 12.72,
+  "note": "mesh: team part minus wheel steering sweep"
+ },
+ {
+  "name": "M5c_PDB_standoff",
+  "file": "M5c_PDB_standoff",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "lo": [
+   20.48300552368164,
+   -59.36347579956055,
+   26.739686965942383
+  ],
+  "hi": [
+   25.48300552368164,
+   -54.36347579956055,
+   51.73968505859375
+  ],
+  "volume_cm3": 0.39,
+  "note": "mesh: team part minus wheel steering sweep"
+ },
+ {
+  "name": "M6_Battery_limiter_wheel_relief",
+  "file": "M6_Battery_limiter_wheel_relief",
+  "group": "M Printed mounts (single-part, 3D print)",
+  "lo": [
+   54.76152420043945,
+   5.010104179382324,
+   26.739686965942383
+  ],
+  "hi": [
+   81.76152801513672,
+   45.01010513305664,
+   62.23968505859375
+  ],
+  "volume_cm3": 3.48,
+  "note": "mesh: team part minus wheel steering sweep"
+ }
+]
