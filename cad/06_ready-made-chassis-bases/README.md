@@ -12,3 +12,5 @@ Rules: L 511-625, W 266-326, H <=400 mm, <=5 kg, 1 motor, soft front bumper >=5 
 | x | FENNEC 1/10 4WD buggy (Printables 922355) | 380 x 265 mm: FAILS length | Print + EUR 200 metal parts | not stated | STEP |
 
 GrabCAD: no free full Slash 4x4 chassis CAD found, only accessories. Our own Fusion Slash model is more complete.
+
+See E_community_cad_search_2026-12-10.md for the Traxxas forum / community search (10 Dec 2026): still no public full Slash 4x4 chassis CAD.
