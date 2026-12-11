@@ -57,15 +57,20 @@ def build(app):
         if key in cache: return cache[key]
         a = des.appearances.itemByName(key)
         if not a and lib:
+            names = [lib.appearances.item(i).name for i in range(lib.appearances.count)]
             base = None
-            for n in ('Plastic - Matte (Yellow)', 'Plastic - Glossy (White)', 'ABS (White)'):
-                base = lib.appearances.itemByName(n)
-                if base: break
+            for n in ('Plastic - Matte (Black)', 'Plastic - Matte (White)', 'Plastic - Glossy (Black)', 'Paint - Enamel Glossy (Black)', 'Powder Coat (Black)'):
+                if n in names: base = lib.appearances.itemByName(n); break
+            if base is None:
+                for n in names:
+                    l = n.lower()
+                    if ('plastic' in l or 'paint' in l or 'powder' in l) and not any(w in l for w in ('glass', 'transl', 'clear', 'transp', 'tint', 'frost')):
+                        base = lib.appearances.itemByName(n); break
             if base is None: base = lib.appearances.item(0)
             a = des.appearances.addByCopy(base, key)
-            for i in range(a.appearanceProperties.count):
-                pr = a.appearanceProperties.item(i)
-                if pr.objectType == adsk.core.ColorProperty.classType():
+            for pr in a.appearanceProperties:      # only the base colour: setting every colour property made parts see-through
+                idn = (pr.id + ' ' + pr.name).lower()
+                if pr.objectType == adsk.core.ColorProperty.classType() and ('albedo' in idn or idn.strip().endswith('color')) and 'transp' not in idn and 'lumin' not in idn:
                     try: pr.value = adsk.core.Color.create(int(rgb[0] * 255), int(rgb[1] * 255), int(rgb[2] * 255), 255)
                     except Exception: pass
         cache[key] = a; return a
@@ -288,6 +293,8 @@ def build(app):
         em.execute(em.createSTEPExportOptions(os.path.join(sdir, 'RR27_full_assembly.step'), root))
     except Exception as e: errs.append('STEP assembly: %s' % str(e)[:80])
 
+    try: des.activateRootComponent()      # an active sub-component makes everything else look see-through
+    except Exception: pass
     # ---------------- save
     saved = 'not saved'
     if PROJECT:
