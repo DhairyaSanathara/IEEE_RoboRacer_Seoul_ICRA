@@ -23,3 +23,12 @@ Everything here was collected on 9 Dec 2026 for **internal use by our team**. Do
 | VESC 6 MkVI numbers | Trampa table quoted at fallman.tech/vesc-6-controller | facts (VERIFY) |
 
 Unverified items are marked **VERIFY** inside each document.
+
+## Added 11 Dec 2026
+| Item | Source | Licence / note |
+|---|---|---|
+| roboracer.ai recrawl (122 PDFs) | github.com/f1tenth/roboracer-site @ 9128cd4, printed locally | RoboRacer Foundation content; internal team reference only. Course material CC BY-NC-SA 4.0 (per learn-docs.json) |
+| F1TENTH build guide PDFs | github.com/f1tenth/f1tenth_doc (f1tenth.readthedocs.io), built with Sphinx | see repo LICENSE |
+| F1TENTH course kit PDFs | github.com/f1tenth/f1tenth_coursekit (f1tenth-coursekit.readthedocs.io), built with Sphinx | CC BY-NC-SA 4.0 per course site |
+| Past race sites (ICRA/IROS/IV/VTC 2026) | github.com/f1tenth/{icra2026_race, iros2026_race, iv2026_race, vtc2026-race}, built with Jekyll | see each repo LICENSE |
+| Organiser profiles | event.json (icra2027_race), people.json (roboracer-site), Google Scholar profiles read 11 Dec 2026 | public profile data; briefs written by us |

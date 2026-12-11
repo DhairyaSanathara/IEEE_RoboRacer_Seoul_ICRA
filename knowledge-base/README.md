@@ -6,16 +6,18 @@ Built 9 Dec 2026 for the Saturday 12 Dec planning meeting (asks from the 10 Dec 
 1. [`03_datasheets/motor_torque_rule_check.md`](03_datasheets/motor_torque_rule_check.md): our QuicRun Fusion SE 1800 KV **fails** the 0.237 N·m rule by the organisers' own formula; race with a Velineon 3500 (or ≥ 3184 KV) on a VESC.
 2. [`04_design_reference/design_reference.md`](04_design_reference/design_reference.md): rule envelope, Traxxas Slash 4x4 numbers and part numbers, F1TENTH deck hole groups, sensor/compute mounting data, signature box, measure list.
 3. [`02_github_repos/repo_analysis.md`](02_github_repos/repo_analysis.md): all 57 f1tenth repos rated, plus what ICRA 2026 teams actually raced (29 hardware lists).
-4. [`01_official_sites/README.md`](01_official_sites/README.md): every official page as PDF + key dates.
+4. [`01_official_sites/coverage_list.md`](01_official_sites/coverage_list.md): every official page as PDF, URL by URL.
+5. [`06_organisers/organisers_profiles_and_papers.md`](06_organisers/organisers_profiles_and_papers.md): who runs ICRA 2027 and RoboRacer, their Google Scholar pages and key papers with a one-line brief.
 
 ## Folders
 | Folder | What is inside |
 |---|---|
-| `01_official_sites/` | icra2027-race.roboracer.ai (12 page PDFs + rules sources), roboracer.ai (17 pages incl. /3d + 56 course pages), ICRA 2027 competitions page, rules text |
+| `01_official_sites/` | 327 PDFs, full recrawl 11 Dec 2026 (see `coverage_list.md`): roboracer.ai (122 pages incl. /sim, /3d, every course page), icra2027-race.roboracer.ai (12), ICRA 2026/IROS 2026/IV 2026/VTC 2026 race sites (86), official F1TENTH build guide and course kit (106), ICRA 2027 competitions page, rules text |
 | `02_github_repos/` | `repo_analysis.md`, `repo_catalog.csv` (57 repos), `past_races/` (ICRA 2026, IROS 2026, IV 2026, VTC 2026 rules/results/FAQ + ICRA 2026 hardware table), `tracks_and_maps/` (past competition tracks, 22 scaled F1 circuits, lab maps, contact sheets) |
 | `03_datasheets/` | `README.md` (spec tables: Fusion SE, Velineon, VESC 6, Jetson Nano vs Orin Nano, D435, Nucleo-F401RE), `motor_torque_rule_check.md`, `pdfs/` (20 original maker PDFs) |
 | `04_design_reference/` | `design_reference.md`, F1TENTH platform deck DXF/PDF/STEP + hole tables (CSV), ICRA 2026 bridge profile |
 | `05_bfmc_stack/` | placeholder + checklist for the BFMC teammate's stack and STM32 code |
+| `06_organisers/` | `organisers_profiles_and_papers.md` (9 ICRA 2027 organisers + 15 more RoboRacer faculty/developers: role, affiliation, Scholar and homepage links, 100 papers with briefs; past crew list), `scholar_profiles_2026-12-11.json` (raw Scholar data) |
 | `SOURCES_AND_LICENSES.md` | where each file came from and its licence |
 
 ## Big findings for Saturday
