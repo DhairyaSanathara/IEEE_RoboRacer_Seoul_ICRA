@@ -11,3 +11,6 @@ Both pass the General Rules v3.2026-draft envelope. Geometry is simple blocks fo
   550 x 296 x 330 mm. Slash shapes are placeholders (VERIFY on the real car).
 
 Open question to Sd (9 Dec): which real chassis to model in full detail (Slash / own detailed like Odysiix BFMC / scaled BFMC).
+
+## fullcar_revB_camera_only (11 Dec 2026)
+Full race car to the lead's camera-only architecture on our plate chassis: stereo OV9281 pair on a 7075 T-mast, Jetson Orin Nano + STM32 deck, isolated BMI088 IMU, drivetrain encoder, VESC, signature box with reserved LiDAR mount, soft front bumper. See its README.
