@@ -1,0 +1,71 @@
+{
+ "A": {
+  "name": "Option A: classroom / small lab",
+  "room": [
+   8.0,
+   6.0
+  ],
+  "width": 1.0,
+  "lap_m": 17.6,
+  "rmin": 0.81,
+  "wall_m": 35.2,
+  "outer_m": 20.7,
+  "inner_m": 14.4,
+  "drive_area_m2": 17.6,
+  "features": [
+   "Top-flat ramp 0.10 m, 1:8 slopes, 0.6 m top (full width)",
+   "Carpet patch (surface change)",
+   "Curb 40 mm, inside of bend",
+   "Artificial turf through the corner",
+   "Wave panel, 3 humps x 30 mm"
+  ]
+ },
+ "B": {
+  "name": "Option B: big lab / workshop",
+  "room": [
+   12.0,
+   8.0
+  ],
+  "width": 1.2,
+  "lap_m": 29.4,
+  "rmin": 0.7,
+  "wall_m": 58.8,
+  "outer_m": 33.1,
+  "inner_m": 25.6,
+  "drive_area_m2": 35.3,
+  "features": [
+   "Top-flat ramp 0.10 m, 1:8 slopes, 1.0 m top (full width)",
+   "Kicker 0.08 m, right half only (flat lane on left)",
+   "Wave panel, 3 humps x 40 mm",
+   "Artificial turf through the corner",
+   "Open-wall gap 0.8 m on the inner wall (floor tape only)",
+   "Carpet patch in the corner",
+   "Curb 40 mm at the chicane apex"
+  ]
+ },
+ "C": {
+  "name": "Option C: hall / indoor court (competition-like)",
+  "room": [
+   20.0,
+   10.0
+  ],
+  "width": 1.5,
+  "lap_m": 46.1,
+  "rmin": 0.94,
+  "wall_m": 104.4,
+  "outer_m": 50.8,
+  "inner_m": 53.7,
+  "drive_area_m2": 77.8,
+  "features": [
+   "Bridge 0.25 m, 7.2 deg ramps (ICRA 2026 style); flat split lane beside it",
+   "Jump 0.10 m, left half; flat lane on the right",
+   "Curb 40 mm, inside of bend",
+   "Wave panel, 3 humps x 40-60 mm",
+   "Artificial turf through the corner",
+   "Top-flat ramp 0.17 m, 1:8 slopes, outer half only",
+   "Carpet patch",
+   "Open-wall gap 0.8 m on the inner wall (floor tape only)",
+   "Curb 40 mm, inside of bend"
+  ]
+ }
+}
