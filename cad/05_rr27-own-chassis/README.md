@@ -14,3 +14,6 @@ Open question to Sd (9 Dec): which real chassis to model in full detail (Slash /
 
 ## fullcar_revB_camera_only (11 Dec 2026)
 Full race car to the lead's camera-only architecture on our plate chassis: stereo OV9281 pair on a 7075 T-mast, Jetson Orin Nano + STM32 deck, isolated BMI088 IMU, drivetrain encoder, VESC, signature box with reserved LiDAR mount, soft front bumper. See its README.
+
+## finalcar_revC_race_ready (12 Dec 2026)
+Final camera-only race car: rev B with every part mounted (standoffs, screws, nuts, ribbons, main wiring). LiDAR + rear cameras are a hidden optional set. See its README.

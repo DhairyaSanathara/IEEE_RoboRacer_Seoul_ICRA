@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "RR27 team",
+  "description": {"": "Builds the RR27 full car rev B (our parts, Slash reference, electronics, reserved LiDAR space), exports STEP/DXF, saves the design."},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
