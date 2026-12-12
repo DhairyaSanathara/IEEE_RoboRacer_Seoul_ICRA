@@ -1,0 +1,122 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 3</div>
+<div class="title">Vehicle Development Dossier<br>Car1 Test Mule to Car2 Race Chassis</div>
+<div class="rule"></div>
+<div class="sub">A first-principles hardware, chassis and power plan for a camera-first 1:10 race car</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy &amp; Research Dossier) and Report 2 (Team Operating System)<br>
+Prepared from the Research 3 brief, an end-to-end sweep of the team Drive folder, the BFMC GitHub repositories and primary sources<br>
+Version 1.0 for team proofreading &nbsp;•&nbsp; Research cut-off: 12 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+Win on reliability, not on exotic hardware. Use Car1 hard until 1 February as a software and electronics mule, but do not try to make it a race car: it is an on-road chassis that fails the size band. Build Car2 as an in-house plate chassis on bought Traxxas Slash 4x4 running gear, driven by a VESC so the torque rule is provable, with a low, central mass and the cameras rigidly mounted. Spend engineering effort on the frame, suspension set-up and power integrity, not on aerodynamics or composites.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 3 is the hardware companion to the first two team documents. Report 1 answered <i>what is being tested and how we win</i>; Report 2 answered <i>how the team works</i>. This report answers the Research 3 brief: what Car1 really is and how far it can take us, what the organisers suggest for Car2, what we should buy, make or carry over, which materials, machines and tools that needs, how to control the centre of gravity, and whether aerodynamics or composites are worth the effort. It is written to be proofread and then turned into GitHub issues and decision records, as Report 2 requires.</p>
+<p>It also reconciles the team’s “Tinkering until now” paper (Research 3, tab 2), the chassis knowledge base already in Drive (<code>car_2</code>, packages RR27-CH-xxx) and the verified rules. Where they disagree, the disagreement is listed in Section 10 rather than silently resolved.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Stated in an official organiser source, a datasheet or the team’s own files, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>An estimate, a value inferred from file names or photos, or a figure that must be measured on the real part before anything is cut or bought.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and a primary source, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics or indirect evidence, not stated by any source.</td></tr></table>
+
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary</td></tr>
+<tr><td class="n">1</td><td>Where the project stands on 12 December 2026</td></tr>
+<tr><td class="n">2</td><td>The rules that shape the vehicle</td></tr>
+<tr><td class="n">3</td><td>Car1: what we actually have</td></tr>
+<tr><td class="n">4</td><td>Car1 as prototype 1: what it can and cannot test before 1 February</td></tr>
+<tr><td class="n">5</td><td>First-principles vehicle requirements (mass, CoG, suspension, traction, power, aero)</td></tr>
+<tr><td class="n">6</td><td>Car2 options: organiser suggestions and the market</td></tr>
+<tr><td class="n">7</td><td>Car2 architecture: buy, make or carry over; materials, composites and machines</td></tr>
+<tr><td class="n">8</td><td>Power, safety and electronics integration for Car2</td></tr>
+<tr><td class="n">9</td><td>Design, simulation and test toolchain; programme, budget and gates</td></tr>
+<tr><td class="n">10</td><td>Conflicts, risks, decisions and organiser questions</td></tr>
+<tr><td class="n">A</td><td>Appendix: Drive sweep inventory and sources</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The ICRA 2027 race is the first RoboRacer 3D race. The organisers’ own teaser describes it as “autonomous racing, off the flat track” on “the same 1/10-scale chassis” with the 2D LiDAR swapped for a stereo depth camera and visual-inertial positioning. <span class="lab C">CONFIRMED</span> [S3] That is good news for a team that refuses LiDAR: the organisers are moving in our direction. The event-specific rules are still “To be announced”, so the vehicle must be designed against the General Rules 3.2026-draft and kept adaptable. [S1, S2]</p>
+<div class="box"><div class="t">The ten decisions this report recommends</div>
+<ol style="margin-bottom:0">
+<li><b>Car1 is a software and electronics mule only.</b> It is a Reely Deathwatcher EVO, a 1:10 on-road 4WD touring chassis with about 10 mm ground clearance; it fails the 511 mm minimum length and 266 mm minimum width. No jumps, no off-road. <span class="lab C">CONFIRMED</span></li>
+<li><b>Car2 = in-house plate chassis on bought Traxxas Slash 4x4 running gear</b> (the team’s rev D direction), with a complete Slash 4x4 bought first as the measurement reference and fallback race car. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Drive the race car with a VESC and a ~3300–3500 KV sensored or sensorless 540 motor</b>, with the VESC motor-current limit set so shaft torque never exceeds 0.2607 N·m. The QuicRun Fusion SE cannot prove compliance: it has no current limit and peaks at 120 A, about 0.64 N·m. <span class="lab R">RECOMMENDED</span></li>
+<li><b>One 3S hardcase drive pack plus a separate compute supply.</b> The rules cap only the drive pack at 4S. A VESC needs at least 3S, which rules out the dual-2S plan in the tinkering paper. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Bottom plate in 6061-T6 aluminium for the first Car2</b> (waterjet or CNC), carbon-fibre top deck and towers bought as cured plate. Revisit a CF bottom plate only after FEA and drop tests. No in-house composite layup for structural parts this season. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Keep the CoG low and central, and tune it between runs, not during them.</b> Battery position, ride height, springs, roll bars and diff oil are the levers. Active mass shifting and DRS are rejected. <span class="lab R">RECOMMENDED</span></li>
+<li><b>No aero devices.</b> At 6 m/s the dynamic pressure is about 22 Pa; a wing makes about 1 N. Build the signature box as a light, closed, matte shell. <span class="lab C">CONFIRMED</span> by the tinkering paper and re-derived here.</li>
+<li><b>Start Car2 perception with the D435i the team already owns</b>, rigidly mounted, and keep the OV9281 stereo pair in rev D as an experiment, not a dependency. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Hardware kill chain independent of the Jetson</b>: dedicated 2.4 GHz RC receiver into the STM32 and the VESC, plus a physical cut-off. The PS5 pad stays a lab tool. <span class="lab C">CONFIRMED</span> by the tinkering paper; adopted.</li>
+<li><b>Order the Slash 4x4 reference car now.</b> It was out of stock in India on 9 December. Every Car2 dimension in the rev D CAD is an estimate until a real Slash is measured. <span class="lab V">VERIFY</span></li>
+</ol></div>
+<h3>What changed since Reports 1 and 2</h3>
+<ul>
+<li>Report 1 budgeted a Unitree L2 3D LiDAR. The team has since decided on camera-first; the organiser teaser supports this. The LiDAR line (₹45–60k) moves to cameras, spares and a second car.</li>
+<li>Report 1 assumed a stock Traxxas drive package. The team now plans its own chassis. This report keeps Traxxas running gear so that spares, interfaces and community knowledge stay available.</li>
+<li>Report 2’s proposed baseline (dual D435i, BNO085, URM37, QuicRun on 4WD) is updated here: the QuicRun is kept for Car1 only, and the race car moves to a VESC.</li>
+</ul>
+<div class="avoid"><h3>The three biggest risks</h3>
+<table><tr><th style="width:26%">Risk</th><th>Why it matters</th><th style="width:30%">Mitigation in this report</th></tr>
+<tr><td>Slash parts unavailable in India</td><td>All Car2 interfaces depend on Slash bulkheads, diffs and arms. Stock was 1–2 units per line on 9–11 Dec.</td><td>Buy one complete car now; spares from US/AU sellers in parallel; Remo Hobby 1025 only as a last resort (Section 6).</td></tr>
+<tr><td>Car1 leaves on 1 February</td><td>Car2 cannot drive before mid-February, so there is a hardware gap just before the registration video is due.</td><td>Port electronics on a fixed date; keep the software hardware-agnostic; build Car2 rolling chassis in January (Section 9).</td></tr>
+<tr><td>Torque compliance unprovable</td><td>Inspection can fail the car; the rule uses a torque figure that matches an 8.3/KV convention, not the textbook 9.549/KV.</td><td>VESC current limit with written calculation; ask organisers which convention applies (Section 10).</td></tr>
+</table></div>
+
+<h1>1. Where the project stands on 12 December 2026</h1>
+<h2>1.1 What was swept for this report</h2>
+<p>The whole shared Drive folder was read end to end, together with the Research 3 document, the two team PDFs, the BFMC GitHub repositories named in Research 3 tab 3, and the organiser sites. Nothing was skipped; the few files that could not be opened are listed in Appendix A.</p>
+<table><tr><th style="width:24%">Source</th><th style="width:12%">Size</th><th>What it contributed</th></tr>
+<tr><td>Research3 Google Doc</td><td>3 tabs</td><td>Tab “Dilemma”: the brief (Car1 and Car2 questions). Tab “Tinkering until now”: the 18-page First-Principles Vehicle Architecture, Autonomy, CFD &amp; Simulation paper. Tab “Car1 github”: BFMC repos, and the plan that Report 6 covers lab track development and Report 7 hard testing.</td></tr>
+<tr><td>Research3 / car_1</td><td>544 files</td><td>Full Autodesk Inventor assembly of the BFMC car (526 parts), whole-car DWG/STL/F3Z exports, BFMC Powerboard v0.2 (BOM, schematic sheet, Gerbers), datasheets (Orin Nano Super, carrier board, STM32F401, BNO055, QuicRun Fusion SE), a battery listing, a URM37 integration checklist.</td></tr>
+<tr><td>Research3 / car_2</td><td>164 items</td><td>The chassis knowledge base (RR27-CH-000 to 970): requirements, Slash model and spares list, sourcing with Indian prices, HPC readiness plan, rev D 3D master, acrylic prototype, archive.</td></tr>
+<tr><td>Research1, Research2</td><td>Docs</td><td>Website and rules scrape, organiser profiles, team organisation memo (inputs to Reports 1 and 2).</td></tr>
+<tr><td>BFMC Brain and Embedded repos</td><td>GitHub</td><td>What the Car1 software actually does: ROS 2 Humble on the Jetson, FreeRTOS + micro-ROS on the F401RE, PWM maps, safety limits.</td></tr>
+<tr><td>Organiser sources</td><td>Web, Git</td><td>General Rules 3.2026-draft; ICRA 2027 race site (repo commit 8 Dec 2026); roboracer.ai “going 3D” teaser data (10 Dec 2026).</td></tr></table>
+
+<h2>1.2 The vehicle story so far</h2>
+<table><tr><th style="width:15%">Date</th><th>Step (from the Drive revision log and project log)</th></tr>
+<tr><td>Nov 2026</td><td>Printed-parts deck for a Traxxas base (package 910); CAD recreation of the team car from a screenshot (920).</td></tr>
+<tr><td>28–30 Nov</td><td>Real BFMC CAD uploaded; ICRA concept and “race car v1” built on the BFMC chassis (930, 940).</td></tr>
+<tr><td>9 Dec</td><td>Official 3.2026-draft size band published. <b>Decision (Sd): BFMC chassis fails the band; race car needs a new chassis.</b> Plate chassis plus bought Slash 4x4 parts chosen (320). Slash 4x4 detailed reference model and 82-line spares list (120).</td></tr>
+<tr><td>11 Dec</td><td>Full car rev B to the lead’s camera-only architecture (960); HPC readiness plan Rev6 (500-01); India-priced buy list (400-02/03).</td></tr>
+<tr><td>12 Dec</td><td>Rev C race-ready (970); <b>rev D with real maker STEP models becomes the 3D master (310)</b>; acrylic laser-cut prototype pack is the current build (300); chassis knowledge base set up; Report 1 and Report 2 written; the tinkering paper written.</td></tr></table>
+
+<h2>1.3 Current state in one table</h2>
+<table><tr><th style="width:20%">Area</th><th>State</th><th style="width:16%">Label</th></tr>
+<tr><td>Car1</td><td>Physically available until 1 Feb 2027. BFMC software stack runs on it (Jetson Orin Nano + F401RE + D435i + BNO085). Capped at 1.2 m/s in software.</td><td><span class="lab C">CONFIRMED</span></td></tr>
+<tr><td>Car2 design</td><td>Rev D: 598 × 298 × 310 mm, about 3.9 kg estimated, plate chassis on Slash running gear, OV9281 stereo mast, Velineon 3500 + VESC 6 + 3S 5000 mAh in the BOM. All BOM prices blank.</td><td><span class="lab V">VERIFY</span></td></tr>
+<tr><td>Car2 hardware</td><td>None bought. Acrylic mock-up pack ready to laser-cut. Slash interfaces estimated from exploded views.</td><td><span class="lab V">VERIFY</span></td></tr>
+<tr><td>Rules</td><td>General Rules 3.2026-draft posted 8 Dec 2026; ICRA 2027 competition rules all TBA.</td><td><span class="lab C">CONFIRMED</span></td></tr>
+<tr><td>Strategy papers</td><td>Reports 1 and 2 under team feasibility review; tinkering paper not yet cross-checked (done in Sections 2 and 10).</td><td><span class="lab I">INFERRED</span></td></tr></table>
+
+<h1>2. The rules that shape the vehicle</h1>
+<p>The vehicle rules come from the RoboRacer General Rules 3.2026-draft, which the ICRA 2027 site publishes as its rules page. The event-specific competition rules page still says “To be announced”. [S1, S2] The table lists every rule that changes a hardware decision.</p>
+<table><tr><th style="width:17%">Rule area</th><th style="width:34%">3.2026-draft requirement</th><th>Consequence for Car1 and Car2</th></tr>
+<tr><td>Envelope</td><td>Width 296 mm ±10% (266–326 mm); length 568 mm ±10% (511–625 mm); height ≤400 mm at all times, measured fully equipped.</td><td>The nominal values are exactly a Slash 4x4 (568 × 296 mm). Car1 (420 × 195 mm RTR) fails both minimums. Car2 rev D at 598 × 298 mm passes with 27 mm of length margin.</td></tr>
+<tr><td>Mass</td><td>≤5.0 kg fully equipped.</td><td>Team ceiling 4.5 kg so wiring, spares and late additions fit (Section 5).</td></tr>
+<tr><td>Chassis / drivetrain</td><td>No limits. Traxxas 1:10 recommended (TRA74054, TRA6804R, TRA68086). 2WD or 4WD.</td><td>Own chassis is legal. 4WD chosen for 3D terrain.</td></tr>
+<tr><td>Motor</td><td>One electric motor; torque ≤0.237 N·m “(100 A @ 3500 RPM/V)” +10% = 0.2607 N·m. Velineon 3500 recommended.</td><td>Compliance has to be shown. A current limit is the only practical proof (Section 5.6).</td></tr>
+<tr><td>Battery</td><td>Up to 4S LiPo for the drive motor. Batteries for other components are not limited.</td><td>A separate compute pack is legal. “2S + 2S = 4S total” is not how the rule works (Section 10).</td></tr>
+<tr><td>ESC, remote</td><td>No limits; VESC recommended. Remote kill switch mandatory.</td><td>VESC gives telemetry and current limiting; kill chain must not depend on the Jetson.</td></tr>
+<tr><td>Sensors</td><td>Cameras unlimited; LiDAR optional (≤40 Hz, ≥0.125°); no GPS or external localisation; all race computation onboard.</td><td>Camera-first is legal. Other sensors (IMU, ultrasonics, encoders) must be on the hardware list.</td></tr>
+<tr><td>Signature</td><td>Car must fill a 12 × 12 cm square at every horizontal plane 10–30 cm above ground; must not reduce reflectivity.</td><td>Required even without LiDAR. A matte, closed box (cardboard is acceptable) at the rear.</td></tr>
+<tr><td>Bumper</td><td>Soft front bumper ≥5 cm thick that cannot fall off.</td><td>The rule’s example TRA7436 foam is only 23 mm high, so a custom 55 mm EVA block (rev D) or stacked foam is needed.</td></tr>
+<tr><td>Tyres</td><td>No limits, but no sanding or traction compounds.</td><td>Commercial tyres; carry several compounds.</td></tr>
+<tr><td>Cost</td><td>From 2027 about US$5,000 per car (“current estimate”) at undiscounted retail plus a quote for custom parts; team must own source files of custom parts.</td><td>Keep invoices, retail screenshots and CAD for every part, including parts carried over from Car1.</td></tr>
+<tr><td>Registration</td><td>Form, video of the car driving autonomously and a priced hardware list. The raced car must match the list.</td><td>Car2 must exist and drive by the video date (team target 15 Mar, close ~18 Apr).</td></tr></table>
+<div class="warn"><div class="t">Do not miss this</div>
+The rule’s torque figure is internally inconsistent with the textbook motor constant. 100 A at 3500 KV gives 0.273 N·m with K<sub>t</sub> = 9.549/KV, not 0.237 N·m. The 0.237 figure matches the common 8.3/KV rule of thumb. The difference moves the legal current limit of a 3500 KV motor from about 96 A to about 110 A. Design to the stricter 9.549/KV value and ask the organisers which one scrutineering uses. <span class="lab I">INFERRED</span></div>
+<h2>2.1 What the organisers have shown about the 3D car</h2>
+<p>The unlisted roboracer.ai “going 3D” page (data file committed 10 Dec 2026) names ICRA 2027 as the first 3D race and shows an organiser off-road car with knobby tyres, red shocks, a stereo camera and two antennas on top. Its callouts read: vision-based (a stereo depth camera sees the track in 3D), 3D positioning (visual-inertial, the camera plus an IMU), 3D planning, and “the same chassis as before”. The simulator and software stack are “coming next”. [S3] <span class="lab C">CONFIRMED</span></p>
+<p>Two consequences follow. First, our camera-first architecture matches the reference design rather than fighting it. Second, many teams will arrive with the same idea, so the camera system alone is not a differentiator; reliability, mechanical set-up and state estimation are. Earlier archive documents in Drive that describe a 1/5-scale “RoboRacer-Max” or give conflicting off-road car dimensions are not supported by any current organiser page and should be treated as superseded. <span class="lab X">CONFLICT</span></p>
+<h2>2.2 Inspection traps for the vehicle</h2>
+<ul>
+<li>Height is checked with springs compressed or extended; a camera mast must stay under 400 mm in all suspension states.</li>
+<li>The signature box must be continuous from 10 to 30 cm above ground at every plane; a box that starts at 9.1 cm and ends at 30.6 cm (rev D) is fine, but check it at full droop and full bump.</li>
+<li>The front bumper “must never fall off”: glued foam alone is a risk after a crash; mount it to a plate.</li>
+<li>Everything on the car counts toward mass and cost, including the signature box, spare mounts and the kill receiver.</li>
+</ul>

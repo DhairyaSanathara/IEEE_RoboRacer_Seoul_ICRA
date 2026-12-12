@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RoboRacer ICRA 2027 Report 3 - Vehicle Development Dossier</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.75in 0.8in 0.75in; }
+html { font-family: 'Noto Serif', serif; font-size: 9.4pt; line-height: 1.42; color: #222; }
+body { margin: 0; }
+h1, h2, h3, h4, .sans { font-family: 'Carlito', sans-serif; }
+h1 { color: #1d3a5c; font-size: 19pt; margin: 0 0 8pt; page-break-before: always; break-after: avoid; }
+h1.nobreak { page-break-before: auto; }
+h2 { color: #1a7f8e; font-size: 13pt; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { color: #1d3a5c; font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: left; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+table.avoid { break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.2pt; line-height: 1.32; break-inside: auto; }
+tr { break-inside: avoid; }
+th { background: #17304d; color: #fff; font-family: 'Noto Serif', serif; font-weight: bold; text-align: left; padding: 4pt 5pt; font-size: 8pt; }
+td { border: 0.6pt solid #b9c3cc; padding: 3.5pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f3f6f8; }
+.box { background: #dcedf1; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.box .t { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 10.5pt; margin-bottom: 3pt; }
+.warn { background: #fdf3dc; border-left: 3pt solid #c8761a; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.warn .t { font-family: 'Carlito'; font-weight: bold; color: #c8761a; font-size: 10.5pt; margin-bottom: 3pt; }
+.lab { font-family: 'Carlito'; font-weight: bold; font-size: 7.6pt; padding: 0.5pt 3.5pt; border-radius: 2pt; color: #fff; white-space: nowrap; }
+.C { background: #2c7a4b; } .R { background: #1a7f8e; } .V { background: #c8761a; } .X { background: #b23a3a; } .I { background: #6b7785; }
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+figure img { width: 100%; }
+figcaption { font-size: 8pt; color: #555; font-style: italic; margin-top: 2pt; text-align: left; }
+.eq { font-family: 'DejaVu Serif', serif; text-align: center; margin: 6pt 0 8pt; font-size: 9.6pt; background: #f3f6f8; padding: 5pt; break-inside: avoid; }
+.small { font-size: 8pt; color: #555; }
+.cover { }
+.cover .brand { font-family: 'Carlito'; font-weight: bold; color: #1a7f8e; font-size: 13pt; letter-spacing: 1pt; text-align: center; margin-top: 1.0in; }
+.cover .title { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 27pt; line-height: 1.12; text-align: center; margin: 10pt 0 12pt; }
+.cover .rule { border-top: 1.2pt solid #1d3a5c; margin: 0 0 12pt; }
+.cover .sub { text-align: center; color: #1a7f8e; font-style: italic; font-size: 11.5pt; margin-bottom: 26pt; }
+.cover .meta { text-align: center; font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 11pt; margin-bottom: 40pt; }
+.cover .prep { text-align: center; color: #777; font-size: 8.6pt; line-height: 1.6; }
+.cover .thesis { margin-top: 1.1in; }
+.two { display: flex; gap: 12pt; } .two > div { flex: 1; }
+.toc td { border: none; padding: 1.5pt 4pt; background: none !important; font-size: 9pt; }
+.toc td.n { width: 22pt; color: #1a7f8e; font-family: 'Carlito'; font-weight: bold; }
+.pb { page-break-before: always; }
+.avoid { break-inside: avoid; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.8pt; }
+</style></head><body>
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 3</div>
+<div class="title">Vehicle Development Dossier<br>Car1 Test Mule to Car2 Race Chassis</div>
+<div class="rule"></div>
+<div class="sub">A first-principles hardware, chassis and power plan for a camera-first 1:10 race car</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy &amp; Research Dossier) and Report 2 (Team Operating System)<br>
+Prepared from the Research 3 brief, an end-to-end sweep of the team Drive folder, the BFMC GitHub repositories and primary sources<br>
+Version 1.0 for team proofreading &nbsp;•&nbsp; Research cut-off: 12 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+Win on reliability, not on exotic hardware. Use Car1 hard until 1 February as a software and electronics mule, but do not try to make it a race car: it is an on-road chassis that fails the size band. Build Car2 as an in-house plate chassis on bought Traxxas Slash 4x4 running gear, driven by a VESC so the torque rule is provable, with a low, central mass and the cameras rigidly mounted. Spend engineering effort on the frame, suspension set-up and power integrity, not on aerodynamics or composites.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 3 is the hardware companion to the first two team documents. Report 1 answered <i>what is being tested and how we win</i>; Report 2 answered <i>how the team works</i>. This report answers the Research 3 brief: what Car1 really is and how far it can take us, what the organisers suggest for Car2, what we should buy, make or carry over, which materials, machines and tools that needs, how to control the centre of gravity, and whether aerodynamics or composites are worth the effort. It is written to be proofread and then turned into GitHub issues and decision records, as Report 2 requires.</p>
+<p>It also reconciles the team’s “Tinkering until now” paper (Research 3, tab 2), the chassis knowledge base already in Drive (<code>car_2</code>, packages RR27-CH-xxx) and the verified rules. Where they disagree, the disagreement is listed in Section 10 rather than silently resolved.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Stated in an official organiser source, a datasheet or the team’s own files, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>An estimate, a value inferred from file names or photos, or a figure that must be measured on the real part before anything is cut or bought.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and a primary source, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics or indirect evidence, not stated by any source.</td></tr></table>
+
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary</td></tr>
+<tr><td class="n">1</td><td>Where the project stands on 12 December 2026</td></tr>
+<tr><td class="n">2</td><td>The rules that shape the vehicle</td></tr>
+<tr><td class="n">3</td><td>Car1: what we actually have</td></tr>
+<tr><td class="n">4</td><td>Car1 as prototype 1: what it can and cannot test before 1 February</td></tr>
+<tr><td class="n">5</td><td>First-principles vehicle requirements (mass, CoG, suspension, traction, power, aero)</td></tr>
+<tr><td class="n">6</td><td>Car2 options: organiser suggestions and the market</td></tr>
+<tr><td class="n">7</td><td>Car2 architecture: buy, make or carry over; materials, composites and machines</td></tr>
+<tr><td class="n">8</td><td>Power, safety and electronics integration for Car2</td></tr>
+<tr><td class="n">9</td><td>Design, simulation and test toolchain; programme, budget and gates</td></tr>
+<tr><td class="n">10</td><td>Conflicts, risks, decisions and organiser questions</td></tr>
+<tr><td class="n">A</td><td>Appendix: Drive sweep inventory and sources</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The ICRA 2027 race is the first RoboRacer 3D race. The organisers’ own teaser describes it as “autonomous racing, off the flat track” on “the same 1/10-scale chassis” with the 2D LiDAR swapped for a stereo depth camera and visual-inertial positioning. <span class="lab C">CONFIRMED</span> [S3] That is good news for a team that refuses LiDAR: the organisers are moving in our direction. The event-specific rules are still “To be announced”, so the vehicle must be designed against the General Rules 3.2026-draft and kept adaptable. [S1, S2]</p>
+<div class="box"><div class="t">The ten decisions this report recommends</div>
+<ol style="margin-bottom:0">
+<li><b>Car1 is a software and electronics mule only.</b> It is a Reely Deathwatcher EVO, a 1:10 on-road 4WD touring chassis with about 10 mm ground clearance; it fails the 511 mm minimum length and 266 mm minimum width. No jumps, no off-road. <span class="lab C">CONFIRMED</span></li>
+<li><b>Car2 = in-house plate chassis on bought Traxxas Slash 4x4 running gear</b> (the team’s rev D direction), with a complete Slash 4x4 bought first as the measurement reference and fallback race car. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Drive the race car with a VESC and a ~3300–3500 KV sensored or sensorless 540 motor</b>, with the VESC motor-current limit set so shaft torque never exceeds 0.2607 N·m. The QuicRun Fusion SE cannot prove compliance: it has no current limit and peaks at 120 A, about 0.64 N·m. <span class="lab R">RECOMMENDED</span></li>
+<li><b>One 3S hardcase drive pack plus a separate compute supply.</b> The rules cap only the drive pack at 4S. A VESC needs at least 3S, which rules out the dual-2S plan in the tinkering paper. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Bottom plate in 6061-T6 aluminium for the first Car2</b> (waterjet or CNC), carbon-fibre top deck and towers bought as cured plate. Revisit a CF bottom plate only after FEA and drop tests. No in-house composite layup for structural parts this season. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Keep the CoG low and central, and tune it between runs, not during them.</b> Battery position, ride height, springs, roll bars and diff oil are the levers. Active mass shifting and DRS are rejected. <span class="lab R">RECOMMENDED</span></li>
+<li><b>No aero devices.</b> At 6 m/s the dynamic pressure is about 22 Pa; a wing makes about 1 N. Build the signature box as a light, closed, matte shell. <span class="lab C">CONFIRMED</span> by the tinkering paper and re-derived here.</li>
+<li><b>Start Car2 perception with the D435i the team already owns</b>, rigidly mounted, and keep the OV9281 stereo pair in rev D as an experiment, not a dependency. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Hardware kill chain independent of the Jetson</b>: dedicated 2.4 GHz RC receiver into the STM32 and the VESC, plus a physical cut-off. The PS5 pad stays a lab tool. <span class="lab C">CONFIRMED</span> by the tinkering paper; adopted.</li>
+<li><b>Order the Slash 4x4 reference car now.</b> It was out of stock in India on 9 December. Every Car2 dimension in the rev D CAD is an estimate until a real Slash is measured. <span class="lab V">VERIFY</span></li>
+</ol></div>
+<h3>What changed since Reports 1 and 2</h3>
+<ul>
+<li>Report 1 budgeted a Unitree L2 3D LiDAR. The team has since decided on camera-first; the organiser teaser supports this. The LiDAR line (₹45–60k) moves to cameras, spares and a second car.</li>
+<li>Report 1 assumed a stock Traxxas drive package. The team now plans its own chassis. This report keeps Traxxas running gear so that spares, interfaces and community knowledge stay available.</li>
+<li>Report 2’s proposed baseline (dual D435i, BNO085, URM37, QuicRun on 4WD) is updated here: the QuicRun is kept for Car1 only, and the race car moves to a VESC.</li>
+</ul>
+<div class="avoid"><h3>The three biggest risks</h3>
+<table><tr><th style="width:26%">Risk</th><th>Why it matters</th><th style="width:30%">Mitigation in this report</th></tr>
+<tr><td>Slash parts unavailable in India</td><td>All Car2 interfaces depend on Slash bulkheads, diffs and arms. Stock was 1–2 units per line on 9–11 Dec.</td><td>Buy one complete car now; spares from US/AU sellers in parallel; Remo Hobby 1025 only as a last resort (Section 6).</td></tr>
+<tr><td>Car1 leaves on 1 February</td><td>Car2 cannot drive before mid-February, so there is a hardware gap just before the registration video is due.</td><td>Port electronics on a fixed date; keep the software hardware-agnostic; build Car2 rolling chassis in January (Section 9).</td></tr>
+<tr><td>Torque compliance unprovable</td><td>Inspection can fail the car; the rule uses a torque figure that matches an 8.3/KV convention, not the textbook 9.549/KV.</td><td>VESC current limit with written calculation; ask organisers which convention applies (Section 10).</td></tr>
+</table></div>
+
+<h1>1. Where the project stands on 12 December 2026</h1>
+<h2>1.1 What was swept for this report</h2>
+<p>The whole shared Drive folder was read end to end, together with the Research 3 document, the two team PDFs, the BFMC GitHub repositories named in Research 3 tab 3, and the organiser sites. Nothing was skipped; the few files that could not be opened are listed in Appendix A.</p>
+<table><tr><th style="width:24%">Source</th><th style="width:12%">Size</th><th>What it contributed</th></tr>
+<tr><td>Research3 Google Doc</td><td>3 tabs</td><td>Tab “Dilemma”: the brief (Car1 and Car2 questions). Tab “Tinkering until now”: the 18-page First-Principles Vehicle Architecture, Autonomy, CFD &amp; Simulation paper. Tab “Car1 github”: BFMC repos, and the plan that Report 6 covers lab track development and Report 7 hard testing.</td></tr>
+<tr><td>Research3 / car_1</td><td>544 files</td><td>Full Autodesk Inventor assembly of the BFMC car (526 parts), whole-car DWG/STL/F3Z exports, BFMC Powerboard v0.2 (BOM, schematic sheet, Gerbers), datasheets (Orin Nano Super, carrier board, STM32F401, BNO055, QuicRun Fusion SE), a battery listing, a URM37 integration checklist.</td></tr>
+<tr><td>Research3 / car_2</td><td>164 items</td><td>The chassis knowledge base (RR27-CH-000 to 970): requirements, Slash model and spares list, sourcing with Indian prices, HPC readiness plan, rev D 3D master, acrylic prototype, archive.</td></tr>
+<tr><td>Research1, Research2</td><td>Docs</td><td>Website and rules scrape, organiser profiles, team organisation memo (inputs to Reports 1 and 2).</td></tr>
+<tr><td>BFMC Brain and Embedded repos</td><td>GitHub</td><td>What the Car1 software actually does: ROS 2 Humble on the Jetson, FreeRTOS + micro-ROS on the F401RE, PWM maps, safety limits.</td></tr>
+<tr><td>Organiser sources</td><td>Web, Git</td><td>General Rules 3.2026-draft; ICRA 2027 race site (repo commit 8 Dec 2026); roboracer.ai “going 3D” teaser data (10 Dec 2026).</td></tr></table>
+
+<h2>1.2 The vehicle story so far</h2>
+<table><tr><th style="width:15%">Date</th><th>Step (from the Drive revision log and project log)</th></tr>
+<tr><td>Nov 2026</td><td>Printed-parts deck for a Traxxas base (package 910); CAD recreation of the team car from a screenshot (920).</td></tr>
+<tr><td>28–30 Nov</td><td>Real BFMC CAD uploaded; ICRA concept and “race car v1” built on the BFMC chassis (930, 940).</td></tr>
+<tr><td>9 Dec</td><td>Official 3.2026-draft size band published. <b>Decision (Sd): BFMC chassis fails the band; race car needs a new chassis.</b> Plate chassis plus bought Slash 4x4 parts chosen (320). Slash 4x4 detailed reference model and 82-line spares list (120).</td></tr>
+<tr><td>11 Dec</td><td>Full car rev B to the lead’s camera-only architecture (960); HPC readiness plan Rev6 (500-01); India-priced buy list (400-02/03).</td></tr>
+<tr><td>12 Dec</td><td>Rev C race-ready (970); <b>rev D with real maker STEP models becomes the 3D master (310)</b>; acrylic laser-cut prototype pack is the current build (300); chassis knowledge base set up; Report 1 and Report 2 written; the tinkering paper written.</td></tr></table>
+
+<h2>1.3 Current state in one table</h2>
+<table><tr><th style="width:20%">Area</th><th>State</th><th style="width:16%">Label</th></tr>
+<tr><td>Car1</td><td>Physically available until 1 Feb 2027. BFMC software stack runs on it (Jetson Orin Nano + F401RE + D435i + BNO085). Capped at 1.2 m/s in software.</td><td><span class="lab C">CONFIRMED</span></td></tr>
+<tr><td>Car2 design</td><td>Rev D: 598 × 298 × 310 mm, about 3.9 kg estimated, plate chassis on Slash running gear, OV9281 stereo mast, Velineon 3500 + VESC 6 + 3S 5000 mAh in the BOM. All BOM prices blank.</td><td><span class="lab V">VERIFY</span></td></tr>
+<tr><td>Car2 hardware</td><td>None bought. Acrylic mock-up pack ready to laser-cut. Slash interfaces estimated from exploded views.</td><td><span class="lab V">VERIFY</span></td></tr>
+<tr><td>Rules</td><td>General Rules 3.2026-draft posted 8 Dec 2026; ICRA 2027 competition rules all TBA.</td><td><span class="lab C">CONFIRMED</span></td></tr>
+<tr><td>Strategy papers</td><td>Reports 1 and 2 under team feasibility review; tinkering paper not yet cross-checked (done in Sections 2 and 10).</td><td><span class="lab I">INFERRED</span></td></tr></table>
+
+<h1>2. The rules that shape the vehicle</h1>
+<p>The vehicle rules come from the RoboRacer General Rules 3.2026-draft, which the ICRA 2027 site publishes as its rules page. The event-specific competition rules page still says “To be announced”. [S1, S2] The table lists every rule that changes a hardware decision.</p>
+<table><tr><th style="width:17%">Rule area</th><th style="width:34%">3.2026-draft requirement</th><th>Consequence for Car1 and Car2</th></tr>
+<tr><td>Envelope</td><td>Width 296 mm ±10% (266–326 mm); length 568 mm ±10% (511–625 mm); height ≤400 mm at all times, measured fully equipped.</td><td>The nominal values are exactly a Slash 4x4 (568 × 296 mm). Car1 (420 × 195 mm RTR) fails both minimums. Car2 rev D at 598 × 298 mm passes with 27 mm of length margin.</td></tr>
+<tr><td>Mass</td><td>≤5.0 kg fully equipped.</td><td>Team ceiling 4.5 kg so wiring, spares and late additions fit (Section 5).</td></tr>
+<tr><td>Chassis / drivetrain</td><td>No limits. Traxxas 1:10 recommended (TRA74054, TRA6804R, TRA68086). 2WD or 4WD.</td><td>Own chassis is legal. 4WD chosen for 3D terrain.</td></tr>
+<tr><td>Motor</td><td>One electric motor; torque ≤0.237 N·m “(100 A @ 3500 RPM/V)” +10% = 0.2607 N·m. Velineon 3500 recommended.</td><td>Compliance has to be shown. A current limit is the only practical proof (Section 5.6).</td></tr>
+<tr><td>Battery</td><td>Up to 4S LiPo for the drive motor. Batteries for other components are not limited.</td><td>A separate compute pack is legal. “2S + 2S = 4S total” is not how the rule works (Section 10).</td></tr>
+<tr><td>ESC, remote</td><td>No limits; VESC recommended. Remote kill switch mandatory.</td><td>VESC gives telemetry and current limiting; kill chain must not depend on the Jetson.</td></tr>
+<tr><td>Sensors</td><td>Cameras unlimited; LiDAR optional (≤40 Hz, ≥0.125°); no GPS or external localisation; all race computation onboard.</td><td>Camera-first is legal. Other sensors (IMU, ultrasonics, encoders) must be on the hardware list.</td></tr>
+<tr><td>Signature</td><td>Car must fill a 12 × 12 cm square at every horizontal plane 10–30 cm above ground; must not reduce reflectivity.</td><td>Required even without LiDAR. A matte, closed box (cardboard is acceptable) at the rear.</td></tr>
+<tr><td>Bumper</td><td>Soft front bumper ≥5 cm thick that cannot fall off.</td><td>The rule’s example TRA7436 foam is only 23 mm high, so a custom 55 mm EVA block (rev D) or stacked foam is needed.</td></tr>
+<tr><td>Tyres</td><td>No limits, but no sanding or traction compounds.</td><td>Commercial tyres; carry several compounds.</td></tr>
+<tr><td>Cost</td><td>From 2027 about US$5,000 per car (“current estimate”) at undiscounted retail plus a quote for custom parts; team must own source files of custom parts.</td><td>Keep invoices, retail screenshots and CAD for every part, including parts carried over from Car1.</td></tr>
+<tr><td>Registration</td><td>Form, video of the car driving autonomously and a priced hardware list. The raced car must match the list.</td><td>Car2 must exist and drive by the video date (team target 15 Mar, close ~18 Apr).</td></tr></table>
+<div class="warn"><div class="t">Do not miss this</div>
+The rule’s torque figure is internally inconsistent with the textbook motor constant. 100 A at 3500 KV gives 0.273 N·m with K<sub>t</sub> = 9.549/KV, not 0.237 N·m. The 0.237 figure matches the common 8.3/KV rule of thumb. The difference moves the legal current limit of a 3500 KV motor from about 96 A to about 110 A. Design to the stricter 9.549/KV value and ask the organisers which one scrutineering uses. <span class="lab I">INFERRED</span></div>
+<h2>2.1 What the organisers have shown about the 3D car</h2>
+<p>The unlisted roboracer.ai “going 3D” page (data file committed 10 Dec 2026) names ICRA 2027 as the first 3D race and shows an organiser off-road car with knobby tyres, red shocks, a stereo camera and two antennas on top. Its callouts read: vision-based (a stereo depth camera sees the track in 3D), 3D positioning (visual-inertial, the camera plus an IMU), 3D planning, and “the same chassis as before”. The simulator and software stack are “coming next”. [S3] <span class="lab C">CONFIRMED</span></p>
+<p>Two consequences follow. First, our camera-first architecture matches the reference design rather than fighting it. Second, many teams will arrive with the same idea, so the camera system alone is not a differentiator; reliability, mechanical set-up and state estimation are. Earlier archive documents in Drive that describe a 1/5-scale “RoboRacer-Max” or give conflicting off-road car dimensions are not supported by any current organiser page and should be treated as superseded. <span class="lab X">CONFLICT</span></p>
+<h2>2.2 Inspection traps for the vehicle</h2>
+<ul>
+<li>Height is checked with springs compressed or extended; a camera mast must stay under 400 mm in all suspension states.</li>
+<li>The signature box must be continuous from 10 to 30 cm above ground at every plane; a box that starts at 9.1 cm and ends at 30.6 cm (rev D) is fine, but check it at full droop and full bump.</li>
+<li>The front bumper “must never fall off”: glued foam alone is a risk after a crash; mount it to a plate.</li>
+<li>Everything on the car counts toward mass and cost, including the signature box, spare mounts and the kill receiver.</li>
+</ul>
+<h1>3. Car1: what we actually have</h1>
+<h2>3.1 Identity of the chassis</h2>
+<p>The brief names the chassis “Reely FS53113CEI Deathwaver Evo” and asks whether it is 2WD or 4WD. The item number resolves to the <b>Reely Deathwatcher EVO</b> (Conrad article 1406735), a <b>1:10 electric on-road touring car, 4WD with shaft drive and front and rear differentials</b>. [S10] <span class="lab C">CONFIRMED</span></p>
+<table><tr><th style="width:30%">Parameter</th><th style="width:30%">Value</th><th>Source / note</th></tr>
+<tr><td>Type</td><td>1:10 on-road touring, 4WD, shaft drive</td><td>Conrad manual 1406735; manuals.plus listing “On-Road Chassis, 4WD”</td></tr>
+<tr><td>Chassis plate</td><td>Aluminium</td><td>Manufacturer listing. Thickness and alloy not published <span class="lab V">VERIFY</span></td></tr>
+<tr><td>Suspension</td><td>Double wishbone, pivot-ball front, oil-filled (hydraulic) shocks</td><td>Manual</td></tr>
+<tr><td>Size, chassis only</td><td>365 × 190 mm, wheelbase 260 mm, 800 g bare</td><td>ARR manual technical data</td></tr>
+<tr><td>Size, brushless RTR</td><td>420 × 195 × 135 mm, wheelbase 260 mm, ground clearance 10 mm, ~1,275 g without battery</td><td>RTR manual technical data</td></tr>
+<tr><td>Gear ratio, track width</td><td>Not published</td><td>Measure on the car <span class="lab V">VERIFY</span></td></tr></table>
+<div class="warn"><div class="t">Conflict: the CAD in car_1 does not look like a Reely</div>
+The Inventor assembly in <code>car_1/Final+Assembly</code> uses 32 kit parts numbered MV28xxx (Maverick-style numbering) and an earlier STL measurement gave wheelbase 231 mm, track 150.5 mm and overall 349 × 194 × 149 mm. The Reely data says wheelbase 260 mm, and the BFMC controller code uses L = 0.26 m. Width (194 vs 195 mm) agrees; wheelbase does not. Either the CAD used substitute parts or the car was modified. <b>Measure Car1’s wheelbase, track, ride height and weight with a tape and scale this week</b> and record them in the register. <span class="lab X">CONFLICT</span></div>
+<h2>3.2 What Car1 is made of</h2>
+<p>The CAD assembly has 526 files (353 parts, 173 sub-assemblies). Grouped by function, the names describe the car as built. Materials are given where a source states them; the rest are typical for this class of car and must be checked on the real parts.</p>
+<table><tr><th style="width:20%">Group</th><th style="width:9%">Files</th><th style="width:38%">Representative parts (CAD names)</th><th>Material</th></tr>
+<tr><td>Team-designed structure</td><td>17</td><td>Chassis v2, Final Mount v5, Connecting plate rear and front v7, Gear cover rear v2, connector to chassis v1</td><td>3D printed (PLA/PETG/PA-CF?) <span class="lab V">VERIFY</span></td></tr>
+<tr><td>Suspension</td><td>32</td><td>4 springs; 4 shocks modelled from parts named in Finnish (ylä_lenkki upper link, varsi rod, runko body, holkki bushing, mutteri nut); rear suspension pole connector v2</td><td>Steel springs, aluminium or plastic shock bodies, oil damping <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Steering</td><td>7</td><td>Ohjaus (steering) assembly, servo, servo fixing v2, servo connectors</td><td>Servo: SRT DL3017 LV, metal gears [S12]</td></tr>
+<tr><td>Drivetrain</td><td>5</td><td>BLDC motor v2, driveshaft, transmission v1, gear, “qwicc v1”</td><td>Steel shafts and gears, plastic housings <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Kit corner parts</td><td>32</td><td>MV28002 FL/FR/RL/RR corner assemblies, MV28003–MV28055 hubs, knuckles, arms</td><td>Glass-filled nylon arms and hubs <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Bearings</td><td>15 instances</td><td>SKF W 627/6-2Z, W 637/8-2Z, W 637/4 X-2Z (stainless, shielded)</td><td>Stainless steel [CAD names]</td></tr>
+<tr><td>Fasteners</td><td>14 types</td><td>M1.6, M2, M2.5 SMD standoffs, M3 countersunk ISO 10642 A2 (stainless)</td><td>A2 stainless, steel spacers</td></tr>
+<tr><td>Electronics mounts</td><td>15</td><td>IMU support (v16), STM32 supports, PDB support (v4/v6), case holders, battery holder, limiter, terminals, sponge holder</td><td>3D printed <span class="lab V">VERIFY</span></td></tr>
+<tr><td>Electronics models</td><td>~370</td><td>Jetson Orin Nano dev kit, Waveshare UPS Power Module C with 3 × 18650, Nucleo-F401RE, BNO055 and BNO085, RealSense D435, 2S 5200 mAh pack, power distribution board</td><td>Bought modules</td></tr></table>
+<p>The version numbers matter: the IMU support reached revision 16 and the PDB support revision 6. The team already knows how to iterate mounts quickly; Car2 should keep that habit but move load-bearing parts from printed plastic to plate or machined metal.</p>
+
+<h2>3.3 Electronics and spares on hand</h2>
+<table><tr><th style="width:21%">Item</th><th style="width:43%">Key specification</th><th>Use on Car1 / Car2</th></tr>
+<tr><td>NVIDIA Jetson Orin Nano 8 GB Super dev kit</td><td>67 TOPS, 6-core A78AE, 8 GB LPDDR5; 7–25 W; DC jack 9–20 V, 3.5 A max (19 V supply shipped); 103 × 90.5 × 34.8 mm, 175 g; 4 × USB 3.2 Gen2 [S16]</td><td>Main computer on both cars. Benchmark at 25 W MAXN SUPER in its final enclosure.</td></tr>
+<tr><td>Waveshare UPS Power Module C</td><td>CAD shows three 18650 cells (3S, about 11.1 V nominal). No datasheet in Drive.</td><td>Keeps Car1 compute alive through motor sag. <span class="lab V">VERIFY</span> output rating before relying on it for 25 W.</td></tr>
+<tr><td>STM32 Nucleo-F401RE</td><td>Cortex-M4F 84 MHz, 512 KB flash, 96 KB RAM, timers with encoder mode, 3 × USART, 3 × I²C, 4 × SPI</td><td>Low-level I/O, PWM, encoder counting, watchdog on both cars.</td></tr>
+<tr><td>BNO085 (primary IMU)</td><td>9-axis with onboard fusion; BFMC firmware reads Rotation Vector at ~100 Hz over I²C 400 kHz [S9]</td><td>Chassis IMU. Use 6-axis game rotation (magnetometer off) near the motor.</td></tr>
+<tr><td>BNO055 (spare)</td><td>9-axis, 100 Hz fusion, 12.3 mA, I²C/UART</td><td>Backup only; lower rate than needed for VIO.</td></tr>
+<tr><td>RealSense D435i and D455 (spares)</td><td>Global-shutter IR stereo + RGB + IMU. D435i depth FOV 87° × 58°, best 0.3–3 m; D455 has a 95 mm baseline for longer range <span class="lab I">INFERRED</span> from Intel family data</td><td>D435i front camera on Car2 v1; D455 as a long-range rear or experiment. The CAD models a plain D435; check which unit is on Car1.</td></tr>
+<tr><td>Raspberry Pi 5 + camera</td><td>Backup compute</td><td>Data logger, lab tool, or second test vehicle brain. Not race compute.</td></tr>
+<tr><td>Hobbywing QuicRun Fusion SE 1800 KV</td><td>Integrated FOC motor + ESC for 1/10 crawlers; 40 A continuous / 120 A peak; 2–3S; BEC 6 or 7.4 V at 4 A (6 A peak); Ø36 × 58.1 mm, 201 g; 3.175 mm shaft; LED program box only; no published current limit [S11]</td><td>Fine for Car1. Not suitable as the race motor (Section 5.6).</td></tr>
+<tr><td>SRT DL3017 LV servo</td><td>17.0 kg·cm and 0.15 s/60° at 6.0 V; 4.8–6.0 V only; 56 g [S12]</td><td>Keep the QuicRun BEC on 6 V; 7.4 V would exceed the servo rating. Strong enough for a Slash-size car.</td></tr>
+<tr><td>Batteries</td><td>Brief: 2S 7.4 V 35C 5200 mAh and an 11200 mAh backup. Drive also holds a listing for an Orange 2S 10000 mAh 35C pack (480 g, XT60).</td><td>Car1 use. Confirm which packs exist, their UN 38.3 papers and hardcase status. <span class="lab X">CONFLICT</span> on capacities.</td></tr>
+<tr><td>BFMC Powerboard v0.2</td><td>See 3.4</td><td>Car1 power; candidate compute rail on Car2 v1.</td></tr></table>
+
+<h2>3.4 The BFMC powerboard against ICRA needs</h2>
+<p>The BFMC Powerboard v0.2 is a 6-layer, 80 × 57 mm board (EAGLE, July 2025). Its feature sheet and BOM in <code>car_1</code> give the following. [S7]</p>
+<table><tr><th style="width:28%">Feature</th><th style="width:32%">BFMC v0.2</th><th>What ICRA Car2 needs</th></tr>
+<tr><td>Inputs</td><td>Two battery inputs (ideal-diode OR-ing, LM74900Q); works with one</td><td>Hot-swap of compute pack is useful. Keep.</td></tr>
+<tr><td>Under-voltage</td><td>Shuts down below 7.0 V; restarts at ≥7.35 V</td><td>Designed for 2S. On 3S it will not protect the pack (3S floor ~9.6–10.5 V); the VESC or a firmware cut-off must do it.</td></tr>
+<tr><td>Compute rail</td><td>Boost output selectable 9 / 12.1 / 18 V, 6 A</td><td>18 V × 6 A covers the Orin Nano’s 25 W with large margin. Good.</td></tr>
+<tr><td>5 V rails</td><td>RPI 5 V 4 A; AUX1–3 5 V 1 A each, eFused (SIP32434)</td><td>Enough for STM32, receiver and small sensors. Cameras run from Jetson USB.</td></tr>
+<tr><td>Servo rail</td><td>6 V, 5 A</td><td>Matches the DL3017 LV. A Slash-size servo can peak above 5 A at stall <span class="lab V">VERIFY</span>.</td></tr>
+<tr><td>Monitoring</td><td>Current sense 26.4 mV/A to ~100 A (ACS72981); voltage ADC 7–16 V</td><td>Log both on the STM32: they give energy per lap and sag data.</td></tr>
+<tr><td>Kill path</td><td>Not visible: only schematic sheet 2/3 (buck converters) is in Drive</td><td>Car2 needs a hardware motor-cut path independent of the Jetson (Section 8).</td></tr>
+<tr><td>Input range</td><td>ADC scaled to 16 V; buck input limits on sheet 1 not available</td><td>Check against 3S full charge (12.6 V) before using on Car2; 4S (16.8 V) is probably out. <span class="lab V">VERIFY</span></td></tr></table>
+<p><b>Verdict.</b> Keep the board on Car1. On Car2 v1 it can feed the compute side from a separate 2S or 3S pack (once its input range is confirmed), which buys time. For the race batch, either build a v0.3 with a 3S-aware cut-off and a kill relay, or adopt the open CTU F1TENTH power board design (dual 3S inputs, direct VESC output tested at 40 A, 5 V/8 A USB rail, e-fused 12 V Jetson rail). [S18] <span class="lab R">RECOMMENDED</span></p>
+
+<h2>3.5 What the Car1 software does today</h2>
+<p>The BFMC repositories (Research 3, tab 3) show a clean two-computer split that carries straight over to Car2. [S9]</p>
+<ul>
+<li><b>Jetson:</b> Ubuntu 22.04 / JetPack 6, ROS 2 Humble, C++ packages for perception (TensorRT YOLOv8n FP16), planning, an NMPC trajectory controller, EKF fusion and a safety supervisor. The RealSense driver and micro-ROS agent run in Docker.</li>
+<li><b>STM32:</b> FreeRTOS + micro-ROS over USART2 at 460,800 baud (ST-LINK virtual COM). It publishes the BNO085 at ~100 Hz and turns <code>steering_angle / throttle / brake</code> into 50 Hz PWM. A 500 ms dead-man and fault handlers return the outputs to neutral.</li>
+<li><b>Limits:</b> wheelbase 0.26 m, steering ±0.436 rad (25°), v<sub>max</sub> 1.2 m/s, throttle capped at 0.35. Camera at 15 Hz. <b>No wheel encoder</b>: odometry is IMU-only.</li>
+</ul>
+<p>Reusable for the race stack: the firmware pattern, the dead-man and supervisor, the NMPC (retuned for a 0.324 m wheelbase and race limits), the detector and the Docker/native split. Not reusable: lane, intersection and parking logic. Gaps to close: wheel speed feedback, a faster camera pipeline (30–60 Hz), and provable current limiting. The organiser gym targets ROS 2 Jazzy while the BFMC stack is Humble; pick one distro before February (a Report 4 topic).</p>
+
+<h1>4. Car1 as prototype 1: what it can and cannot test</h1>
+<p>Car1 is available until 1 February 2027, about seven weeks. It cannot become a race car: it is 91 mm too short and 71 mm too narrow even for the minimum of the band, and its 10 mm ground clearance and touring suspension are unusable on ramps. Its value is that it already drives under software control with the exact compute, MCU, IMU and camera family planned for Car2. Every test below should leave behind a result that transfers.</p>
+<table><tr><th style="width:24%">Test on Car1</th><th style="width:36%">Method</th><th style="width:24%">Pass criterion</th><th>Transfers to Car2?</th></tr>
+<tr><td>Power integrity</td><td>Log battery voltage and Jetson rail at 1 kHz during full-throttle launches and steering slams</td><td>No Jetson brown-out; rail dip &lt;5%</td><td>Yes: sizing of compute rail and capacitors</td></tr>
+<tr><td>Kill chain</td><td>2.4 GHz receiver into STM32 and motor-cut; measure command-to-zero-torque time; repeat with Jetson frozen</td><td>&lt;100 ms, works with Jetson off</td><td>Yes: same receiver and logic</td></tr>
+<tr><td>Wheel speed</td><td>Add a hall sensor and magnets on the centre shaft; count on an F401RE timer in encoder mode</td><td>Speed error vs video &lt;3%</td><td>Yes: same firmware and sensor</td></tr>
+<tr><td>Steering system ID</td><td>Steer angle vs PWM on a protractor jig; step response with high-speed phone video</td><td>Map and rate known to ±1°</td><td>Method yes; numbers no</td></tr>
+<tr><td>Throttle-to-speed map</td><td>Constant-throttle runs in a corridor with encoder logging</td><td>Repeatable within 5%</td><td>Method yes</td></tr>
+<tr><td>Stopping distance</td><td>Brake from 1, 2, 3 m/s on lab floor; fit d = v·t<sub>lat</sub> + v²/2a</td><td>Latency and a<sub>brake</sub> measured</td><td>Model yes; a<sub>brake</sub> no</td></tr>
+<tr><td>Camera and VIO</td><td>D435i IR stereo + IMU, 848 × 480 at 30–60 Hz; run a VIO baseline in a mapped room; compare with tape-measured ground truth</td><td>Drift &lt;2% of distance on flat</td><td>Yes: calibration and pipeline</td></tr>
+<tr><td>Vibration</td><td>Log IMU spectra with motor at several speeds; try isolator pads</td><td>Identify motor and gear peaks</td><td>Partly: rev D isolator choice</td></tr>
+<tr><td>Thermal</td><td>Jetson at 25 W in its enclosure for 15 min while driving</td><td>No throttling (&lt;85 °C module)</td><td>Yes: duct and fan design</td></tr>
+<tr><td>Latency budget</td><td>Timestamp camera frame to PWM edge with an LED in view</td><td>End-to-end &lt;80 ms</td><td>Yes</td></tr>
+<tr><td>Controller</td><td>NMPC or pure pursuit at 2–3 m/s on a taped track</td><td>10 clean laps</td><td>Yes after retuning</td></tr>
+<tr><td>CoG measurement practice</td><td>Corner-weight with four kitchen scales; tilt one axle by a known height</td><td>CoG height within ±5 mm, repeatable</td><td>Yes: same rig for Car2</td></tr></table>
+<h3>What Car1 must not be used for</h3>
+<ul>
+<li>Jumps, ramps above a few degrees, gravel or turf: the suspension has roughly 10–15 mm of usable travel <span class="lab V">VERIFY</span>, which turns a 0.3 m drop into an average deceleration near 20 g (Section 5.5).</li>
+<li>Speeds above about 4 m/s: the QuicRun is a crawler motor (13,320 rpm no-load on 2S) and the touring chassis has no margin in a crash. The car is “of extreme value”; protect it.</li>
+<li>Any measurement that depends on Car2 geometry: tyre data, suspension tuning, signature-box placement.</li>
+</ul>
+<div class="box"><div class="t">Rule for the January hand-over</div>
+Fix the electronics hand-over date now (proposed 25 January). By then every board, cable and mount used on Car1 must be documented with its interface contract (Report 2, Section 3.2), so that moving it to Car2 is a re-mount, not a re-design.</div>
+<h3>How far Car1 lets us scale</h3>
+<p>Car1 carries forward the full electronics stack, firmware, calibration procedures, test rigs and the power-architecture lessons. It does not carry forward vehicle-dynamics parameters, tyre behaviour, suspension set-up, crash strength or anything above about 4 m/s. Plan the Car2 test campaign (Section 9) to re-measure those from scratch.</p>
+
+<h1>5. First-principles vehicle requirements</h1>
+<p>Report 1 framed the race as <i>Race outcome = progress rate × effective moving time × P(safe and operational)</i>. In hardware terms, the third factor dominates: a car that never breaks, never loses its pose estimate and always restarts after a reset beats a faster car that does. Every requirement below is traced to one of three physical questions: will it stay upright and in control, will it survive, and can the sensors trust their mounting.</p>
+<h2>5.1 Mass: what it does and does not cost</h2>
+<p>For a tyre with friction coefficient μ, the maximum cornering and braking acceleration is about μg, independent of mass. So mass barely changes lap time on a flat track. It does change three things that matter on a 3D track:</p>
+<ul>
+<li><b>Impact energy:</b> E = m·g·h. A 4.3 kg car dropping 0.3 m brings 12.7 J to the suspension and chassis; each extra 100 g adds 0.3 J.</li>
+<li><b>Climbing and acceleration power:</b> P = m·g·sin θ·v. Climbing 15° at 5 m/s needs about 55 W at 4.3 kg, well within any 540 motor.</li>
+<li><b>Yaw and pitch inertia:</b> mass far from the centre slows turn-in and makes the car pitch more on crests.</li>
+</ul>
+<p><b>Requirement:</b> total mass ≤4.5 kg (0.5 kg under the rule), and every heavy item within the wheelbase and below the top deck. Do not save grams at the expense of strength. <span class="lab R">RECOMMENDED</span></p>
+<h2>5.2 Centre of gravity height and rollover</h2>
+<p>A car rolls over when the lateral force at the tyres exceeds the restoring moment of its weight:</p>
+<div class="eq">a<sub>y,roll</sub> / g = t / (2h) &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; lateral load transfer ratio LLTR = 2·(a<sub>y</sub>/g)·h / t</div>
+<p>where t is track width and h the CoG height. With t = 296 mm and h = 75 mm the static threshold is about 2 g, far above any tyre’s grip, so a flat-track rollover is unlikely. On a 3D track the danger is dynamic: a wheel hitting a curb or a rut gives a short lateral impulse well above μg, and a bank or cross-slope reduces the margin. Car1, with a track near 150 mm and a Jetson high on the deck, sits near 1 g: on carpet it can tip in a hard turn.</p>
+<figure><img src="fig/rollover.png"><figcaption>Figure 1. Static rollover threshold against CoG height for Car1’s track, the Fiesta and the Slash/RR27 track. Shaded bands are indicative tyre friction ranges (VERIFY on the real surface).</figcaption></figure>
+<p><b>Requirements:</b> h ≤ 85 mm fully equipped; LLTR &lt; 0.8 at 1.0 g (which means h &lt; 118 mm for t = 296 mm); battery, motor and ESC on the bottom plate; Jetson as low as cooling allows; only cameras, kill receiver and the signature box above the top deck. <span class="lab R">RECOMMENDED</span></p>
+<h2>5.3 Controlling CoG and CoM for straights, apex, terrain and friction</h2>
+<p>CoG can only be moved between runs. Active ballast or moving masses cost more weight and complexity than they return at this scale, and the tinkering paper’s dynamic spoiler result (7 mm higher CoG for no lap-time gain) points the same way. The levers below are set per track and per session and recorded in the set-up sheet.</p>
+<table><tr><th style="width:17%">Situation</th><th style="width:30%">Physics</th><th>Set-up lever (between runs)</th></tr>
+<tr><td>Straights and launch</td><td>Longitudinal load transfer ΔF<sub>z</sub> = m·a·h / L shifts weight rearward; 4WD uses all four tyres</td><td>Slight rear bias (48/52 F/R) for traction; stiffer centre slipper; softer rear diff oil if rear wheelspin</td></tr>
+<tr><td>Braking into apex</td><td>Weight moves forward; front tyres saturate first</td><td>Battery slot forward 10–20 mm if the car pushes on entry; more front shock damping to slow dive</td></tr>
+<tr><td>Apex (steady cornering)</td><td>Lateral load transfer ∝ h / t; roll stiffness split decides under/oversteer</td><td>Lower ride height; front anti-roll bar stiffer for stability, rear stiffer for rotation; heavier front diff oil for stability</td></tr>
+<tr><td>Ramps, crests, landings</td><td>Pitch inertia and F/R balance decide the attitude in the air; nose-down landings load the front arms</td><td>Near 50/50 balance with slight rear bias; softer springs with heavier oil; throttle policy in software (neutral in air)</td></tr>
+<tr><td>Rough or washboard surface</td><td>Wheel hop when the suspension frequency matches the bump frequency; camera shake</td><td>Softer springs, more droop, raise ride height 5 mm; isolate IMU; speed cap in planner from terrain roughness</td></tr>
+<tr><td>Low friction (dust, turf)</td><td>Grip ∝ μ; lower μ means smaller usable accelerations</td><td>Softer compound or pin tyre; lower diff oil viscosity; traction control from encoder vs VIO speed</td></tr>
+<tr><td>Cross-slope and banking</td><td>Effective lateral margin shrinks by the slope angle</td><td>Keep h low; widen track to 300+ mm with offset hexes if rules allow (≤326 mm)</td></tr></table>
+<h2>5.4 Suspension, landing loads and frequencies</h2>
+<p>The energy of a drop must be absorbed over the available wheel travel. With a usable travel s after sag, the average deceleration is about h<sub>drop</sub>/s (in g).</p>
+<table><tr><th>Case</th><th>Drop</th><th>Usable travel</th><th>Average deceleration</th><th>Verdict</th></tr>
+<tr><td>Car1, touring suspension</td><td>0.30 m</td><td>~15 mm</td><td>~20 g</td><td>Do not jump</td></tr>
+<tr><td>Car2, Slash shocks</td><td>0.30 m</td><td>~45 mm <span class="lab V">VERIFY</span></td><td>~6.7 g</td><td>Acceptable; peak ~2× average</td></tr>
+<tr><td>Car2, nose-first (design case)</td><td>0.30 m</td><td>front only</td><td>~13 g on front arms</td><td>Size bumper plate and front bulkhead mounts</td></tr></table>
+<p><b>Design loads:</b> electronics mounts 15 g, structural plates 20 g on drop, front bumper plate a 6 m/s side-wall hit. Spring rate per corner from a target ride frequency of about 3 Hz: k = m<sub>corner</sub>·(2πf)² ≈ 0.95 kg × (18.8 s⁻¹)² ≈ 0.34 N/mm at the wheel, giving roughly 28 mm static sag. That is about one third of a Slash-class travel, the usual off-road target. Damping ratio 0.4–0.5 keeps the cameras steadier than the softer 0.3 typical of bashers. <span class="lab I">INFERRED</span></p>
+<p><b>Torsional stiffness:</b> at least that of the stock Slash tub. The rev D box beam (bottom plate and top deck 57 mm apart on standoffs) is the right idea; verify by a twist rig (Section 9).</p>
+<h2>5.5 Traction, 4WD and tyres</h2>
+<p>On a slope θ the car needs μ ≥ tan θ to climb at all. A 2WD car carrying about 55% of its weight on the driven axle needs μ ≥ tan θ / 0.55, so a 15° ramp needs μ ≈ 0.49 instead of 0.27. On turf or dust (μ 0.4–0.6) that is the difference between climbing and stalling. 4WD is therefore a requirement, not a preference. <span class="lab C">CONFIRMED</span> (team decision, re-derived)</p>
+<p>Tyres: buy, do not make. The tinkering paper’s reasoning (rubber casting consumes a semester) is correct. Carry two compounds of short-course 2.2/3.0 tyres on 12 mm hex for Slash hubs: a soft pin tyre for carpet and packed surfaces, and a block or lug tyre for loose material. The paper’s “block treads cut slip by 53.8%” result comes from an interactive toy simulator with two runs; treat it as a hypothesis for a Car2 test, not a finding. <span class="lab V">VERIFY</span></p>
+<h2>5.6 Motor, gearing and the torque rule</h2>
+<p>Peak tractive force with the legal torque is F = τ·G·η / r. With τ = 0.2607 N·m, overall ratio G = 11.82 (stock Slash), efficiency η = 0.85 and a 110 mm tyre (r = 0.055 m), F ≈ 48 N, which would accelerate a 4.3 kg car at 11 m/s² (1.1 g). That is more than any off-road tyre can transmit. <b>The torque cap does not limit acceleration on a correctly geared car; traction does.</b> What the cap does require is proof, and that comes from limiting motor current. <span class="lab I">INFERRED</span></p>
+<figure><img src="fig/torque.png"><figcaption>Figure 2. Shaft torque against phase current. Solid lines use the textbook K<sub>t</sub> = 9.549/KV; dotted lines the 8.3/KV convention implied by the rule’s own 0.237 N·m at 100 A and 3500 KV.</figcaption></figure>
+<p>The QuicRun Fusion SE 1800 KV reaches the cap at about 49 A (textbook) and can deliver 120 A peak, about 0.64 N·m, roughly 2.4 times the cap. Its program box offers drag brake, BEC voltage and “smart torque”, but no published current limit, so its compliance cannot be demonstrated. A Velineon 3500 on a VESC with the motor current limited to about 95 A (textbook) is compliant by construction and is the motor the rules themselves recommend. <span class="lab R">RECOMMENDED</span></p>
+<figure><img src="fig/speed.png"><figcaption>Figure 3. Top speed against overall gear ratio at 80% of no-load rpm. The Velineon on 3S is over-geared for a 6–10 m/s off-road track at the stock 11.82:1; use a smaller pinion or cap ERPM in the VESC.</figcaption></figure>
+<p>Gearing: with the stock Slash ratio a Velineon on 3S reaches about 15 m/s, far more than a 3D course will allow. Gear for 9–10 m/s (overall ratio about 18–20) to gain torque at the wheel and cooler running, then let the planner and VESC ERPM limit decide the rest. The Fusion SE on 2S tops out near 5 m/s at the stock ratio, which is fine for Car1. <span class="lab V">VERIFY</span> tyre diameter and available pinions.</p>
+<h2>5.7 Aerodynamics: settled, and why</h2>
+<p>Dynamic pressure is q = ½ρv². At 6 m/s q ≈ 22 Pa; at 10 m/s, 61 Pa. With a frontal area near 0.035 m², a wing with C<sub>L</sub> = 1.5 gives about 1 N at 6 m/s, roughly 2% of the car’s weight, and less in the slow corners where grip matters. Drag at 10 m/s with C<sub>D</sub> ≈ 0.9 is about 1.9 N, or 19 W, against several hundred watts available. The signature box (0.0144 m² frontal) adds about 0.9 N at 10 m/s if blunt. <span class="lab I">INFERRED</span></p>
+<p>Conclusion: aero devices are rejected (wings, louvres, wheel covers, DRS), agreeing with the tinkering paper. Two airflow topics do matter: cooling air through the Jetson heatsink and keeping debris off the camera glass. Note that the paper’s CFD figures are illustrations, not solver output; no mesh, solver or convergence data is given. If the team wants a CFD exercise for the research paper, a 2D OpenFOAM or SimScale run of the signature box is a one-week student task, not a design driver. <span class="lab V">VERIFY</span></p>
+<h2>5.8 Sensor mounting from first principles</h2>
+<ul>
+<li><b>Cameras rigid, IMU isolated.</b> The motor runs at about 35–45 krpm (600–750 Hz). A camera on a stiff mast with its first mode above ~150 Hz moves with the chassis, which VIO can model. The chassis IMU sits on isolators tuned near 100 Hz so motor vibration is attenuated to a few percent.</li>
+<li><b>Front camera pitch.</b> With the D435i’s 58° vertical depth FOV, a camera 160 mm high pitched 13.5° down sees the ground from about 0.18 m and the horizon 15° above its axis. The near edge is therefore inside the 0.3 m best-depth limit, not at it as the tinkering paper states; the ultrasonic still covers the blind zone. <span class="lab I">INFERRED</span></li>
+<li><b>Mast height vs stability.</b> Every 100 g at 210 mm instead of 90 mm raises the CoG of a 4.3 kg car by about 3 mm. Keep the mast light (7075 or CF) and the cameras as low as the field of view allows.</li>
+</ul>
+<h1>6. Car2 options: organiser suggestions and the market</h1>
+<p>The Research 3 brief says the organisers suggested several battery, motor and chassis options. The only organiser suggestions published anywhere, and the only ones in Drive, are the examples in the General Rules: Traxxas TRA74054, TRA6804R and TRA68086 chassis; TRA7436/7437/7415X bumper parts; the Velineon 3500 motor; a VESC; Jetson Xavier/Orin or Intel NUC; Hokuyo UST-10LX/30LX LiDAR; and up to a 4S LiPo with no model named. [S1] If the team received other suggestions (for example on Slack or by e-mail), add them to the register; this section can be re-scored in an hour. <span class="lab V">VERIFY</span></p>
+<h2>6.1 The chassis options</h2>
+<table><tr><th style="width:21%">Option</th><th style="width:30%">Key data</th><th style="width:15%">Price (Dec 2026)</th><th>Assessment</th></tr>
+<tr><td>A. Complete Traxxas Slash 4x4 VXL (68086-4, now 68386-4)</td><td>568 × 296 × 193 mm; wheelbase 324 mm; track 296 mm; clearance 72 mm; 2.64 kg (Traxxas; Drive doc says 2.28 kg); Velineon 3500 + VXL-3s; 2–3S [S13]</td><td>₹58–62k India (Cinerigs, out of stock 9 Dec); US$489.95 for the old SKU</td><td>Exactly the nominal rule size; best spares network; the base most RoboRacer teams race. Low CG only with the 7421 LCG kit.</td></tr>
+<tr><td>B. Slash 4x4 Platinum LCG (TRA6804R)</td><td>568 × 296 × 214 mm; low-CG monocoque; 2.28 kg; Velineon 3500</td><td>Back-ordered, older</td><td>Better CG, harder to buy. The 7421 kit (US$68–95 delivered) converts option A to the same layout.</td></tr>
+<tr><td>C. Ford Fiesta ST Rally (74054 brushed, 74276 VXL)</td><td>535 × 281 × 206 mm; wheelbase 324 mm; track 281 mm; clearance 21 mm; 2.77 kg</td><td>US$269.95 / US$429.95 (F1TENTH BOM)</td><td>Most-used chassis at ICRA 2026 (14 of 29 cars), but on a flat track. 21 mm clearance is marginal for 3D terrain.</td></tr>
+<tr><td>D. Team plate chassis on Slash running gear (rev D)</td><td>598 × 298 × 310 mm with foam and mast; ~3.9 kg estimated; 13 plates + printed parts</td><td>Parts route ₹59.4k + plates; same as a complete car</td><td>Lowest CG, best packaging, own IP. Depends on measured Slash interfaces.</td></tr>
+<tr><td>E. Fully custom arms, uprights and suspension</td><td>Own kinematics</td><td>High; long lead</td><td>Not this season. A 2028 project once data from D exists.</td></tr>
+<tr><td>F. Remo Hobby 1025 (Slash-size)</td><td>530–568 mm long; ~296 mm track (measure)</td><td>~US$217 import, ~₹40k landed est.</td><td>Last-resort fallback; interfaces differ from Slash, so rev D does not fit.</td></tr></table>
+<h3>Weighted comparison</h3>
+<table><tr><th>Criterion (weight)</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><td>Rule compliance with margin (20)</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td></tr>
+<tr><td>3D/off-road capability (20)</td><td>4</td><td>4</td><td>2</td><td>4</td><td>4</td><td>3</td></tr>
+<tr><td>CoG and packaging (15)</td><td>3</td><td>4</td><td>3</td><td>5</td><td>5</td><td>3</td></tr>
+<tr><td>Spares and serviceability (15)</td><td>5</td><td>3</td><td>4</td><td>4</td><td>2</td><td>2</td></tr>
+<tr><td>Time to first drive (15)</td><td>5</td><td>3</td><td>4</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td>Cost (10)</td><td>4</td><td>3</td><td>4</td><td>3</td><td>2</td><td>5</td></tr>
+<tr><td>Differentiation and learning (5)</td><td>2</td><td>2</td><td>1</td><td>5</td><td>5</td><td>2</td></tr>
+<tr><td><b>Score out of 100</b></td><td><b>85</b></td><td>74</td><td>70</td><td><b>83</b></td><td>65</td><td>67</td></tr></table>
+<div class="box"><div class="t">Recommendation: A and D together, not A or D</div>
+Buy a complete Slash 4x4 VXL now. It is the measurement reference for every rev D interface, the fallback race car if the plate chassis slips, and a donor of the Velineon, servo saver, wheels and diffs. The parts route for the plate chassis costs ₹59,371 against ₹59,000 for a complete car (−0.6%), so if two complete cars can be bought, buy two: one becomes Car2’s running gear and the other the reference, spare-parts donor and second test car. Order spares (arms, hubs, driveshafts, diffs) from US or Australian sellers in parallel because Indian stock is one or two units per line. <span class="lab R">RECOMMENDED</span></div>
+<h2>6.2 Motor and ESC</h2>
+<table><tr><th style="width:23%">Option</th><th style="width:35%">Data</th><th>Assessment</th></tr>
+<tr><td>Traxxas Velineon 3500 (3351R)</td><td>3500 KV sensorless 540, Ø36 × 56.1 mm, 248 g; US$72.99 (often discontinued); in the Slash VXL box</td><td>Rule-recommended. Reaches the cap at ~96 A, so a VESC limit of ~90 A gives margin. <span class="lab R">Car2 v1</span></td></tr>
+<tr><td>3300–3500 KV sensored 540 (e.g. Hobbywing EZRUN 3652SD class)</td><td>Hall sensors give smooth start-up on a VESC; the ICRA 2026 classic-cup winner ran a 3300 KV motor on 4S</td><td>Better low-speed control on ramps and restarts. Evaluate for the race batch. <span class="lab V">VERIFY</span> model and price.</td></tr>
+<tr><td>QuicRun Fusion SE 1800 KV</td><td>Integrated crawler FOC; 40 A cont./120 A peak; 2–3S; no current-limit setting</td><td>Keep on Car1. Not provably compliant; low speed at 2S.</td></tr>
+<tr><td>Trampa VESC 6 MkVI</td><td>11.1–60 V (3S–12S), 80 A cont./150 A peak; US$249.75</td><td>Rule-recommended, F1TENTH driver support, current/ERPM limits, telemetry. <span class="lab R">Race ESC</span></td></tr>
+<tr><td>Flipsky Mini FSESC 4.20 50 A</td><td>8–60 V (3S–13S), 50 A cont./150 A peak, 80 g; US$72</td><td>Budget ESC for the second car. Check firmware version and thermal at 90 A peaks.</td></tr>
+<tr><td>Flipsky FSESC 6.7 PRO 70 A</td><td>14–60 V (4S minimum)</td><td>Does not run on 3S. Reject unless the team moves to 4S.</td></tr></table>
+<h2>6.3 Battery</h2>
+<table><tr><th style="width:18%">Option</th><th>For</th><th>Against</th><th style="width:16%">Verdict</th></tr>
+<tr><td>2S drive (Car1 packs)</td><td>Already owned; light</td><td>No VESC runs on 2S; 1800 KV on 2S is slow</td><td>Car1 only</td></tr>
+<tr><td>3S 5000 mAh hardcase (e.g. Traxxas 2872X, 139 × 47 × 26 mm, US$79.95)</td><td>Fits the Slash compartment; VESC-compatible; 55 Wh (under the 100 Wh airline threshold); ~380 g</td><td>Higher voltage needs gearing down or ERPM limit</td><td><span class="lab R">Drive pack</span></td></tr>
+<tr><td>4S</td><td>Lower current for the same power; ICRA 2026 winner used it</td><td>Torque cap removes most of the benefit; heavier; BFMC board cannot take it</td><td>Not needed</td></tr>
+<tr><td>Separate 2S hardcase for compute</td><td>Isolates the Jetson from motor sag; legal (other batteries unlimited); matches the BFMC board’s 2S design</td><td>One more pack to charge and carry</td><td><span class="lab R">Compute pack</span></td></tr>
+<tr><td>Custom or flat DIY pack</td><td>Lower profile</td><td>No UN 38.3 test summary, so it cannot fly to Seoul; fire risk</td><td>Rejected (agrees with tinkering paper)</td></tr></table>
+<p>Runtime check: a 5-minute time-trial heat at an average 150 W uses about 12.5 Wh, under a quarter of a 3S 5000 mAh pack. A 40 W compute load (Section 8) runs about 25 minutes on a 2S 2200 mAh pack and over 50 minutes on 5000 mAh. <span class="lab I">INFERRED</span></p>
+<h2>6.4 Compute and cameras for Car2</h2>
+<table><tr><th style="width:24%">Choice</th><th>Recommendation and reason</th></tr>
+<tr><td>Compute</td><td>Keep the Orin Nano 8 GB Super (owned, US$249 retail for the cost list). Move to an Orin NX 16 GB only if profiling of the full stack at 30 Hz shows sustained overload; it needs a carrier that supports it, since the dev-kit carrier does not run the NX at 40 W MAXN SUPER. [S16]</td></tr>
+<tr><td>Front camera</td><td>D435i (owned). Stereo depth runs on its ASIC, which leaves the Jetson GPU for VIO, detection and MPC. Rigid mount, 848 × 480, 30–60 Hz.</td></tr>
+<tr><td>Rear / side awareness</td><td>D455 (owned) or a second D435i, hardware-synced, only after the front pipeline is stable.</td></tr>
+<tr><td>OV9281 stereo pair (rev D)</td><td>Global shutter and a 120 mm baseline are attractive, but stereo matching then runs on the Jetson and the quad HAT adds integration risk. Keep as a research option; do not make the race car depend on it before March.</td></tr>
+<tr><td>ZED X Mini (HPC plan)</td><td>Strong VIO, but needs a GMSL2 capture path and adds cost. Not justified while two RealSense units are on the shelf.</td></tr></table>
+
+<h1>7. Car2 architecture: buy, make or carry over</h1>
+<h2>7.1 The split</h2>
+<table><tr><th style="width:22%">Subsystem</th><th style="width:13%">Route</th><th>Detail</th></tr>
+<tr><td>Bulkheads, diffs, driveshafts, CVDs, hubs, caster and steering blocks, arms, shocks, slipper, spur, centre shaft</td><td><b>Buy</b> (Traxxas)</td><td>Proven geometry and spares. Part list from RR27-CH-400-02 (6788/6789 diffs, 6880/6881 housings, 9051/9052, 9057, 9069, 3655, 9032X, 9037X, 9050, 3760/3762A, 6845X, 6878, 6893, 3956, 6855).</td></tr>
+<tr><td>Bottom plate, top deck, shock towers, motor mount, servo blocks, battery strap, electronics deck, camera mast, signature box, bumper plate, IMU base</td><td><b>Make</b></td><td>The rev D CP01–CP15 parts. This is where the team’s engineering lives: CG, stiffness, sensor pose and serviceability.</td></tr>
+<tr><td>Motor, ESC, tyres, batteries, RC kill system, bearings, fasteners</td><td><b>Buy</b></td><td>Velineon (from the Slash), VESC, SCT tyres, 3S + 2S hardcase packs, FlySky FS-i6 + FS-iA6B class receiver, 12.9 steel screws.</td></tr>
+<tr><td>Jetson Orin Nano Super, Nucleo-F401RE, BNO085, D435i/D455, servo (DL3017 LV), BFMC powerboard</td><td><b>Carry over</b> from Car1 on 25 Jan</td><td>Move with interface contracts. The DL3017 LV (17 kg·cm) is stronger than the stock Traxxas 2075; check the servo-saver spline and mounting.</td></tr>
+<tr><td>Wheel speed</td><td><b>Make + buy</b></td><td>Magnet ring on the centre shaft plus hall board into an F401RE timer, as rev D proposes; VESC ERPM as a second source.</td></tr>
+<tr><td>Power distribution</td><td><b>Carry over, then make</b></td><td>BFMC board on v1; powerboard v0.3 or the CTU open design for the race batch.</td></tr></table>
+<h2>7.2 Structure: the plate chassis</h2>
+<p>A plate chassis is a box beam: a bottom plate and a top deck held apart by standoffs and the Traxxas bulkheads. Torsional stiffness comes from the separation (57 mm in rev D) and from closing the box at the ends. Bending stiffness of a single plate scales with E·t³, and its mass with ρ·t.</p>
+<table><tr><th style="width:22%">Bottom plate CP01 (260 × 164 mm)</th><th>E (GPa)</th><th>ρ (g/cm³)</th><th>Relative bending stiffness</th><th>Mass before pockets</th><th>Notes</th></tr>
+<tr><td>6061-T6, 3.0 mm</td><td>69</td><td>2.70</td><td>1.00</td><td>~345 g</td><td>Bends rather than cracks; motor heat sink; easy to modify; waterjet or CNC</td></tr>
+<tr><td>7075-T6, 3.0 mm</td><td>72</td><td>2.81</td><td>1.04</td><td>~360 g</td><td>Stronger, less ductile, more costly; worth it for motor mount and servo blocks</td></tr>
+<tr><td>CF 3K twill, 3.0 mm</td><td>~50 (in-plane)</td><td>1.55</td><td>0.72</td><td>~200 g</td><td>Lighter; brittle at impacts; edge and hole care; conductive</td></tr>
+<tr><td>CF 3K twill, 3.4 mm (equal stiffness)</td><td>~50</td><td>1.55</td><td>1.00</td><td>~225 g</td><td>Saves ~120 g, but on the lowest plate, where mass costs little CG</td></tr>
+<tr><td>6061-T6, 2.3 mm (tinkering paper)</td><td>69</td><td>2.70</td><td>0.45</td><td>~265 g</td><td>Only adequate if the top deck closes a stiff box</td></tr>
+<tr><td>G10/FR4, 3.0 mm</td><td>18–22</td><td>1.85</td><td>~0.29</td><td>~235 g</td><td>Fine for fit trials and the signature box, not the main plate</td></tr>
+<tr><td>Acrylic, 3.0 mm (current build)</td><td>~3</td><td>1.19</td><td>~0.04</td><td>~150 g</td><td>Mock-up only; softens near 80 °C; no driving loads</td></tr></table>
+<p><b>Recommendation:</b> Car2 v1 bottom plate in 6061-T6 3 mm with weight-saving pockets; top deck, towers, electronics deck and bumper plate in 2.5–3 mm CF bought as cured sheet; motor mount, servo blocks and mast in 7075. Revisit a CF bottom plate for the race batch only if FEA and drop tests show margin. This differs from the rev D BOM (CF bottom plate first) and from the tinkering paper (2.3 mm Al) for the reasons in the table. <span class="lab R">RECOMMENDED</span></p>
+<h3>Design rules for plates</h3>
+<ul>
+<li>Holes at least 2 mm (CF) or 1.5 t (Al) from any edge; radius every inside corner ≥2 mm.</li>
+<li>Isolate CF from aluminium (anodised Al, nylon or fibre washers) to avoid galvanic corrosion; CF is electrically conductive, so insulate electronics from it.</li>
+<li>Steel 12.9 screws into aluminium threads; use thread inserts or nuts in CF, never threads cut into CF.</li>
+<li>Crash parts tough, not stiff: bumper plate in CF or Al with EVA, mounts in TPU or PA where they should yield first.</li>
+<li>Sacrificial order in a crash: bumper → arms → hubs → never plates or electronics.</li>
+</ul>
+<h2>7.3 Composites: when, how and whether</h2>
+<table><tr><th style="width:22%">Route</th><th>What it needs</th><th style="width:30%">Verdict for 2027</th></tr>
+<tr><td>Buy cured CF plate, cut it</td><td>3 mm sheet about ₹2,600 for 500 × 1000 mm (IndiaMART, quality unverified); CNC router with diamond-cut or compression bits, dust extraction, P100 respirator, HEPA vacuum; or outsourced waterjet. <b>Not a laser cutter:</b> cured epoxy CF chars and gives toxic fumes. [S17]</td><td><span class="lab R">Yes</span>. The standard route for 1/10 chassis plates.</td></tr>
+<tr><td>Wet layup + vacuum bagging</td><td>Vacuum pump and consumables (UK starter kit £312.50 with pump; Indian prices not captured); moulds; ~1 week learning</td><td>Only for non-structural covers or the signature box, if anyone wants to learn it. No schedule dependency.</td></tr>
+<tr><td>Prepreg, out-of-autoclave</td><td>Oven holding 120 °C with vacuum port; freezer at −18 °C; out-life 30 days</td><td>No. Lab investment without a lap-time return this season.</td></tr>
+<tr><td>Printed PA-CF</td><td>Enclosed FDM printer, hardened nozzle, dry box</td><td><span class="lab R">Yes</span> for brackets, camera hood, cable guides. Not for primary structure.</td></tr></table>
+<h2>7.4 Machines and facilities the college needs</h2>
+<table><tr><th style="width:26%">Machine / facility</th><th>Used for</th><th style="width:22%">If not available</th></tr>
+<tr><td>Laser cutter (CO₂)</td><td>Acrylic and MDF mock-ups and jigs (current build); G10 trial plates if permitted by the lab</td><td>Local laser shop</td></tr>
+<tr><td>CNC router with extraction</td><td>CF and Al plate cutting</td><td>Waterjet vendor in Ahmedabad (₹3,200–4,500 per hour listed)</td></tr>
+<tr><td>Enclosed FDM printer(s)</td><td>Brackets, mounts, PA-CF parts, TPU bumper mounts</td><td>Print service</td></tr>
+<tr><td>Drill press, taps, deburring, countersinks</td><td>Finishing plates and fitting Traxxas parts</td><td>Essential; buy</td></tr>
+<tr><td>Lathe</td><td>Spacers, shaft adapters, encoder magnet hub</td><td>Workshop or vendor</td></tr>
+<tr><td>Universal testing machine</td><td>Tensile coupons of the actual sheet batch, as the tinkering paper suggests</td><td>Material certificate from supplier</td></tr>
+<tr><td>Metrology</td><td>Digital calipers (0.01 mm), height gauge, four scales for corner weights, tilt rig, angle finder</td><td>Buy; cheap</td></tr>
+<tr><td>Battery bay</td><td>LiPo charging in bags or a metal box, balance charger, storage voltage</td><td>Mandatory safety item</td></tr>
+<tr><td>HPC / RTX workstation</td><td>Large assemblies, FEA, simulators (HPC plan Rev6)</td><td>Laptop for CAD; cloud for heavy runs</td></tr></table>
+<h2>7.5 CAD, analysis and simulation software</h2>
+<table><tr><th style="width:22%">Task</th><th style="width:30%">Primary tool</th><th>Fallback / note</th></tr>
+<tr><td>CAD master</td><td>Fusion 360 (team project “roboraccer”, rev D master)</td><td>SolidWorks on university machines; export STEP at every release. Car1 CAD is Inventor; convert once, do not maintain two masters.</td></tr>
+<tr><td>Structural FEA</td><td>Fusion Simulation (static, modal)</td><td>CalculiX or SolidWorks Simulation; ANSYS Student for checks</td></tr>
+<tr><td>Suspension kinematics</td><td>Fusion motion study with measured hard points</td><td>Python script or PyChrono</td></tr>
+<tr><td>Vehicle dynamics</td><td>Python bicycle / 7-DOF model fed by measured mass, CG and tyre data</td><td>MATLAB Simscape where licences exist</td></tr>
+<tr><td>Track and race simulation</td><td>Organiser 3D simulator when released; team roboracer-sim3d meanwhile; f1tenth_gym_ros for multi-car</td><td>Gazebo (team laptop setup)</td></tr>
+<tr><td>CFD</td><td>Not required</td><td>OpenFOAM or SimScale if a research figure is wanted</td></tr>
+<tr><td>PCB (powerboard v0.3)</td><td>KiCad</td><td>The BFMC board is in EAGLE, which Autodesk retired in 2026; migrate now</td></tr></table>
+
+<h2>7.6 Mass and CoG budget for Car2</h2>
+<figure><img src="fig/mass.png"><figcaption>Figure 4. The tinkering paper’s 4.20 kg table, the HPC plan’s 3.75 kg budget and this report’s 4.35 kg planning budget. All are estimates until the car is weighed.</figcaption></figure>
+<table><tr><th style="width:36%">Group</th><th>Planning budget (g)</th><th>Height band</th><th>Owner action</th></tr>
+<tr><td>Structure: Al bottom plate, CF deck, towers, mounts</td><td>450</td><td>0–90 mm</td><td>Pocket the bottom plate after FEA</td></tr>
+<tr><td>Slash drivetrain, suspension, steering</td><td>1,300</td><td>low</td><td>Weigh real parts on arrival</td></tr>
+<tr><td>Wheels and tyres</td><td>520</td><td>ground</td><td>Compare compounds</td></tr>
+<tr><td>Motor, VESC, servo</td><td>330</td><td>low</td><td>VESC on bottom plate near motor</td></tr>
+<tr><td>Batteries: 3S drive + 2S compute</td><td>560</td><td>lowest</td><td>Both packs on the bottom plate, either side of centre</td></tr>
+<tr><td>Jetson, carrier, fan, duct</td><td>300</td><td>~100 mm</td><td>As low as airflow allows</td></tr>
+<tr><td>Cameras and mast</td><td>200</td><td>150–220 mm</td><td>Lightest stiff mast</td></tr>
+<tr><td>Power board, STM32, receiver, IMU, encoder</td><td>220</td><td>~90 mm</td><td>IMU within 30 mm of CG</td></tr>
+<tr><td>Bumper and signature box</td><td>160</td><td>0–300 mm</td><td>Closed matte foam-board box, &lt;120 g</td></tr>
+<tr><td>Wiring and fasteners</td><td>310</td><td>spread</td><td>Measure; usually underestimated</td></tr>
+<tr><td><b>Total</b></td><td><b>4,350</b></td><td>CoG target ≤85 mm</td><td>150 g margin to the 4.5 kg team ceiling</td></tr></table>
+
+<h1>8. Power, safety and electronics integration for Car2</h1>
+<h2>8.1 Power architecture</h2>
+<table><tr><th style="width:18%">Domain</th><th style="width:36%">Path</th><th>Notes</th></tr>
+<tr><td>Drive</td><td>3S 5000 mAh hardcase → XT60 → RC-controlled high-current switch → VESC (12 AWG) → motor (3 × 14 AWG)</td><td>VESC sets the motor-current limit (~90 A) and a 3S low-voltage cut-off (~3.4 V/cell).</td></tr>
+<tr><td>Compute</td><td>2S hardcase → powerboard (BFMC v0.2 on v1) → 18 V boost → Jetson DC jack; 5 V AUX → STM32, receiver, encoder</td><td>Isolated from motor sag. Common signal ground with the drive side at one star point.</td></tr>
+<tr><td>Steering</td><td>Powerboard 6 V / 5 A servo rail → DL3017 LV</td><td>Steering stays alive when the drive is cut, so the car can still be steered to a stop in tests.</td></tr>
+<tr><td>Sensors</td><td>Cameras on Jetson USB 3 (separate root ports); BNO085 on STM32 SPI or I²C; hall encoder on STM32 timer</td><td>Camera USB budget checked on Car1.</td></tr></table>
+<table><tr><th>Load</th><th>Typical (W)</th><th>Peak (W)</th></tr>
+<tr><td>Jetson Orin Nano Super, MAXN SUPER</td><td>15–20</td><td>25</td></tr>
+<tr><td>Two RealSense cameras</td><td>6–7</td><td>8</td></tr>
+<tr><td>STM32, IMU, encoder, receiver, fan</td><td>2–3</td><td>3</td></tr>
+<tr><td>Servo</td><td>3–5</td><td>~30 (stall)</td></tr>
+<tr><td><b>Compute side total</b></td><td><b>~30–35</b></td><td><b>~65</b></td></tr></table>
+<h2>8.2 Kill switch and safety chain</h2>
+<p>The rule asks for a remote kill switch that stops the car immediately; the tinkering paper correctly rejects a PS5 pad because it depends on the Jetson, ROS and Bluetooth. Car2 uses three independent layers. <span class="lab R">RECOMMENDED</span></p>
+<ol>
+<li><b>Dedicated 2.4 GHz RC receiver with failsafe</b> (FlySky FS-iA6B class) read by the STM32. On a kill command or signal loss the STM32 commands zero current and brake on the VESC within 50 ms.</li>
+<li><b>Jetson heartbeat watchdog</b> on the STM32 (the BFMC 500 ms dead-man, tightened to 100–250 ms). If commands stop, the STM32 brakes the car without any action from the Jetson.</li>
+<li><b>Hardware cut</b>: a receiver channel drives a remote anti-spark switch (or relay-rated MOSFET switch) on the drive battery, plus a physical push-button on the signature box. This works even if the STM32 hangs. <span class="lab V">VERIFY</span> a module rated for the 3S peak current.</li>
+</ol>
+<p>Measure kill-to-standstill on Car1 and again on Car2 at 1, 3 and 6 m/s and keep the video for technical inspection.</p>
+<h2>8.3 Wiring practice</h2>
+<ul>
+<li>Fused compute input; XT60 or XT90 on the drive side; strain relief at every connector; silicone wire.</li>
+<li>Motor phase wires short and twisted away from the IMU and camera cables; ferrites on USB if the IMU spectrum shows motor noise.</li>
+<li>Label both ends of every cable; record the harness in the interface contract.</li>
+<li>Battery change in under 60 s (target 30 s): straps, not screws.</li>
+</ul>
+
+<h1>9. Design, simulation and test toolchain; programme and budget</h1>
+<h2>9.1 Analyses before cutting metal</h2>
+<table><tr><th style="width:22%">Analysis</th><th style="width:22%">Tool</th><th>Pass criterion</th></tr>
+<tr><td>Static FEA of bottom plate and mounts</td><td>Fusion Simulation</td><td>Safety factor ≥2 at 20 g drop load; deflection under 1 mm at mounts</td></tr>
+<tr><td>Modal analysis of camera mast</td><td>Fusion Simulation</td><td>First mode &gt;150 Hz with cameras fitted</td></tr>
+<tr><td>Suspension kinematics</td><td>Fusion motion study</td><td>No bind across full travel and steering lock; height ≤400 mm at full droop</td></tr>
+<tr><td>Envelope check</td><td>CAD + measured parts</td><td>266–326 × 511–625 mm, signature box continuous 10–30 cm in all suspension states</td></tr>
+<tr><td>Mass and CG roll-up</td><td>CAD mass properties + weighed parts</td><td>≤4.5 kg, CoG ≤85 mm</td></tr>
+<tr><td>Thermal</td><td>Car1 measurement + duct CAD</td><td>Jetson below throttle temperature after 15 min at 25 W</td></tr></table>
+<h2>9.2 Physical tests on Car2</h2>
+<table><tr><th style="width:24%">Test</th><th>Method</th><th style="width:28%">Pass</th></tr>
+<tr><td>Weight, corner weights, CG height</td><td>Four scales; tilt test lifting one axle 100 mm</td><td>Within budget; L/R within 5%</td></tr>
+<tr><td>Torsion</td><td>Fix rear bulkhead, load front with known moment, dial gauge</td><td>≥ stock Slash tub</td></tr>
+<tr><td>Drop</td><td>Flat drop 0.5 m and nose-first 0.3 m, ten times, with logging IMU</td><td>No damage, no reset of electronics</td></tr>
+<tr><td>Side impact</td><td>Pendulum or roll into foam-faced wall at 3 then 6 m/s</td><td>Only sacrificial parts damaged</td></tr>
+<tr><td>Rollover</td><td>Tilt table until wheel lift</td><td>Matches t/2h prediction within 10%</td></tr>
+<tr><td>Endurance</td><td>3 × 10-minute sessions on the lab track (Report 6)</td><td>No loosened screws, temperatures stable</td></tr>
+<tr><td>Kill chain and inspection rehearsal</td><td>Full checklist: size, mass, bumper, box, kill switch, hardware list</td><td>Passes on first try</td></tr></table>
+<h2>9.3 Programme</h2>
+<figure><img src="fig/gantt.png"><figcaption>Figure 5. Vehicle programme aligned with the Report 2 review dates (25 Dec, 15 Jan, 30 Jan), Car1’s return on 1 Feb, the team’s 1 Mar chassis lock, the 15 Mar registration target and the ~18 Apr close.</figcaption></figure>
+<table><tr><th style="width:16%">Gate</th><th style="width:14%">Date</th><th>Evidence required</th></tr>
+<tr><td>V0 Purchase</td><td>20 Dec</td><td>Slash 4x4 ordered (or alternative decided); VESC, packs and charger ordered</td></tr>
+<tr><td>V1 Car1 baseline</td><td>15 Jan</td><td>Power, kill-chain and encoder results logged; Car1 dimensions measured</td></tr>
+<tr><td>V2 Design freeze v1</td><td>5 Feb</td><td>Slash measured, rev E CAD, FEA passed, drawings to vendor</td></tr>
+<tr><td>V3 Rolling chassis</td><td>20 Feb</td><td>Car2 v1 assembled, weighed, CG measured</td></tr>
+<tr><td>V4 Autonomous Car2</td><td>10 Mar</td><td>Electronics ported; 10 clean laps at low speed; kill chain verified</td></tr>
+<tr><td>V5 Registration</td><td>15 Mar</td><td>Video of Car2 driving autonomously; priced hardware list matching the car</td></tr>
+<tr><td>V6 Race batch</td><td>30 Apr</td><td>Two identical cars and spares; torture tests passed</td></tr></table>
+<h2>9.4 Budget for two race-capable cars</h2>
+<table><tr><th style="width:52%">Item (new spend)</th><th>Range (₹)</th></tr>
+<tr><td>Two complete Slash 4x4 VXL (or one car + parts route)</td><td>1,16,000–1,24,000</td></tr>
+<tr><td>VESC 6 MkVI (race) + Flipsky FSESC 4.20 (second car), with import</td><td>29,000–37,000</td></tr>
+<tr><td>Four 3S 5000 mAh hardcase + two 2S compute packs</td><td>34,000–40,000</td></tr>
+<tr><td>Balance charger, LiPo bags, storage box</td><td>8,000–12,000</td></tr>
+<tr><td>RC kill transmitter + two receivers + remote switches</td><td>6,000–10,000</td></tr>
+<tr><td>Plates: aluminium waterjet, CF sheet and cutting</td><td>12,000–20,000</td></tr>
+<tr><td>Encoders, isolators, connectors, wire, fasteners</td><td>6,000–10,000</td></tr>
+<tr><td>Extra tyre sets and crash spares (arms, hubs, shafts, diff)</td><td>20,000–30,000</td></tr>
+<tr><td>Powerboard v0.3 or CTU board, fabricated</td><td>6,000–12,000</td></tr>
+<tr><td><b>Subtotal</b></td><td><b>2,37,000–2,95,000</b></td></tr>
+<tr><td>15% contingency</td><td>36,000–44,000</td></tr>
+<tr><td><b>Total, reusing owned compute and cameras</b></td><td><b>about ₹2.7–3.4 lakh</b></td></tr>
+<tr><td>Optional: second Jetson Orin Nano Super for car two</td><td>48,000–61,000</td></tr></table>
+<p class="small">Planning ranges, not quotes; Indian prices from the Drive sourcing sheets and Report 1, imported items converted at about ₹88 per US$ plus duty. Stock and prices change weekly.</p>
+<p><b>Cost-cap view.</b> At undiscounted retail, one car comes to roughly US$2,200–2,600: Slash ~$490, VESC ~$250, Orin Nano Super $249, D435i $334, packs ~$120, kill system ~$60, powerboard equivalent ~$125, custom parts quote ~$300, sensors, wiring and spares ~$300. That leaves a margin of about half the US$5,000 estimate, which can buy a second camera or a sensored motor without risk. <span class="lab I">INFERRED</span></p>
+
+<h1>10. Conflicts, risks, decisions and organiser questions</h1>
+<h2>10.1 Where Report 3 disagrees with earlier documents</h2>
+<table><tr><th style="width:22%">Topic</th><th style="width:38%">Earlier claim (source)</th><th>Report 3 position</th></tr>
+<tr><td>Drive motor</td><td>QuicRun Fusion SE 1800 KV drives the 4WD race car; “structurally legal” (tinkering paper; Report 2 baseline)</td><td>Legal only if current stays under ~49 A, which this ESC cannot be set to. Velineon 3500 + VESC for Car2. <span class="lab X">CONFLICT</span></td></tr>
+<tr><td>Battery rule</td><td>Dual 2S “= 4S total, within the cap” (tinkering paper)</td><td>The 4S cap applies to the drive pack only; other batteries are unlimited. Dual packs are legal, but a 2S drive pack rules out a VESC. 3S drive + 2S compute.</td></tr>
+<tr><td>Bottom plate</td><td>2.3 mm 6061/7075 (tinkering paper); 3 mm CF (rev D BOM)</td><td>3 mm 6061-T6 for v1; CF after tests (Section 7.2).</td></tr>
+<tr><td>Cameras</td><td>Dual D435i (tinkering paper); 2 × OV9281 (rev D); ZED X Mini (HPC plan)</td><td>D435i front first, second RealSense later; OV9281 as research.</td></tr>
+<tr><td>Compute</td><td>Orin Nano (rev D) vs Orin NX 16 GB (HPC plan)</td><td>Orin Nano Super until profiling says otherwise.</td></tr>
+<tr><td>Mass</td><td>3.75 kg (HPC plan), ~3.9 kg (rev D), 4.16–4.24 kg (tinkering paper)</td><td>Plan for 4.35 kg; weigh everything.</td></tr>
+<tr><td>Car1 geometry</td><td>Wheelbase 231 mm from STL vs 260 mm (Reely data, BFMC code)</td><td>Measure this week.</td></tr>
+<tr><td>Battery capacities</td><td>5200 and 11200 mAh (brief) vs a 10000 mAh listing in Drive</td><td>Inventory the real packs and their UN 38.3 papers.</td></tr>
+<tr><td>Rear bumper</td><td>“Matching-height rear bumper for multi-car racing” (tinkering paper)</td><td>Not in the 3.2026-draft; only the front soft bumper is required. Fit a rear one anyway if cheap.</td></tr>
+<tr><td>Simulation results</td><td>EXP-20261212-001/002: slip −53.8%, CoG −7 mm, Jetson 86 → 75 °C</td><td>Two runs in an interactive toy simulator. Use as hypotheses for Car2 tests, not as evidence.</td></tr>
+<tr><td>CFD figures</td><td>Blunt box C<sub>D</sub> ≈ 0.85 vs streamlined 0.38</td><td>Illustrative; no solver data. Conclusion (no aero devices) still stands.</td></tr>
+<tr><td>Front camera near edge</td><td>“At the ~0.30 m minimum depth limit” at 12–15° pitch</td><td>Geometry gives ~0.18 m at 160 mm height; inside the near limit, so the ultrasonic is still needed.</td></tr>
+<tr><td>Race format and terrain</td><td>“3D off-road, many-on-many” as fact (Reports 1 and 3 brief)</td><td>3D race confirmed by the organiser teaser; format, heat size and terrain still TBA.</td></tr>
+<tr><td>Timeline</td><td>Buy chassis by 15 Jan, first car 7 Feb (Report 1) vs chassis lock 1 Mar (planning session)</td><td>Order by 20 Dec; rolling chassis 20 Feb; lock 1 Mar holds.</td></tr></table>
+<h2>10.2 Risk register (vehicle)</h2>
+<table><tr><th style="width:28%">Risk</th><th style="width:10%">Likelihood</th><th style="width:10%">Impact</th><th>Mitigation</th></tr>
+<tr><td>Slash 4x4 or spares unavailable</td><td>High</td><td>High</td><td>Order now from several sellers; US/AU spares; Remo 1025 fallback</td></tr>
+<tr><td>Measured Slash differs from rev D estimates</td><td>High</td><td>Medium</td><td>Measure first; acrylic fit trial before metal</td></tr>
+<tr><td>Car2 not driving by 10 Mar</td><td>Medium</td><td>High</td><td>Stock Slash with deck as registration car (option A)</td></tr>
+<tr><td>Torque compliance challenged</td><td>Medium</td><td>High</td><td>VESC limit + written calculation + organiser answer</td></tr>
+<tr><td>Jetson brown-out or thermal throttling</td><td>Medium</td><td>High</td><td>Separate compute pack; duct; Car1 tests</td></tr>
+<tr><td>Electronics damaged in a crash</td><td>Medium</td><td>High</td><td>Mount loads 15 g; sacrificial bumper chain; spares</td></tr>
+<tr><td>Batteries cannot fly</td><td>Low</td><td>High</td><td>Hardcase packs with UN 38.3 summaries, &lt;100 Wh each; check airline</td></tr>
+<tr><td>Car1 damaged before 1 Feb</td><td>Low</td><td>Medium</td><td>Speed cap 4 m/s; no jumps; foam bumpers</td></tr></table>
+<h2>10.3 Decisions for the team</h2>
+<table><tr><th style="width:5%">#</th><th>Decision</th><th style="width:30%">Recommended answer</th></tr>
+<tr><td>1</td><td>Buy one or two complete Slash 4x4 VXL cars now?</td><td>Two if stock allows; at least one</td></tr>
+<tr><td>2</td><td>Race motor and ESC</td><td>Velineon 3500 + VESC 6 MkVI</td></tr>
+<tr><td>3</td><td>Drive and compute batteries</td><td>3S 5000 mAh hardcase + separate 2S</td></tr>
+<tr><td>4</td><td>Bottom plate material for v1</td><td>6061-T6, 3 mm</td></tr>
+<tr><td>5</td><td>Front camera for v1</td><td>D435i (owned)</td></tr>
+<tr><td>6</td><td>Car1 electronics hand-over date</td><td>25 January</td></tr>
+<tr><td>7</td><td>CAD master and PCB tool</td><td>Fusion 360; KiCad</td></tr>
+<tr><td>8</td><td>ROS 2 distribution for both cars</td><td>Decide in Report 4 (Humble on Car1 today; organiser gym on Jazzy)</td></tr></table>
+<h2>10.4 Questions to add to the organiser e-mail</h2>
+<ol>
+<li>Which motor constant does inspection use for the 0.237 N·m limit (8.3/KV or 9.549/KV), and is a configured ESC current limit with a written calculation accepted as proof?</li>
+<li>Do the 3.2026-draft size band and the 12 × 12 cm signature requirement apply unchanged to the ICRA 2027 3D race?</li>
+<li>Are active-IR stereo cameras (RealSense projectors) allowed, given that they may affect other teams’ cameras?</li>
+<li>Expected surfaces, maximum ramp height and slope, jumps, and whether tyres are restricted for the 3D track.</li>
+<li>Do parts a team already owns count at current retail in the hardware-list cost?</li>
+<li>Battery charging arrangements at COEX and any limit on the number of packs per team.</li>
+<li>Any restriction on 2.4 GHz kill-switch radios in the venue.</li>
+</ol>
+
+<h1>Appendix A. Drive sweep inventory and sources</h1>
+<h2>A.1 What was read</h2>
+<table><tr><th style="width:28%">Location</th><th style="width:12%">Items</th><th>Read / not read</th></tr>
+<tr><td>Top level</td><td>7</td><td>Research1 (5 tabs), Research2, both team PDFs, Research3 folder. A mentor CV is present and was only noted.</td></tr>
+<tr><td>Research3 Doc</td><td>3 tabs</td><td>All read (Dilemma 3.8k characters; Tinkering 36.8k; Car1 github). No images in any tab.</td></tr>
+<tr><td>car_1</td><td>18 + 526</td><td>All datasheets, BOM, Gerbers, schematic sheet, images and checklist read. CAD binaries listed by name only. BNO055 and STM32 datasheets read to page 80 of 106 and 138. Schematic sheets 1 and 3 are not in Drive.</td></tr>
+<tr><td>car_2</td><td>164</td><td>Every Doc, Sheet, text and PDF read. CAD, drawings and render images listed only. BFMC native CAD (~450 MB) is not yet uploaded (pending upload by Sd).</td></tr></table>
+<h2>A.2 Missing data the team should add</h2>
+<ul>
+<li>Datasheets: Waveshare UPS Power Module C, BNO085, RealSense D455/D435i, Raspberry Pi 5 camera, the actual LiPo packs.</li>
+<li>Car1 measured dimensions, weight, wheelbase, track, ride height and gear ratio.</li>
+<li>The organiser battery, motor and chassis suggestions mentioned in the brief, if they came by Slack or e-mail.</li>
+<li>Powerboard schematic sheets 1 and 3.</li>
+</ul>
+<h2>A.3 Sources</h2>
+<table><tr><th style="width:7%">Ref</th><th>Source</th></tr>
+<tr><td>S1</td><td>RoboRacer General Rules 3.2026-draft, icra2027-race.roboracer.ai/rules.html (Drive RR27-CH-010-02/03)</td></tr>
+<tr><td>S2</td><td>ICRA 2027 race site and repository github.com/f1tenth/icra2027_race (commit 1932947, 8 Dec 2026); competition rules “To be announced”</td></tr>
+<tr><td>S3</td><td>roboracer.ai “going 3D” teaser data, github.com/f1tenth/roboracer-site public/data/going3d.json (10 Dec 2026)</td></tr>
+<tr><td>S4</td><td>Research3 Google Doc: tabs Dilemma, Tinkering until now, Car1 github</td></tr>
+<tr><td>S5</td><td>Report 1: RoboRacer ICRA 2027 Competition Strategy &amp; Research Dossier (cut-off 11 Dec 2026)</td></tr>
+<tr><td>S6</td><td>Report 2: The Team Operating System, v1.0 (12 Dec 2026)</td></tr>
+<tr><td>S7</td><td>Drive Research3/car_1: Inventor assembly, BFMC Powerboard v0.2 BOM/schematic/Gerbers, Orin Nano datasheet, STM32F401, BNO055, QuicRun Fusion SE manual</td></tr>
+<tr><td>S8</td><td>Drive Research3/car_2 chassis knowledge base RR27-CH-000 to 970 (requirements 010-04, sourcing 400-01/02/03, HPC plan 500-01, rev D 310, acrylic 300)</td></tr>
+<tr><td>S9</td><td>github.com/Samarth030312/BoschFutureMobilityChallenge2026-Brain and -Embedded</td></tr>
+<tr><td>S10</td><td>Reely Deathwatcher EVO manuals (Conrad 1406735; manualslib.de 343500 and 359868; manuals.plus B01FO41EVK)</td></tr>
+<tr><td>S11</td><td>Hobbywing QuicRun Fusion SE product page and leaflet; manual HW-SMC319DUL</td></tr>
+<tr><td>S12</td><td>SRT DL3017 LV digital servo listing (wheelspinmodels.co.uk)</td></tr>
+<tr><td>S13</td><td>Traxxas Slash 4x4 VXL 68386-4, 6804R, Fiesta 74054-4/74276-4 pages (traxxas.com, amainhobbies.com)</td></tr>
+<tr><td>S14</td><td>F1TENTH build documentation and master BOM (f1tenth.readthedocs.io)</td></tr>
+<tr><td>S15</td><td>Trampa VESC 6 MkVI; Flipsky FSESC 4.20 and 6.7 PRO product pages</td></tr>
+<tr><td>S16</td><td>NVIDIA Jetson Orin Nano Developer Kit Carrier Board Specification SP-11324-001 v1.3; Orin Nano Super datasheet</td></tr>
+<tr><td>S17</td><td>Composite cutting and layup: Xometry, ToolsToday, Easy Composites; IndiaMART carbon sheet and waterjet listings</td></tr>
+<tr><td>S18</td><td>Open F1TENTH power board (CTU/CIIRC), antoninpvr.github.io/hardware/f1tenth_powerboard</td></tr></table>
+<p class="small">Prepared for internal proofreading. Planned follow-ups named in Research 3: Reports 4 and 5 (topics to be set by the team), Report 6 lab track development, Report 7 hard testing.</p>
+</body></html>

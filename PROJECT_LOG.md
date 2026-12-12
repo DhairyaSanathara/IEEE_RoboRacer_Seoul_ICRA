@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 12 Dec 2026
 
+### Report 3: Vehicle Development Dossier (Car1 test mule to Car2 race chassis)
+33-page PDF in the style of Reports 1 and 2, built from the Research 3 brief after reading the whole team Drive folder (car_1 544 files, car_2 164 items, Research1/2/3), the BFMC repos and organiser sources. Key calls: Car1 (Reely Deathwatcher EVO, 1:10 on-road 4WD) is a software/electronics mule only until 1 Feb; Car2 = own plate chassis on bought Slash 4x4 running gear, buy a complete Slash now; Velineon 3500 + VESC so the torque rule is provable (QuicRun can't be current-limited); 3S drive + separate 2S compute pack; 6061 bottom plate for v1; no aero, no in-house composites. Lists conflicts with the tinkering paper and organiser questions. For team proofreading.
+Files: repo `planning/reports/report3-vehicle-development/` · Drive [Report 3 (ICRA 2027) folder](https://drive.google.com/drive/folders/1ce5l8CC9ZdYFHw52V7PHIzQEuqE-uIk5) · [PDF in Research3 folder](https://drive.google.com/file/d/1lGdp7rH6rbrKvHQfCUWzRM6CH8oj-eHp/view)
+
 ### Team chassis knowledge base in Drive (document control)
 All chassis work so far (BFMC reference, ready-made bases, Slash model, acrylic prototype, rev D 3D master, plate chassis pack, sourcing, plans, and 7 superseded designs) organised into the team Drive folder car_2 with a numbered folder tree, file names `RR27-CH-<pkg>-<NN>_<TYPE>_<Title>_Rev<X>_<date>`, status tags, a README per package, a master document register + revision log (RR27-CH-001), and a rules summary (RR27-CH-010-04). Big BFMC native CAD exports (~450 MB) wait on Sd's PC for one drag-drop into package 100.
 Files: repo `docs/drive-chassis-kb/` · Drive [car_2 chassis knowledge base](https://drive.google.com/drive/folders/1gVjPzwWkUM0lfqFwxzfNoSQbkUclKENP) · [README RR27-CH-000](https://docs.google.com/document/d/13DUCdnNrNFzv47radzG2WuPpW3WZWU-mm_z-T-Pm0rc/edit) · [Register RR27-CH-001](https://docs.google.com/spreadsheets/d/19xmHdix7XzSMcmJ8LqKEgug90Gtz3VU6Diqxi3SwjGc/edit)
