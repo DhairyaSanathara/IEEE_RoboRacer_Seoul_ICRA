@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Lab photos (20) filed and added to Reports 3, 4 and 6
+Sd's photos from 11–13 Dec: Car1 with the BFMC powerboard, laser cutting, the MDF/acrylic mock-up of the RR27 plates, tape checks, the BFMC test board and a teammate's browser 3D sim. Tape and LaserCAD match the cut file (CP01 260 × 164 exact, CP08 ≈ 190 × 197, CP02 ≈ 344). The mock-up sits on a touring running gear, so fit to the Slash is still to check. The teammate's sim still models the QuicRun on 2S at 20:1 with dual D435i, which conflicts with the Velineon + VESC on 3S decision (Report 4 §9.1). Report 3 §3.6, Report 4 §9.1 and Report 6 §2.1 updated.
+Files: repo `media/lab-photos-2026-12-11-to-13/` and `planning/reports/` · Drive [Lab photos 11-13 Dec 2026](https://drive.google.com/drive/folders/14nzaEvlZpqnAGr3ePYha9CmJlPc3lVG5); chassis KB RR27-CH-100-08…09 and RR27-CH-300-24…40 (register updated)
+
 ### Reports 4–7, Report 3 Rev 1.1 and a 1–7 alignment review (for Samarth's proofreading)
 Applied the team's final decisions from the Research 3 TEAMDISCUSSION tab: one Slash first, Config A then custom Config B, A/B comparison, second car decided at V4. Report 3 Rev 1.1 fixes Samarth's corrections (VESC 120 A burst, IMU rigid with the camera and not isolated, 4WD is our choice, exact size band 266.4–325.6 mm) and adds the PO-01–07 list (₹1.03–1.27 lakh), phases and new gates V0–V6.
 New reports: R4 Jetson autonomy software (BFMC Brain teardown, upgrade backlog, CNN vs classical vision), R5 STM32 firmware and who controls what (VESC current limit as torque proof, 100 ms deadman, 3-layer kill chain), R6 lab track (layout B3 + six validation modules, about ₹1.4–1.6 lakh), R7 hard testing (A/B statistics, kill-chain and torture tests, gate evidence matrix). The alignment review lists errata for R1/R2 and 14 open items.

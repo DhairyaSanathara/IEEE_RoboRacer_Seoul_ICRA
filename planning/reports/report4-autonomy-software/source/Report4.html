@@ -471,6 +471,18 @@ It is possible that the competition binary differed from the release, or that th
 </table>
 <p>The relationship to settle: <b>the Brain is the runtime; the simulators are the test bench</b>. Algorithms are prototyped in Python in <code>sim3d</code>, frozen as a reference, then implemented in the Brain’s C++ nodes with a test that compares outputs on the same inputs (a “golden” check). This is what Samarth did when he replaced Python prototypes with C++ (Brain decision 8), now made explicit and testable.</p>
 <figure><img src="../fig/target_arch.png"><figcaption>Figure 7. Target ICRA architecture. Green: kept from BFMC; amber: BFMC component changed; blue: new.</figcaption></figure>
+<h2>9.1 The teammate's browser 3D sim (photo, 11 Dec)</h2>
+<figure><img src="../fig/photo_team_sim.jpg"><figcaption>Photo 1. A teammate's "RoboRacer ICRA 2027 — 3D Physics &amp; Hardware Architecture Studio", built in Gemini (browser). Header: "CAMERA-ONLY 4WD, 1:10 Physics Sim, Dual D435i, Orin Nano + STM32".</figcaption></figure>
+<p>This is a useful teaching and design-review tool. Its "Experiment 2" is exactly the fusion ablation that Report 4 recommends running on real bags: (1) stereo VO only, (2) VO + D435i IMU, (3) VO + BNO085 6-axis, (4) full EKF (VO + BNO085 + encoders), with a wireframe ghost showing pose drift. It also has architecture toggles (isolated DC-DC vs shared 6 V BEC; BNO085 6-axis vs 9-axis), a stopping-distance check and live telemetry. <span class="lab C">CONFIRMED</span> from the photo.</p>
+<table class="avoid">
+<tr><th style="width:30%">Sim setting seen</th><th>Canon / Reports 3–5</th><th style="width:28%">Action</th></tr>
+<tr><td>1800 KV, 2S, gear 20:1, wheel r = 55 mm (QuicRun)</td><td>Velineon 3500 KV + VESC, 3S drive, Slash gearing (overall about 11.8:1) <span class="lab X">CONFLICT</span></td><td>Add a Car2 drivetrain preset</td></tr>
+<tr><td>Torque panel shows a running value under the 0.2607 N·m limit and says "COMPLIANT"</td><td>The rule caps the motor's torque capability; the QuicRun reaches about 0.46 N·m at its 120 A peak and cannot be current-limited (R3 §5.6, R5 §4) <span class="lab X">CONFLICT</span></td><td>Check against the configured current limit × Kt, not the instantaneous value</td></tr>
+<tr><td>Dual D435i (front + rear), URM37 at 10 Hz</td><td>One front D435i until V4; URM37 is an open item <span class="lab V">VERIFY</span></td><td>Keep as an option preset</td></tr>
+<tr><td>BNO085 "6-axis (safe)" default</td><td>Matches R5 (Game Rotation Vector, no magnetometer) <span class="lab C">CONFIRMED</span></td><td>None</td></tr>
+<tr><td>Isolated DC-DC compute rail</td><td>Matches R3 §8.1 separate compute supply <span class="lab C">CONFIRMED</span></td><td>None</td></tr>
+</table>
+<p>Recommendation: keep it as the explainer for Samarth and new members, but treat <code>software/sim3d</code> and the organisers' Isaac Sim as the numbers of record. Put its source in the repo so its parameters can be reviewed. <span class="lab R">RECOMMENDED</span></p>
 <h1>10. Code upgrade backlog, engineering practice and roadmap</h1>
 <h2>10.1 Prioritised backlog</h2>
 <p>Owner roles follow Report 2 §2.1: <b>SI</b> Team Lead &amp; Systems Integrator; <b>PSE</b> Perception &amp; State Estimation Lead; <b>PCS</b> Planning, Control &amp; Simulation Lead; <b>VEE</b> Vehicle, Embedded &amp; Electrical Lead. Effort in person-days including tests. Gate = the canon gate by which it must be done. Each row becomes a GitHub issue with the acceptance test as its definition of done.</p>
