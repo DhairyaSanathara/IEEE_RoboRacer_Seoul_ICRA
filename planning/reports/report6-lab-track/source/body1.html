@@ -1,0 +1,114 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 6</div>
+<div class="title">Lab Track Development Dossier<br>A 3D Test Track as a Measurement Instrument</div>
+<div class="rule"></div>
+<div class="sub">Six validation environments, race-like loops, ground truth, a simulator twin and a build plan tied to the V0–V6 gates</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy), Report 2 (Team Operating System), Report 3 (Vehicle Development Dossier),<br>
+the lab track plan in PR 2 (<code>docs/track/</code>, branch <code>claude/project-thread-wigge4</code>) and Samarth’s TEAMDISCUSSION review (§11 validation track, scenarios A–G)<br>
+Companion to Report 4 (Autonomy Software), Report 5 (Embedded Control) and Report 7 (Hard Testing and Validation)<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+The lab track is not scenery; it is the instrument that decides the A/B question, tunes the controller and trains the perception. Build it as a kit of plywood modules on a 2.44 × 1.22 m sheet grid, each with a fixed reset procedure and a known geometry, so that a run on Tuesday can be compared with a run three weeks later. Put the money into repeatability and ground truth (survey points, an overhead tag tracker, timing gates, friction and angle measurements, one clock), and keep every height, angle and surface adjustable, because the organisers have not yet published the 3D track.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 6 answers one question: what physical test track does the team need, from now until the race, to develop and prove a camera-first 3D race car? It covers the track (layouts, modules, surfaces, walls), its instrumentation and ground truth, its digital twin in the team’s simulator, the perception data it should produce for the CNN-versus-classical study in Report 4, and a build plan and bill of materials aligned with the canon gates V0–V6.</p>
+<p>It stays in its lane. Report 7 owns test procedures, repeat counts, statistics and acceptance criteria; this report only supplies the instrument those procedures run on and says what each module can measure. Report 3 owns the car; Report 4 owns the software and sim-to-real method; Report 5 owns the firmware, speed limits in the VESC and the kill chain. Where this report needs something from them it says so by number.</p>
+<p>It builds directly on PR 2 (the 11 December lab track plan: three room-sized layouts, striped walls, 1:8 ramps, an INR bill of materials and generator scripts). Section 3 lists what we keep and what we correct. Nothing in PR 2 is thrown away; its layouts remain the fallback for small rooms and hall days.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Stated in an organiser source, a datasheet, the team’s files or a fetched price page, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>An estimate or a price/measurement that must be confirmed (on the real car, in the real room, or with a quote) before money or wood is cut.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and a primary source, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics or indirect evidence, not stated by any source.</td></tr></table>
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary</td></tr>
+<tr><td class="n">1</td><td>What the organisers have shown about the 3D track, and what is still TBA</td></tr>
+<tr><td class="n">2</td><td>Design inputs: the car the track must test</td></tr>
+<tr><td class="n">3</td><td>PR 2 reviewed: what we keep and what we correct</td></tr>
+<tr><td class="n">4</td><td>Track concept: one room, two modes, a module kit</td></tr>
+<tr><td class="n">5</td><td>The six validation environments (M1–M6)</td></tr>
+<tr><td class="n">6</td><td>Scenario features, walls and surfaces (S1–S6)</td></tr>
+<tr><td class="n">7</td><td>Modular system: grid, reset, storage, transport, set-up time</td></tr>
+<tr><td class="n">8</td><td>Instrumentation and ground truth</td></tr>
+<tr><td class="n">9</td><td>Data pipeline: naming, time sync, dashboard</td></tr>
+<tr><td class="n">10</td><td>Digital twin of the lab track</td></tr>
+<tr><td class="n">11</td><td>Perception data collection for the Report 4 study</td></tr>
+<tr><td class="n">12</td><td>Build plan by gate, bill of materials, space and roles</td></tr>
+<tr><td class="n">13</td><td>Decisions, risks and questions</td></tr>
+<tr><td class="n">A</td><td>Appendix: sources, what was read, module data-sheet template</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>ICRA 2027 is the first RoboRacer 3D race: the organisers’ teaser says tracks will “rise and fall” and the car is the same 1/10 chassis with a stereo depth camera and visual-inertial positioning. <span class="lab C">CONFIRMED</span> [S1] The event’s competition rules still say “Track details: To be announced” (checked 12 December 2026). <span class="lab C">CONFIRMED</span> [S2] The team therefore cannot copy the race track. It can build a track that measures the things that will decide the race on any 3D track: grip on changing surfaces, climbing, crests, cross-slopes, rough ground, pose drift and clean laps.</p>
+<p>Samarth’s review asks for exactly that: a mechanical validation track with six environments (flat high-grip, loose gravel, rock garden, inclined ramp, cross-slope, uneven descent) on which the stock Slash (Configuration A) and the custom chassis (Configuration B) are compared with identical electronics and software. [TD §11] This report turns that list into buildable, adjustable, resettable modules, adds the scenario features from his scenarios A–G, and wraps them in the ground truth and data plumbing the software team needs.</p>
+<div class="box"><div class="t">Ten decisions this report recommends</div>
+<ol style="margin-bottom:0">
+<li><b>Default layout: “B3”</b>, a stadium-shaped revision of PR 2 Option B for a 12 × 8 m room: 1.22 m lane (one plywood sheet wide), 28.1 m lap, corner centreline radius ≥1.1 m, four straights that each hold a module. PR 2 Options A and C stay as small-room and hall-day fallbacks. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Two modes in one room.</b> Race-loop mode (modules inserted in the loop, walls up) for laps, controller tuning and perception data; validation-bay mode (modules in straight lanes) for the Report 7 A/B experiments. <span class="lab R">RECOMMENDED</span></li>
+<li><b>One module = one 2.44 × 1.22 m sheet footprint</b> (or a multiple), built from Indian BWR plywood and sal battens, with M8 T-nut hole grids so rocks and bumps bolt back to the same coordinates every time. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Six validation modules M1–M6</b> (Section 5) with adjustable angles: ramp 0–30° in 2.5° steps, cross-slope 0–30°, hill/bridge top at 0.15 / 0.25 / 0.30 / 0.43 m, rocks 20–60 mm, gravel 0–40 mm deep. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Lab speed ceiling 5 m/s in the loop and 4 m/s in the bay</b>, enforced by the VESC limits defined in Report 5, set by stopping distance and wall strength (Section 2). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Ground truth in one frame and one clock:</b> eight surveyed reference points, AprilTag boards at surveyed poses, an overhead tag tracker (one webcam by V1, four global-shutter cameras by V3), ESP32 timing gates, a friction sled and an inclinometer, all time-stamped by the lab PC. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Each module is described once, in a YAML file</b> that generates the physical reset card, the <code>rr3d</code> terrain features in <code>software/sim3d</code> and a mesh with friction zones for the organisers’ <code>roboracer_sim</code>. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Track freeze 21 February – 9 March 2027.</b> No module, surface or lighting change during the A/B window without a logged re-characterisation. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Build order follows the gates:</b> flat loop and ground truth by V1 (15 Jan) for Car1; loop plus M1, low M6 and timing by V1b (31 Jan) for the stock Slash; all six modules characterised by V3 (20 Feb); scenario upgrades and re-layout to the organiser track by V6 (30 Apr). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Budget:</b> minimum viable track about <b>₹{{TOT_MVT}}</b>; full validation track about <b>₹{{TOT_CUM}}</b>; with V6 scenario upgrades about <b>₹{{TOT_ALL}}</b> (all ±30%, December 2026 prices, before 10% contingency). A lean variant reusing team laptops, phones and an existing router is about ₹{{TOT_LEAN}}. <span class="lab V">VERIFY</span></li>
+</ol></div>
+<h3>Top five risks</h3>
+<table class="avoid"><tr><th style="width:30%">Risk</th><th>Why it matters</th><th style="width:34%">Mitigation</th></tr>
+<tr><td>No room of 12 × 8 m (or bigger) for four months</td><td>Without a fixed room the modules must be set up and taken down for each session, and repeatability dies.</td><td>Book the room through the mentor and institution now (question Q-S1); Layout A for 8 × 6 m; corridor “dog-bone”.</td></tr>
+<tr><td>Track changes during the A/B comparison</td><td>A surface that wears or a ramp angle that drifts adds a variable the experiment cannot remove.</td><td>Track freeze; re-measure μ and angles at the start of every session; reset cards.</td></tr>
+<tr><td>Gravel dust and grit in the car</td><td>Camera glass, Jetson fan and bearings suffer; lab managers may ban it.</td><td>Washed 6–12 mm aggregate, enclosed trays, vacuum after sessions, lens cover between runs.</td></tr>
+<tr><td>Ground truth too weak at speed</td><td>Rolling-shutter webcams blur at 3–5 m/s, so VIO drift numbers would be noise.</td><td>Global-shutter cameras, 1 ms exposure with floods; validate against surveyed static poses first.</td></tr>
+<tr><td>Over-fitting to one lab layout</td><td>The real track is unknown; a stack tuned to B3 may fail elsewhere.</td><td>Weekly layout change outside the freeze; module order shuffled; twin used for unseen variants.</td></tr></table>
+
+<h3>Modules at a glance</h3>
+<table class="avoid"><tr><th style="width:9%">Code</th><th>Module</th><th style="width:14%">Cost (₹)</th><th style="width:22%">Needed by</th></tr>
+<tr><td>W, S2</td><td>Race-loop walls (Layout B3, 56 m) and flat surface-transition strip</td><td>7,930 + 2,150</td><td>V1 (15 Jan)</td></tr>
+<tr><td>M1</td><td>Flat high-grip strip and skidpad</td><td>2,500</td><td>V1b (31 Jan)</td></tr>
+<tr><td>M6 (S1, S4)</td><td>Hill / bridge, uneven descent and crest, top 0.15–0.43 m</td><td>15,860</td><td>V1b at 0.15 m; full by V3</td></tr>
+<tr><td>M2</td><td>Loose gravel, two trays</td><td>9,375</td><td>V3 (20 Feb)</td></tr>
+<tr><td>M3</td><td>Rock garden on a bolt-on grid</td><td>8,060</td><td>V3</td></tr>
+<tr><td>M4</td><td>Inclined ramp 0–30°</td><td>10,400</td><td>V3</td></tr>
+<tr><td>M5, F1</td><td>Cross-slope 0–30° and tilt table</td><td>7,820 + 2,500</td><td>V3</td></tr>
+<tr><td>S3, S5, S6</td><td>Cone chicane, head-to-head width, open borders</td><td>1,800 + 1,500 + 1,800</td><td>V3 / V6</td></tr>
+<tr><td>I1–I8</td><td>Timing, overhead tracking, fiducials, survey, angle, friction, lighting, data</td><td>~70,000</td><td>V1 (basic) → V3 (full)</td></tr></table>
+
+<h1>1. What the organisers have shown about the 3D track</h1>
+<p>The table separates what is known from what is not. Every “TBA” row becomes an adjustable provision in the lab track rather than a guess frozen in plywood.</p>
+<table><tr><th style="width:20%">Topic</th><th style="width:40%">What is published</th><th>Lab-track provision</th></tr>
+<tr><td>Race character</td><td>“RoboRacer is going 3D… Since 2016, RoboRacer has raced on flat floors. The next tracks rise and fall.” Same 1/10 chassis; stereo depth camera; visual-inertial positioning; 3D planning; simulator and stack “coming next”. <span class="lab C">CONFIRMED</span> [S1]</td><td>Elevation modules (M4, M6), cross-slope (M5), crest (S1); camera-first ground truth.</td></tr>
+<tr><td>Track details for ICRA 2027</td><td>Competition rules page: “Track details: To be announced.” <span class="lab C">CONFIRMED</span> [S2]</td><td>Everything adjustable; re-layout sprint after the 20 April orientation (“track set-up”) on the official timeline. [S3]</td></tr>
+<tr><td>Optional features in the General Rules 3.2026-draft</td><td>Slopes, banks, surface changes, open walls, track splits, dead-ends, speed zones, pit lane. <span class="lab C">CONFIRMED</span> [S4, R3 §2]</td><td>Ramps, cross-slope, surface strip, open-border kit, split lane beside the bridge.</td></tr>
+<tr><td>Organiser simulator</td><td><code>roboracer_sim</code> v0.1: MuJoCo at 500 Hz with steering, suspension and per-wheel surface grip; control up to 10 m/s; imports your own <code>.obj</code> scans and Gaussian splats; friction zones set per rectangle. The simulated car carries a ZED X camera. <span class="lab C">CONFIRMED</span> [S5]</td><td>The lab twin is exported as a mesh plus friction zones and imported into the organiser sim (Section 10).</td></tr>
+<tr><td>Organiser off-road Isaac Sim (<code>iv26</code> hall)</td><td>Top-flat “jumbo” ramp 3.0 × 1.4 × 0.43 m, mini ramp 0.17 m, jump 0.30 m with gap, wave 0.20 m, curbs 0.04 m, artificial turf; ramp sets ~1.5 m wide, some covering part of the lane. <span class="lab C">CONFIRMED</span> [PR 2 §2; <code>rr3d/terrain.py</code> header]</td><td>Hill/bridge top up to 0.43 m; half-width rocks with a flat bypass; turf skins.</td></tr>
+<tr><td>Last physical race (ICRA 2026, Vienna)</td><td>Width ≥1 m (aim 1.5 m); delimiters ≥30 cm, yellow/orange striped pipes, cardboard boxes, boards (never solid black); sealed concrete, side-pull ≤20 N for a 3.8 kg Fiesta (μ≈0.54); carpet surface changes with ≤7 mm step; splits ≥1 m; bridge ≤15%, drawn at 7.2°, 0.5 m high; Qualisys motion capture with a 70 × 85 × 21 mm active marker on each car. <span class="lab C">CONFIRMED</span> [S6]</td><td>Same wall look, μ test, ≤7 mm steps, bridge angle; reserve the marker footprint on Car2 (R3) in case ICRA 2027 repeats it.</td></tr>
+<tr><td>Venue</td><td>COEX hall, Seoul, 24–28 May 2027; practice 25–26 May. <span class="lab C">CONFIRMED</span> [S3]</td><td>Indoor, artificial light assumed; lighting module tests glare and dim light.</td></tr></table>
+<h2>1.1 Adjustability envelope</h2>
+<p>Until the organisers publish numbers, every module is built to cover the range below. The upper ends come from the organiser simulator and the 2026 rules; the lower ends let the stock Slash start safely in January.</p>
+<table><tr><th>Parameter</th><th>Lab range</th><th>Basis</th></tr>
+<tr><td>Lane width</td><td>1.0 m (technical) · 1.22 m (default) · 1.5–2.0 m (head-to-head)</td><td>2026 rules ≥1 m, aim 1.5 m [S6]</td></tr>
+<tr><td>Elevated section height</td><td>0.15 / 0.25 / 0.30 / 0.43 m</td><td>ICRA 2026 bridge 0.5 m; organiser sim 0.17 and 0.43 m</td></tr>
+<tr><td>Long ramp angle</td><td>3.5–10° (hill) and 0–30° (steep ramp)</td><td>Bridge 7.2° (15% max); climb limit tan θ = μ (Section 2)</td></tr>
+<tr><td>Cross-slope / bank</td><td>0–30°</td><td>Rules list banks; sliding starts at tan φ = μ</td></tr>
+<tr><td>Obstacle and bump height</td><td>20–60 mm (rocks), 20–40 mm (bump strips), 40 mm curbs</td><td>Samarth scenario B (40 mm rock); sim curbs 0.04 m</td></tr>
+<tr><td>Surface friction μ</td><td>~0.45 (vinyl) to ~0.9 (carpet); loose gravel</td><td>Organiser sim: grass 0.4–0.6, asphalt 0.7–0.9, carpet 1.0 [rr3d]</td></tr>
+<tr><td>Boundaries</td><td>Striped walls · cardboard · open borders (tape/turf edge)</td><td>2026 delimiters; 3D outdoor-style tracks may have no walls</td></tr>
+<tr><td>Illumination</td><td>~50–1000 lux, with and without glare sources</td><td>2026 hall “rather dark… mostly artificial” [S6]</td></tr></table>
+
+<h1>2. Design inputs: the car the track must test</h1>
+<p>PR 2 was drawn for an F1TENTH-style or BFMC car (0.33 m wheelbase, ~20 mm clearance, flat floor). The canon car is different: a stock Traxxas Slash 4x4 VXL first (Configuration A), then the same running gear under a custom plate chassis (Configuration B), camera-first, 4WD, up to 4.5 kg. [CANON decisions 2, 3, 13] The track has to be sized for that car.</p>
+<table><tr><th style="width:28%">Input</th><th style="width:22%">Value</th><th>Consequence for the track</th></tr>
+<tr><td>Size (Slash 4x4 VXL)</td><td>568 × 296 mm; wheelbase 324 mm <span class="lab C">CONFIRMED</span> [KB design_reference]</td><td>Swept width in a corner ~0.40 m; two cars side by side need ≥1.0 m plus margin.</td></tr>
+<tr><td>Mass</td><td>2.3–2.6 kg RTR; race target ≤4.5 kg</td><td>Impact energy at 5 m/s: ½ · 4.5 · 25 = 56 J. Walls, feet and foam sized for this.</td></tr>
+<tr><td>Ground clearance</td><td>72 mm listed for the VXL; usable value after sag unknown <span class="lab V">VERIFY</span></td><td>Crest break-over and approach angles (Figure 1) must be re-run with Phase 1 numbers.</td></tr>
+<tr><td>Steering lock</td><td>~0.40–0.45 rad assumed <span class="lab V">VERIFY</span></td><td>Rear-axle turning radius L/tan δ ≈ 0.67–0.76 m; outer front corner sweeps ~1.0 m. Corners in B3 have centreline radius ≥1.1 m.</td></tr>
+<tr><td>Speed</td><td>Stock gearing on 3S ~15 m/s; geared race target 9–10 m/s [R3 §5.6]</td><td>A 28 m lab lap cannot use that. Cap 5 m/s (loop) and 4 m/s (bay) in the VESC (R5).</td></tr>
+<tr><td>Sensors</td><td>Front D435i (RGB-D + IMU), BNO085, centre-shaft encoder; no LiDAR [CANON 8–10]</td><td>Wall colour, texture, lighting and glare matter; LiDAR-style plain walls are not enough.</td></tr></table>
+<p><b>Why 5 m/s and 4 m/s.</b> On the lab floor (μ≈0.55, to be measured) the shortest braking distance is v²/(2μg): 2.3 m from 5 m/s, 1.5 m from 4 m/s, 0.8 m from 3 m/s. B3’s straights are 3.1–7.0 m long and the bay lanes leave about 2 m of run-out before foam, so these ceilings keep a failed brake or a lost pose inside the track. <span class="lab I">INFERRED</span> Higher speeds belong to a hall day on Layout C, with Report 7’s safety rules.</p>
+<figure><img src="fig/physics.png"><figcaption>Figure 1. Left: steepest climbable slope for an ideal 4WD car (tan θ = μ) and a 2WD car with 55% of its weight on the driven axle; the steep ramp module M4 covers 0–30°, enough to find the limit on gravel and turf. Right: crest break-over angle 2·atan(2h/L) for the Slash wheelbase and approach angle atan(h/overhang) for two bumper positions, against the module angles. Re-plot with Phase 1 measurements before building M4 above 15°.</figcaption></figure>
+<p>Two practical results follow. First, a steep ramp needs a radiused toe: a 50 mm-thick front bumper that sits low and ~120 mm ahead of the front tyre meets a 20° ramp face before the wheels do. Second, a cross-slope will make the car slide (tan φ = μ, about 29–42° on the lab surfaces) long before it rolls statically (tan φ = t/2h ≈ 1.7, about 60° for t≈296 mm, h≈85 mm). <span class="lab I">INFERRED</span> Rollover on a slope therefore needs a trigger, a 20 mm trip strip or a turn, which is why M5 has one, and the static rollover threshold is measured on a separate tilt table (fixture F1) for Report 3’s test list.</p>

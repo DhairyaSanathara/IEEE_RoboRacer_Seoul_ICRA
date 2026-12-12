@@ -28,6 +28,13 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 13 Dec 2026
+
+### Reports 4–7, Report 3 Rev 1.1 and a 1–7 alignment review (for Samarth's proofreading)
+Applied the team's final decisions from the Research 3 TEAMDISCUSSION tab: one Slash first, Config A then custom Config B, A/B comparison, second car decided at V4. Report 3 Rev 1.1 fixes Samarth's corrections (VESC 120 A burst, IMU rigid with the camera and not isolated, 4WD is our choice, exact size band 266.4–325.6 mm) and adds the PO-01–07 list (₹1.03–1.27 lakh), phases and new gates V0–V6.
+New reports: R4 Jetson autonomy software (BFMC Brain teardown, upgrade backlog, CNN vs classical vision), R5 STM32 firmware and who controls what (VESC current limit as torque proof, 100 ms deadman, 3-layer kill chain), R6 lab track (layout B3 + six validation modules, about ₹1.4–1.6 lakh), R7 hard testing (A/B statistics, kill-chain and torture tests, gate evidence matrix). The alignment review lists errata for R1/R2 and 14 open items.
+Files: repo `planning/reports/` (report3-vehicle-development/…Rev1.1.pdf, report4-autonomy-software/, report5-embedded-control/, report6-lab-track/, report7-testing-validation/, alignment-review-reports1-7/) · Drive [Reports 4-7 and alignment review](https://drive.google.com/drive/folders/1Bhih1YAdgHYzf6TKgni7X8QujoLTNqJz) + [Report 3 (ICRA 2027)](https://drive.google.com/drive/folders/1ce5l8CC9ZdYFHw52V7PHIzQEuqE-uIk5); PDF copies in the Research3 folder
+
 ## 12 Dec 2026
 
 ### Report 3: Vehicle Development Dossier (Car1 test mule to Car2 race chassis)
