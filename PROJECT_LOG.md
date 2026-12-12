@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 12 Dec 2026
 
+### Acrylic prototype assembly guide + 3D viewer
+Build guide for the acrylic prototype: what each laser-cut piece is, where it goes and why (first principles), full screw/standoff/insert shopping list with sizes, 8 build steps with 3D pictures (plus a bench step 0 for screws CP02 would block), wiring, tests to run and acrylic tips. Also a rotatable 3D viewer (build steps + explode slider) and STLs for the 7 printed parts.
+Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/prototype_guide/` · Drive [Prototype assembly guide folder](https://drive.google.com/drive/folders/1RztKRQmZkYE9aXBOJuhr0_1QI69qffvx) · Claude Doc https://claude.ai/artifact/YXn2DHddFnhvquLACEqqAP · 3D viewer https://claude.ai/artifact/SYyaxA47fw4UuaKQ8rwe4w
+
 ### Complete chassis cut file (one DXF)
 All 13 acrylic plates once each, cut lines only, real size in mm, on one 528 x 672 mm sheet.
 Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/cut_only/RR27_COMPLETE_CHASSIS_CUT.dxf` · Drive [RR27 acrylic laser-cut DXF pack v1](https://drive.google.com/drive/folders/1nxlwpjzQht8Kcp0gB8NRHqcvT9tUif5q)
