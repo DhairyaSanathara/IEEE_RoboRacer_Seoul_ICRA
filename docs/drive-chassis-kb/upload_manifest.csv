@@ -1,0 +1,81 @@
+doc_no,pkg,type,title,rev,date,status,filename,MB,description
+RR27-CH-300-02,300,MFG,Complete chassis laser cut 3mm CUT ONLY,B,2026-12-12,CURRENT BUILD,RR27-CH-300-02_MFG_Complete-chassis-laser-cut-3mm-CUT-ONLY_RevB_2026-12-12.dxf,0.15,"THE file to laser cut: all 13 plates in 3 mm acrylic, cut lines only"
+RR27-CH-300-03,300,IMG,Complete chassis cut preview,B,2026-12-12,CURRENT BUILD,RR27-CH-300-03_IMG_Complete-chassis-cut-preview_RevB_2026-12-12.png,0.06,Preview of 300-02
+RR27-CH-300-04,300,MFG,Per plate DXF CUT ONLY,B,2026-12-12,CURRENT BUILD,RR27-CH-300-04_MFG_Per-plate-DXF-CUT-ONLY_RevB_2026-12-12.zip,0.24,"One cut-only DXF per plate (CP01, CP02, CP06, CP08, CP09, CP11a-f, CP12, CP15) + all-parts sheet"
+RR27-CH-300-05,300,MFG,Engraved laser pack with part names,A,2026-12-12,SUPERSEDED (kept for reference),RR27-CH-300-05_MFG_Engraved-laser-pack-with-part-names_RevA_2026-12-12.zip,0.96,"Rev A: cut + engraved names/footprints (layers CUT red, ENGRAVE_LINE green, ENGRAVE_FILL blue). Superseded by Rev B cut-only for cutting, kept for marking reference"
+RR27-CH-300-06,300,DRW,Laser sheet layout preview,A,2026-12-12,SUPERSEDED (kept for reference),RR27-CH-300-06_DRW_Laser-sheet-layout-preview_RevA_2026-12-12.pdf,0.29,Sheet layouts of the engraved Rev A pack
+RR27-CH-300-07,300,MFG,3D print parts STL,A,2026-12-12,CURRENT BUILD,RR27-CH-300-07_MFG_3D-print-parts-STL_RevA_2026-12-12.zip,0.09,"Printed parts for the prototype: CP03 motor mount, CP05a servo blocks x2, CP07a/b battery stops, CP10a mast feet x2, CP13 IMU cradle, CP14 encoder bracket"
+RR27-CH-300-08,300,CAD,Prototype 3D model GLB,A,2026-12-12,CURRENT BUILD,RR27-CH-300-08_CAD_Prototype-3D-model-GLB_RevA_2026-12-12.glb,4.75,"3D model of the assembled prototype (open in any GLB viewer, e.g. Windows 3D Viewer)"
+RR27-CH-300-09,300,IMG,Assembly hero view,A,2026-12-12,CURRENT BUILD,RR27-CH-300-09_IMG_Assembly-hero-view_RevA_2026-12-12.png,0.97,Assembled prototype
+RR27-CH-300-10,300,IMG,Assembly exploded view,A,2026-12-12,CURRENT BUILD,RR27-CH-300-10_IMG_Assembly-exploded-view_RevA_2026-12-12.png,1.44,"Exploded view, plate stack"
+RR27-CH-300-13,300,IMG,Assembly step 1,A,2026-12-12,CURRENT BUILD,RR27-CH-300-13_IMG_Assembly-step-1_RevA_2026-12-12.png,0.8,Assembly guide step 1
+RR27-CH-300-14,300,IMG,Assembly step 2,A,2026-12-12,CURRENT BUILD,RR27-CH-300-14_IMG_Assembly-step-2_RevA_2026-12-12.png,1.03,Assembly guide step 2
+RR27-CH-300-15,300,IMG,Assembly step 3,A,2026-12-12,CURRENT BUILD,RR27-CH-300-15_IMG_Assembly-step-3_RevA_2026-12-12.png,1.09,Assembly guide step 3
+RR27-CH-300-16,300,IMG,Assembly step 4,A,2026-12-12,CURRENT BUILD,RR27-CH-300-16_IMG_Assembly-step-4_RevA_2026-12-12.png,1.03,Assembly guide step 4
+RR27-CH-300-17,300,IMG,Assembly step 5,A,2026-12-12,CURRENT BUILD,RR27-CH-300-17_IMG_Assembly-step-5_RevA_2026-12-12.png,1.03,Assembly guide step 5
+RR27-CH-300-18,300,IMG,Assembly step 6,A,2026-12-12,CURRENT BUILD,RR27-CH-300-18_IMG_Assembly-step-6_RevA_2026-12-12.png,1.17,Assembly guide step 6
+RR27-CH-300-19,300,IMG,Assembly step 7,A,2026-12-12,CURRENT BUILD,RR27-CH-300-19_IMG_Assembly-step-7_RevA_2026-12-12.png,1.14,Assembly guide step 7
+RR27-CH-300-20,300,IMG,Assembly step 8,A,2026-12-12,CURRENT BUILD,RR27-CH-300-20_IMG_Assembly-step-8_RevA_2026-12-12.png,1.08,Assembly guide step 8
+RR27-CH-300-21,300,IMG,Side view plate layers,A,2026-12-12,CURRENT BUILD,RR27-CH-300-21_IMG_Side-view-plate-layers_RevA_2026-12-12.png,1.0,Side view showing plate layers
+RR27-CH-300-22,300,IMG,CP01 bottom plate top view,A,2026-12-12,CURRENT BUILD,RR27-CH-300-22_IMG_CP01-bottom-plate-top-view_RevA_2026-12-12.png,1.04,CP01 with parts placed
+RR27-CH-300-23,300,IMG,CP08 electronics deck top view,A,2026-12-12,CURRENT BUILD,RR27-CH-300-23_IMG_CP08-electronics-deck-top-view_RevA_2026-12-12.png,0.79,CP08 with parts placed
+RR27-CH-300-12,300,SRC,Generator scripts,A,2026-12-12,CURRENT BUILD,RR27-CH-300-12_SRC_Generator-scripts_RevA_2026-12-12.zip,0.02,laser_dxf.py (makes the DXFs from the rev D design) + render/viewer scripts
+RR27-CH-310-01,310,BOM,Final car parts list,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-01_BOM_Final-car-parts-list_RevD_2026-12-12.xlsx,0.02,Parts list: CP01-CP15 made parts + bought parts + fasteners
+RR27-CH-310-02,310,CAD,Part STEP files CP01 CP15,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-02_CAD_Part-STEP-files-CP01-CP15_RevD_2026-12-12.zip,0.64,One STEP per made part (car frame)
+RR27-CH-310-03,310,MFG,CP08 electronics deck DXF,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-03_MFG_CP08-electronics-deck-DXF_RevD_2026-12-12.dxf,0.03,Flat pattern of CP08 deck with rev D maker hole patterns
+RR27-CH-310-04,310,IMG,Full car render,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-04_IMG_Full-car-render_RevD_2026-12-12.png,0.16,Render
+RR27-CH-310-05,310,IMG,Front right render,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-05_IMG_Front-right-render_RevD_2026-12-12.png,0.12,Render
+RR27-CH-310-06,310,IMG,Electronics deck render,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-06_IMG_Electronics-deck-render_RevD_2026-12-12.png,0.15,Render
+RR27-CH-310-07,310,SRC,Fusion builder and design scripts,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-07_SRC_Fusion-builder-and-design-scripts_RevD_2026-12-12.zip,0.11,Fusion 360 script RR27_FullCar (run in Fusion: Utilities > Scripts) + CadQuery design source
+RR27-CH-310-08,310,REF,Waveshare Jetson Orin IO base B drawing,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-08_REF_Waveshare-Jetson-Orin-IO-base-B-drawing_RevD_2026-12-12.pdf,0.16,Maker drawing of the Jetson carrier (holes 92x58 M2.5)
+RR27-CH-310-09,310,REF,Arducam B0223 OV9281 maker STEP,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-09_REF_Arducam-B0223-OV9281-maker-STEP_RevD_2026-12-12.zip,2.88,Maker STEP of Arducam B0223 OV9281 camera (34x34)
+RR27-CH-310-10,310,REF,Waveshare Jetson Orin IO base B maker STEP,D,2026-12-12,CURRENT 3D MASTER,RR27-CH-310-10_REF_Waveshare-Jetson-Orin-IO-base-B-maker-STEP_RevD_2026-12-12.zip,4.92,Maker STEP assembly of Waveshare JETSON-ORIN-IO-BASE-B carrier
+RR27-CH-320-01,320,DRW,Plate chassis part drawings,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-01_DRW_Plate-chassis-part-drawings_RevA_2026-12-09.pdf,0.21,2D drawings CP01-CP07 with material notes
+RR27-CH-320-02,320,BOM,Plate chassis parts list,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-02_BOM_Plate-chassis-parts-list_RevA_2026-12-09.xlsx,0.01,Made parts + bought Traxxas parts
+RR27-CH-320-03,320,CAD,Plate chassis STEP,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-03_CAD_Plate-chassis-STEP_RevA_2026-12-09.zip,0.58,Part STEPs + assembly STEP
+RR27-CH-320-04,320,MFG,Plate DXF CP01 CP02 CP06,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-04_MFG_Plate-DXF-CP01-CP02-CP06_RevA_2026-12-09.zip,0.02,Flat patterns for CF/alu plates (rev A estimated positions: do not cut)
+RR27-CH-320-05,320,IMG,Chassis only render,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-05_IMG_Chassis-only-render_RevA_2026-12-09.png,0.91,Render
+RR27-CH-320-06,320,IMG,Chassis with Slash parts render,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-06_IMG_Chassis-with-Slash-parts-render_RevA_2026-12-09.png,1.1,Render with Slash running gear
+RR27-CH-320-07,320,IMG,Other renders,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-07_IMG_Other-renders_RevA_2026-12-09.zip,5.88,Top/side/iso renders
+RR27-CH-320-08,320,SRC,Fusion script and source,A,2026-12-09,IN WORK - do not cut,RR27-CH-320-08_SRC_Fusion-script-and-source_RevA_2026-12-09.zip,0.06,Fusion script RR27_Chassis + rr27_data.json + CadQuery source
+RR27-CH-110-02,110,CAD,F1TENTH deck bracer and TUM mounts,A,2026-12-09,REFERENCE,RR27-CH-110-02_CAD_F1TENTH-deck-bracer-and-TUM-mounts_RevA_2026-12-09.zip,1.12,"Open CAD: official F1TENTH platform deck + bracer (MIT), TUM Slash platform mounts (MIT), Sagol Jengban printed deck (BSD-2)"
+RR27-CH-110-04,110,IMG,F1TENTH deck and bracer preview,A,2026-12-09,REFERENCE,RR27-CH-110-04_IMG_F1TENTH-deck-and-bracer-preview_RevA_2026-12-09.png,0.21,Preview
+RR27-CH-110-05,110,IMG,Slash 2WD printable chassis preview,A,2026-12-09,REFERENCE,RR27-CH-110-05_IMG_Slash-2WD-printable-chassis-preview_RevA_2026-12-09.png,0.09,Preview of uploaded OneTwoParts V6 printable 2WD tub
+RR27-CH-110-07,110,DOC,Community CAD search findings,A,2026-12-10,REFERENCE,RR27-CH-110-07_DOC_Community-CAD-search-findings_RevA_2026-12-10.md,0.0,Result of the 10 Dec search for public Slash 4x4 / LCG chassis CAD (none found)
+RR27-CH-120-01,120,BOM,Slash 4x4 VXL parts and spares,A,2026-12-09,REFERENCE,RR27-CH-120-01_BOM_Slash-4x4-VXL-parts-and-spares_RevA_2026-12-09.xlsx,0.02,82-line parts and spares list for Traxxas Slash 4x4 VXL 68386-4 (Traxxas part numbers)
+RR27-CH-120-02,120,IMG,Fusion detailed chassis screenshot,A,2026-12-09,REFERENCE,RR27-CH-120-02_IMG_Fusion-detailed-chassis-screenshot_RevA_2026-12-09.jpg,0.19,"Fusion model: 233 occurrences, 76 unique parts"
+RR27-CH-120-03,120,SRC,Slash model and Fusion builder,A,2026-12-09,REFERENCE,RR27-CH-120-03_SRC_Slash-model-and-Fusion-builder_RevA_2026-12-09.zip,0.02,Builds the detailed Slash model in Fusion (dimensions estimated from exploded views: VERIFY)
+RR27-CH-910-01,910,DRW,Deck drawing top view,A,2026-11-10,SUPERSEDED,RR27-CH-910-01_DRW_Deck-drawing-top-view_RevA_2026-11-10.pdf,0.03,Deck drawing
+RR27-CH-910-02,910,BOM,RoboRacer car BOM,A,2026-11-10,SUPERSEDED,RR27-CH-910-02_BOM_RoboRacer-car-BOM_RevA_2026-11-10.xlsx,0.02,Car BOM ~US$3.9k (estimates)
+RR27-CH-910-03,910,CAD,Printed parts STEP,A,2026-11-10,SUPERSEDED,RR27-CH-910-03_CAD_Printed-parts-STEP_RevA_2026-11-10.zip,0.62,STEP of all printed parts + upper deck assembly
+RR27-CH-910-04,910,MFG,Printed parts STL and deck DXF,A,2026-11-10,SUPERSEDED,RR27-CH-910-04_MFG_Printed-parts-STL-and-deck-DXF_RevA_2026-11-10.zip,0.55,STL for printing + one-piece laser deck DXF
+RR27-CH-910-05,910,DATA,Mount positions and deck holes,A,2026-11-10,SUPERSEDED,RR27-CH-910-05_DATA_Mount-positions-and-deck-holes_RevA_2026-11-10.zip,0.0,Sensor mount positions (car frame) and deck hole table
+RR27-CH-910-06,910,IMG,Assembly preview,A,2026-11-10,SUPERSEDED,RR27-CH-910-06_IMG_Assembly-preview_RevA_2026-11-10.png,0.14,Preview
+RR27-CH-910-07,910,IMG,Parts preview,A,2026-11-10,SUPERSEDED,RR27-CH-910-07_IMG_Parts-preview_RevA_2026-11-10.png,0.46,Preview
+RR27-CH-910-08,910,SRC,CadQuery source,A,2026-11-10,SUPERSEDED,RR27-CH-910-08_SRC_CadQuery-source_RevA_2026-11-10.zip,0.02,build_parts.py regenerates everything
+RR27-CH-920-01,920,BOM,Parts list,A,2026-11-28,SUPERSEDED,RR27-CH-920-01_BOM_Parts-list_RevA_2026-11-28.csv,0.01,Parts list (dimensions estimated from a screenshot)
+RR27-CH-920-02,920,CAD,Assembly STEP,A,2026-11-28,SUPERSEDED,RR27-CH-920-02_CAD_Assembly-STEP_RevA_2026-11-28.zip,2.82,"Assembly STEP, 109 parts"
+RR27-CH-920-03,920,CAD,Part STEP and STL,A,2026-11-28,SUPERSEDED,RR27-CH-920-03_CAD_Part-STEP-and-STL_RevA_2026-11-28.zip,1.21,"68 part STEPs, 20 team-made STLs"
+RR27-CH-920-04,920,IMG,render iso front right,A,2026-11-28,SUPERSEDED,RR27-CH-920-04_IMG_render-iso-front-right_RevA_2026-11-28.png,1.07,Render
+RR27-CH-920-05,920,IMG,compare photo vs cad,A,2026-11-28,SUPERSEDED,RR27-CH-920-05_IMG_compare-photo-vs-cad_RevA_2026-11-28.png,0.83,Render
+RR27-CH-920-06,920,IMG,render side right,A,2026-11-28,SUPERSEDED,RR27-CH-920-06_IMG_render-side-right_RevA_2026-11-28.png,0.98,Render
+RR27-CH-920-07,920,IMG,Other renders,A,2026-11-28,SUPERSEDED,RR27-CH-920-07_IMG_Other-renders_RevA_2026-11-28.zip,6.11,All renders
+RR27-CH-920-08,920,SRC,CadQuery source,A,2026-11-28,SUPERSEDED,RR27-CH-920-08_SRC_CadQuery-source_RevA_2026-11-28.zip,0.01,build_car.py
+RR27-CH-930-03,930,CAD,RoboRacer additions STEP Fusion frame,B,2026-11-30,SUPERSEDED,RR27-CH-930-03_CAD_RoboRacer-additions-STEP-Fusion-frame_RevB_2026-11-30.zip,0.37,"All added parts as STEP, drops straight into Fusion on the BFMC assembly"
+RR27-CH-930-05,930,CAD,New parts STL and ZED X Mini,B,2026-11-30,SUPERSEDED,RR27-CH-930-05_CAD_New-parts-STL-and-ZED-X-Mini_RevB_2026-11-30.zip,0.75,STL of N01-N09
+RR27-CH-930-07,930,IMG,rr iso front left,B,2026-11-30,SUPERSEDED,RR27-CH-930-07_IMG_rr-iso-front-left_RevB_2026-11-30.png,1.5,Render
+RR27-CH-930-08,930,IMG,rr side right,B,2026-11-30,SUPERSEDED,RR27-CH-930-08_IMG_rr-side-right_RevB_2026-11-30.png,1.42,Render
+RR27-CH-930-09,930,IMG,rr top,B,2026-11-30,SUPERSEDED,RR27-CH-930-09_IMG_rr-top_RevB_2026-11-30.png,1.38,Render
+RR27-CH-930-10,930,SRC,Fusion and build scripts,B,2026-11-30,SUPERSEDED,RR27-CH-930-10_SRC_Fusion-and-build-scripts_RevB_2026-11-30.zip,0.05,Fusion add-parts script + build/render/drawing scripts
+RR27-CH-930-11,930,CAD,Rev A concept assembly STEP,A,2026-11-28,SUPERSEDED,RR27-CH-930-11_CAD_Rev-A-concept-assembly-STEP_RevA_2026-11-28.zip,1.25,"Rev A (""cartoon"") concept, rejected by Sd"
+RR27-CH-950-01,950,DRW,Custom suspension starter layout views,A,2026-12-09,SUPERSEDED,RR27-CH-950-01_DRW_Custom-suspension-starter-layout-views_RevA_2026-12-09.pdf,0.05,Layout views
+RR27-CH-950-02,950,IMG,Custom suspension starter layout views,A,2026-12-09,SUPERSEDED,RR27-CH-950-02_IMG_Custom-suspension-starter-layout-views_RevA_2026-12-09.png,0.25,Layout views
+RR27-CH-950-03,950,SRC,Custom suspension starter scripts and DXF,A,2026-12-09,SUPERSEDED,RR27-CH-950-03_SRC_Custom-suspension-starter-scripts-and-DXF_RevA_2026-12-09.zip,0.3,"Scripts, Fusion one-liner, DXF, analysis"
+RR27-CH-950-04,950,DRW,Slash based layout layout views,A,2026-12-09,SUPERSEDED,RR27-CH-950-04_DRW_Slash-based-layout-layout-views_RevA_2026-12-09.pdf,0.04,Layout views
+RR27-CH-950-05,950,IMG,Slash based layout layout views,A,2026-12-09,SUPERSEDED,RR27-CH-950-05_IMG_Slash-based-layout-layout-views_RevA_2026-12-09.png,0.19,Layout views
+RR27-CH-950-06,950,SRC,Slash based layout scripts and DXF,A,2026-12-09,SUPERSEDED,RR27-CH-950-06_SRC_Slash-based-layout-scripts-and-DXF_RevA_2026-12-09.zip,0.21,"Scripts, Fusion one-liner, DXF, analysis"
+RR27-CH-960-05,960,CAD,Full car STEP assembly and parts,B,2026-12-11,SUPERSEDED,RR27-CH-960-05_CAD_Full-car-STEP-assembly-and-parts_RevB_2026-12-11.zip,1.5,Assembly + part STEPs
+RR27-CH-960-06,960,MFG,Plate DXF,B,2026-12-11,SUPERSEDED,RR27-CH-960-06_MFG_Plate-DXF_RevB_2026-12-11.zip,0.04,Plate flat patterns
+RR27-CH-960-07,960,SRC,Fusion and source,B,2026-12-11,SUPERSEDED,RR27-CH-960-07_SRC_Fusion-and-source_RevB_2026-12-11.zip,0.08,Fusion builder + source
+RR27-CH-960-08,960,IMG,Other renders,B,2026-12-11,SUPERSEDED,RR27-CH-960-08_IMG_Other-renders_RevB_2026-12-11.zip,4.87,Renders
+RR27-CH-970-06,970,IMG,Other renders,C,2026-12-12,SUPERSEDED,RR27-CH-970-06_IMG_Other-renders_RevC_2026-12-12.zip,2.3,Renders

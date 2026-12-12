@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 12 Dec 2026
 
+### Team chassis knowledge base in Drive (document control)
+All chassis work so far (BFMC reference, ready-made bases, Slash model, acrylic prototype, rev D 3D master, plate chassis pack, sourcing, plans, and 7 superseded designs) organised into the team Drive folder car_2 with a numbered folder tree, file names `RR27-CH-<pkg>-<NN>_<TYPE>_<Title>_Rev<X>_<date>`, status tags, a README per package, a master document register + revision log (RR27-CH-001), and a rules summary (RR27-CH-010-04). Big BFMC native CAD exports (~450 MB) wait on Sd's PC for one drag-drop into package 100.
+Files: repo `docs/drive-chassis-kb/` · Drive [car_2 chassis knowledge base](https://drive.google.com/drive/folders/1gVjPzwWkUM0lfqFwxzfNoSQbkUclKENP) · [README RR27-CH-000](https://docs.google.com/document/d/13DUCdnNrNFzv47radzG2WuPpW3WZWU-mm_z-T-Pm0rc/edit) · [Register RR27-CH-001](https://docs.google.com/spreadsheets/d/19xmHdix7XzSMcmJ8LqKEgug90Gtz3VU6Diqxi3SwjGc/edit)
+
 ### Acrylic prototype assembly guide + 3D viewer
 Build guide for the acrylic prototype: what each laser-cut piece is, where it goes and why (first principles), full screw/standoff/insert shopping list with sizes, 8 build steps with 3D pictures (plus a bench step 0 for screws CP02 would block), wiring, tests to run and acrylic tips. Also a rotatable 3D viewer (build steps + explode slider) and STLs for the 7 printed parts.
 Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/prototype_guide/` · Drive [Prototype assembly guide folder](https://drive.google.com/drive/folders/1RztKRQmZkYE9aXBOJuhr0_1QI69qffvx) · Claude Doc https://claude.ai/artifact/YXn2DHddFnhvquLACEqqAP · 3D viewer https://claude.ai/artifact/SYyaxA47fw4UuaKQ8rwe4w
