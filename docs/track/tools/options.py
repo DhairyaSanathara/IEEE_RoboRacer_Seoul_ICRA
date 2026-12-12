@@ -1,0 +1,37 @@
+# Three lab track options. Units: metres. Room origin at bottom-left corner.
+OPTIONS = {
+ "A": dict(name="Option A: classroom / small lab", room=(8.0, 6.0), width=1.0,
+   pts=[(2.4,1.05),(4.4,1.05),(6.1,1.1),(6.95,2.1),(6.95,3.7),(6.3,4.85),(5.4,4.95),(4.0,4.5),(2.6,4.95),(1.6,4.8),(1.05,3.7),(1.05,2.2)],
+   features=[
+     ("ramp_mini", 0.10, 2.2, "Top-flat ramp 0.10 m, 1:8 slopes, 0.6 m top (full width)", (0,1)),
+     ("surface", 0.33, 1.8, "Carpet patch (surface change)", (0,1)),
+     ("curb", 0.598, 0.6, "Curb 40 mm, inside of bend", (0.0,0.3)),
+     ("turf", 0.72, 2.0, "Artificial turf through the corner", (0,1)),
+     ("wave", 0.83, 1.8, "Wave panel, 3 humps x 30 mm", (0,1)),
+   ]),
+ "B": dict(name="Option B: big lab / workshop", room=(12.0, 8.0), width=1.2,
+   pts=[(2.6,1.15),(6.0,1.15),(9.4,1.2),(10.75,2.1),(10.85,4.0),(10.5,6.0),(9.3,6.8),(7.9,6.55),(7.0,5.6),(5.6,5.2),(4.2,5.7),(3.4,6.6),(2.4,6.85),(1.4,6.4),(1.2,5.3),(1.6,4.2),(1.2,3.0),(1.4,1.8)],
+   features=[
+     ("ramp_mini", 0.09, 2.6, "Top-flat ramp 0.10 m, 1:8 slopes, 1.0 m top (full width)", (0,1)),
+     ("kicker", 0.175, 1.0, "Kicker 0.08 m, right half only (flat lane on left)", (0,0.5)),
+     ("wave", 0.36, 2.4, "Wave panel, 3 humps x 40 mm", (0,1)),
+     ("turf", 0.47, 2.4, "Artificial turf through the corner", (0,1)),
+     ("open", 0.55, 0.8, "Open-wall gap 0.8 m on the inner wall (floor tape only)", (1,1)),
+     ("surface", 0.62, 2.4, "Carpet patch in the corner", (0,1)),
+     ("curb", 0.866, 0.8, "Curb 40 mm at the chicane apex", (0.75,1)),
+   ]),
+ "C": dict(name="Option C: hall / indoor court (competition-like)", room=(20.0, 10.0), width=1.5,
+   pts=[(4,1.5),(9.5,1.5),(15.5,1.55),(18.1,2.4),(18.4,5.0),(17.9,7.6),(16.2,8.45),(13.8,8.3),(12.4,6.9),(10.0,6.0),(7.6,6.9),(6.2,8.3),(4.0,8.45),(2.0,7.9),(1.55,6.6),(2.05,5.0),(1.55,3.4),(2.0,2.0)],
+   bypass=[(5.2,1.5),(6.8,2.9),(8.5,3.55),(10.5,3.55),(12.2,2.9),(13.8,1.55)], bypass_width=1.1,
+   features=[
+     ("bridge", 0.10, 5.2, "Bridge 0.25 m, 7.2 deg ramps (ICRA 2026 style); flat split lane beside it", (0,1)),
+     ("kicker", 0.235, 1.2, "Jump 0.10 m, left half; flat lane on the right", (0.5,1)),
+     ("curb", 0.30, 1.0, "Curb 40 mm, inside of bend", (0.75,1)),
+     ("wave", 0.365, 2.4, "Wave panel, 3 humps x 40-60 mm", (0,1)),
+     ("turf", 0.45, 3.0, "Artificial turf through the corner", (0,1)),
+     ("ramp_mini", 0.70, 3.3, "Top-flat ramp 0.17 m, 1:8 slopes, outer half only", (0,0.55)),
+     ("surface", 0.765, 2.5, "Carpet patch", (0,1)),
+     ("open", 0.87, 0.8, "Open-wall gap 0.8 m on the inner wall (floor tape only)", (1,1)),
+     ("curb", 0.935, 0.8, "Curb 40 mm, inside of bend", (0.75,1)),
+   ]),
+}
