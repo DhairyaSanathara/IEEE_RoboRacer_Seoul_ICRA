@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 12 Dec 2026
 
+### Complete chassis cut file (one DXF)
+All 13 acrylic plates once each, cut lines only, real size in mm, on one 528 x 672 mm sheet.
+Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/cut_only/RR27_COMPLETE_CHASSIS_CUT.dxf` · Drive [RR27 acrylic laser-cut DXF pack v1](https://drive.google.com/drive/folders/1nxlwpjzQht8Kcp0gB8NRHqcvT9tUif5q)
+
 ### Cut-only DXF for every acrylic plate
 Same as the CP01 file for all 13 laser plates (one red CUT layer, no engraving, 1:1 mm), one file each plus all parts on one 3 mm sheet (565 x 670 mm, mast twice to glue into 6 mm).
 Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/cut_only/` · Drive [RR27 acrylic laser-cut DXF pack v1](https://drive.google.com/drive/folders/1nxlwpjzQht8Kcp0gB8NRHqcvT9tUif5q) (RR27_cut_only_DXF.zip, RR27_ALL_PARTS_3mm_CUT_ONLY.dxf)
