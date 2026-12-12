@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 12 Dec 2026
 
+### CP01 bottom plate, cut-only DXF
+Just the bottom plate with no engraving: outline + all holes/slots, 260 x 164 mm, 3 mm acrylic.
+Files: repo `cad/05_rr27-own-chassis/acrylic_laser_v1/RR27_CP01_bottom_plate_CUT_ONLY.dxf` · Drive [RR27_CP01_bottom_plate_CUT_ONLY.dxf](https://drive.google.com/file/d/1GB9aeEgljZluvdChzev5vEeTT1dbz9Pd/view)
+
 ### Project log started
 This log was created in GitHub and Drive and backfilled from all earlier work. From now on every piece of work gets an entry here. Missing items were also uploaded: the HPC readiness plan and India buy list into the repo, and the LiDAR pros and cons answer into both places.
 Files: repo `PROJECT_LOG.md`, `cad/05_rr27-own-chassis/plan/`, `docs/answers/2026-12-11-lidar-pros-and-cons.md` · Drive "RoboRacer project log", [LiDAR pros and cons (11 Dec 2026)](https://docs.google.com/document/d/1122ESmUb1EQL-CZSy7qHx3bT-X7jvxcLD39mtNc3Ais/edit), final DXF preview PNG added to the acrylic folder
