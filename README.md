@@ -11,6 +11,7 @@ This repo holds everything for our IEEE RoboRacer (formerly F1TENTH) entry at IC
 > Every file here is also kept in the team Google Drive folder **RoboRacer**. If one copy is lost, the other is the backup.
 
 ## Start here
+0. [`PROJECT_LOG.md`](PROJECT_LOG.md): dated log of everything that has happened, with links to the files (same log in Drive). Every new piece of work adds an entry.
 1. [`planning/master-plan/master-status-and-plan-2026-12-09.md`](planning/master-plan/master-status-and-plan-2026-12-09.md): official rules as live, where we stand, the gap list and the plan to May 2027.
 2. [`knowledge-base/README.md`](knowledge-base/README.md): official pages, 57 f1tenth repos rated, datasheets, design reference, rule checks.
 3. [`planning/strategy/how-we-win-icra2027-camera-ultrasonic.md`](planning/strategy/how-we-win-icra2027-camera-ultrasonic.md): the technical approach.
