@@ -30,9 +30,13 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Pitch doc Rev B: bought car as backup base, VXL HD over VX3
+Added "Our point of view: the bought car is the backup base": why we buy a full car even though we make our own chassis (backup we can always race, measuring template, cheapest source of running gear and wheels, autonomy starts 15 Jan), how each part moves between the stock tub and our plate, and a base package (VXL HD RTR, spare 6822 tub, spare wheels/tyres, crash spares, about ₹77-79k). Pick changed to Slash 4x4 VXL HD 68386-4 (cheap 6822 tub in India, mature spares, motor clearly passes torque); VX3 only if VXL HD stays out of stock.
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why Rev B](https://docs.google.com/document/d/1xrbsLoZEVVIURzZ5CnEpBK0GC95SAS0oR_w4Z-VxL0o/edit)
+
 ### Pitch document: what to buy and why
 One document to pitch the purchase. It covers: the rules we must meet, how options were scored, the full chassis comparison and why the Slash 4x4 from Cinerigs wins, why the electronics are bought separately, a buy / don't buy list, the budget (about ₹1.2 lakh of POs, about US$2.2k against the US$5k cap), risks, and talking points. Recommendation: Slash VX3 68454-4 (only if KV ≥ 3184 is confirmed, else VXL HD), then our own 6061 plate chassis (Config B).
-Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why](https://docs.google.com/document/d/1ZWDWRdOBNCU6uWOUaN5U0wvrlRnfRyPkPOu8bIFmo8c/edit)
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why](https://docs.google.com/document/d/1xrbsLoZEVVIURzZ5CnEpBK0GC95SAS0oR_w4Z-VxL0o/edit)
 
 ### Chassis and parts purchase comparison workbook + laptop folder
 Excel workbook with every Report 3 link and new options: 26 full-chassis offers and 74 part offers in 14 categories, each with rule PASS/FAIL (size band, height, mass, torque/KV, 4S), landed INR, weighted score and rank, Verified (Yes/No/Pending), notes, a verification checklist, cost-cap check and a sheet for our own 6061 aluminium chassis with the Slash geometry (Config B). Top picks: Slash 4x4 VXL HD or VX3 68454-4 from Cinerigs (both 85/100), then Config B. New in-band options found: Team Associated Pro4 SC10, Arrma Senton 4x4 223S, Tekno SCT410 2.0 (aluminium kit). Organised folder with manuals, datasheets and design files on Sd's laptop (Downloads\RoboRacer_Chassis_Purchase).

@@ -8,7 +8,7 @@ Dec 13, 2026 · @Dhairya Sanathara
 
 | Step | What | Approx. cost |
 | --- | --- | --- |
-| 1 | Slash 4x4 VX3 68454-4 (Low-CG, 2S/3S) or Slash 4x4 VXL HD 68386-4, from Cinerigs | ₹58,000–59,000 |
+| 1 | Slash 4x4 VXL HD 68386-4 from Cinerigs (VX3 68454-4 only if the VXL HD stays out of stock) | ₹58,000–59,000 |
 | 2 | Race electronics and safety: VESC 6 MkVI, 3S hardcase LiPo, FS-i6X kill chain, SkyRC T100 charger, EVA bumper, wheel encoder | ₹55,000–60,000 |
 | 3 | Config B: our own 6061-T6 plate chassis (waterjet or CNC, local) | about ₹14,000 |
 |  | **Purchase orders PO-01 to PO-07** | **about ₹1.2 lakh** |
@@ -22,6 +22,53 @@ Dec 13, 2026 · @Dhairya Sanathara
 5. **Electronics are where the money goes.** The VESC proves torque compliance by its current limit and gives us telemetry, which is what scrutineering and autonomy need.
 
 **Comparison score (from the purchase workbook):** Slash VXL HD at Cinerigs 85/100 · Slash VX3 at Cinerigs 85/100 · our aluminium Config B 83/100 · best non-Traxxas option (Arrma Senton) 72/100.
+
+## Our point of view: the bought car is the backup base
+
+We plan to make our own aluminium chassis. So why buy a whole car? Because the car we buy does four jobs that our own chassis cannot do by itself:
+
+1. **It is the backup we can always race.** Our first plates (rev A) are drawn from estimates, not measurements. If a plate cracks at V3 or the geometry is wrong, we bolt the parts back into the stock tub and keep going. Registration needs an autonomous video by about April, so we cannot be left without a car.
+2. **It is the measuring template.** Our chassis must match the Slash bulkhead, diff, skid and shock-tower holes exactly. We cannot design rev B correctly without a real car on the bench to measure.
+3. **It is the cheapest way to get the base, wheels and everything else.** Our chassis is only a plate. It still needs diffs, driveshafts, arms, shocks, hubs, wheels, tyres, servo and motor. Bought loose (mostly imported, plus 50% duty), those cost more than the whole car at ₹58,000.
+4. **It lets autonomy start now.** The software team gets a driving car from 15 Jan, while the chassis is still being designed.
+
+### How it fits with our own chassis
+
+| Part of the bought car | Backup car (Config A, stock tub) | Our chassis (Config B, 6061 plate) |
+| --- | --- | --- |
+| Plastic tub | Stays as the backup base | Measured, then put on the shelf |
+| Bulkheads, diffs (6788 front, 6789 rear), driveshafts | Fitted | Moved across: same bolt pattern |
+| Arms, shocks, steering, hubs | Fitted | Moved across |
+| Wheels and tyres | Fitted | Moved across |
+| Servo (2075) and motor (Velineon 3500) | Fitted | Moved across |
+| Stock ESC, TQ radio, body | Manual driving and backup only | Not used (VESC, FS-i6X kill chain instead) |
+| Our bought electronics (VESC, Jetson, D435i, STM32) | Mounted on the deck | Mounted on the deck |
+
+**The honest limit:** one car means one set of running gear. While it sits in our chassis, the backup tub is empty. Because both chassis use the same mounting holes, switching back takes about one to two hours on the bench. That is enough of a backup until V4 (10 Mar). If both must run at the same time after V4, we buy the second car then, as the team already decided.
+
+### What this changes in the pick: VXL HD over VX3
+
+From the backup point of view, the **Slash 4x4 VXL HD 68386-4** is the safer buy:
+
+- Its standard tub (6822) is sold on Amazon.in for ₹3,856, so a spare backup base is cheap and quick. The VX3 uses a new Low-CG tub, and we found no Indian listing for it.
+- The VX3 came out in November 2026, so few of its spare parts are in shops yet. The VXL HD shares parts with ten years of Slash 4x4s.
+- Its Velineon 3500 KV motor passes the torque rule with no question. The VX3 motor (about 3200 KV) is only just above the line.
+
+The VX3 handles better because of its low centre of gravity, but our own plate chassis will be low anyway. **Recommendation: buy the VXL HD.** Take the VX3 only if the VXL HD stays out of stock past early January.
+
+### Base package to buy (backup + running gear)
+
+| # | Item | Why we need it | Where / price |
+| --- | --- | --- | --- |
+| B1 | Slash 4x4 VXL HD 68386-4 RTR | Backup base, running gear, wheels, servo, motor | Cinerigs, Mumbai ₹58,000 (+ about ₹1,500 shipping) |
+| B2 | Spare stock tub, Traxxas 6822 | A second backup base, and a tub we can cut, scan or measure without stripping the car | Amazon.in ₹3,856 |
+| B3 | Spare wheel and tyre set, 12 mm hex, set of 4 | Tyres wear out fast in testing. Keeps the race set fresh | Amazon.in about ₹5,250 (generic 4-pack); genuine Traxxas 6873 pair ₹4,762 |
+| B4 | Crash spares bundle: arms 3655X × 2, steering blocks 6837, HD driveshafts 6851X/6852X, spur gear 3956 | The parts that break first in crashes. Without them one crash stops both cars | One US seller, about US$60–80 + shipping + 50% duty, about ₹9,000–11,000 |
+|  | **Base package total** |  | **about ₹77,000–79,000** |
+
+The electronics (VESC, battery, radio, charger, bumper, encoder) and the aluminium plates are on top of this, as listed in the budget section.
+
+**Plan C if our own plate fails and time is short:** Cobra Racing sells a carbon-fibre rolling chassis kit made for Slash 4x4 running gear (listed from US$14.95 to US$199.95 depending on options; price and India shipping not yet checked). Do not buy it now. It only matters if Config B fails at V3 and we want a stiffer chassis than the stock tub.
 
 ## What the rules demand and how we scored
 
@@ -67,7 +114,7 @@ Twenty-six offers were compared in the workbook. These are the ones worth talkin
 - **Cheap options (HSP, ZD, Reely)** fail the size band outright. Saving ₹15–25k there would cost a car we cannot race.
 - **The same Slash imported** (US dealers via forwarder) scores only 70 because it lands at about ₹1.06–1.08 lakh with transmitter customs risk.
 
-**VX3 or VXL HD?** Prefer the **VX3 68454-4**: it is already Low-CG (lower roll, better for cornering with a camera mast) and costs only ₹1,000 more. Buy it only after Cinerigs confirms the motor KV is 3184 or higher (reported as V3200, 3200 KV). If they cannot confirm, buy the **VXL HD**, whose Velineon 3500 KV already passes the torque rule. Both were sold out on 13 Dec, so call +91 93722 16165 for the next stock date.
+**VX3 or VXL HD?** Both score 85. From the backup point of view (see the section above) the **VXL HD 68386-4** wins: its 6822 tub is sold in India for ₹3,856, its spares are everywhere, and its Velineon 3500 KV motor passes the torque rule with no doubt. The VX3 is newer (Nov 2026) with a Low-CG tub we could not find in India, and its motor (about 3200 KV) is only just above the 3184 KV line. Take the VX3 only if the VXL HD stays out of stock past early January. Both were sold out on 13 Dec, so call +91 93722 16165 for the next stock date.
 
 ## Why one complete car first, then parts separately
 
@@ -109,7 +156,7 @@ Twenty-six offers were compared in the workbook. These are the ones worth talkin
 
 ### Buy
 
-- One Slash 4x4 VX3 68454-4 (if KV ≥ 3184 is confirmed) or VXL HD 68386-4, from Cinerigs
+- One Slash 4x4 VXL HD 68386-4 from Cinerigs, plus the base package (spare 6822 tub, spare wheels and tyres, crash spares)
 - VESC 6 MkVI (after the organiser's torque reply), or the Flipsky Mini V6 as a stop-gap
 - One 3S 5200 hardcase LiPo now, two more before V2 (5 Feb)
 - FS-i6X + iA10B radio, SkyRC T100 charger, LiPo safe bag
@@ -160,7 +207,7 @@ Twenty-six offers were compared in the workbook. These are the ones worth talkin
 
 ### Verify before paying
 
-1. **VX3 motor KV** with Cinerigs (needs ≥ 3184 KV). If not confirmed, buy the VXL HD.
+1. **VX3 motor KV** only matters if we fall back to the VX3 (needs ≥ 3184 KV). The VXL HD's Velineon 3500 already passes.
 2. **Stock date** at Cinerigs (both models sold out on 13 Dec). Call +91 93722 16165.
 3. **Organiser reply** on the torque convention before ordering the VESC 6.
 4. **Measured size** of the car with bumper and mast fitted, against the band, at V0/V1.
