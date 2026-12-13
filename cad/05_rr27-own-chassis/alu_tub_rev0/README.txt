@@ -6,3 +6,5 @@ Moulded tub features become aluminium parts: servo mount = 2 small aluminium ang
 STATUS: hole positions are ESTIMATED from Traxxas exploded views (no Traxxas CAD exists). Do NOT waterjet yet.
 Use: laser-cut in acrylic first, bolt the real Traxxas parts on. After measuring the real 6822 (measuring guide), rev1 is the waterjet file.
 Fusion: Insert > Insert DXF on the XY plane, extrude 4 mm.
+
+SUPERSEDED by ../alu_tub_v1 (13 Dec): wrong shape.

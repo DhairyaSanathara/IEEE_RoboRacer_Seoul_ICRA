@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Aluminium tub v1: shape of the real Slash 6822, built in Sd's Fusion
+Redrawn to the real tub: 310 x 180 mm (published 6822 spec), layout traced from the Traxxas 68386-4 chassis drawing, 25 mounting holes for the Traxxas parts, 6061-T6 4 mm. Built in Fusion (project roboraccer). Holes are approximate until the real tub is measured; rev0 superseded.
+Files: repo `cad/05_rr27-own-chassis/alu_tub_v1/` · Drive chassis purchase folder (RR27_AluTub_v1.zip)
+
 ### Aluminium tub (1:1 replacement of Slash tub 6822), preliminary DXF + measuring guide
 Sd's decision: the aluminium chassis is a direct copy of the plastic tub, so every Traxxas part bolts on as on the tub. Preliminary DXF (6061-T6 4 mm, 278 x 164 mm, 22 holes, positions estimated) for an acrylic test fit; measuring guide for the real 6822 tub; rev1 after measuring is the waterjet file. The rev D waterjet plates are on hold.
 Files: repo `cad/05_rr27-own-chassis/alu_tub_rev0/` · Drive chassis purchase folder (RR27_AluTub_PRELIM_rev0.zip) · [measuring guide](https://claude.ai/artifact/2LrDo81roiYpmKeZfW7z9z)
