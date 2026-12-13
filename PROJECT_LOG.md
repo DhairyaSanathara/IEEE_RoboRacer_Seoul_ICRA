@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Winning car pick: CG, fit and edge-case analysis
+Ranked the base cars by the car they become after the Report 3 modifications: 1 Slash 4x4 VXL HD 68386-4 (our alu tub v3 plate fits it, Velineon 3500, Extreme HD parts, 72 mm clearance), 2 VX3 68454-4 (LCG tub only ~4 mm lower CG with our kit, 47 mm clearance, plate must be redrawn), 3 Ultimate 68277-4, 4 Fiesta ST Rally (donor only, 15 deg breakover). Estimated CG with full kit: stock ~105 mm, Config B ~93 mm, Config B optimised ~89 mm. Report 3 corrections: rollover used overall width instead of contact track (threshold ~1.0 g, not 1.4 g, for the stock car with our kit); the 85 mm CG target is not reachable as packed (use <=90 mm + 12 mm wider hexes); 50 mm foam ahead of the stock bumper leaves only 6.8 mm length margin. Camera: D435i 150-160 mm high, 60-90 mm behind the bumper face, 10 deg down; tube mast (single plate fails 150 Hz). All 177 hyperlinks compiled.
+Files: repo `planning/vehicle/winning-car-analysis-2026-12-13/` · Drive [Winning car analysis folder](https://drive.google.com/drive/folders/1uiJ1ygTSgvPH03jQcXdrbZotLPnLScAr)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
