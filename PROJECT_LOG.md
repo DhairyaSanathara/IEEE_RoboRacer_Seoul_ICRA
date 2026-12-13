@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Realistic stock Slash 68386-4 look in Fusion (body on/off) + race car rev F
+Sd wanted the car to look like the Traxxas 68386-4 gallery photos. Built in Sd's Fusion (project "RR27 Full Car (Slash 68386-4)"): "RR27 Slash 68386-4 - realistic stock look (body on)" = Slash running gear on aluminium tub v3 + lugged tyres, split-spoke beadlock wheels, tube bumper, skid plate and a short-course body traced from the Traxxas side/front spec photos (516 x 276 mm, 193 mm high; open bed and cab windows; hide the "Body shell" body to see the chassis). Also "RR27 full car rev F" = rev E race car with the same realistic wheels and bumper. Look-alike only, not Traxxas CAD (none is published).
+Files: repo `cad/05_rr27-own-chassis/realistic_slash_68386-4/` · Drive chassis purchase folder (RR27_Slash_68386-4_realistic_look.zip, RR27_slash_realistic_overview.png)
+
 ### Full car rev E: Slash 68386-4 on the aluminium tub v3, new Fusion project
 Built in Sd's Fusion as a new project "RR27 Full Car (Slash 68386-4)": aluminium tub v3 replacing the plastic 6822 tub, Traxxas running gear (our model from the Traxxas drawings; no real Traxxas CAD exists), real maker CAD for the Jetson Orin Nano, Nucleo-F401RE and other electronics, and the RR27 race kit (deck, camera mast, signature box, bumper). Our own plate parts CP01/03/05/06/07 removed. 598 x 298 x 310 mm, inside the size band. Stock motor and servo mounts still to be modelled.
 Files: repo `cad/05_rr27-own-chassis/fullcar_revE_alu_tub/` · Drive chassis purchase folder (renders)
