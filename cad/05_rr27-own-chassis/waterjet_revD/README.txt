@@ -22,3 +22,5 @@ Important
 - Bulkhead/skid hole positions are from the rev D design (Slash exploded views, not measured on a real car). When the Slash arrives, lay the acrylic CP01 mock-up on the real bulkheads first. If all 8 M4 holes line up, send this file. If not, measure and we update it (rev E) before cutting metal.
 - Fusion: Insert > Insert DXF onto the XY plane, then Extrude by the thickness in the file name.
 Generator: wj_dxf.py (reads rr27_chassis_design.py from finalcar_revD/source).
+
+STATUS (13 Dec): ON HOLD. Not a 1:1 tub replacement. See ../alu_tub_rev0 (Sd wants every Traxxas part bolted on as on the tub).
