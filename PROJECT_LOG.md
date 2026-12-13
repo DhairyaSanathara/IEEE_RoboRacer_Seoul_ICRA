@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Metal (aluminium) chassis options checked
+Every Traxxas option in Report 3 has a plastic main chassis. No aluminium Slash 4x4 chassis is on sale now (the STRC LCG kit is discontinued). The only ready-made aluminium car in our size band is the Losi Tenacity TT Pro (4 mm 6061, 536 x 297 mm), which is mostly discontinued and would cost ~₹1.1-1.2 lakh landed. Recommendation: our own 6061 plate chassis on Slash running gear (Config B).
+Files: same sellers doc, section "Update: which options have a METAL chassis?"
+
 ### Cheaper genuine sellers for the Slash 4x4 and chassis spares
 Only Indian dealers on Traxxas's own dealer locator: Cinerigs / The Stockist, Mumbai (+91 93722 16165). Their Slash 4x4 VXL HD is ₹58,000 and the new Low-CG Slash 4X4 Brushless VX3 (68454-4) is ₹59,000, both sold out now, versus about ₹1.05 lakh to import one (plus transmitter/BIS customs risk). Buy the 6822 tub on Amazon.in (₹3,856). Get other spares in one bundled order (Cinerigs quote first, then a single US eBay seller), with customs at about 50-110%. Report 3 fix: 6788 is the front diff, 6789 is the rear.
 Files: repo `cad/06_ready-made-chassis-bases/F_sourcing/genuine-chassis-sellers-2026-12-13.md` · Drive [Genuine chassis sellers - cheaper sources (13 Dec 2026)](https://docs.google.com/document/d/1lAzOR9ybeYH-_AGbvtf3jLOmdCANzi0vyGBBx7YrCOk/edit)

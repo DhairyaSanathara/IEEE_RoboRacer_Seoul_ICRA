@@ -65,3 +65,44 @@ Landed = (price + shipping) x ₹95, then x1.5 (low duty) or x2.1 (high duty). T
 - Customs rates are from secondary sources. The officer decides the tariff line.
 - I did not check the "authorized distributor" wording on Cinerigs's page with Traxxas directly. Being on traxxas.com's own dealer locator is the strongest proof we have.
 - Earlier notes: Drive "Chassis base documentation" doc (6822 ₹3,856 Amazon.in; 7421 US$95.46 eBay).
+
+## Update (13 Dec 2026, later): which options have a METAL chassis?
+
+Sd asked for a metal (not plastic) chassis base. Short answer: **none of the Traxxas options in Report 3 has a metal main chassis**, and **nobody currently sells an off-the-shelf aluminium chassis for the Slash 4x4**. To get a metal base we either (a) build our own 6061 plate chassis on Slash running gear, which is already the team's Config B plan, or (b) buy a different car that comes with an aluminium chassis plate.
+
+### Report 3 chassis: what they're made of
+
+| Item | Main chassis material | Notes |
+|---|---|---|
+| Slash 4x4 VXL 68386-4 / 68086-4 | Plastic (moulded composite tub) | The 6822 tub |
+| Slash 4X4 Brushless VX3 68454-4 | Plastic (composite Low-CG chassis) | |
+| Slash 4x4 Platinum 6804R | Plastic ("Low-CG reinforced monocoque") | Only the hubs, steering blocks, rear carriers, axle nuts and centre shaft are aluminium ([traxxas.com](https://beta.traxxas.com/6804r-slash-4x4-platinum)) |
+| Fiesta ST Rally 74054/74276 | Plastic (Slash 4x4 Low-CG platform) | |
+| 6822 tub | Plastic | |
+| 7421 Low-CG kit | Plastic (grey composite) | |
+| Reely touring chassis | Depends on model: some Reely 1:10 touring cars (e.g. TC-04 "Alu") have an aluminium plate | Touring cars are ~190 mm wide and ~400 mm long, so they don't meet our size band (266-325 x 511-625 mm) |
+
+### Aluminium chassis for the Slash 4x4: what exists
+
+| Option | Material | Status (13 Dec 2026) | Price | Link |
+|---|---|---|---|---|
+| ST Racing Concepts (STRC) Slash 4x4 LCG conversion kit ST6822LCG v2 | CNC 6061 aluminium chassis + aluminium front bulkhead, motor mount, servo mounts + 2.5 mm graphite top deck | **No longer sold.** It's not in teamstrc.com's current store (searched "chassis" and "slash 4x4 lcg"), and there are 0 eBay listings | was US$109.99 (2015) | [LiveRC](https://www.liverc.com/news/revised-slash-4x4-lcg-conversion-kit-from-st-racing-concepts/) |
+| Aluminium bolt-on parts for the stock tub: STRC LCG motor mount, aluminium bulkhead tie bars, chassis braces | Aluminium | Available on eBay with shipping to India | US$14-55 each + ~US$14-26 shipping | [eBay](https://www.ebay.com/sch/i.html?_nkw=slash+4x4+aluminum+chassis&LH_PrefLoc=2&_sop=15&LH_ItemCondition=1000) |
+| "Aluminium alloy chassis kit for Slash 4x4" from China (US$11-51) | Aluminium bolt-ons, unbranded | Available | cheap | Not genuine; avoid for race parts |
+| Hot Racing / Integy / GPM full main chassis for Slash 4x4 | n/a | **None found.** These brands make aluminium arms, hubs and braces, but no full Slash 4x4 main chassis | | |
+
+### Ready-made cars that come with an aluminium chassis and fit our size band
+
+| Car | Chassis | Size (L x W, wheelbase) | Price | Availability | Link |
+|---|---|---|---|---|---|
+| **Losi Tenacity TT Pro 4WD SCT (LOS03019V2)** | **4 mm 6061-T6 aluminium plate** | 536 x 297 mm, wb 333 mm: **inside the band** | US$499.99 | HobbyTown/AMain say the T1/T2 versions are discontinued; Horizon still has a V2 page ("call your local store"). No Indian stock found | [HobbyTown](https://www.hobbytown.com/losi-tenacity-tt-pro-sct-rtr-1-10-4wd-brushless-short-course-truck-brenthel-los03019v2t1/p1356745), [Horizon](https://www.horizonhobby.com/product/1-10-tenacity-tt-pro-3s-4wd-rtr-brushless-desert-truck/LOS03019V2.html) |
+| Losi Tenacity DB Pro (desert buggy, same Pro platform) | Aluminium (Tenacity Pro platform; width not checked) | not checked | Rs 63,744 at Havoc Hobby | Sold out | [havochobby.in](https://havochobby.in/products/losi-loso3027t1-tenacity-1-10-db-pro-lucas-oil-4wd-desert-buggy-brushless-rtr-with-smart) |
+| Losi Tenacity SCT (non-Pro) | Plastic (composite) | | Rs 50,000 | Sold out | [havochobby.in](https://havochobby.in/collections/cars-models/products/losi-tenacity-sct-1-10scale-4wd-brushless-car) |
+
+Importing a Losi RTR runs into the same problems as the Slash: about 110% duty, plus the risk of customs stopping the transmitter (BIS/radio rules). US$500 + shipping comes to about **₹1.1-1.2 lakh landed**. Spares for it in India are also much harder to find than Traxxas spares.
+
+### Recommendation for a metal base
+
+1. **Keep the Slash 4x4 running gear and make the base ourselves in 6061 aluminium** (our CP01 bottom plate plus aluminium bulkheads and motor mount, i.e. Config B). It's the only metal-chassis route that keeps cheap Traxxas spares available from the Mumbai dealer, and the plates can be cut in India (waterjet, laser or CNC) once the stock car has been measured.
+2. Until then, run the stock plastic tub (₹3,856 Amazon.in) for the Config A tests. If we want stiffness sooner, add the aluminium bolt-ons (motor mount, tie bars, brace).
+3. Only consider the Losi Tenacity TT Pro if we want a ready-made aluminium chassis and can find one in stock. It's discontinued in most US shops, there's no Indian dealer stock, and the landed cost is about ₹1.1-1.2 lakh.
