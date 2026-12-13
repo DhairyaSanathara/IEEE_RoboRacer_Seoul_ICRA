@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Cheaper genuine sellers for the Slash 4x4 and chassis spares
+Only Indian dealers on Traxxas's own dealer locator: Cinerigs / The Stockist, Mumbai (+91 93722 16165). Their Slash 4x4 VXL HD is ₹58,000 and the new Low-CG Slash 4X4 Brushless VX3 (68454-4) is ₹59,000, both sold out now, versus about ₹1.05 lakh to import one (plus transmitter/BIS customs risk). Buy the 6822 tub on Amazon.in (₹3,856). Get other spares in one bundled order (Cinerigs quote first, then a single US eBay seller), with customs at about 50-110%. Report 3 fix: 6788 is the front diff, 6789 is the rear.
+Files: repo `cad/06_ready-made-chassis-bases/F_sourcing/genuine-chassis-sellers-2026-12-13.md` · Drive [Genuine chassis sellers - cheaper sources (13 Dec 2026)](https://docs.google.com/document/d/1lAzOR9ybeYH-_AGbvtf3jLOmdCANzi0vyGBBx7YrCOk/edit)
+
 ### Lab photo additions undone (Sd's request)
 Sd asked to keep the reports as they were and keep the 20 lab photos out of the team's shared folders. Removed the photo sections from Reports 3, 4 and 6 (back to 38, 36 and 33 pages), took the photos out of the chassis knowledge base and its register, and out of this repo. The photos stay only in Sd's own Drive folder.
 Files: repo `planning/reports/` (restored) · Drive [Report 3 folder](https://drive.google.com/drive/folders/1ce5l8CC9ZdYFHw52V7PHIzQEuqE-uIk5), [Reports 4-7 folder](https://drive.google.com/drive/folders/1Bhih1YAdgHYzf6TKgni7X8QujoLTNqJz)
