@@ -1,0 +1,1 @@
+cd /tmp/r4/R3/build && cat head.html body1.html body2.html body3.html > Report3.html && node /tmp/r4/R3/scripts/pdf.js && pdfinfo RoboRacer_ICRA2027_Report3_Vehicle_Development_Dossier_Rev1.1.pdf | grep Pages

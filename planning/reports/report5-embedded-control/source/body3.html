@@ -1,0 +1,303 @@
+<h1>4. VESC integration and provable torque compliance</h1>
+<h2>4.1 Firmware and configuration management</h2>
+<p>The VESC firmware line in current use is 6.x: VESC Tool and firmware 6.06 were in the field by mid-2025 (point release 6.06.4 fixed a BLE issue in September 2025), Flipsky publishes a 6.06 upgrade guide, and at least one F1TENTH-style team recommends staying on 6.05 for VESC 6 hardware for stability (January 2026). [S12, S13, S18] No 7.x release was found by the cut-off. <span class="lab V">VERIFY</span> at delivery. Rules for the team:</p>
+<ul>
+<li>Keep the firmware the unit ships with if it is 6.05 or newer; record the exact version and the VESC Tool version in the release manifest (Report 2). Upgrade only between gates, never in the two weeks before V4 or V6.</li>
+<li>Export the motor configuration (<code>mcconf</code>) and app configuration (<code>appconf</code>) XML from VESC Tool after every change and commit them to the <code>embedded</code> repository. The current limit is a safety and compliance parameter: change it only by pull request with a second reviewer.</li>
+<li>Run motor detection with the motor mounted in the car, wheels off the ground, on the race battery.</li>
+</ul>
+<h2>4.2 Motor detection and control mode for the Velineon 3500</h2>
+<p>The Velineon 3500 is sensorless [S3]. VESC FOC detection measures resistance, inductance and flux linkage and tunes the observer. Sensorless FOC is excellent above a few hundred eRPM; at standstill and very low speed it relies on open-loop start or high-frequency injection (HFI), which works best on motors with inductance saliency, uncommon in 540 inrunners. <span class="lab I">INFERRED</span> That matters on a 3D track: a restart on a ramp is a low-speed, high-torque event. Plan:</p>
+<ol>
+<li>At V1b test standing starts on a 15–20° ramp with the stock Velineon (FOC sensorless, open-loop start parameters tuned; try HFI only if detection reports usable saliency).</li>
+<li>If starts stutter, fit a sensored 3300–3500 KV 540 motor through the VESC hall port, as Samarth suggested; e.g. a Hobbywing EZRUN 3652SD G3 3300 KV (0.252 N·m at 100 A by the rule’s convention, used by top ICRA 2026 teams). <span class="lab V">VERIFY</span> price and stock.</li>
+</ol>
+<table>
+<tr><th style="width:18%">VESC mode</th><th style="width:38%">What it controls</th><th>Use on our car</th></tr>
+<tr><td>Duty cycle</td><td>Average phase voltage, like a hobby ESC; speed depends on pack voltage</td><td>Not for autonomy (battery-dependent gain).</td></tr>
+<tr><td>Current (torque)</td><td>q-axis phase current, i.e. torque, within the limits</td><td>Default for AUTO in stage 2: the MPC (Report 4) asks for acceleration; current is proportional to torque, so the plant is simple and the torque cap is automatic.</td></tr>
+<tr><td>Speed (RPM PID)</td><td>Closed loop on eRPM inside the VESC</td><td>Good for low-speed lab laps and for MANUAL with a speed limit; poor below sensorless eRPM range.</td></tr>
+<tr><td>Brake current</td><td>Regenerative/dynamic braking current, independent of direction</td><td>ESTOP and deadman action; removes the QuicRun “brake = reverse” ambiguity.</td></tr>
+<tr><td>PPM input (stage 1)</td><td>Maps 1000–2000 µs to current/duty/RPM per app settings; timeout → brake</td><td>Config A fallback: the BFMC PWM output works unchanged.</td></tr>
+</table>
+
+<h2>4.3 Why the current limit makes the torque rule provable</h2>
+<p>The rule says “≤ 0.237 N·m (100 A @ 3500 RPM/V) + 10 %”, i.e. 0.2607 N·m. Report 3 and canon note that 0.237 N·m at 100 A implies Kt = 8.3/KV, while the textbook constant is 9.549/KV. This report adds an explanation. <span class="lab I">INFERRED</span> Hobby KV is measured as no-load rpm per DC-link volt. With space-vector FOC, the VESC’s “motor current” is the peak phase current in the amplitude-invariant dq frame. The no-load line-to-line peak back-EMF equals the DC-link voltage, so the flux linkage is λ = 60 / (2π·√3·p·KV), and the torque per ampere of VESC motor current is:</p>
+<div class="eq">T = 1.5 · p · λ · i<sub>q</sub> = (√3/2) · (9.549 / KV) · i<sub>q</sub> = (8.27 / KV) · i<sub>q</sub></div>
+<p>8.27/KV reproduces the organisers’ 0.237 N·m at 100 A on a 3500 KV motor (0.236 N·m). The rule figure is therefore very likely a VESC-style FOC current. The 9.549/KV figure applies to DC current in an ideal trapezoidal drive. We should design so that both readings pass, and ask the organisers which they use (organiser e-mail, V0).</p>
+<table>
+<tr><th style="width:30%">Quantity (Velineon 3500 KV)</th><th style="width:22%">FOC convention 8.27/KV</th><th style="width:22%">Strict 9.549/KV</th><th>Note</th></tr>
+<tr><td>Kt (N·m/A)</td><td>0.00236</td><td>0.00273</td><td></td></tr>
+<tr><td>Current that reaches 0.2607 N·m</td><td>110 A</td><td>95.6 A</td><td>Hard ceiling for any setting</td></tr>
+<tr><td>Torque at 90 A limit (canon provisional)</td><td>0.213 N·m</td><td>0.246 N·m</td><td>Passes both, margin 18 % / 6 %</td></tr>
+<tr><td>Torque at 80 A (VESC continuous)</td><td>0.189 N·m</td><td>0.218 N·m</td><td>Thermal fallback</td></tr>
+<tr><td>3300 KV sensored option at 90 A</td><td>0.226 N·m</td><td>0.260 N·m</td><td>At the strict limit: set ≤ 85 A</td></tr>
+</table>
+<figure><img src="../build/fig/f4_torque.png"><figcaption>Figure 4.1. Torque against the VESC motor-current setting, with the component ratings. Canon keeps 90 A as a provisional peak ceiling, not a continuous operating point.</figcaption></figure>
+<p><b>What the cap costs.</b> At 90 A, wheel force ≈ T × G × η / r = 0.213–0.246 N·m × 11.82 × 0.85 / 0.0545 m ≈ 39–45 N, i.e. 0.9–1.0 g for a 4.5 kg car (gear ratio and tyre radius <span class="lab V">VERIFY</span> on the measured Slash). That exceeds what turf, gravel or foam can transmit (μ ≈ 0.4–1.0, Report 3), so the cap almost never limits acceleration; traction does. <span class="lab I">INFERRED</span></p>
+<h3>Recommended starting configuration (all values provisional, VERIFY by test)</h3>
+<table>
+<tr><th style="width:36%">Parameter (VESC Tool name)</th><th style="width:18%">Start value</th><th>Reason</th></tr>
+<tr><td>Motor current max (<code>l_current_max</code>)</td><td>90 A</td><td>Torque cap under both conventions; canon provisional ceiling.</td></tr>
+<tr><td>Motor current max brake (<code>l_current_min</code>)</td><td>−60 A</td><td>Strong braking without wheel lock on loose ground; tune on track.</td></tr>
+<tr><td>Absolute max current (<code>l_abs_current_max</code>)</td><td>130 A</td><td>Fault trip above the limit, below hardware damage. <span class="lab V">VERIFY</span> against the unit’s rating.</td></tr>
+<tr><td>Battery current max / regen (<code>l_in_current_max/min</code>)</td><td>60 A / −15 A</td><td>Protects a 5 Ah pack and limits regen charge to ~3C pulses.</td></tr>
+<tr><td>Battery cut-off start / end</td><td>10.2 V / 9.9 V (3S)</td><td>3.4 / 3.3 V per cell under load.</td></tr>
+<tr><td>Motor temp derating start / end</td><td>80 °C / 95 °C</td><td>Traxxas advises below 200 °F (93 °C). Needs an NTC glued to the can and wired to the VESC temperature input.</td></tr>
+<tr><td>FET temp derating</td><td>defaults (85 / 100 °C)</td><td>Keep.</td></tr>
+<tr><td>App timeout / timeout brake current</td><td>100 ms / 10 A</td><td>VESC stops the car if the STM32 goes silent (PPM or UART).</td></tr>
+</table>
+<h2>4.4 Bench proof of the cap (requirement; procedure detail in Report 7)</h2>
+<p><b>Method: blocked-rotor torque arm with a rotating field.</b> Clamp the motor can in a vice. Fix a rigid arm of length L = 100.0 mm to the shaft (pinion set-screw on a flat) so the arm tip rests on a digital kitchen scale (0.1 g). In VESC Tool command an open-loop current vector that rotates slowly (terminal command <code>foc_openloop &lt;current&gt; &lt;erpm&gt;</code> at ~20 eRPM <span class="lab V">VERIFY</span> syntax for the shipped firmware). With the rotor blocked by the arm, the scale reading sweeps a sine; its peak is the full torque at that current. Repeat at 10, 20, 30, 40 and 60 A for ≤2 s each, fit the slope (measured Kt), then confirm one 1 s pulse at the configured 90 A.</p>
+<div class="eq">expected peak scale reading at 90 A: 0.213 N·m / (0.100 m × 9.81) = 217 g (FOC) … 250 g (strict); the cap 0.2607 N·m = 266 g</div>
+<p><b>Acceptance:</b> fitted Kt within ±10 % of 0.00236–0.00273 N·m/A; peak torque at the configured limit ≤ 0.2607 N·m with the measurement uncertainty added (arm ±0.5 mm, scale ±1 g → about ±1 %); video and log archived for the V5 hardware list. Cross-check: a pull test on the whole car (spring scale, wheels on high-grip surface) compared with T × G × η / r. Safety: phases connected, VESC current-limited, eye protection, battery in a LiPo bag, motor temperature logged.</p>
+
+<h2>4.5 Braking, regeneration and the LiPo</h2>
+<p>Brake current returns energy to the 3S pack. A full pack (12.6 V) plus regeneration can push cell voltage above 4.2 V for short periods; limit regen to −15 A, start runs at ≤4.15 V per cell, and log pack voltage. When the hardware e-stop opens, the VESC loses its battery and can only coast; braking is therefore the job of layer 2, and layer 3 is the guarantee that no more propulsion is possible. If the cut happens while regenerating, the energy goes into the VESC bus capacitors; the VESC is rated to 60 V, so a 3S bus has large headroom. <span class="lab I">INFERRED</span></p>
+<h2>4.6 Telemetry for speed, slip and thermal derating</h2>
+<div class="eq">v<sub>motor</sub> = eRPM / p / G × 2πr / 60 ≈ eRPM × 2.41·10<sup>−4</sup> m/s &nbsp;(p = 2 pole pairs, G = 11.82, r = 54.5 mm, all VERIFY)</div>
+<table>
+<tr><th style="width:22%">Signal</th><th style="width:16%">Rate</th><th>Use</th></tr>
+<tr><td>eRPM / tachometer</td><td>50 Hz</td><td>Wheel-speed estimate (10 m/s ≈ 41 400 eRPM). Unreliable below ~1000–2000 eRPM sensorless (≈0.3–0.5 m/s); use the encoder there.</td></tr>
+<tr><td>Motor (q-axis) current</td><td>50 Hz</td><td>Torque actually applied; compliance log; traction estimation (torque vs acceleration).</td></tr>
+<tr><td>Battery current, voltage, Wh</td><td>50 Hz</td><td>Energy per lap; sag; LVC margin.</td></tr>
+<tr><td>FET and motor temperature</td><td>10 Hz</td><td>Thermal derating in planner (Report 4) before the VESC derates itself; Report 7 metric “motor temp”.</td></tr>
+<tr><td>Fault code</td><td>event</td><td>Mode manager → FAULT.</td></tr>
+</table>
+<p><b>A point about redundancy.</b> The centre-shaft encoder and VESC eRPM measure the same rotation, separated only by the slipper clutch and the transmission. Their disagreement detects slipper slip and sensor faults; it does <i>not</i> measure tyre slip. Tyre slip needs a body-speed reference (VIO/EKF on the Jetson): λ = (v<sub>wheel</sub> − v<sub>body</sub>) / max(|v<sub>wheel</sub>|, |v<sub>body</sub>|, 0.2 m/s). Rear-wheel encoders add left/right spin detection through the open differential, which supports Samarth’s case for keeping that option (canon decision 9).</p>
+<h2>4.7 Contrast with the QuicRun on Car1</h2>
+<table>
+<tr><th style="width:24%">Aspect</th><th style="width:38%">QuicRun Fusion SE (Car1)</th><th>VESC 6 MkVI + Velineon (Car2)</th></tr>
+<tr><td>Command</td><td>PWM only; dead band 1444–1526 µs; brake = reverse</td><td>PPM or UART; separate current, brake, RPM commands</td></tr>
+<tr><td>Current limit</td><td>None configurable; 40 A cont. / 120 A peak (~0.64 N·m at 9.549/1800)</td><td>Programmable motor and battery limits</td></tr>
+<tr><td>Telemetry</td><td>None</td><td>eRPM, currents, voltage, temperatures, faults</td></tr>
+<tr><td>Torque rule</td><td>Fails by the rule’s convention (knowledge base check)</td><td>Passes with documented limit</td></tr>
+<tr><td>Role</td><td>Car1 mule only; the STM32 encoder is its only speed sensor</td><td>Race configuration</td></tr>
+</table>
+
+<h1>5. Sensing at the embedded level: encoders, BNO085, timestamps</h1>
+<h2>5.1 Hall encoder on the centre shaft</h2>
+<p>Canon decision 9: one hall encoder on the centre shaft first, keep the option of two rear-wheel encoders. Report 3 assumed a 32-pole magnet ring. Design:</p>
+<ul>
+<li><b>Two digital latch hall sensors</b> offset by half a pole pitch → quadrature, so direction is measured (the car reverses during recovery). 64 edges per shaft revolution counting both edges of both sensors.</li>
+<li><b>Timer input capture</b> on TIM3 CH1/CH2 (PA6/PA7), both edges, 1 MHz timebase with software overflow extension, capture interrupt stores (edge count, µs timestamp). Rear-wheel option: TIM4 CH1/CH2 (PB6/PB7). Pin map <span class="lab V">VERIFY</span> against the Nucleo morpho headers and the AF table.</li>
+<li><b>Speed estimate (M/T method):</b> above ~1 m/s count edges over the 5 ms window and divide by exact elapsed time between first and last edge; below that use the last edge period; declare zero speed if no edge for 100 ms. Average over a full revolution (64 edges) to cancel magnet spacing error, or calibrate a per-edge table.</li>
+<li><b>Electrical:</b> open-drain sensors, 3.3 V pull-ups, 100 Ω + 1 nF RC at the MCU, shielded or twisted cable away from phase wires, debris cover.</li>
+</ul>
+<figure><img src="../build/fig/f5_encoder.png"><figcaption>Figure 5.1. Edge rate and edge period against speed (shaft/wheel ratio 2.85, tyre radius 54.5 mm, both VERIFY). Below ~0.3 m/s the centre-shaft encoder gives fewer edges than one per 10 ms control period, so period timing, not counting, is required; a single-hall rear-wheel encoder is coarse at low speed.</figcaption></figure>
+<table>
+<tr><th style="width:30%">Configuration</th><th>Distance per edge</th><th>Edges/s at 0.1 / 1 / 10 m/s</th><th>Speed resolution at 1 m/s, 5 ms window (period method)</th></tr>
+<tr><td>Centre shaft, 2 halls, 64 edges/rev</td><td>1.9 mm</td><td>53 / 533 / 5 330</td><td>&lt;0.1 % (1 µs timer)</td></tr>
+<tr><td>Centre shaft, 1 hall, 32 edges/rev</td><td>3.8 mm</td><td>27 / 266 / 2 660</td><td>&lt;0.1 %</td></tr>
+<tr><td>Rear wheel, 8 magnets, 1 hall</td><td>21 mm</td><td>5 / 47 / 467</td><td><td>~0.2 %, but 21 ms between edges at 1 m/s</td>lt;0.1 % (timer), but only one sample per 21 ms at 1 m/s</td></tr>
+</table>
+<p>Acceptance (from the TEAMDISCUSSION Car1 targets): wheel-speed error &lt;3 % against a timed run over a measured distance, direction correct, no missed edges at 10 m/s on the bench (signal generator or spinning shaft with a scope).</p>
+<h2>5.2 BNO085 placement and use (canon decision 8)</h2>
+<ul>
+<li><b>Role:</b> vehicle reference and backup heading for the EKF, tilt for a rollover/ramp guard on the STM32. The D435i’s own IMU is the VIO IMU because it is rigidly in the camera body with factory extrinsics.</li>
+<li><b>Mounting:</b> screwed rigidly to the same structure as the camera mast foot, near the CoG, axes aligned with the vehicle frame, ≥100 mm from the motor and phase wires; no foam, no isolators. Record the extrinsic from CAD, then refine (static tilt calibration on a level plate in six orientations; Kalibr IMU–IMU alignment against the D435i IMU if it is used in fusion).</li>
+<li><b>Reports:</b> Game Rotation Vector, calibrated gyroscope and accelerometer at 100–200 Hz (bus load <span class="lab V">VERIFY</span>); keep I²C short (&lt;10 cm) or move to SPI if EMI shows up as parser rejects.</li>
+<li><b>Health:</b> count parser rejects and I²C errors per second and publish them; Report 7 measures the vibration spectrum with motor on.</li>
+</ul>
+<h2>5.3 What the STM32 itself should do with the IMU</h2>
+<p>Only simple, safety-relevant logic: if |roll| &gt; 45° or |pitch| &gt; 40° for &gt;200 ms, or free-fall is detected, cap the motor current and flag the Jetson. Thresholds are placeholders for Report 7’s rollover tests. Everything else (fusion, bias) belongs on the Jetson (Report 4).</p>
+<h2>5.4 Timestamping and clock synchronisation</h2>
+<p><b>Why it matters.</b> In an EKF or VIO, a timing error δt behaves like a measurement error of ω·δt. At a yaw rate of 3 rad/s, a 5 ms error is 0.015 rad (0.9°) per update; at 6 m/s it is 30 mm of position. Camera–IMU time offset is a known VIO failure mode, which is why Kalibr estimates it. <span class="lab I">INFERRED</span> Today the BFMC IMU stamp is taken at publish time (after the I²C read) with 1 ms tick resolution, on a clock that drifts up to 1–4 % between syncs because of the HSI.</p>
+<table>
+<tr><th style="width:26%">Step</th><th>Design</th><th style="width:14%">Priority</th></tr>
+<tr><td>Accurate local clock</td><td>HSE 8 MHz (ST-LINK MCO, crystal tens of ppm) instead of HSI; free-running 32-bit µs counter (TIM2 or TIM5 when not used for PWM, or DWT cycle counter).</td><td>P0</td></tr>
+<tr><td>Stamp at the event</td><td>Capture the µs counter in the EXTI ISR when INTN falls, and on every encoder edge; use the BNO085 timebase reports (0xFB base + delta) to correct report age.</td><td>P1</td></tr>
+<tr><td>Map MCU time to Jetson time</td><td>Keep micro-ROS session sync (NTP-style request/response) but filter it: estimate offset and drift by a linear fit over the last N exchanges, take the exchange with the smallest round-trip, never step backwards. Publish stamps already converted, plus the raw MCU time for debugging.</td><td>P1</td></tr>
+<tr><td>Monotonic safety time</td><td>Deadman, timeouts and mode logic use only the local tick, never the synchronised epoch.</td><td>P0</td></tr>
+<tr><td>Hardware PPS (optional)</td><td>A Jetson GPIO edge at a known system time captured by an STM32 timer; sub-100 µs alignment if needed after Report 7 measures residuals.</td><td>P2</td></tr>
+</table>
+<p>Acceptance: residual offset jitter &lt;1 ms (P95) between STM32 stamps and Jetson time, measured by looping a GPIO toggle; no backward steps over a 30 min run.</p>
+
+<h1>6. Safety and kill chain</h1>
+<p><b>What the rules require.</b> The General Rules 3.2026-draft require a remote kill switch; the event inspection on 25 May checks it with size, mass, signature box and bumper. Event-specific rules are still to be announced. [S17] Canon decision 12 fixes three layers: software stop on the Jetson; STM32 deadman/RC override to neutral and brake; hardware RC e-stop cutting drive power independent of both computers.</p>
+<figure><img src="../build/fig/f6_kill.png"><figcaption>Figure 6.1. Three layers and what each covers. The VESC’s own limits and timeout sit underneath all of them.</figcaption></figure>
+<h2>6.1 Requirements and acceptance criteria per layer</h2>
+<table>
+<tr><th style="width:12%">Layer</th><th style="width:38%">Requirement</th><th>Acceptance criterion (test in Report 7)</th></tr>
+<tr><td>1 Software</td><td>Supervisor zeroes motion and requests brake on e-stop topic, stale planner (&gt;0.5 s), not-ready, geofence; steering clamped too; single publisher of the command topic (teleop through the supervisor).</td><td>From e-stop topic to VESC brake command ≤50 ms (P99 over 50 trials); no motion with any single node killed.</td></tr>
+<tr><td>2 STM32</td><td>Deadman 100 ms on local tick; RC kill channel → ESTOP; RC frame loss &gt;100 ms → ESTOP; override; firmware limits; IWDG ≤250 ms; boots to SAFE without Jetson.</td><td>Kill switch → brake command ≤50 ms; USB pulled at 3 m/s → braking within 150 ms (100 ms deadman); transmitter off → ESTOP ≤150 ms; forced hang (debug command) → reset ≤250 ms and VESC timeout brake ≤100 ms.</td></tr>
+<tr><td>3 Hardware</td><td>Receiver CH6 drives a power switch on the drive battery; no pulse or out-of-range pulse = OFF; independent of STM32/Jetson/VESC firmware; manual isolator for handling.</td><td>Switch opens ≤100 ms after CH6 toggle and ≤1 s after transmitter off (receiver failsafe set to OFF); car cannot be driven with STM32 commanding full current; repeated 20 times at load.</td></tr>
+<tr><td>System</td><td>Kill-to-standstill measured at 1, 3 and 6 m/s (Report 3); video kept for inspection.</td><td>Kill-chain response &lt;100 ms (TEAMDISCUSSION target); stopping distance logged and repeatable within ±20 %.</td></tr>
+</table>
+<h2>6.2 Fault tree (top event: car keeps driving when it should stop)</h2>
+<table>
+<tr><th style="width:30%">Branch (OR)</th><th style="width:36%">Basic events</th><th>Barrier</th></tr>
+<tr><td>Jetson keeps commanding motion</td><td>Planner bug, perception error, stale command republished</td><td>Supervisor stale check; STM32 limits; operator kill</td></tr>
+<tr><td>STM32 keeps commanding motion</td><td>Hang with outputs held (today: <code>Error_Handler</code>, assert, IMU recovery stall), wrong mode logic, stuck iBUS frame</td><td>IWDG; safe outputs before reset; VESC timeout; frame-age check; layer 3</td></tr>
+<tr><td>VESC ignores neutral</td><td>Wrong app config (no timeout), PPM calibration error, firmware fault</td><td>Config under review; timeout test at every gate; layer 3</td></tr>
+<tr><td>Kill signal not delivered</td><td>Receiver failsafe left at “hold”, receiver unpowered with switch failing closed, radio interference</td><td>Explicit failsafe values; fail-open switch; range check before runs</td></tr>
+<tr><td>Hardware cut fails</td><td>Welded relay/MOSFET short, wrong wiring, switch bypassed during debugging</td><td>Pre-run checklist (Report 2); periodic switch test under load; no bypass leads</td></tr>
+</table>
+<h2>6.3 Hardware e-stop options</h2>
+<table>
+<tr><th style="width:24%">Option</th><th style="width:38%">Pros</th><th>Cons</th></tr>
+<tr><td>H1 RC-controlled high-current MOSFET (anti-spark) switch in drive B+</td><td>Light (tens of grams), no arcing, simple wiring</td><td>Hobby products vary; need ≥120 A peak at 12.6 V and verified fail-open behaviour. <span class="lab V">VERIFY</span> product.</td></tr>
+<tr><td>H2 RC switch module (e.g. Pololu RC switch with configurable failsafe [S14]) driving a contactor</td><td>Well-documented failsafe logic; contactor is a true air gap</td><td>Contactor mass (~100+ g) and coil power; slower</td></tr>
+<tr><td>H3 RC switch driving the VESC enable / power-switch input</td><td>Very light</td><td>Relies on VESC electronics; not a power cut. Not acceptable as layer 3.</td></tr>
+</table>
+<p><b>Recommendation:</b> H1, with a manual XT90 anti-spark loop key in series for handling and inspection, receiver powered from the compute-side 5 V AUX so the switch also opens if the compute pack dies. Bench-qualify the chosen switch at 90 A pulses before trusting it (V1 on Car1 at QuicRun currents, V4 on Car2). <span class="lab R">RECOMMENDED</span> Receiver failsafe must be configured on the FS-i6X for every used channel (default behaviour is commonly “hold last value”; <span class="lab V">VERIFY</span> on our units) and checked at every pre-run.</p>
+
+<h1>7. Power integration</h1>
+<figure><img src="../build/fig/f8_power.png"><figcaption>Figure 7.1. Power tree. Drive and compute packs are separate (canon decision 7); the only connection between the domains is the signal ground at one point.</figcaption></figure>
+<h2>7.1 Rails against loads</h2>
+<table>
+<tr><th style="width:24%">Rail (BFMC v0.2)</th><th style="width:16%">Rating</th><th style="width:30%">Load</th><th>Margin / concern</th></tr>
+<tr><td>Boost 18 V (selectable 9/12.1/18 V)</td><td>6 A (108 W)</td><td>Jetson 15–25 W + USB devices (D435i ~3.4 W)</td><td>Large margin. Jetson jack accepts 9–20 V. Measure ripple and transient at 25 W step.</td></tr>
+<tr><td>5 V AUX1–3</td><td>1 A each, eFused</td><td>Nucleo via E5V (≲0.3 A), FS-iA6B (~0.1 A), hall sensors, BNO085</td><td>OK. Nucleo must move from USB to E5V (jumper JP5) so it survives a Jetson reboot.</td></tr>
+<tr><td>5 V RPI</td><td>4 A</td><td>Spare (fan, logger)</td><td>—</td></tr>
+<tr><td>6 V servo</td><td>5 A</td><td>Steering servo; stall peaks</td><td>Stall current of the chosen servo <span class="lab V">VERIFY</span>; add low-ESR bulk capacitor at the servo connector.</td></tr>
+<tr><td>Input</td><td>UVLO 7.0 V, restart ≥7.35 V; ADC scaled to 16 V</td><td>2S pack 6.0–8.4 V</td><td>UVLO at 3.5 V/cell: usable energy ≈ 28 Wh of 37 Wh → ~50 min at 33 W. Sag under load may trip early: measure.</td></tr>
+</table>
+<p>Compute-side load from Report 3: ~30–35 W typical, ~65 W peak with servo stall. Drive side: VESC battery limit 60 A (≈670 W at 11.1 V).</p>
+<h2>7.2 Brown-out, BEC, grounding, connectors and EMI</h2>
+<ul>
+<li><b>Brown-out on acceleration</b> is the main reason for two packs. On Car1 the QuicRun shares the 2S pack with the compute through the powerboard (its XT60 ESC output), so Car1 is the right place to measure sag and reset behaviour before Car2 (TEAMDISCUSSION Car1 experiment “power integrity”).</li>
+<li><b>BEC:</b> the VESC 6 has no servo-grade BEC worth using; the servo stays on the powerboard 6 V rail, which also keeps steering alive when layer 3 cuts drive power. The Slash’s VXL-3s ESC BEC is not used.</li>
+<li><b>Grounding:</b> drive negative and compute negative meet only at the VESC signal ground (UART/PPM). In stage 1 the VESC USB cable to the Jetson creates a second signal-ground path; use a USB isolator (full-speed) or unplug USB for runs. Star the compute ground at the powerboard.</li>
+<li><b>Wiring:</b> 12 AWG XT60/XT90 drive side, phase wires short and twisted, 18 AWG to the Jetson jack, JST-GH or Dupont-with-latch for signals, labelled both ends, strain relief at every connector (Report 3 §8.3).</li>
+<li><b>EMI:</b> keep I²C, encoder and USB away from phase wires; ferrites on USB; RX antennas outside any carbon-fibre deck (CF attenuates 2.4 GHz), vertical, apart at 90°.</li>
+</ul>
+<h2>7.3 Validation measurements (canon decision 14)</h2>
+<table>
+<tr><th style="width:34%">Measurement</th><th style="width:30%">How</th><th>Acceptance</th></tr>
+<tr><td>Input range and UVLO</td><td>Bench supply sweep 6.0–12.6 V; record each rail and UVLO/restart points</td><td>All rails in spec over 6.8–8.4 V (2S); behaviour on 3S documented before any 3S use</td></tr>
+<tr><td>Rail deviation under load</td><td>Scope each rail; Jetson MAXN SUPER + camera streaming + servo stall pulses</td><td>&lt;5 % deviation (TEAMDISCUSSION target); no Jetson reset in 100 servo stalls</td></tr>
+<tr><td>Thermal</td><td>30 min at full compute load in the car enclosure, thermocouple on regulators</td><td>Regulators &lt;85 °C, no eFuse trips</td></tr>
+<tr><td>Drive transients (Car1, shared pack)</td><td>Log compute rail min during 50 full-throttle launches and hard brakes</td><td>No Jetson/STM32 reset; result decides how urgently Car2 needs the split</td></tr>
+<tr><td>ADC calibration</td><td>Powerboard current/voltage outputs vs a meter and clamp</td><td>±2 % voltage, ±5 % current after calibration</td></tr>
+<tr><td>Kill transients</td><td>Open layer-3 switch at 30–90 A on the bench</td><td>No damage, no compute reset, VESC recovers on re-arm</td></tr>
+</table>
+
+<h1>8. Firmware upgrade backlog and the MCU question</h1>
+<p>Effort is in person-days for one engineer who knows the code. “Gate” is the latest gate by which the item must be done. Acceptance tests are requirements for Report 7’s test cards.</p>
+<table>
+<tr><th style="width:5%">#</th><th style="width:28%">Item</th><th style="width:6%">P</th><th style="width:6%">Days</th><th style="width:7%">Gate</th><th>Acceptance</th></tr>
+<tr><td>1</td><td>Boot to SAFE without Jetson; start PWM at neutral immediately; Nucleo powered from AUX (E5V)</td><td>P0</td><td>0.5</td><td>V1</td><td>Car steers and stays neutral with Jetson off; Jetson reboot does not reset STM32</td></tr>
+<tr><td>2</td><td><code>Error_Handler</code> / <code>configASSERT</code> → outputs safe + reset; enable task-supervised IWDG; log reset cause</td><td>P0</td><td>1</td><td>V1</td><td>Injected hang → reset ≤250 ms, neutral within 20 ms of fault; reset cause visible</td></tr>
+<tr><td>3</td><td>Deadman 100 ms on local tick; input validation (finite, ranges); firmware limits (steering lock, slew, throttle/current, brake)</td><td>P0</td><td>1</td><td>V1</td><td>Unit tests for mapping/limits; NaN/inf commands → neutral; USB pull → neutral ≤110 ms</td></tr>
+<tr><td>4</td><td>iBUS receiver driver (USART6) + mode manager (Fig. 3.3) + failsafe handling</td><td>P0</td><td>3</td><td>V1</td><td>All transitions of Fig. 3.3 tested on bench; frame loss → ESTOP ≤110 ms</td></tr>
+<tr><td>5</td><td>Hardware e-stop wiring + switch-state sense input to STM32</td><td>P0</td><td>2</td><td>V1</td><td>Section 6 layer-3 criteria on Car1</td></tr>
+<tr><td>6</td><td>HSE clock (PLLM = 4) + 32-bit µs timebase</td><td>P0</td><td>0.5</td><td>V1</td><td>PWM 1500 µs ±2 µs on scope; UART error-free 1 h</td></tr>
+<tr><td>7</td><td>Encoder driver (input capture, M/T speed, direction, timestamps) + publish</td><td>P0</td><td>2.5</td><td>V1</td><td>Section 5.1 criteria; logged on Car1</td></tr>
+<tr><td>8</td><td>Task split: safety/actuation (highest, 1 kHz, no blocking), comms, sensors (I²C IT/DMA, 2–5 ms timeouts, nRESET), telemetry; queues/notifications between them</td><td>P0</td><td>3</td><td>V1b</td><td>Safety loop jitter &lt;0.2 ms with IMU unplugged/replugged and agent killed; WCET per task measured</td></tr>
+<tr><td>9</td><td>micro-ROS reconnection state machine; Docker split, restart policy, udev name</td><td>P0</td><td>1.5</td><td>V1b</td><td>Agent kill/restart → link back ≤3 s, no STM32 reset needed</td></tr>
+<tr><td>10</td><td>VESC stage 1: PPM config, timeout, limits; VESC Tool XML in repo; Jetson read-only telemetry</td><td>P1</td><td>1</td><td>V1b</td><td>Timeout brake ≤100 ms; current limit verified (Section 4.4)</td></tr>
+<tr><td>11</td><td>Status/telemetry message (mode, RC, faults, battery V/I, VESC values, encoder, IMU health, loop stats, reset cause) at 50 Hz</td><td>P1</td><td>2</td><td>V1b</td><td>Recorded in every rosbag; schema versioned in interface contract</td></tr>
+<tr><td>12</td><td>IMU changes: Game RV, raw calibrated output, no boot zeroing (flag), per-report freshness</td><td>P1</td><td>1.5</td><td>V1b</td><td>Agreed with Report 4 EKF; static test on a 15° slope gives correct gravity vector</td></tr>
+<tr><td>13</td><td>Host unit tests (logic separated from HAL: mapping, modes, iBUS, VESC codec, encoder math) + CI build with RAM/flash size gate</td><td>P1</td><td>4</td><td>V1b→V3</td><td>CI green on every PR; RAM report in PR</td></tr>
+<tr><td>14</td><td>Timestamping: event capture + offset/drift filter</td><td>P1</td><td>2</td><td>V3</td><td>Section 5.4 criteria</td></tr>
+<tr><td>15</td><td>Parameter storage in flash (last sector, CRC, version): servo trim/endpoints, limits, actuator type</td><td>P1</td><td>2</td><td>V3</td><td>Survives power cycle; invalid CRC → safe defaults + FAULT flag</td></tr>
+<tr><td>16</td><td>HIL rig: Jetson or PC script + logic analyser + VESC/motor on stand + servo; fault injection scripts</td><td>P1</td><td>4</td><td>V3</td><td>Kill-chain and link-loss tests run automatically before each gate</td></tr>
+<tr><td>17</td><td>VESC stage 2: UART driver (set current/brake/RPM, alive, get values 50 Hz)</td><td>P1</td><td>4</td><td>V4</td><td>Command-to-current latency &lt;5 ms; telemetry at 50 Hz with &lt;1 % loss</td></tr>
+<tr><td>18</td><td>Protocol decision: keep micro-ROS or move to a lean framed protocol (COBS + CRC-16 + sequence + heartbeat)</td><td>P2</td><td>5</td><td>V4</td><td>Decide by rule in 8.1</td></tr>
+<tr><td>19</td><td>Rear-wheel encoders (if V4 data justify)</td><td>P2</td><td>2</td><td>V6</td><td>L/R spin visible on loose-surface test (Report 6 gravel module)</td></tr>
+<tr><td>20</td><td>Black-box ring buffer (last 10 s of commands/modes) dumped after FAULT</td><td>P2</td><td>2</td><td>V6</td><td>Post-crash dump readable</td></tr>
+<tr><td>21</td><td>Hardware PPS time alignment; MCU upgrade to F446RE if needed</td><td>P2</td><td>1–2</td><td>V6</td><td>Only if measurements require</td></tr>
+</table>
+<p>P0 total ≈ 15 days, P1 ≈ 22.5 days, P2 ≈ 12 days. P0 fits between now and V1b only if one person owns firmware from 20 December (Report 2 role: Vehicle, Embedded &amp; Electrical lead).</p>
+<h2>8.1 Is the F401RE enough?</h2>
+<table>
+<tr><th style="width:20%">Resource</th><th style="width:40%">Need (target design)</th><th>F401RE</th></tr>
+<tr><td>CPU</td><td>1 kHz safety loop, iBUS parse, encoder ISRs (≤6 kHz), VESC packets, IMU</td><td>84 MHz M4F: ample (BFMC estimate ~10–12 % load)</td></tr>
+<tr><td>UARTs</td><td>Jetson (USART2), VESC (USART1), receiver iBUS (USART6)</td><td>Exactly 3: enough, none spare</td></tr>
+<tr><td>Timers</td><td>Servo PWM, PPM (stage 1), encoder capture ×1–3, µs timebase</td><td>TIM1–5, 9–11: enough</td></tr>
+<tr><td>ADC</td><td>Pack V and I, spare</td><td>12-bit, 16 ch: enough</td></tr>
+<tr><td>CAN</td><td>Optional for VESC</td><td>None (UART is fine for one VESC)</td></tr>
+<tr><td>RAM</td><td>micro-ROS + more entities + buffers</td><td><b>Tight: 97 % today</b></td></tr>
+</table>
+<div class="box"><div class="t">Recommendation</div>Keep the F401RE through V1b. Merge new data into one status message rather than many topics, to limit micro-ROS entities. At V2 apply a measured rule: if RAM use exceeds 90 % after items 1–12, or command latency P99 exceeds 10 ms, either (a) move the link to a lean framed protocol with a small Jetson bridge node (frees most of the 32 KB micro-ROS heap), or (b) move to a Nucleo-F446RE (180 MHz, 128 KB RAM, two CAN controllers, same Nucleo-64 headers, so the harness does not change). Buy one F446RE now as a spare/upgrade (low cost, <span class="lab V">VERIFY</span> price). A Nucleo-H723ZG is more capable but a different board footprint; not needed. <span class="lab R">RECOMMENDED</span></div>
+
+<h1>9. Migration path: Car1 → Config A → Config B without rework</h1>
+<p>Principle: build the electronics once as an <b>avionics tray</b> (Jetson, powerboard, Nucleo, receiver, e-stop switch, IMU on its rigid plate) with a connectorised harness, and move the tray between vehicles. Only brackets change. The firmware carries an actuator-type parameter (<code>PWM_ESC</code>, <code>VESC_PPM</code>, <code>VESC_UART</code>) stored in flash, so the same build runs on every stage.</p>
+<table>
+<tr><th style="width:14%">Stage</th><th style="width:28%">Electronics</th><th style="width:30%">Firmware</th><th>Carries forward</th></tr>
+<tr><td>Car1 now → V1 (15 Jan)</td><td>QuicRun on PWM, 2S shared pack through powerboard, servo on 6 V rail, FS-iA6B, layer-3 switch in QuicRun B+ (rated ≥40 A cont./120 A peak), encoder on Car1 centre shaft</td><td>P0 items 1–7; actuator = <code>PWM_ESC</code> with BFMC QuicRun mapping</td><td>Tray, harness, receiver, switch, encoder driver, mode manager, power measurements</td></tr>
+<tr><td>Config A (stock Slash) → V1b (31 Jan)</td><td>Tray on Slash body posts; VESC if delivered (stage 1 PPM), else Slash VXL-3s ESC on PWM in training mode; 3S drive + 2S compute; Velineon; encoder bracket for Slash centre shaft</td><td>Items 8–12; actuator = <code>VESC_PPM</code> (or <code>PWM_ESC</code> recalibrated for the VXL-3s)</td><td>Everything; only brackets are Slash-specific</td></tr>
+<tr><td>Config B (plate chassis) → V3 (20 Feb)</td><td>Same tray on the CF/aluminium deck; same harness lengths (design the deck around them); antennas above CF</td><td>Items 13–16</td><td>Unchanged electronics so the A/B comparison (canon Phase 3) is fair</td></tr>
+<tr><td>V4 (10 Mar) → V6</td><td>VESC UART link; optional rear-wheel encoders</td><td>Item 17; P2 items as data justify</td><td>Second car, if approved at V4, is a copy of the tray</td></tr>
+</table>
+<p><b>Connector standard</b> (fix once in the interface contract): XT60 drive pack and switch, XT90 loop key; 3-pin servo leads for servo/PPM/CH6; JST-GH 4-pin for UART and I²C; JST-GH 3/4-pin for hall sensors; barrel 5.5 × 2.5 mm for the Jetson. Spare harness in the race kit (Report 7).</p>
+
+<h1>10. Decisions, risks, conflicts and questions for Samarth</h1>
+<h2>10.1 Decisions for the team</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:45%">Decision</th><th style="width:14%">Owner</th><th>By</th></tr>
+<tr><td>D1</td><td>Command chain Jetson → STM32 → VESC; PPM stage 1, UART stage 2</td><td>Embedded lead</td><td>V0 (20 Dec)</td></tr>
+<tr><td>D2</td><td>VESC limits per §4.3; change only by reviewed PR</td><td>Embedded lead + Sd</td><td>On delivery</td></tr>
+<tr><td>D3</td><td>Mode manager and RC channel assignment (Fig. 3.3) into the interface contract</td><td>Embedded lead</td><td>V1</td></tr>
+<tr><td>D4</td><td>Layer-3 switch product selected and bench-qualified</td><td>Electrical</td><td>V1 (Car1), V4 (Car2)</td></tr>
+<tr><td>D5</td><td>Two halls (quadrature) on the centre shaft; rear-wheel encoders decided at V4</td><td>Embedded</td><td>V0 order, V4</td></tr>
+<tr><td>D6</td><td>IMU publication contract (Game RV, no boot zeroing) agreed with Report 4</td><td>Embedded + autonomy</td><td>V1b</td></tr>
+<tr><td>D7</td><td>MCU/protocol decision by the §8.1 rule</td><td>Embedded</td><td>V2</td></tr>
+</table>
+<h2>10.2 Risk register (embedded and integration)</h2>
+<table>
+<tr><th style="width:30%">Risk</th><th style="width:8%">L</th><th style="width:8%">I</th><th>Mitigation</th></tr>
+<tr><td>VESC delivery late (order waits for organiser reply, import)</td><td>M</td><td>H</td><td>Config A on VXL-3s via PWM; firmware actuator flag; order by 10 Jan at latest (canon)</td></tr>
+<tr><td>Sensorless start fails on ramps</td><td>M</td><td>M</td><td>V1b ramp test; sensored 3300 KV fallback (limit ≤85 A)</td></tr>
+<tr><td>Firmware P0 not done by V1</td><td>M</td><td>H</td><td>Single owner; Car1 speed limited to walking pace until P0 1–5 pass</td></tr>
+<tr><td>RAM exhaustion on F401</td><td>H</td><td>M</td><td>Single status message; §8.1 rule; F446RE spare</td></tr>
+<tr><td>Layer-3 switch fails closed or is under-rated</td><td>L</td><td>H</td><td>Qualification at 90 A pulses; pre-run test; manual loop key</td></tr>
+<tr><td>Powerboard trips on 2S sag</td><td>M</td><td>M</td><td>§7.3 measurements; larger 2S pack or 3S compute after input-range check</td></tr>
+<tr><td>2.4 GHz interference at COEX</td><td>M</td><td>H</td><td>Failsafe = ESTOP; antenna placement; range check; ask organisers about RF rules (Report 3 question list)</td></tr>
+<tr><td>IMU magnetometer/EMI corruption</td><td>M</td><td>L</td><td>Game RV; health counters; SPI option</td></tr>
+</table>
+<h2>10.3 Conflicts with canon and earlier reports</h2>
+<ul>
+<li><span class="lab X">CONFLICT</span> VESC 6 MkVI peak current: canon and TEAMDISCUSSION use 80 A continuous / <b>120 A burst</b> (Trampa); the knowledge base and fallman.tech table say 150 A peak. This report keeps 120 A. Check the unit label and Trampa documentation on delivery.</li>
+<li><span class="lab X">CONFLICT</span> BFMC trade-off 01 states the F401 supports bxCAN; the STM32F401 datasheet lists no CAN controller. VESC must therefore be on UART or PPM unless the MCU changes.</li>
+<li><span class="lab X">CONFLICT</span> TEAMDISCUSSION (PO-04 note) says “the STM32 should receive the emergency command independently and stop the motor”; canon decision 12 also requires a third, hardware layer independent of both computers. Both are adopted: STM32 reads the kill channel (layer 2) and a second channel drives the power switch (layer 3).</li>
+<li><span class="lab V">VERIFY</span> Kt convention: canon flags 8.3/KV vs 9.549/KV; this report infers that 8.3/KV is the FOC peak-phase-current convention (8.27/KV). It does not change canon; the 90 A setting passes both.</li>
+<li>Report 2 §8.1 baseline (QuicRun, 2S, two rear encoders) is superseded by canon decisions 6, 7 and 9; Report 3 §8.2 proposed a 100–250 ms deadman, this report fixes 100 ms.</li>
+<li>Report 3 v1.0 said “Cameras rigid, IMU isolated”; canon decision 8 reverses it and this report follows canon.</li>
+</ul>
+<h2>10.4 Questions for Samarth</h2>
+<ol>
+<li>The 1443/1527 µs endpoints: is the bench data (motor speed vs pulse) still available? We would like to keep it with the code as the template for the VXL-3s and VESC PPM calibration.</li>
+<li>Was a two-task design ever tried and dropped for a specific reason (RAM, micro-ROS thread-safety), beyond what trade-off 05 records?</li>
+<li>Why was the IWDG never re-armed after the bench verification the comment asks for? Any observed false resets?</li>
+<li>Did you see I²C timeouts or SH-2 parser rejects with the motor running, and how often did the 50-error recovery trigger?</li>
+<li>Was the Rotation Vector (magnetometer) chosen after comparing with the Game Rotation Vector on the car? Any data on yaw error indoors?</li>
+<li>Which micro-ROS library commit and Humble agent version were used? Did you measure end-to-end command latency?</li>
+<li>Would you support moving the Nucleo supply from Jetson USB to the powerboard AUX rail and booting to SAFE without the agent?</li>
+<li>For the RC system: do you prefer iBUS into the STM32, or PWM channels read by timer capture? Any experience with FS-iA6B failsafe behaviour on iBUS?</li>
+<li>Is micro-ROS worth keeping once VESC telemetry and encoder data are added, or would you move to a framed serial protocol?</li>
+<li>Any powerboard v0.2 measurements (rail ripple, UVLO under load, Jetson at 25 W) from BFMC we can reuse for canon decision 14?</li>
+</ol>
+
+<h1>Appendix A. What was read, and sources</h1>
+<h2>A.1 What was read for this report</h2>
+<table>
+<tr><th style="width:30%">Source</th><th>Coverage</th></tr>
+<tr><td>BFMC Embedded repo</td><td>All first-party sources in <code>Core/Src</code> and <code>Core/Inc</code> (freertos.c, bno085.c/.h, it_transport.c, main.c, stm32f4xx_it.c, gpio.c, tim.c, usart.c, i2c.c, microros_time.c, FreeRTOSConfig.h), Makefile, README, SECURITY, CHANGELOG, AUTHORSHIP, hardware/system_connections.md, docs/engineering_constants.md, design decisions 07, 10, 13, 15, trade-offs 01, 04, architecture/task_graph.md, failure_analysis/fmea.md. Not built or run.</td></tr>
+<tr><td>BFMC Brain repo</td><td>docker/docker-compose.yml, Dockerfile.drivers, bfmc_msgs (ControlCommand, VehicleState), safety package (supervisor, watchdog, state machine), race_day.launch.py, teleop_to_control_node.cpp, trajectory_controller parameters, imu_driver, docs/subsystems/micro_ros.</td></tr>
+<tr><td>Team documents</td><td>CANON (Reports 3–7), TEAMDISCUSSION (sections on Car1 experiments, motor/VESC, battery and electrical architecture, IMU, encoders, purchase list), tinkering paper (kill-switch and sensor sections), Report 1 and 2 text (roles, interface contract, test levels), Report 3 §3.3–3.5 and §8, Car1 Drive notes (powerboard BOM, schematic sheet 2, feature sheet), market and repo notes.</td></tr>
+<tr><td>Knowledge base 03_datasheets</td><td>README, motor torque rule check, Velineon 3351R manual, F1TENTH powerboard v10.1 manual, STM32F401 datasheet DS10086 Rev 5 (HSI accuracy, peripherals).</td></tr>
+</table>
+<h2>A.2 Sources</h2>
+<table>
+<tr><th style="width:7%">ID</th><th>Source</th></tr>
+<tr><td>S1</td><td>Trampa VESC 6 MkVI specification as quoted in the TEAMDISCUSSION review (80 A continuous, 120 A burst, 3S–12S, £185 + VAT).</td></tr>
+<tr><td>S2</td><td>VESC 6 controller information table, https://fallman.tech/vesc-6-controller</td></tr>
+<tr><td>S3</td><td>Traxxas Velineon 3500 (3351R) instructions KC2015-R02 (knowledge-base PDF).</td></tr>
+<tr><td>S4</td><td>Hobbywing QuicRun Fusion SE product page and manual, https://www.hobbywing.com/en/products/quicrunfusionse (via knowledge base).</td></tr>
+<tr><td>S5</td><td>ST UM1724 Nucleo-64 user manual (knowledge-base PDF).</td></tr>
+<tr><td>S6</td><td>ST DS10086 STM32F401xD/xE datasheet Rev 5, Feb 2026 (knowledge-base PDF).</td></tr>
+<tr><td>S7</td><td>NVIDIA Jetson Orin Nano Developer Kit carrier board specification SP-11324 (Drive/knowledge base).</td></tr>
+<tr><td>S8</td><td>Intel RealSense D400 series datasheet rev 017, Mar 2026 (knowledge base).</td></tr>
+<tr><td>S9</td><td>BFMC 2026 repositories: https://github.com/Samarth030312/BoschFutureMobilityChallenge2026-Embedded and https://github.com/Samarth030312/BoschFutureMobilityChallenge2026-Brain</td></tr>
+<tr><td>S10</td><td>FlySky FS-iA6B user manual (2024-03-27), https://originhobbies.com/wp-content/uploads/2025/11/FS-iA6B-User-manual-20240327.pdf</td></tr>
+<tr><td>S11</td><td>F1TENTH VESC ROS 2 driver, https://github.com/f1tenth/vesc ; https://index.ros.org/p/vesc_driver/</td></tr>
+<tr><td>S12</td><td>VESC firmware changelog, https://github.com/vedderb/bldc/blob/master/CHANGELOG.md</td></tr>
+<tr><td>S13</td><td>VESC forum on Tool 6.06.x, https://vesc-project.com/node/4837 ; firmware 6.05 recommendation, https://hmcl-unist.github.io/unicorn-racing/posts/vesc-firmware-upgrade-guide-en/</td></tr>
+<tr><td>S14</td><td>Pololu RC Switch user’s guide, https://www.pololu.com/docs/0j60/all</td></tr>
+<tr><td>S15</td><td>SparkFun, How to Build a Remote Kill Switch, https://learn.sparkfun.com/tutorials/how-to-build-a-remote-kill-switch</td></tr>
+<tr><td>S16</td><td>F1TENTH Power Board v2024.1 user manual (knowledge base).</td></tr>
+<tr><td>S17</td><td>RoboRacer ICRA 2027 rules page, https://icra2027-race.roboracer.ai/rules.html (General Rules 3.2026-draft).</td></tr>
+<tr><td>S18</td><td>Flipsky, upgrading FSESC firmware to 6.06, https://flipsky.net/blogs/vesc-tool/upgrading-the-flipsky-fsesc-v110-series-esc-firmware-to-version-606</td></tr>
+</table>
