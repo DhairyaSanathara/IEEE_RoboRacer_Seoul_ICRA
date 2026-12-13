@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Aluminium tub v3: flat drop-in plate replacing the Slash 4x4 tub, built in Fusion
+Sd confirmed the target: a flat aluminium plate with the 6822 footprint and the Traxxas hole pattern, so every 68386-4 part bolts on and only the plastic tub is replaced. v3 = 6061-T6 4 mm plate 310 x 180 mm (29 holes, slots, motor clearance) + 11 aluminium standoffs for the moulded lugs, built in Sd's Fusion (roboraccer, "RR27 aluminium tub v3 - flat drop-in plate for Slash 4x4 (6822)"); DXF exported from Fusion. Shape from the Traxxas drawing + 6822 product photos; same concept as commercial CF Slash 4x4 chassis kits. Positions are estimates: acrylic test fit on the real car before waterjet. Supersedes v1.
+Files: repo `cad/05_rr27-own-chassis/alu_tub_v3/` · Drive chassis purchase folder (RR27_AluTub_v3.zip)
+
 ### Aluminium tub v1: shape of the real Slash 6822, built in Sd's Fusion
 Redrawn to the real tub: 310 x 180 mm (published 6822 spec), layout traced from the Traxxas 68386-4 chassis drawing, 25 mounting holes for the Traxxas parts, 6061-T6 4 mm. Built in Fusion (project roboraccer). Holes are approximate until the real tub is measured; rev0 superseded.
 Files: repo `cad/05_rr27-own-chassis/alu_tub_v1/` · Drive chassis purchase folder (RR27_AluTub_v1.zip)
