@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Waterjet DXF pack: aluminium chassis plates for the Slash 4x4 VXL 68386-4
+Waterjet-ready DXFs (layers CUT + PILOT, mm) from the rev D design: CP01 bottom plate 6061-T6 4 mm (replaces tub 6822), CP02 top deck 3 mm (replaces tie bars 6823), CP06 battery strap 2 mm. Countersinks and the 2 dowel reams are done after cutting. Check the acrylic CP01 on the real bulkheads before cutting metal.
+Files: repo `cad/05_rr27-own-chassis/waterjet_revD/` · Drive [chassis purchase folder](https://drive.google.com/drive/folders/1kxSwEWSOFyDtxm70L09-wcCAO6n9ZFF2) (RR27_waterjet_DXF_revD.zip)
+
 ### Pitch doc Rev B: bought car as backup base, VXL HD over VX3
 Added "Our point of view: the bought car is the backup base": why we buy a full car even though we make our own chassis (backup we can always race, measuring template, cheapest source of running gear and wheels, autonomy starts 15 Jan), how each part moves between the stock tub and our plate, and a base package (VXL HD RTR, spare 6822 tub, spare wheels/tyres, crash spares, about ₹77-79k). Pick changed to Slash 4x4 VXL HD 68386-4 (cheap 6822 tub in India, mature spares, motor clearly passes torque); VX3 only if VXL HD stays out of stock.
 Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why Rev B](https://docs.google.com/document/d/1xrbsLoZEVVIURzZ5CnEpBK0GC95SAS0oR_w4Z-VxL0o/edit)
