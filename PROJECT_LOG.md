@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Full car rev E: Slash 68386-4 on the aluminium tub v3, new Fusion project
+Built in Sd's Fusion as a new project "RR27 Full Car (Slash 68386-4)": aluminium tub v3 replacing the plastic 6822 tub, Traxxas running gear (our model from the Traxxas drawings; no real Traxxas CAD exists), real maker CAD for the Jetson Orin Nano, Nucleo-F401RE and other electronics, and the RR27 race kit (deck, camera mast, signature box, bumper). Our own plate parts CP01/03/05/06/07 removed. 598 x 298 x 310 mm, inside the size band. Stock motor and servo mounts still to be modelled.
+Files: repo `cad/05_rr27-own-chassis/fullcar_revE_alu_tub/` · Drive chassis purchase folder (renders)
+
 ### Aluminium tub v3: flat drop-in plate replacing the Slash 4x4 tub, built in Fusion
 Sd confirmed the target: a flat aluminium plate with the 6822 footprint and the Traxxas hole pattern, so every 68386-4 part bolts on and only the plastic tub is replaced. v3 = 6061-T6 4 mm plate 310 x 180 mm (29 holes, slots, motor clearance) + 11 aluminium standoffs for the moulded lugs, built in Sd's Fusion (roboraccer, "RR27 aluminium tub v3 - flat drop-in plate for Slash 4x4 (6822)"); DXF exported from Fusion. Shape from the Traxxas drawing + 6822 product photos; same concept as commercial CF Slash 4x4 chassis kits. Positions are estimates: acrylic test fit on the real car before waterjet. Supersedes v1.
 Files: repo `cad/05_rr27-own-chassis/alu_tub_v3/` · Drive chassis purchase folder (RR27_AluTub_v3.zip)
