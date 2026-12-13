@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### Chassis and parts purchase comparison workbook + laptop folder
+Excel workbook with every Report 3 link and new options: 26 full-chassis offers and 74 part offers in 14 categories, each with rule PASS/FAIL (size band, height, mass, torque/KV, 4S), landed INR, weighted score and rank, Verified (Yes/No/Pending), notes, a verification checklist, cost-cap check and a sheet for our own 6061 aluminium chassis with the Slash geometry (Config B). Top picks: Slash 4x4 VXL HD or VX3 68454-4 from Cinerigs (both 85/100), then Config B. New in-band options found: Team Associated Pro4 SC10, Arrma Senton 4x4 223S, Tekno SCT410 2.0 (aluminium kit). Organised folder with manuals, datasheets and design files on Sd's laptop (Downloads\RoboRacer_Chassis_Purchase).
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/` · Drive [Chassis purchase comparison (13 Dec 2026)](https://drive.google.com/drive/folders/1kxSwEWSOFyDtxm70L09-wcCAO6n9ZFF2)
+
 ### Metal (aluminium) chassis options checked
 Every Traxxas option in Report 3 has a plastic main chassis. No aluminium Slash 4x4 chassis is on sale now (the STRC LCG kit is discontinued). The only ready-made aluminium car in our size band is the Losi Tenacity TT Pro (4 mm 6061, 536 x 297 mm), which is mostly discontinued and would cost ~₹1.1-1.2 lakh landed. Recommendation: our own 6061 plate chassis on Slash running gear (Config B).
 Files: same sellers doc, section "Update: which options have a METAL chassis?"
