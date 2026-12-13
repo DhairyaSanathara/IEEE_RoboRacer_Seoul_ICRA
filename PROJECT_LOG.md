@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Quotation-request emails drafted to 6 car vendors
+Drafted quotation requests for 1 x Slash 4x4 VXL HD (68386-4) / VX3 (68454-4), vehicle only, delivered to India: Cinerigs, Modellbau-Profi (DE), Hobbies Direct (AU), New Sun Racing (US), Havoc Hobby, CrazyRC. Saved as drafts in Sd's Gmail, not sent; Sd fills in the address/phone placeholders and sends.
+Files: repo `planning/purchasing/vendor-quotation-requests-2026-12-14/README.md` · Drive [Vendor quotation requests (14 Dec 2026)](https://docs.google.com/document/d/1-RPaf0uxqvzRxW9rrJ1c4qijkNhUNe9dmYlqRsLeOD0/edit)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
