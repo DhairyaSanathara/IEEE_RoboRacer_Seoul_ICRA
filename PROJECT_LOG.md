@@ -30,9 +30,9 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
-### Lab photos (20) filed and added to Reports 3, 4 and 6
-Sd's photos from 11–13 Dec: Car1 with the BFMC powerboard, laser cutting, the MDF/acrylic mock-up of the RR27 plates, tape checks, the BFMC test board and a teammate's browser 3D sim. Tape and LaserCAD match the cut file (CP01 260 × 164 exact, CP08 ≈ 190 × 197, CP02 ≈ 344). The mock-up sits on a touring running gear, so fit to the Slash is still to check. The teammate's sim still models the QuicRun on 2S at 20:1 with dual D435i, which conflicts with the Velineon + VESC on 3S decision (Report 4 §9.1). Report 3 §3.6, Report 4 §9.1 and Report 6 §2.1 updated.
-Files: repo `media/lab-photos-2026-12-11-to-13/` and `planning/reports/` · Drive [Lab photos 11-13 Dec 2026](https://drive.google.com/drive/folders/14nzaEvlZpqnAGr3ePYha9CmJlPc3lVG5); chassis KB RR27-CH-100-08…09 and RR27-CH-300-24…40 (register updated)
+### Lab photo additions undone (Sd's request)
+Sd asked to keep the reports as they were and keep the 20 lab photos out of the team's shared folders. Removed the photo sections from Reports 3, 4 and 6 (back to 38, 36 and 33 pages), took the photos out of the chassis knowledge base and its register, and out of this repo. The photos stay only in Sd's own Drive folder.
+Files: repo `planning/reports/` (restored) · Drive [Report 3 folder](https://drive.google.com/drive/folders/1ce5l8CC9ZdYFHw52V7PHIzQEuqE-uIk5), [Reports 4-7 folder](https://drive.google.com/drive/folders/1Bhih1YAdgHYzf6TKgni7X8QujoLTNqJz)
 
 ### Reports 4–7, Report 3 Rev 1.1 and a 1–7 alignment review (for Samarth's proofreading)
 Applied the team's final decisions from the Research 3 TEAMDISCUSSION tab: one Slash first, Config A then custom Config B, A/B comparison, second car decided at V4. Report 3 Rev 1.1 fixes Samarth's corrections (VESC 120 A burst, IMU rigid with the camera and not isolated, 4WD is our choice, exact size band 266.4–325.6 mm) and adds the PO-01–07 list (₹1.03–1.27 lakh), phases and new gates V0–V6.

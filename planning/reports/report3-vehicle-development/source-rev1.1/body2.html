@@ -61,18 +61,6 @@ The Inventor assembly in <code>car_1/Final+Assembly</code> uses 32 kit parts num
 </ul>
 <p>Reusable for the race stack: the firmware pattern, the dead-man and supervisor, the NMPC (retuned for a 0.324 m wheelbase and race limits), the detector and the Docker/native split. Not reusable: lane, intersection and parking logic. Gaps to close: wheel speed feedback, a faster camera pipeline (30–60 Hz), and provable current limiting. The organisers’ 3D off-road simulator README states ROS 2 Humble (some 2D gym material targets Jazzy), and the BFMC stack is Humble. Team decision: ROS 2 Humble, native on JetPack 6.x (Ubuntu 22.04); Report 4 covers the software stack and how to bridge to the organiser tools, Report 5 the STM32 side.</p>
 
-<h2>3.6 Lab photo record, 11–13 December 2026</h2>
-<p>The team photographed Car1 and the first laser-cut mock-up of the RR27 plates. These are the first physical checks of the chassis drawings. All 20 photos are on Drive (RoboRacer / Lab photos 11-13 Dec 2026, and in the chassis knowledge base as RR27-CH-100-08…09 and RR27-CH-300-24…40).</p>
-<figure><img src="fig/photos_lab.jpg"><figcaption>Photo 1. Top row, left to right: Car1 (Reely Deathwatcher EVO) carrying the BFMC powerboard and the QuicRun motor; LaserCAD with the RR27 cut file loaded, showing the CP01 bottom plate selected at 260.000 × 164.000 mm; the MDF mock-up next to Car1. Bottom row: MDF CP02 over a clear acrylic plate on the running gear; tape along the CP08 + CP02 stack; tape across CP08.</figcaption></figure>
-<table class="avoid">
-<tr><th style="width:26%">Item</th><th style="width:22%">Read from the photo</th><th style="width:18%">Design (cut DXF)</th><th>Verdict</th></tr>
-<tr><td>CP01 bottom plate</td><td>LaserCAD box 260.000 × 164.000 mm</td><td>260.0 × 164.0 mm</td><td>Exact match <span class="lab C">CONFIRMED</span></td></tr>
-<tr><td>CP08 electronics deck</td><td>about 19 cm long and 19–20 cm wide (tape, ±5 mm parallax)</td><td>190 × 197 mm</td><td>Matches within tape reading accuracy <span class="lab C">CONFIRMED</span></td></tr>
-<tr><td>CP02 top deck (narrow strip)</td><td>about 34 cm front to rear (tape)</td><td>344 × 63 mm</td><td>Matches <span class="lab C">CONFIRMED</span></td></tr>
-<tr><td>Material</td><td>MDF (about 3 mm) plus a clear acrylic plate</td><td>3 mm acrylic in the cut-only pack</td><td>Fine for a fit mock-up; MDF swells and is weaker, so do not drive on it <span class="lab R">RECOMMENDED</span></td></tr>
-<tr><td>Running gear under the mock-up</td><td>1:10 touring running gear (black tyres, red shocks), not a Slash</td><td>Plates are drawn for Slash 4x4 hard points</td><td>Checks layout and part placement only. Hole-to-hard-point fit must be repeated on the Slash (Phase 1) <span class="lab V">VERIFY</span></td></tr>
-<tr><td>Car1 wheelbase</td><td>Not readable: the tape lies on the plates, above the axles</td><td>260 mm (Reely data) vs 231 mm (old STL)</td><td>Still open. Measure hub centre to hub centre on the floor <span class="lab V">VERIFY</span></td></tr>
-</table>
 <h1 class="nobreak">4. Car1 as prototype 1: what it can and cannot test</h1>
 <p>Car1 is available until 1 February 2027, about seven weeks. It cannot become a race car: it is 91 mm too short and 71 mm too narrow even for the minimum of the band, and its 10 mm ground clearance and touring suspension are unusable on ramps. Its value is that it already drives under software control with the exact compute, MCU, IMU and camera family planned for Car2. Every test below should leave behind a result that transfers.</p>
 <table><tr><th style="width:24%">Test on Car1</th><th style="width:36%">Method</th><th style="width:24%">Pass criterion</th><th>Transfers to Car2?</th></tr>
