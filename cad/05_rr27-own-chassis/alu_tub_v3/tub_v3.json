@@ -1,0 +1,444 @@
+{
+ "standoffs": [
+  {
+   "x": 60,
+   "y": 40,
+   "d": 8,
+   "h": 12,
+   "what": "servo mount post"
+  },
+  {
+   "x": 60,
+   "y": 62,
+   "d": 8,
+   "h": 12,
+   "what": "servo mount post"
+  },
+  {
+   "x": 108,
+   "y": 40,
+   "d": 8,
+   "h": 12,
+   "what": "servo mount post"
+  },
+  {
+   "x": 108,
+   "y": 62,
+   "d": 8,
+   "h": 12,
+   "what": "servo mount post"
+  },
+  {
+   "x": 80,
+   "y": -60,
+   "d": 8,
+   "h": 20,
+   "what": "battery hold-down 5827 post"
+  },
+  {
+   "x": 272,
+   "y": -60,
+   "d": 8,
+   "h": 20,
+   "what": "battery hold-down 5827 post"
+  },
+  {
+   "x": 40,
+   "y": -22,
+   "d": 7,
+   "h": 6,
+   "what": "receiver box 3924 post"
+  },
+  {
+   "x": 40,
+   "y": -50,
+   "d": 7,
+   "h": 6,
+   "what": "receiver box 3924 post"
+  },
+  {
+   "x": 60,
+   "y": -50,
+   "d": 7,
+   "h": 6,
+   "what": "receiver box 3924 post"
+  },
+  {
+   "x": 150,
+   "y": 52,
+   "d": 7,
+   "h": 4,
+   "what": "ESC pad"
+  },
+  {
+   "x": 196,
+   "y": 52,
+   "d": 7,
+   "h": 4,
+   "what": "ESC pad"
+  }
+ ],
+ "thickness": 4.0,
+ "outline": [
+  [
+   4.322,
+   -48.237
+  ],
+  [
+   3.096,
+   -47.454
+  ],
+  [
+   2.032,
+   -46.46
+  ],
+  [
+   1.165,
+   -45.291
+  ],
+  [
+   0.525,
+   -43.984
+  ],
+  [
+   0.132,
+   -42.582
+  ],
+  [
+   0.0,
+   -41.133
+  ],
+  [
+   0.0,
+   41.133
+  ],
+  [
+   0.132,
+   42.582
+  ],
+  [
+   0.525,
+   43.984
+  ],
+  [
+   1.165,
+   45.291
+  ],
+  [
+   2.032,
+   46.46
+  ],
+  [
+   3.096,
+   47.454
+  ],
+  [
+   4.322,
+   48.237
+  ],
+  [
+   83.27,
+   89.105
+  ],
+  [
+   85.055,
+   89.773
+  ],
+  [
+   86.948,
+   90.0
+  ],
+  [
+   284.29,
+   90.0
+  ],
+  [
+   286.013,
+   89.812
+  ],
+  [
+   287.656,
+   89.257
+  ],
+  [
+   289.14,
+   88.362
+  ],
+  [
+   290.397,
+   87.168
+  ],
+  [
+   308.107,
+   66.237
+  ],
+  [
+   308.916,
+   65.091
+  ],
+  [
+   309.512,
+   63.821
+  ],
+  [
+   309.877,
+   62.467
+  ],
+  [
+   310.0,
+   61.07
+  ],
+  [
+   310.0,
+   -61.07
+  ],
+  [
+   309.877,
+   -62.467
+  ],
+  [
+   309.512,
+   -63.821
+  ],
+  [
+   308.916,
+   -65.091
+  ],
+  [
+   308.107,
+   -66.237
+  ],
+  [
+   290.397,
+   -87.168
+  ],
+  [
+   289.14,
+   -88.362
+  ],
+  [
+   287.656,
+   -89.257
+  ],
+  [
+   286.013,
+   -89.812
+  ],
+  [
+   284.29,
+   -90.0
+  ],
+  [
+   86.948,
+   -90.0
+  ],
+  [
+   85.055,
+   -89.773
+  ],
+  [
+   83.27,
+   -89.105
+  ]
+ ],
+ "holes": [
+  {
+   "x": 10,
+   "y": 28,
+   "d": 3.5,
+   "what": "front bulkhead / diff housing 6881 (countersink, from bottom)"
+  },
+  {
+   "x": 10,
+   "y": -28,
+   "d": 3.5,
+   "what": "front bulkhead / diff housing 6881 (countersink, from bottom)"
+  },
+  {
+   "x": 30,
+   "y": 38,
+   "d": 3.5,
+   "what": "front bulkhead / diff housing 6881 (countersink, from bottom)"
+  },
+  {
+   "x": 30,
+   "y": -38,
+   "d": 3.5,
+   "what": "front bulkhead / diff housing 6881 (countersink, from bottom)"
+  },
+  {
+   "x": 300,
+   "y": 28,
+   "d": 3.5,
+   "what": "rear bulkhead / diff housing 6880 (countersink, from bottom)"
+  },
+  {
+   "x": 300,
+   "y": -28,
+   "d": 3.5,
+   "what": "rear bulkhead / diff housing 6880 (countersink, from bottom)"
+  },
+  {
+   "x": 280,
+   "y": 38,
+   "d": 3.5,
+   "what": "rear bulkhead / diff housing 6880 (countersink, from bottom)"
+  },
+  {
+   "x": 280,
+   "y": -38,
+   "d": 3.5,
+   "what": "rear bulkhead / diff housing 6880 (countersink, from bottom)"
+  },
+  {
+   "x": 110,
+   "y": 82,
+   "d": 3.2,
+   "what": "nerf bar 5823 (2575 3x6 BCS)"
+  },
+  {
+   "x": 110,
+   "y": -82,
+   "d": 3.2,
+   "what": "nerf bar 5823 (2575 3x6 BCS)"
+  },
+  {
+   "x": 255,
+   "y": 82,
+   "d": 3.2,
+   "what": "nerf bar 5823 (2575 3x6 BCS)"
+  },
+  {
+   "x": 255,
+   "y": -82,
+   "d": 3.2,
+   "what": "nerf bar 5823 (2575 3x6 BCS)"
+  },
+  {
+   "x": 80,
+   "y": -60,
+   "d": 3.2,
+   "what": "battery hold-down 5827 post"
+  },
+  {
+   "x": 272,
+   "y": -60,
+   "d": 3.2,
+   "what": "battery hold-down 5827 post"
+  },
+  {
+   "x": 150,
+   "y": 52,
+   "d": 3.2,
+   "what": "ESC 3355R (2579 3x15 BCS)"
+  },
+  {
+   "x": 196,
+   "y": 52,
+   "d": 3.2,
+   "what": "ESC 3355R (2579 3x15 BCS)"
+  },
+  {
+   "x": 40,
+   "y": -22,
+   "d": 3.2,
+   "what": "receiver box 3924 (2577 3x10 BCS)"
+  },
+  {
+   "x": 40,
+   "y": -50,
+   "d": 3.2,
+   "what": "receiver box 3924 (2577 3x10 BCS)"
+  },
+  {
+   "x": 60,
+   "y": -50,
+   "d": 3.2,
+   "what": "receiver box 3924 (2577 3x10 BCS)"
+  },
+  {
+   "x": 60,
+   "y": 40,
+   "d": 3.2,
+   "what": "servo 2075 mount bracket"
+  },
+  {
+   "x": 60,
+   "y": 62,
+   "d": 3.2,
+   "what": "servo 2075 mount bracket"
+  },
+  {
+   "x": 108,
+   "y": 40,
+   "d": 3.2,
+   "what": "servo 2075 mount bracket"
+  },
+  {
+   "x": 108,
+   "y": 62,
+   "d": 3.2,
+   "what": "servo 2075 mount bracket"
+  },
+  {
+   "x": 70,
+   "y": 6,
+   "d": 3.2,
+   "what": "centre driveshaft cover 6841 (2575 3x6 BCS)"
+  },
+  {
+   "x": 246,
+   "y": 6,
+   "d": 3.2,
+   "what": "centre driveshaft cover 6841 (2575 3x6 BCS)"
+  },
+  {
+   "x": 228,
+   "y": 30,
+   "d": 3.2,
+   "what": "motor mount / slipper (centre transmission) - VERIFY pattern"
+  },
+  {
+   "x": 262,
+   "y": 30,
+   "d": 3.2,
+   "what": "motor mount / slipper (centre transmission) - VERIFY pattern"
+  },
+  {
+   "x": 228,
+   "y": 74,
+   "d": 3.2,
+   "what": "motor mount / slipper (centre transmission) - VERIFY pattern"
+  },
+  {
+   "x": 262,
+   "y": 74,
+   "d": 3.2,
+   "what": "motor mount / slipper (centre transmission) - VERIFY pattern"
+  }
+ ],
+ "slots": [
+  {
+   "x0": 95,
+   "x1": 250,
+   "y": -60,
+   "w": 10,
+   "what": "battery strap / lightening slot under battery"
+  },
+  {
+   "x0": 110,
+   "x1": 220,
+   "y": 0,
+   "w": 14,
+   "what": "centre driveshaft clearance"
+  }
+ ],
+ "cuts": [
+  {
+   "x": 245,
+   "y": 52,
+   "d": 44,
+   "what": "spur gear / motor clearance (rear left)"
+  }
+ ]
+}
