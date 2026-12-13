@@ -30,6 +30,19 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### India alternatives to the Slash 68386-4: workbook sheet "India alternatives"
+Sd asked for every genuine alternative that is available in India. Checked: Cinerigs, Havoc Hobby, MRC Hobbies, CrazyRC, Daddy Drones and Ubuy India (Amazon.in blocks automated browsers).
+- No Slash 4x4 is in stock at any Indian dealer.
+- In stock today:
+  - Slash VX3 68454-4 on Ubuy India: Rs 51,207 plus customs, about Rs 1.14 lakh landed.
+  - Ford Fiesta ST Rally BL-2S on Ubuy India: Rs 45,186 plus customs, about Rs 1.01 lakh landed.
+  - Losi Baja Rey 1/10 at Havoc: Rs 1,18,750.
+- On pre-order at CrazyRC: Fiesta VXL (Rs 83,299) and Fiesta BL-2S (Rs 63,799).
+- These fail the rules: Arrma Senton 223S (over 5 kg with the kit), Rustler 4x4, Vorteks, Granite, Raptor R and Baja Rey 2.0.
+- The cheapest route is still a Cinerigs backorder (Rs 58-59k).
+
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/` (xlsx, INDIA_ALTERNATIVES_2026-12-13.md) · Drive chassis purchase folder
+
 ### Realistic stock Slash 68386-4 look in Fusion (body on/off) + race car rev F
 Sd wanted the car to look like the Traxxas 68386-4 gallery photos. Built in Sd's Fusion (project "RR27 Full Car (Slash 68386-4)"): "RR27 Slash 68386-4 - realistic stock look (body on)" = Slash running gear on aluminium tub v3 + lugged tyres, split-spoke beadlock wheels, tube bumper, skid plate and a short-course body traced from the Traxxas side/front spec photos (516 x 276 mm, 193 mm high; open bed and cab windows; hide the "Body shell" body to see the chassis). Also "RR27 full car rev F" = rev E race car with the same realistic wheels and bumper. Look-alike only, not Traxxas CAD (none is published).
 Files: repo `cad/05_rr27-own-chassis/realistic_slash_68386-4/` · Drive chassis purchase folder (RR27_Slash_68386-4_realistic_look.zip, RR27_slash_realistic_overview.png)

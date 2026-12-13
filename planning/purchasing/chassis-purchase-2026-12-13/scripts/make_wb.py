@@ -547,6 +547,7 @@ REC = [
  "Only ready-made aluminium options in the size band: Losi Tenacity TT Pro (4 mm 6061, discontinued, ~Rs 1.1-1.2 lakh landed) and Tekno SCT410 2.0 kit (4 mm aluminium, kit only, 501.65 mm long so it needs the bumper to reach 511.2 mm). Both have poor spares in India: not recommended.",
  "New in-band RTRs found: Team Associated Pro4 SC10 (565 x 292, Rs 62.6k on Ubuy) and Arrma Senton 4x4 223S (558 x 305, Rs 74.2k Amazon.in). Both plastic, no Indian spares network: backups only.",
  "Spares: ask Cinerigs for ONE quote on the spares list (with 6788 front diff, not 6789). Buy the 6822 tub on Amazon.in (Rs 3,856). Use one US eBay seller for anything else.",
+ "13 Dec evening - India availability (sheet 'India alternatives'): no Slash 4x4 is in stock at any Indian dealer. In stock today: Slash VX3 68454-4 and Fiesta ST Rally BL-2S on Ubuy India (imported, ~Rs 1.0-1.1 lakh landed incl. est. customs) and Losi Baja Rey 1/10 at Havoc Hobby (Rs 1.19 lakh). Fiesta VXL/BL-2S on pre-order at CrazyRC (Rs 64-83k). Cheapest route is still a Cinerigs backorder (Rs 58-59k).",
  "Before ordering, every finalist must pass the 'Verification checklist' sheet (stock, written price, genuine, part numbers, rule check, team + mentor approval).",
 ]
 for i, t in enumerate(REC):
@@ -568,8 +569,39 @@ dv6 = DataValidation(type="list", formula1='"Yes,No,Pending"', allow_blank=True)
 yesno_cf(wsu, f"F{s5+2}:F{s5+9}")
 wsu.freeze_panes = "A4"
 
+# ============ INDIA ALTERNATIVES (13 Dec evening) ============
+from data import INDIA_RANK
+wi = wb.create_sheet("India alternatives", 1)
+title(wi, "Every genuine alternative to the Slash 68386-4 that you can get in India (13 Dec 2026)",
+      "Ranked by availability tier first (India stock > India importer in stock > India pre-order > sold out), then by fit for our car. Price, rule result and score are live from 'Full chassis'.")
+for col, w in zip("ABCDEFGHIJKL", [6, 26, 7, 34, 28, 24, 13, 13, 12, 10, 9, 60]): wi.column_dimensions[col].width = w
+hdi = ["#", "Tier", "ID", "Model", "Seller", "Stock (13 Dec)", "Listed INR", "LANDED INR (est.)", "Rule result", "Score /100", "Motor KV", "Why / what to check"]
+for j, h in enumerate(hdi, 1):
+    c = wi.cell(row=4, column=j, value=h); c.font = font(bold=True, color="FFFFFF"); c.fill = hdr_fill; c.alignment = Alignment(horizontal="center", wrap_text=True)
+for i, (tier, cid, why) in enumerate(INDIA_RANK):
+    r = 5 + i
+    wi.cell(row=r, column=1, value=i + 1); wi.cell(row=r, column=2, value=tier); wi.cell(row=r, column=3, value=cid)
+    m = f"MATCH($C{r},{rng('ID')},0)"
+    for col, key in [(4, "Option / model"), (5, "Vendor"), (6, "Stock (13 Dec)"), (7, "Price INR"), (8, "LANDED COST INR"), (9, "OVERALL RULE RESULT"), (10, "SCORE /100"), (11, "Motor KV")]:
+        wi.cell(row=r, column=col, value=f'=IFERROR(IF(INDEX({rng(key)},{m})="","",INDEX({rng(key)},{m})),"")')
+    wi.cell(row=r, column=12, value=why).alignment = Alignment(wrap_text=True, vertical="top")
+    wi.cell(row=r, column=7).number_format = INR; wi.cell(row=r, column=8).number_format = INR; wi.cell(row=r, column=10).number_format = "0.0"
+iE = 4 + len(INDIA_RANK)
+body(wi, 5, iE, 12)
+passfail_cf(wi, f"I5:I{iE}")
+notes_i = [
+ "Sellers checked 13 Dec: Cinerigs / The Stockist (Mumbai, Traxxas locator), Havoc Hobby (Bengaluru), MRC Hobbies, CrazyRC.in, Daddy Drones, Ubuy India. Amazon.in blocks Claude's browsers: check C02/C18 yourself.",
+ "Ubuy India prices EXCLUDE shipping and customs. Landed = (price + Rs 3,000 shipping) x (1 + 110% duty estimate, HS 9503). Ubuy shows the real duty at checkout: VERIFY before paying. Ask them whether the 2.4 GHz transmitter clears customs.",
+ "Size band: 511.2-624.8 mm long (incl. ~30 mm bumper allowance), 266.4-325.6 mm wide, height <= 400 mm. Torque rule: motor KV >= ~3184 (or prove with the VESC current limit).",
+ "Not found in India at all (import only): Slash 4x4 Platinum, Losi Tenacity TT Pro, Tekno SCT410, TA SC10 4x4, Kyosho/HPI/Redcat 4WD SCTs, Remo 1025.",
+]
+for k, t in enumerate(notes_i):
+    c = wi.cell(row=iE + 2 + k, column=2, value=t); c.font = font(italic=True, size=9); c.alignment = Alignment(wrap_text=True)
+    wi.merge_cells(start_row=iE + 2 + k, start_column=2, end_row=iE + 2 + k, end_column=12); wi.row_dimensions[iE + 2 + k].height = 28
+wi.freeze_panes = "A5"
+
 for s in wb.worksheets:
     s.sheet_view.zoomScale = 90
-    s.sheet_properties.tabColor = {"Summary & Decision": "C00000", "Full chassis": NAVY, "Parts": NAVY, "Aluminium chassis (Config B)": TEAL, "Verification checklist": "70AD47"}.get(s.title, "A6A6A6")
+    s.sheet_properties.tabColor = {"Summary & Decision": "C00000", "Full chassis": NAVY, "Parts": NAVY, "Aluminium chassis (Config B)": TEAL, "Verification checklist": "70AD47", "India alternatives": "C00000"}.get(s.title, "A6A6A6")
 wb.save(OUT)
 print("saved", OUT, "chassis rows", len(CHASSIS), "parts rows", len(P))
