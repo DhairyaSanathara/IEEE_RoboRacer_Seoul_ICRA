@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Other base cars available in India (not the Slash 4x4)
+Sd asked for other models we can buy in India. Checked about 15 more 1/10 4WD cars at Havoc Hobby, CrazyRC, Ubuy India and cart2india against the size and 5 kg rules. Only the Losi Tenacity SCT (535x297, 2.47 kg, Havoc Rs 50,000) passes on paper, and it is sold out. Senton 223S is in stock (Ubuy Rs 40,923 + customs; cart2india Rs 91,100 all-in) but its listed 3.55 kg fails the weight rule. ZD DBX-10 (Havoc, in stock, aluminium chassis) has a disputed length (470 vs 520 mm). Recommendation: stay with the Slash 4x4 plan; ask Havoc about Tenacity SCT / Slash Ultimate restock and the DBX-10 length.
+Files: repo `planning/purchasing/other-base-cars-2026-12-14/` · Drive [Other base cars available in India (not Slash) - 14 Dec 2026](https://docs.google.com/document/d/1gTQk3d7gWrFJoav_uxpa1rhzJb4o3FOYdYhaGq17SaM/edit)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
