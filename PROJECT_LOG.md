@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Worldwide price check and import brief for the Slash 4x4 (university purchase via FedEx)
+Ahmedabad University will pay for the car and customs, with FedEx doing the import. Checked 16 offers for the VXL HD 68386-4 and VX3 68454-4 (US, Austria, Germany, UK, Switzerland, Australia, UAE, India). Importing one car lands at about ₹1.04-1.29 lakh (HS 9503 00 10: BCD 70%, SWS nil, IGST 18% = 100.6% of price + freight). Cheapest overall is still Cinerigs at ₹58,000/59,000 duty-paid, but it is sold out, so ask them for an ETA first. Best import: New Sun Racing (USA) VXL HD US$399.95; in-stock backups Lindinger (AT) VXL HD and Modellbau-Profi (DE) VX3. No research-institution duty exemption (university not DSIR-registered). Brief has a ready proforma request text for procurement/FedEx.
+Files: repo `planning/purchasing/slash-import-landed-cost-2026-12-14/` · Drive [Procurement brief](https://docs.google.com/document/d/1Mpsqs8W38ohHOioDj3c3wBdWsF77EG5FdVKlbW_5Li0/edit), [landed-cost xlsx](https://drive.google.com/file/d/1OcbJcxN5pU6ZZCqXWKPaKC_UaxqshR7K/view) (Quotations folder)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
