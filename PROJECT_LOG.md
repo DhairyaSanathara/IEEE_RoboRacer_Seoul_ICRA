@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Funding brief for the Associate Dean (print-ready PDFs)
+Two one-page A4 PDFs for Prof. Sanjay Chaudhary (Associate Dean, AU). Page 1 covers what RoboRacer/ICRA 2027 is, why we compete, how, the plan gates, the money and official links. Page 2 covers worldwide Slash 4x4 prices (VXL HD / VX3 / Ultimate) with landed cost via FedEx, PO-01..08 and the totals. Request: up to ₹1.93 lakh (₹1.25 lakh with the Indian dealer, ₹1.75 lakh imported at worst-case duty, +10% contingency).
+Files: repo `planning/funding/associate-dean-brief-2026-12-14/` · Drive [Funding brief for Associate Dean (14 Dec 2026)](https://drive.google.com/drive/folders/1eU4wjo14FsamSDV_u7zK7EuLJfseVs5-)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
