@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 14 Dec 2026
 
+### Final car = Ultimate; spares workbook grouped by how often parts fail
+Sd made the Slash 4x4 VXL Ultimate 68277-4 final (Wheelspin UK cart now holds only the car, ~Rs 1.47 lakh landed incl. clearance, leaving ~Rs 3.3k of the Rs 1.5 lakh cap). New spares workbook: G1 breaks every session (Rs 66k), G2 wears over weeks (Rs 1.34 lakh), G3 occasional but race-stopping (Rs 1.57 lakh), G4 our electronics + printed parts (Rs 22.5k); all spares Rs 3.80 lakh, so none fit inside the cap and need extra funds. Cinerigs (duty paid) used where stocked, else Wheelspin landed calc; estimates marked. Also set up the Drive Parts Library + Parts & Purchases Register sheet (master checklist, all parts by price).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/spares_by_failure/RoboRacer_Spares_by_Failure_Group_2026-12-14.xlsx` · Drive [RoboRacer Parts Library](https://drive.google.com/drive/folders/1N-PXNXMyeDEuXcDTHI7lIcSxEwKsa1Yu)
+
 ### Budget is Rs 1.5 lakh TOTAL including the car: Ultimate no longer fits
 Sd clarified the Rs 1.5 lakh includes the car. Imported Ultimate lands at ~Rs 1.44 lakh (FedEx Rs 15k est + 100.6% duty), leaving ~Rs 6k. Recommended: Slash VX3 68454-4 from Wheelspin (same Low-CG chassis, in stock, ~Rs 1.20 lakh landed) + Rs 21k essential spares from Cinerigs/Robu = Rs 1.41 lakh. Cheapest if it comes back in stock: Cinerigs VXL HD/VX3 at Rs 58-59k duty-paid. Decision card sent to Sd.
 Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Car_plus_Spares_within_1.5_lakh_TOTAL_2026-12-14.xlsx` · Drive Quotations folder (same name)
