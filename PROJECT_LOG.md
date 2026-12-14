@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 14 Dec 2026
 
+### Funding proposal rev 2: Ultimate from Wheelspin UK, phased budget from the register
+Reissued as one 5-page file (the 1-page brief + a 4-page proposal) for the Associate Dean. The car is the Slash 4x4 VXL Ultimate 68277-4 from Wheelspin UK (authorised dealer), imported by FedEx on AU's account: Rs 1,42,907 landed. Phase 1 sanction is Rs 1,46,707, inside the Rs 1.5 lakh cap. Phases 2 and 3 total Rs 2,53,073, approved in principle, taken from the Parts & Purchases Register (total Rs 3,99,780). The document also covers the legal route (the University as importer of record; the personal-import route was rejected) and customs line by line. The morning brief, budget and options pages are superseded.
+Files: repo `planning/funding/associate-dean-brief-2026-12-14/rev2/` · Drive [Funding brief for Associate Dean (14 Dec 2026)](https://drive.google.com/drive/folders/1eU4wjo14FsamSDV_u7zK7EuLJfseVs5-)
+
 ### Dean meeting print pack after the team leader's voice notes
 The leader's two voice notes (translated to English) asked for three purchase routes, 4-5 customs printouts and a competition one-pager. Added: a three-options sheet (recommends the team buying legally with pre-approval and AU reimbursing; the "personal use" route is flagged as a customs mis-declaration), a customs reference (HS 9503 00 10: 70% BCD + 18% IGST ≈ 100%; the DSIR research concession is unlikely because AU is not in the DSIR directory), talking points and an email draft. Budget updated with the import thread's figures: the request is now ₹1.90 lakh.
 Files: repo `planning/funding/associate-dean-brief-2026-12-14/` · Drive [Funding brief for Associate Dean (14 Dec 2026)](https://drive.google.com/drive/folders/1eU4wjo14FsamSDV_u7zK7EuLJfseVs5-)
