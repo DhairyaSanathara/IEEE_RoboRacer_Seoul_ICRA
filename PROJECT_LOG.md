@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 14 Dec 2026
+
+### Funding proposal for Prof. Nimay written (5 pages + team knowledge base)
+Formal 5-page proposal (plain black, PDF + Word) covering the competition, the Slash 4x4 VXL HD 68386-4 import via FedEx (VX3 68454-4 alternative), every other component with vendor links, what we own vs what fails the rules (QuicRun 1800 KV, BFMC and Reely cars), IEEE/RAS membership and ICRA registration for 4, and the India-vs-import comparison. All electronics under Consumables. Base Rs 4,39,714; request 1.5x = Rs 6,59,571, upper limit 2x = Rs 8,79,428. Open: professor's full name, team size, exact Jetson/RealSense models.
+Files: repo `planning/funding/professor-proposal-2026-12-14/` · Drive [Funding proposal for Prof. Nimay (14 Dec 2026)](https://drive.google.com/drive/folders/1YT22qv772uMSfQiQiuVbQmF3n8lNRtVN)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
