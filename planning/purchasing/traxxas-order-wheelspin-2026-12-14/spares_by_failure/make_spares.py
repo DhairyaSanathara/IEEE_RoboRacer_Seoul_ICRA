@@ -57,7 +57,7 @@ GROUPS=[
  T("TRX7421",name="Low-CG chassis conversion kit (spare chassis tub)"),T("TRX6730X"),T("TRX7430X"),T("TRX7429"),T("TRX6839"),T("TRX6838"),
  T("TRX3351R"),T("TRX3355R"),T("TRX3352R"),T("TRX6787"),
 ]),
-("G4 Our electronics and printed parts","Parts we add for autonomy. Printed parts are cheap to remake; keep spares ready.",[
+("G4 Electronics + printed parts","Parts we add for autonomy. Printed parts are cheap to remake; keep spares ready.",[
  G("Camera mast, 3D printed spare",4,300,"Mast takes the hit in roll-overs; 3-4 spares","Lab 3D printer (PETG/PA-CF filament)","","Estimate (filament + print time)","PRINT-MAST"),
  G("Sensor / IMU / encoder mounts, 3D printed spares",4,150,"Break with the mast; 3-4 spares each","Lab 3D printer","","Estimate","PRINT-MNT"),
  G("Jetson foam isolation pad (anti-vibration)",2,300,"Protects the computer from jump landings","Amazon.in / local foam",RB+"anti+vibration+foam","Estimate","FOAM"),
@@ -75,62 +75,62 @@ GROUPS=[
  G("M3/M4 bolt, nylock and standoff assortment (for our own mounts)",1,2300,"Our own mounts are not in the Traxxas hardware kit","Robu.in",RB+"allen+bolt+kit","Estimate","M3-M4"),
 ]),
 ]
-H=["#","Part name","Traxxas / part no.","Qty","Unit price INR (landed)","Total INR","Why we need it","Vendor","Buy link","Price basis","Stock (14 Dec)","Other vendor price","In trimmed cart snapshot? (qty)","Cumulative incl. car (Rs 1,46,707)","Within Rs 1.5 lakh cap?"]
-W=[5,46,16,6,13,12,44,30,40,30,20,22,14,16,14]
-hf=PatternFill("solid",fgColor="D9D9D9"); thin=Side(style="thin",color="BFBFBF")
-wb=Workbook(); first=True; prev=None; info=[]
+
+def short_vendor(v):
+    for k,n in (("Cinerigs","Cinerigs (India)"),("Wheelspin","Wheelspin (UK)"),("Robu","Robu.in"),("Lab","Lab print"),("Probots","Probots"),("DFRobot","DFRobot"),("Robocraze","Robocraze"),("IndiaMART","IndiaMART"),("Amazon","Amazon.in"),("Arducam","Robu.in")):
+        if k in v: return n
+    return v
+def short_basis(b):
+    return "Verified" if b.startswith("Verified") else ("Import calc" if b.startswith("Landed") else "Estimate")
+H=["#","Part","Part no.","Qty","Unit Rs","Total Rs","Why we need it","Vendor","Link","Price","In cart"]
+W=[4,44,13,5,10,11,40,16,7,11,8]
+hf=PatternFill("solid",fgColor="1F3864"); band=PatternFill("solid",fgColor="F2F2F2"); thin=Side(style="thin",color="D9D9D9")
+wb=Workbook(); first=True; info=[]
 for gname,gdesc,rows in GROUPS:
     sh=wb.active if first else wb.create_sheet(); first=False
-    sh.title=gname[:31].replace("/","-")
-    sh["A1"]=gname; sh["A1"].font=Font(bold=True,size=13); sh["A2"]=gdesc
+    sh.title=gname[:31]
+    sh["A1"]=gname; sh["A1"].font=Font(bold=True,size=14,color="1F3864")
+    sh["A2"]=gdesc.split(".")[0]+"."; sh["A2"].font=Font(italic=True,color="595959")
     for i,h in enumerate(H,1):
-        c=sh.cell(4,i,h); c.font=Font(bold=True); c.fill=hf; c.alignment=Alignment(wrap_text=True,vertical="top"); sh.column_dimensions[L(i)].width=W[i-1]
+        c=sh.cell(4,i,h); c.font=Font(bold=True,color="FFFFFF"); c.fill=hf; c.alignment=Alignment(vertical="center",horizontal="center" if i>2 else "left")
+        sh.column_dimensions[L(i)].width=W[i-1]
+    sh.row_dimensions[4].height=20
     r0=5
     for k,d in enumerate(rows):
         r=r0+k
-        vals=[k+1,d["name"],d["pn"],d["qty"],d["unit"],f"=D{r}*E{r}",d["why"],d["vendor"],d["link"],d["basis"],d["stock"],d["alt"],
-              (f"Yes ({d['trim']})" if d["trim"] else "No")]
+        vals=[k+1,d["name"],d["pn"].replace("TRX",""),d["qty"],d["unit"],f"=D{r}*E{r}",d["why"],short_vendor(d["vendor"]),"Buy" if d["link"] else "",short_basis(d["basis"]),"Yes" if d["trim"] else ""]
         for i,v in enumerate(vals,1):
-            c=sh.cell(r,i,v); c.alignment=Alignment(wrap_text=True,vertical="top"); c.border=Border(bottom=thin)
+            c=sh.cell(r,i,v); c.border=Border(bottom=thin); c.alignment=Alignment(vertical="center",wrap_text=(i in (2,7)),horizontal=("center" if i in (1,3,4,9,10,11) else None))
+            if k%2: c.fill=band
         if d["link"]: sh.cell(r,9).hyperlink=d["link"]; sh.cell(r,9).font=Font(color="0563C1",underline="single")
-        start=("Totals!$B$4" if prev is None else f"'{prev[0]}'!$N${prev[1]}")
-        sh.cell(r,14,f"={start}+F{r}" if k==0 else f"=N{r-1}+F{r}")
-        sh.cell(r,15,f'=IF(N{r}<=Totals!$B$3,"Yes","No - over cap")')
-        for col in (5,6,14): sh.cell(r,col).number_format='#,##0'
-        if "Estimate" in str(d["basis"]): sh.cell(r,10).font=Font(color="C00000")
+        if vals[9]=="Estimate": sh.cell(r,10).font=Font(color="C00000")
+        for col in (5,6): sh.cell(r,col).number_format='#,##0'
     rl=r0+len(rows)-1; rt=rl+1
-    sh.cell(rt,2,"Group total").font=Font(bold=True); sh.cell(rt,6,f"=SUM(F{r0}:F{rl})").font=Font(bold=True); sh.cell(rt,6).number_format='#,##0'
-    sh.freeze_panes="C5"; sh.auto_filter.ref=f"A4:O{rl}"
-    info.append((sh.title,rt,r0,rl,len(rows))); prev=(sh.title,rl)
+    sh.cell(rt,2,"Group total").font=Font(bold=True,size=12)
+    c=sh.cell(rt,6,f"=SUM(F{r0}:F{rl})"); c.font=Font(bold=True,size=12); c.number_format='#,##0'
+    sh.freeze_panes="C5"
+    info.append((sh.title,rt,r0,rl,len(rows)))
 t=wb.create_sheet("Totals")
-t["A1"]="Totals by group"; t["A1"].font=Font(bold=True,size=13)
-t["A3"]="Budget cap (Rs)"; t["B3"]=CAP
-t["A4"]="Car, already committed (Ultimate landed + clearance)"; t["B4"]=CAR
-t["A5"]="Left for spares under the cap"; t["B5"]="=B3-B4"
-hdr=["Group","Lines","Group total INR","Of which verified / landed calc","Of which estimates","Cumulative incl. car","Within cap?"]
-for i,h in enumerate(hdr,1):
-    c=t.cell(7,i,h); c.font=Font(bold=True); c.fill=hf; c.alignment=Alignment(wrap_text=True)
+t["A1"]="Spares: total by group"; t["A1"].font=Font(bold=True,size=14,color="1F3864")
+for i,h in enumerate(["Group","Parts","Total Rs"],1):
+    c=t.cell(3,i,h); c.font=Font(bold=True,color="FFFFFF"); c.fill=hf
 for j,(name,rt,r0,rl,n) in enumerate(info):
-    r=8+j; q=f"'{name}'"
-    t.cell(r,1,name); t.cell(r,2,n); t.cell(r,3,f"={q}!F{rt}")
-    t.cell(r,4,f'=SUMPRODUCT(({q}!F{r0}:F{rl})*ISNUMBER(SEARCH("Verified",{q}!J{r0}:J{rl})))+SUMPRODUCT(({q}!F{r0}:F{rl})*ISNUMBER(SEARCH("Landed calc",{q}!J{r0}:J{rl})))')
-    t.cell(r,5,f'=SUMPRODUCT(({q}!F{r0}:F{rl})*ISNUMBER(SEARCH("Estimate",{q}!J{r0}:J{rl})))')
-    t.cell(r,6,f"=$B$4+SUM($C$8:C{r})"); t.cell(r,7,f'=IF(F{r}<=$B$3,"Yes","No")')
-rt=8+len(info)
-t.cell(rt,1,"All spares").font=Font(bold=True)
-for col in (2,3,4,5): t.cell(rt,col,f"=SUM({L(col)}8:{L(col)}{rt-1})").font=Font(bold=True)
-t.cell(rt+1,1,"Car + all spares").font=Font(bold=True); t.cell(rt+1,3,f"=B4+C{rt}").font=Font(bold=True)
-t.cell(rt+2,1,"Over the Rs 1.5 lakh cap by"); t.cell(rt+2,3,f"=MAX(0,C{rt+1}-B3)")
-for r in range(3,rt+3):
-    for col in range(2,7): t.cell(r,col).number_format='#,##0'
-notes=["Notes",
-"Prices: Cinerigs = duty-paid India price from their store (14 Dec). Wheelspin = GBP price incl UK VAT, VAT removed on export, x2.006 customs (70% BCD + 18% IGST), +10% freight share; GBP = Rs 120.73.",
-"Estimate lines (red in 'Price basis') are not quotes. Check before ordering.",
-"Where Cinerigs stocks a part we list Cinerigs (cheaper, no customs). Their shelf stock is small, so confirm before ordering.",
-"Trimmed cart snapshot: https://wheelspinmodels.co.uk/basket/bjW6zln3lX/ (28 import-only lines). The live Wheelspin cart now holds only the Ultimate: https://wheelspinmodels.co.uk/basket/OtXNFJGl55/",
-"The Ultimate has a centre differential, not a slipper clutch, so there are no slipper pads; the centre diff gear set (G2) takes their place.",
-"Quantities follow the 6-month order sheet of 14 Dec. Reduce quantities in column D to fit the budget; all totals update."]
-for i,n in enumerate(notes): t.cell(rt+4+i,1,n).font=Font(bold=(i==0))
-t.column_dimensions["A"].width=48
-for c in "BCDEFG": t.column_dimensions[c].width=17
+    r=4+j; t.cell(r,1,name); t.cell(r,2,n); t.cell(r,3,f"='{name}'!F{rt}").number_format='#,##0'
+    if j%2:
+        for col in (1,2,3): t.cell(r,col).fill=band
+rt=4+len(info)
+t.cell(rt,1,"All spares").font=Font(bold=True); t.cell(rt,2,f"=SUM(B4:B{rt-1})").font=Font(bold=True)
+c=t.cell(rt,3,f"=SUM(C4:C{rt-1})"); c.font=Font(bold=True); c.number_format='#,##0'
+rows2=[("Budget cap",CAP),("Car (Ultimate, landed + clearance)",CAR),("Left for spares",f"=C{rt+2}-C{rt+3}"),("Spares over budget by",f"=MAX(0,C{rt}-C{rt+4})")]
+for i,(a,v) in enumerate(rows2):
+    r=rt+2+i; t.cell(r,1,a); c=t.cell(r,3,v); c.number_format='#,##0'
+t.cell(rt+5,1).font=Font(bold=True,color="C00000"); t.cell(rt+5,3).font=Font(bold=True,color="C00000")
+n0=rt+7
+for i,nt in enumerate(["Price: Verified = vendor price 14 Dec. Import calc = Wheelspin price, UK VAT off, + duty and freight. Estimate = check before ordering.",
+                      "In cart = part is in the saved trimmed Wheelspin cart (wheelspinmodels.co.uk/basket/bjW6zln3lX).",
+                      "Change Qty on any sheet and all totals update."]):
+    t.cell(n0+i,1,nt).font=Font(size=9,color="595959")
+t.column_dimensions["A"].width=40; t.column_dimensions["B"].width=8; t.column_dimensions["C"].width=14
+pass
+pass
 wb.save(sys.argv[1]); print([(i[0],i[4]) for i in info])
