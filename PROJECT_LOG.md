@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 14 Dec 2026
 
+### Budget is Rs 1.5 lakh TOTAL including the car: Ultimate no longer fits
+Sd clarified the Rs 1.5 lakh includes the car. Imported Ultimate lands at ~Rs 1.44 lakh (FedEx Rs 15k est + 100.6% duty), leaving ~Rs 6k. Recommended: Slash VX3 68454-4 from Wheelspin (same Low-CG chassis, in stock, ~Rs 1.20 lakh landed) + Rs 21k essential spares from Cinerigs/Robu = Rs 1.41 lakh. Cheapest if it comes back in stock: Cinerigs VXL HD/VX3 at Rs 58-59k duty-paid. Decision card sent to Sd.
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Car_plus_Spares_within_1.5_lakh_TOTAL_2026-12-14.xlsx` · Drive Quotations folder (same name)
+
 ### Spares cut to a Rs 1.5 lakh budget: India first, import only what India lacks
 Sd capped spares, hardware and tools at Rs 1.5 lakh (car separate) and asked to use Indian sources. New buy list: Rs 1.41 lakh = Cinerigs Mumbai (authorised Traxxas, duty paid) Rs 50k for 25 parts + Wheelspin UK import in the car's FedEx box Rs 86k for 29 parts India doesn't stock (incl. tyre sets 2 and 3) + generic Robu hardware/tools ~Rs 5k (estimate). Indian dealer prices are about half of a landed import.
 Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Spares_Buy_List_1.5_lakh_India_first_2026-12-14.xlsx` · Drive Quotations folder (same name)
