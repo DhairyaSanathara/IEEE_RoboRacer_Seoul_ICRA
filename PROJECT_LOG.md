@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 14 Dec 2026
 
+### Spares cut to a Rs 1.5 lakh budget: India first, import only what India lacks
+Sd capped spares, hardware and tools at Rs 1.5 lakh (car separate) and asked to use Indian sources. New buy list: Rs 1.41 lakh = Cinerigs Mumbai (authorised Traxxas, duty paid) Rs 50k for 25 parts + Wheelspin UK import in the car's FedEx box Rs 86k for 29 parts India doesn't stock (incl. tyre sets 2 and 3) + generic Robu hardware/tools ~Rs 5k (estimate). Indian dealer prices are about half of a landed import.
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Spares_Buy_List_1.5_lakh_India_first_2026-12-14.xlsx` · Drive Quotations folder (same name)
+
 ### Final call: buy the Slash Ultimate + all spares from one authorised Traxxas dealer (Wheelspin Models, UK)
 Funds are open, so we chose on reliability rather than price. Wheelspin Models (Cannock, UK) is on traxxas.com/findadealer, has the Slash 4X4 VXL Ultimate 68277-4 in stock (GBP 559) and stocks every spare on our 6-month list (76 lines, 123 pieces; only the hardware kit is due 17 Dec). It ships abroad without UK VAT. Order is GBP 1,995 ex VAT (about Rs 2.41 lakh), about Rs 5.6 lakh landed with 100.6% duty (HS 9503 00 10 car / 9503 00 91 parts; university not DSIR-registered). We picked the Ultimate over the VXL HD (which is on order, not in stock) because its extra parts carry over to our plate chassis. Ask Wheelspin to remove the TQi transmitter and Link module (ETA risk; we use the FS-i6X). Backup: Cinerigs Mumbai special order.
 Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/` · Drive Quotations folder: [order sheet xlsx](https://drive.google.com/file/d/1TBpvrmZDb5ja9OcmGrbDxAZaYg3fisU5/view), [order brief](https://docs.google.com/document/d/1gSkg5011XX3c1l1i4-MG53dZsYTG5BPy43oDpuFOdp8/edit)
