@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 15 Dec 2026
 
+### Final purchase list for the college (all checks done)
+One workbook: Summary, UK Wheelspin (47 lines/63 items, GBP 1,363.02 incl VAT, cart https://wheelspinmodels.co.uk/basket/eJgDXF1aHg/), VESC import (2x Flipsky FSESC 6.7 PRO, works on 3S), India (53 lines, all in stock), owned kit (2x D435i, URM37, Bosch power board...), tyre plan (6 full sets, 3 grip levels), race-day box, 27 rule/physics/power/data checks. Net Rs 2,23,107 + 35% misc Rs 78,087 = Rs 3,01,194; net is Rs 23,107 over the Rs 2 lakh cap (trim option listed). Fixes: 17 mm wrench did not fit M4 wheel nuts (7 mm drivers added), single tyre pairs replaced by full sets, Mini VESCs rejected (4S minimum).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/` · Drive Parts Library 02_ORDERS
+
 ### Wheel-speed sensors: where they go on the Slash and how the data flows
 The Velineon motor is sensorless and the ESC gives no rpm, so speed comes from hall switches. S1: 4-magnet printed collar on the long front centre driveshaft, DRV5032 hall switch on a bracket on the tub floor 2-3 mm away. S2: magnets in the spur gear face, hall switch on the gear cover (the rear centre shaft is too short for a collar). Pulses go to STM32 timer capture, then UART to the Jetson, which fuses them with the IMU and camera odometry for speed control and traction control. India list v3 swaps the AS5600 for 4x DRV5032 + magnets (India Rs 47,367, project Rs 1,64,282).
 Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/encoder/` · Drive [sensor positions](https://drive.google.com/file/d/17VBT4a_lO18BpSIA2WmXrnqten_2Whfr/view), [information flow](https://drive.google.com/file/d/1BVGjMynPTJxxaZEVimRLNeew_IhyItoT/view), [India list v3](https://drive.google.com/file/d/1IwtEaIZiLfWHFGyzH_uUu-6ukc4VwllD/view)
