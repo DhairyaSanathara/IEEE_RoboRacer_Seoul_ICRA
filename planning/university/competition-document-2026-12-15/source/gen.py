@@ -92,7 +92,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <h3>Hardware already priced (approved list, 15 Dec 2026)</h3>
 <table><tr><th>Part of budget</th><th>Where</th><th class=r>₹</th></tr>
 <tr><td>Car (Traxxas Slash 4x4 VXL Ultimate 68277-4), Traxxas spares, tyres, spare motor, tools</td><td>Wheelspin Models, UK (authorised Traxxas dealer)</td><td class=r>1,21,417</td></tr>
-<tr><td>VESC motor controller ×2</td><td>Flipsky</td><td class=r>8,657</td></tr>
+<tr><td>VESC motor controller</td><td>Flipsky</td><td class=r>8,657</td></tr>
 <tr><td>Electronics, batteries, charger, hardware, tools</td><td>India (52 lines, in stock)</td><td class=r>69,494</td></tr>
 <tr class=sub><td>Net (under the ₹2,00,000 limit)</td><td></td><td class=r>1,99,568</td></tr>
 <tr><td>Fixed spare budget (breakages, last-minute)</td><td>Reserve</td><td class=r>35,000</td></tr>
@@ -182,7 +182,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <tr><td>Registration not made final (video/list late)</td><td>Low</td><td>Internal deadline 15 Mar, one month before the 18 Apr close.</td></tr>
 <tr><td>Visa delay or refusal</td><td>Medium</td><td>Apply from late February with complete University letters; express option; no non-refundable booking before visas except fares with change options.</td></tr>
 <tr><td>Cost overrun (exchange rate, fares, customs)</td><td>Medium</td><td>Ranges in Section 6; 10% contingency; FedEx quote before purchase; prices re-checked at order.</td></tr>
-<tr><td>Car damaged in testing or transit</td><td>Medium</td><td>₹35,000 spare budget; crash-spares kit; hard case; spare motor and controller.</td></tr>
+<tr><td>Car damaged in testing or transit</td><td>Medium</td><td>₹35,000 spare budget; crash-spares kit; hard case; spare motor.</td></tr>
 <tr><td>Student safety abroad; exam clash</td><td>Low</td><td>Faculty mentor travels; insurance; dates 22-30 May checked against the academic calendar now.</td></tr>
 <tr><td>Lab space not allotted</td><td>High</td><td>Request in this document; fallback: corridor/outdoor layouts A/B from Report 6.</td></tr>
 </table>
