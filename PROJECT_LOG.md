@@ -28,6 +28,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 15 Dec 2026
+
+- **15 Dec 2026 (Pick one official dealer):** Full build BOM v2 inside Rs 1.5 lakh: car + all Traxxas spares/mounts from Wheelspin UK (Rs 1,02,161 = GBP 846.19 ex VAT, 40 lines / 50 items in cart, share link https://wheelspinmodels.co.uk/basket/O2cPOM8szG/), screws/electronics/batteries/tools from India (Rs 41,388), Rs 6,400 buffer; total Rs 1,49,949. Tab 'Full BOM v2 (Wheelspin + India)' in the live spares sheet. Files: planning/purchasing/traxxas-order-wheelspin-2026-12-14/full_bom_v2/.
+
 ## 14 Dec 2026
 
 ### Final car = Ultimate; spares workbook grouped by how often parts fail
