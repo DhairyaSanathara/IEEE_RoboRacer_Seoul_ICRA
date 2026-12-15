@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 15 Dec 2026
 
+### Wheel-speed sensors: where they go on the Slash and how the data flows
+The Velineon motor is sensorless and the ESC gives no rpm, so speed comes from hall switches. S1: 4-magnet printed collar on the long front centre driveshaft, DRV5032 hall switch on a bracket on the tub floor 2-3 mm away. S2: magnets in the spur gear face, hall switch on the gear cover (the rear centre shaft is too short for a collar). Pulses go to STM32 timer capture, then UART to the Jetson, which fuses them with the IMU and camera odometry for speed control and traction control. India list v3 swaps the AS5600 for 4x DRV5032 + magnets (India Rs 47,367, project Rs 1,64,282).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/encoder/` · Drive [sensor positions](https://drive.google.com/file/d/17VBT4a_lO18BpSIA2WmXrnqten_2Whfr/view), [information flow](https://drive.google.com/file/d/1BVGjMynPTJxxaZEVimRLNeew_IhyItoT/view), [India list v3](https://drive.google.com/file/d/1IwtEaIZiLfWHFGyzH_uUu-6ukc4VwllD/view)
+
 - **15 Dec 2026 (Pick one official dealer):** Full build BOM v2 inside Rs 1.5 lakh: car + all Traxxas spares/mounts from Wheelspin UK (Rs 1,02,161 = GBP 846.19 ex VAT, 40 lines / 50 items in cart, share link https://wheelspinmodels.co.uk/basket/O2cPOM8szG/), screws/electronics/batteries/tools from India (Rs 41,388), Rs 6,400 buffer; total Rs 1,49,949. Tab 'Full BOM v2 (Wheelspin + India)' in the live spares sheet. Files: planning/purchasing/traxxas-order-wheelspin-2026-12-14/full_bom_v2/.
 
 ## 14 Dec 2026
