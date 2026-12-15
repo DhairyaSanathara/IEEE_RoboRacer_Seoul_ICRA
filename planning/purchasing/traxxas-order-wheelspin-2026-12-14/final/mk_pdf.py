@@ -58,6 +58,7 @@ KILL CHAIN (3 layers)
   3 RC relay cuts the drive circuit, independent of all computers</pre>
 <div class='box'>Why the STM32 is not jammed: the cameras, their IMUs and the VESC go straight to the Jetson. The STM32 only reads two hall pulses, an ADC, one URM37 and the receiver, and drives the servo, LED and watchdog.</div>
 
+<h3>Wheel-speed sensor build and wiring</h3><img src='file:///mnt/project-files/traxxas-order-wheelspin-2026-12-14/encoder/RoboRacer_hall_sensor_SS451A_wiring.png' style='width:100%'>
 <h2>4. UK - Wheelspin (every line)</h2>
 {tbl(["#","Part","Item","Qty","₹ (ex VAT)","Purpose and reasoning","Without it"],uk_rows)}
 <h2>5. Import - VESC</h2>

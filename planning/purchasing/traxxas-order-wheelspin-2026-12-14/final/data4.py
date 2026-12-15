@@ -11,8 +11,8 @@ CUT+= [("UK","TRX1834 body clips x2",562,"The Ultimate body is clipless (latches
 FIX=[]
 for x in IN:
     if x['item'].startswith('TI DRV5032'):
-        x.update(item="Allegro A1102 unipolar hall switch, SOT-23W (2 + 2 spare)",p=130,link="https://robu.in/product/a1102llhlt-t-allegro-microsystems-hall-effect-switch-unipolar-switch-unipolar-hall-effect-switch-180-g-125-g-3-8-v-24-v/",why="Wheel-speed pulses S1 + S2")
-        FIX.append("DRV5032 replaced by A1102: the DRV5032 samples only 5-20 times a second and would miss magnet pulses at speed; the A1102 is always on")
+        x.update(item="Honeywell SS451A omnipolar hall switch, through-hole TO-92, 3-24 V (2 + 2 spare)",p=89,link="https://robu.in/product/honeywell-board-mount-hall-effect-magnetic-sensors-ss451a-flat-to-92-3-0v-24vdc/",why="Wheel-speed pulses S1 + S2")
+        FIX.append("DRV5032 replaced by Honeywell SS451A: the DRV5032 checks for a magnet only 5-20 times a second and would miss pulses at speed; the SS451A is always on, runs on 3.3 V, has 3 through-hole legs (solder wires straight on) and reacts to either magnet pole")
     if x['item'].startswith('XT60 male to DC jack'):
         x.update(item="SafeConnect XT60 pair with JST-BEC tap lead",p=197,link="https://robu.in/product/safeconnect-xt60-w-jst-parallel-battery-connector-plug-extension-cable-for-dji-phantom-quadcopter-aerial-gimbal/",why="Compute pack (JST) to Bosch board")
         FIX.append("XT60-to-DC-jack lead removed (could put 12 V straight into the Jetson); compute pack now feeds only the Bosch board")
