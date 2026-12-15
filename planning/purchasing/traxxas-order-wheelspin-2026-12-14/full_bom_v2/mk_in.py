@@ -55,5 +55,5 @@ ws.print_title_rows=f"{H}:{H}"; ws.page_setup.orientation="landscape"; ws.page_s
 ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True
 ws.page_margins=PageMargins(left=0.4,right=0.4,top=0.5,bottom=0.5); ws.print_area=f"A1:J{r}"
 ws.oddFooter.center.text="Page &P of &N"; ws.freeze_panes=f"A{H+1}"
-out='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/full_bom_v2/RoboRacer_India_Purchase_List_2026-12-15.xlsx'
+out='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/full_bom_v2/RoboRacer_India_Purchase_List_2026-12-15_v2.xlsx'
 wb.save(out); print(out,len(buy),len(local))
