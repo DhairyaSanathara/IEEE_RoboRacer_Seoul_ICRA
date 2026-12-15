@@ -1,11 +1,11 @@
 import svg
 # ---------- budget (₹ lakh): label, low, high, typical, colour, basis ----------
-B=[("Hardware + spares (approved list)",2.35,2.35,2.35,"#12305a","Approved list v2, 15 Dec: net ₹1,99,568 + fixed ₹35,000 spare = ₹2,34,568"),
+B=[("Hardware + spares (final list)",2.35,2.35,2.35,"#12305a","Final purchase list, 15 Dec: net ₹1,99,764 + fixed ₹35,000 spare = ₹2,34,764"),
    ("Import freight + customs",1.19,1.83,1.30,"#3f6ea5","Car (HS 9503 00 10, 100.6%) + Traxxas parts (9503 00 91, ~41.6%), FedEx ₹14-26k; depends on FedEx quote and broker"),
    ("IEEE, RAS + ICRA registration",2.36,3.90,2.45,"#1f6f78","4 students × US$456 early (IEEE $25 + RAS $11 + ICRA $420) to $676 standard; 1 faculty $720-1,500; team fee TBA"),
    ("Travel, 5 people",3.95,11.50,7.10,"#2f7d4f","Per person ₹0.79 / 1.42 / 2.30 lakh (flights, visa, 7 nights shared, food, transport, insurance)"),
    ("Car carriage (excess baggage)",0.10,0.30,0.20,"#8aa05a","Hard case as checked baggage; airline-dependent"),
-   ("Lab test track",0.48,1.40,0.71,"#b7791f","Report 6: lean ₹48k, minimum viable ₹71k, full ₹1.40 lakh; not in the approved list"),
+   ("Lab test track",0.48,1.40,0.71,"#b7791f","Report 6: lean ₹48k, minimum viable ₹71k, full ₹1.40 lakh; not in the final purchase list"),
    ("Contingency 10% (reg. + travel)",0.64,1.57,0.98,"#a6a6a6","Exchange rate, fare and hotel surges")]
 tl=sum(r[1] for r in B); th=sum(r[2] for r in B); tt=sum(r[3] for r in B)
 def L(v): return f"{v:.2f}"
@@ -29,7 +29,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <tr><td>When / where</td><td>On-site registration and practice 25 May, practice 26 May, qualification time trial 27 May, head-to-head race and awards 28 May 2027, COEX Convention Center, Seoul, South Korea (organiser timeline, "subject to change").</td></tr>
 <tr><td>Who</td><td>4 student members, 1 student technical mentor and 1 faculty mentor (Prof. Amol Gedam). Travelling party planned at 5 (4 students + faculty mentor); 6 if the student mentor travels.</td></tr>
 <tr><td>Team goal</td><td>Qualify on the first attempt, finish in the top 4 of our cup (which also earns a workshop presentation slot), and target the win; leave a documented car, code base and lab track that later batches inherit.</td></tr>
-<tr><td>Total envelope</td><td><b>₹{tl:.1f} lakh (low) · ₹{tt:.1f} lakh (typical) · ₹{th:.1f} lakh (high)</b>, of which hardware is fixed at ₹2,34,568 (approved list). Detail in Section 6.</td></tr>
+<tr><td>Total envelope</td><td><b>₹{tl:.1f} lakh (low) · ₹{tt:.1f} lakh (typical) · ₹{th:.1f} lakh (high)</b>, of which hardware is fixed at ₹2,34,764 (final list). Detail in Section 6.</td></tr>
 <tr><td>Decisions asked</td><td>(1) approve the hardware list and the FedEx import; (2) approve IEEE/RAS memberships in January and ICRA registration once our video is recorded (by mid-March 2027); (3) sanction travel in principle for 5 people with a cap; (4) allot a 12 × 8 m lab space for the test track; (5) issue the letters needed for visas. Full list in Section 14.</td></tr>
 </table>
 
@@ -89,14 +89,14 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <table class=bud><tr><th style="width:24%">Head</th><th class=r>Low</th><th class=r>Typical</th><th class=r>High</th><th>Basis</th></tr>{brows}</table>
 <div class=fig>{svg.budget(B)}<div class=cap>Fig. 3. Envelope by scenario (₹ lakh). The hardware block is fixed; travel is the largest uncertain item and is controlled by booking dates and room sharing.</div></div>
 <div class=cols><div>
-<h3>Hardware already priced (approved list, 15 Dec 2026)</h3>
+<h3>Hardware already priced (final list, 15 Dec 2026)</h3>
 <table><tr><th>Part of budget</th><th>Where</th><th class=r>₹</th></tr>
-<tr><td>Car (Traxxas Slash 4x4 VXL Ultimate 68277-4), Traxxas spares, tyres, spare motor, tools</td><td>Wheelspin Models, UK (authorised Traxxas dealer)</td><td class=r>1,21,417</td></tr>
-<tr><td>VESC motor controller</td><td>Flipsky</td><td class=r>8,657</td></tr>
-<tr><td>Electronics, batteries, charger, hardware, tools</td><td>India (52 lines, in stock)</td><td class=r>69,494</td></tr>
-<tr class=sub><td>Net (under the ₹2,00,000 limit)</td><td></td><td class=r>1,99,568</td></tr>
+<tr><td>Car (Traxxas Slash 4x4 VXL Ultimate 68277-4), Traxxas spares, tyres, spare motor, tools</td><td>Wheelspin Models, UK (authorised Traxxas dealer)</td><td class=r>1,21,205</td></tr>
+<tr><td>VESC motor controller</td><td>Flipsky</td><td class=r>9,855</td></tr>
+<tr><td>Electronics, batteries, charger, hardware, tools</td><td>India (51 lines, in stock)</td><td class=r>68,704</td></tr>
+<tr class=sub><td>Net (under the ₹2,00,000 limit)</td><td></td><td class=r>1,99,764</td></tr>
 <tr><td>Fixed spare budget (breakages, last-minute)</td><td>Reserve</td><td class=r>35,000</td></tr>
-<tr class=tot><td>Total requested for hardware</td><td></td><td class=r>2,34,568</td></tr></table>
+<tr class=tot><td>Total requested for hardware</td><td></td><td class=r>2,34,764</td></tr></table>
 <p class=small>Prices are plain shop prices (no duty, no freight), as the University asked. Import freight and customs are shown separately above. Owned by the team and not bought: Jetson Nano, 2× RealSense D435i, BNO085 IMU, STM32 Nucleo-F401RE, URM37, Bosch power board. This list supersedes the hardware totals in the 14 Dec briefs.</p>
 </div><div>
 <h3>The base car: import or buy in India (attached Excel)</h3>
@@ -190,12 +190,12 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 
 <h2>14. Approvals requested from the University</h2>
 <table class=kv>
-<tr><td>1. Hardware</td><td>Approve the purchase list, ₹2,34,568 (net ₹1,99,568 + ₹35,000 reserve), and the import of the UK order on the University's FedEx account (freight and customs est. ₹1.2-1.8 lakh).</td></tr>
+<tr><td>1. Hardware</td><td>Approve the purchase list, ₹2,34,764 (net ₹1,99,764 + ₹35,000 reserve), and the import of the UK order on the University's FedEx account (freight and customs est. ₹1.2-1.8 lakh).</td></tr>
 <tr><td>2. Memberships and registration</td><td>IEEE + RAS student memberships (US$36 each) in January; ICRA 2027 registration for travellers after gate V5 (by mid-March, inside the refund window); team entry fee when announced.</td></tr>
 <tr><td>3. Travel</td><td>In-principle sanction for 5 travellers (4 students + faculty mentor), typical ₹7.1 lakh, capped at the high case; final sanction once registration is confirmed.</td></tr>
 <tr><td>4. Space and letters</td><td>A 12 × 8 m lab room from January; bonafide certificates, NOC and funding letter for visas; academic leave 22-30 May 2027.</td></tr>
 </table>
-<p class=small>Attachments: (A) Car-only import vs India comparison (Excel); (B) Purchase list for approval, 15 Dec 2026 (Excel). Reports 1-7 and the alignment review are available on request. Sources: icra2027-race.roboracer.ai (rules, registration, timeline, FAQ), 2027.ieee-icra.org (registration, visa, travel grants), f1tenth.github.io, BLS International Korea visa pages, IATA lithium battery guidance, Air India restricted items; all read 15 Dec 2026.</p>
+<p class=small>Attachments: (A) Car-only import vs India comparison (Excel); (B) Final purchase list, 15 Dec 2026 (Excel). Reports 1-7 and the alignment review are available on request. Sources: icra2027-race.roboracer.ai (rules, registration, timeline, FAQ), 2027.ieee-icra.org (registration, visa, travel grants), f1tenth.github.io, BLS International Korea visa pages, IATA lithium battery guidance, Air India restricted items; all read 15 Dec 2026.</p>
 <div class=sign><div>Dhairya Sanathara<br><span>Team lead</span></div><div>Prof. Amol Gedam<br><span>Faculty mentor</span></div><div>Associate Dean, SEAS<br><span>Approval</span></div></div>
 </section>
 </body></html>"""

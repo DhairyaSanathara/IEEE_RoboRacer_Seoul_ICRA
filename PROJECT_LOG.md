@@ -31,7 +31,7 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 ## 15 Dec 2026
 
 ### Competition document for the University (6 pages + email + car import vs India)
-Six-page document for the University administration covering the competition and its history, qualification steps, IEEE/RAS membership and ICRA fees, costs as ranges (₹11.1 / 15.1 / 22.9 lakh, hardware fixed at ₹2,34,568), travel, visa (C-3-1 via BLS Mumbai) and accommodation, team roles incl. Hirva as data and test lead, assets, research plan, risks and approvals. Facts verified by three parallel research passes. Car-only Excel: Wheelspin Ultimate lands ₹1.45-1.69 lakh vs ₹58-59k in India (sold out).
+Six-page document for the University administration covering the competition and its history, qualification steps, IEEE/RAS membership and ICRA fees, costs as ranges (₹11.1 / 15.1 / 22.9 lakh, hardware fixed at ₹2,34,764), travel, visa (C-3-1 via BLS Mumbai) and accommodation, team roles incl. Hirva as data and test lead, assets, research plan, risks and approvals. Facts verified by three parallel research passes. Car-only Excel: Wheelspin Ultimate lands ₹1.45-1.69 lakh vs ₹58-59k in India (sold out).
 Files: repo `planning/university/competition-document-2026-12-15/` · Drive [Competition document for University (15 Dec 2026)](https://drive.google.com/drive/folders/1K_Ki8WvO7ZBnTTIKOAxRJY8lZoiC1RVE)
 
 ## 13 Dec 2026
