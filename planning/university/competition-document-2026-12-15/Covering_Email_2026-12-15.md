@@ -9,7 +9,7 @@ The document sets out, in one place:
 - how IEEE and RAS membership affects the ICRA registration fee;
 - the full cost as low, typical and high ranges (₹11.1 / ₹15.1 / ₹22.9 lakh), with the basis for every line;
 - how flights, Korean visas (C-3-1, Mumbai consulate) and accommodation will be handled;
-- the team, its mentors (Prof. Amol Gedam as faculty mentor and Samarth as technical mentor), our strategy and timeline;
+- the team, its mentors (Prof. Amol Gedam as faculty mentor and Samarth Prashant Bankar as technical mentor), our strategy and timeline;
 - the value to the University, research and publication plans, risks, and the items the organisers have not yet confirmed.
 
 We request the following approvals:

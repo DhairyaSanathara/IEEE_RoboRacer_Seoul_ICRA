@@ -149,7 +149,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <li><b>Diyan Patel</b>: perception, simulation and GPU model profiling; brings hands-on Bosch Future Mobility Challenge experience.</li>
 <li><b>Philip Ryan Rocha</b>: visual-inertial odometry and benchmark runs.</li>
 <li><b>Hirva Vekariya</b> (joined last): <b>data and test lead</b>. Runs and logs tests in real time every day, keeps the run database, and compares each physical run with its simulation twin. Hirva is the bridge that turns engineers' changes into measured lap time, slip and failure data, so decisions are made on evidence rather than opinion.</li>
-<li><b>Samarth</b> (technical mentor): wrote the Brain (Jetson) and Embedded (STM32) software of the University's BFMC 2026 car; reviews every report and gate.</li>
+<li><b>Samarth Prashant Bankar</b> (technical mentor): wrote the Brain (Jetson) and Embedded (STM32) software of the University's BFMC 2026 car; reviews every report and gate.</li>
 <li><b>Prof. Amol Gedam</b> (faculty mentor, Assistant Professor, Electrical Engineering; PhD power electronics, IIT Ropar): technical oversight of power and battery safety, gate reviews, travel lead.</li>
 </ul></div><div>
 <p><b>Strategy.</b> Camera-first car (no LiDAR, matching the 3D track) on a Traxxas Slash 4x4 Ultimate base inside the size band. Configuration A (stock chassis, autonomy first) is compared on the lab track with configuration B (our own 6061 aluminium plate chassis); the better one races. Safety is designed in: a 3-layer kill chain with a 100 ms STM32 dead-man watchdog, so the car stops if the computer goes silent.</p>
@@ -159,7 +159,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 
 <h2>10. What the University already has</h2>
 <table><tr><th style="width:26%">Asset</th><th>What it is and why it matters</th></tr>
-<tr><td>Bosch Future Mobility Challenge 2026 car and code</td><td>The team "Odysiix" car (1/18 base, Jetson + STM32, RealSense camera) reached the BFMC 2026 semi-finals. Its Brain and Embedded software, written by Samarth, is the starting point of our race software, so we do not start from zero. Samarth and Diyan carry this Bosch experience into RoboRacer.</td></tr>
+<tr><td>Bosch Future Mobility Challenge 2026 car and code</td><td>The team "Odysiix" car (1/18 base, Jetson + STM32, RealSense camera) reached the BFMC 2026 semi-finals. Its Brain and Embedded software, written by Samarth Prashant Bankar, is the starting point of our race software, so we do not start from zero. Samarth and Diyan carry this Bosch experience into RoboRacer.</td></tr>
 <tr><td>Owned compute and sensors</td><td>Jetson Nano, 2× Intel RealSense D435i, BNO085 IMU, STM32 Nucleo-F401RE, URM37 ultrasonic, Bosch power board (about ₹1 lakh of equipment not requested again).</td></tr>
 <tr><td>Facilities</td><td>Tinkers' Lab (fabrication, 3D printing), University HPC for simulation and training. <b>Gap:</b> a 12 × 8 m room for the test track is not yet booked.</td></tr>
 <tr><td>Knowledge base</td><td>Official rules and pages archived, 57 open-source repositories, a 91-paper literature survey, CAD of the car and chassis, a 3D race simulator, and a dated project log in Drive and GitHub.</td></tr>
