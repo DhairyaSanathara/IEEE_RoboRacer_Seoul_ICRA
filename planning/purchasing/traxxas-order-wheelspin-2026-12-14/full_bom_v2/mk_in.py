@@ -2,7 +2,7 @@ import pickle
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.page import PageMargins
-B=pickle.load(open('B3.pkl','rb'))
+B=pickle.load(open('B5.pkl','rb'))
 L=[r for r in B if r[5]=="India"]
 buy=[r for r in L if r[7]]; local=[r for r in L if not r[7]]
 wb=Workbook(); ws=wb.active; ws.title="India purchase list"
@@ -46,8 +46,8 @@ ws.cell(row=r,column=4,value="TOTAL INDIA").font=Font(bold=True)
 c=ws.cell(row=r,column=7,value=f"=G{s1}+G{s2}"); c.font=Font(bold=True); c.number_format='#,##0'; c.fill=PatternFill("solid",fgColor="E2EFDA"); c.border=box
 r+=2
 for t in ["Already owned by the team (not bought): Jetson Nano, Intel RealSense D435, BNO085 IMU, STM32 Nucleo-F401RE.",
-          "Car, Traxxas spares and mounts are on the separate Wheelspin UK purchase list (Rs 1,02,161).",
-          f"Whole project: UK Rs 1,02,161 + India Rs {sum(x[3]*x[4] for x in L):,} + contingency Rs {[x for x in B if x[0]=='9 Contingency'][0][4]:,} = Rs {sum(x[3]*x[4] for x in B):,} of Rs 1,50,000."]:
+          "Car, Traxxas spares, mounts and 16 extra tyres are on the separate Wheelspin UK purchase list.",
+          f"Whole project: UK Rs {sum(x[3]*x[4] for x in B if x[5].startswith('Import')):,} + India Rs {sum(x[3]*x[4] for x in L):,} + contingency Rs {[x for x in B if x[0]=='9 Contingency'][0][4]:,} = Rs {sum(x[3]*x[4] for x in B):,} (cap Rs 1.5 lakh +/- 0.5 lakh)."]:
     ws.cell(row=r,column=1,value=t).font=Font(size=9); r+=1
 for col,w in zip("ABCDEFGHIJ",[4,13,14,42,5,8,9,13,22,60]): ws.column_dimensions[col].width=w
 ws.row_dimensions[H].height=28
@@ -55,5 +55,5 @@ ws.print_title_rows=f"{H}:{H}"; ws.page_setup.orientation="landscape"; ws.page_s
 ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True
 ws.page_margins=PageMargins(left=0.4,right=0.4,top=0.5,bottom=0.5); ws.print_area=f"A1:J{r}"
 ws.oddFooter.center.text="Page &P of &N"; ws.freeze_panes=f"A{H+1}"
-out='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/full_bom_v2/RoboRacer_India_Purchase_List_2026-12-15_v2.xlsx'
+out='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/full_bom_v2/RoboRacer_India_Purchase_List_2026-12-15_v3.xlsx'
 wb.save(out); print(out,len(buy),len(local))
