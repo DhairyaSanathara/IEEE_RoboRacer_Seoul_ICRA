@@ -99,3 +99,18 @@ def get(key):
     for k,v in R.items():
         if key==k or key.startswith(k): return v
     return ("","")
+R.update({
+'TRX1654':("12 mm hex wheel hubs (official 68277-4 part). The hex drives the wheel; it rounds out after hard landings and tyre swaps.","Wheel spins on the axle, car loses drive on that corner."),
+'RDNAC010140':("12 AWG silicone wire (680 strands, flexible) for the battery-to-VESC leads. 12 AWG carries the 60-90 A peaks with little heating; the 17 AWG we had is for ~20 A.","Thin wire heats, drops voltage under acceleration, can melt insulation."),
+'SCH-MK2980M':("XT60 male plugs to terminate the VESC battery lead so it mates with the XT60 packs.","VESC cannot be plugged into the packs."),
+'SCH-MK2980F':("Spare XT60 female plugs (pack side) for repairs.","A damaged pack plug grounds that pack."),
+'OL-3257':("Adapter so the stock Traxxas ESC (our fallback) runs on our XT60 packs.","Fallback ESC unusable on race day."),
+'Littelfuse 5 A':("5 A fuses for the compute feed (~2 A) and servo UBEC input (~3.7 A peak). Sized to protect the thin 18-20 AWG leads.","A short burns the harness or a board."),
+'Pro-Range 30 cm':("Straps for the drive pack, compute pack and boards.","Pack shifts in a crash, pulls wires, can be punctured."),
+'DC 5 V 4020':("40 mm fan on the Jetson heatsink. At 10 W in a closed body the Nano throttles (slows down) when hot. Skip if the team's Nano already has a fan.","Perception frame rate drops mid-run as the Jetson heats."),
+'SafeConnect XT60 pair':("Two XT60/JST leads: one connects the JST compute pack to the Bosch board, the other is the charge lead for the JST compute packs (charger has XT60).","No safe connector for compute power, and no way to charge the compute packs."),
+'10A RC relay':("Kill chain layer 3: radio relay that opens the VESC anti-spark switch's low-current control loop, independent of all computers. It is NOT in series with the drive current (a 10 A relay would weld shut at 60-90 A).","If the Jetson or STM32 hangs, nothing independent stops the car."),
+'Female-female':("Jumper wires for sensor-to-STM32 bench wiring (final wiring is soldered).","No quick sensor wiring for bring-up."),
+'WS2812B':("Status light: green = autonomous, red = stopped. Not required by the rules. STM32 drives it open-drain with a 1 kΩ pull-up to 5 V (5 V-tolerant pin) so the LED sees a valid 5 V signal.","No visible state for marshals and for us."),
+'17 AWG':("17 AWG for compute and signal power (~2 A). NOT used in the drive path (12 AWG there).","No harness wire."),
+})

@@ -1,8 +1,8 @@
-from data4 import *
+from data5 import *
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.page import PageMargins
-OUT='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/final/RoboRacer_Purchase_List_for_Approval_2026-12-15.xlsx'
+OUT='/mnt/project-files/traxxas-order-wheelspin-2026-12-14/final/Final_IEEE_ICRA_2027_RoboRacer_Purchase_List.xlsx'
 thin=Side(style="thin",color="808080"); box=Border(top=thin,bottom=thin,left=thin,right=thin)
 NAVY="1F3864"; grey=PatternFill("solid",fgColor="F2F2F2"); green=PatternFill("solid",fgColor="E2EFDA"); amber=PatternFill("solid",fgColor="FFF2CC"); red=PatternFill("solid",fgColor="FCE4D6")
 F9=Font(size=9); B9=Font(size=9,bold=True); LINK=Font(size=8,color="0563C1",underline="single")
@@ -33,9 +33,9 @@ S=wb.active; S.title="Summary"
 # ---------- UK
 U=wb.create_sheet("UK - Wheelspin")
 title(U,"1. Import from Wheelspin Models UK (authorised Traxxas dealer)",[
- f"Cart (live, 15 Dec 2026): https://wheelspinmodels.co.uk/basket/tDpv6upiPj/  - {len(UK)} lines, {sum(r['q'] for r in UK)} items, deliver to India, FedEx collection on Ahmedabad University account.",
+ f"Cart (live, 15 Dec 2026): https://wheelspinmodels.co.uk/basket/FWlRMgpF98/  - {len(UK)} lines, {sum(r['q'] for r in UK)} items, deliver to India, FedEx collection on Ahmedabad University account.",
  "Prices as listed 15 Dec 2026 incl UK VAT; export price = VAT removed (/1.2). GBP 1 = Rs 120.73. No customs or freight included (plain shop price rule).",
- "Every link opened 15 Dec 2026 (HTTP 200). Stock notes: Maglev 2 of 4 pairs due Fri 18 Dec; TRX5034 shock oil due 15 Dec; 6838, 6839, 6753, 6754 ship next day."])
+ "Every link opened 15 Dec 2026 (HTTP 200). Stock notes: Maglev 2 of 4 pairs due Fri 18 Dec; TRX5034 shock oil due 15 Dec; 6838, 6839, 6753, 6754 ship next day; TRX5034 shock oil out of stock on 15 Dec."])
 cols=["#","Group","Part no.","Item","Qty","£ each incl VAT","£ line incl VAT","£ line ex VAT","Rs line (ex VAT)","Why we need it","Link"]
 H=6; hdr(U,H,cols); r=H+1; f=r
 for n,x in enumerate(UK,1):
@@ -54,7 +54,7 @@ setup(U,[4,13,15,44,5,10,10,10,11,26,52],H,r,11)
 Fs=wb.create_sheet("Import - VESC")
 title(Fs,"2. Import from Flipsky (VESC motor controller - not sold by Wheelspin)",[
  "Wheelspin has no VESC (searched 15 Dec 2026). Flipsky official store, price checked 15 Dec 2026. USD 1 = Rs 92.10. No customs/freight included.",
- "Why this model: runs on our 3S packs (8-60 V input). The cheaper Mini FSESC 6.7/6.8 need 4S minimum (14 V), so they would NOT work."])
+ "Why this model: runs on our 3S packs (8-60 V input; Mini 6.7/6.8 need 4S). This version has a built-in 300 A anti-spark power switch, 12 AWG motor wires and a USB cable included. Price = variant 'With Aluminum Case and Anti-spark switch'."])
 cols=["#","Group","Model","Item","Qty","US$ each","US$ line","Rs line","Why we need it","Link"]
 H=5; hdr(Fs,H,cols); r=H+1; f=r
 for n,x in enumerate(FL,1):
@@ -92,7 +92,7 @@ setup(O,[4,12,46,5,50],H,r,5)
 # ---------- Summary placeholder (filled at end)
 S=wb.active; S.title="Summary"
 # ---------- Summary
-title(S,"RoboRacer ICRA 2027 - Ahmedabad University - Final purchase list",[
+title(S,"FINAL - IEEE RoboRacer ICRA 2027 - Ahmedabad University - Purchase list",[
  "Prepared 15 Dec 2026. Plain shop prices: no customs duty and no freight (Ahmedabad University handles import via FedEx). GBP 1 = Rs 120.73, USD 1 = Rs 92.10.",
  "Base car: Traxxas Slash 4x4 VXL Ultimate (68277-4) from Wheelspin Models UK, authorised Traxxas dealer."])
 H=5; hdr(S,H,["#","Part of the budget","Where","Amount (Rs)","Note"]); r=H+1
@@ -109,7 +109,9 @@ cell(S,r,2,"Net expense limit",wrap=True); cell(S,r,4,200000,fmt=INR); cap=r; r+
 cell(S,r,2,"Margin under the limit"); cell(S,r,4,f"=D{cap}-D{net}",fmt=INR,fill=green); r+=2
 for t in ["Sheets: Summary | UK - Wheelspin | Import - VESC | India | Owned by team (Rs 0, not requested).",
           "Team-owned and not bought: Jetson Nano, 2x Intel RealSense D435i, URM37 ultrasonic, BNO085 IMU, STM32 Nucleo-F401RE, Bosch power board, 256 GB microSD.",
-          "Every hyperlink in this file was opened on 15 Dec 2026. Prices can change before ordering."]:
+          "Every hyperlink in this file was opened on 15 Dec 2026. Prices can change before ordering.",
+          "Planned first uses of the Rs 35,000 spare budget: 2nd charger (Rs 4,959), 3 more LiPo fire bags (Rs 993), spare radio receiver (~Rs 2,500), short camera USB cables (~Rs 2,400); the rest is kept for breakages.",
+          "Drive batteries: buy ONE pack first and check the fit in the battery bay before buying the other three."]:
     S.cell(row=r,column=1,value=t).font=F9; r+=1
 setup(S,[4,52,14,16,40],H,r,5); S.freeze_panes=None
 import os; os.makedirs(os.path.dirname(OUT),exist_ok=True); wb.save(OUT); print(OUT)
