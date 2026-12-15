@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 15 Dec 2026
+
+### Chassis brief PDF for Prof. Shweta Agarwala (meeting 16 Dec, 11:00)
+Prof. Agarwala (Associate Dean, materials) asked for a sketch/CAD, target weight, chassis rules and our materials/fabrication options before advising on chassis design. Made a 5-page A4 brief: CAD views with dimensions (598 x 298 x 310 mm), mass budget (CAD roll-up 3,877 g; target 4.0-4.3 kg), CG (est. 82-93 mm, target <= 90), rules table, 3D off-road load cases, material options and 6 questions. Finding: plate + brace + deck in 3 mm carbon = 393 g (fits the 350-450 g budget); 6061 plate + carbon deck = 523 g; all 6061 = 685 g; signature box (389 g) and mast (230 g) outweigh the plate. Gmail reply draft with the PDF attached created in Sd's personal Gmail (not sent).
+Files: repo `planning/meetings/2026-12-16-prof-agarwala-chassis/` · Drive [Chassis brief for Prof. Agarwala (16 Dec 2026)](https://drive.google.com/drive/folders/13_eeonXn7eeUa7Q_t75tJlUCA8ppuEOw)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
