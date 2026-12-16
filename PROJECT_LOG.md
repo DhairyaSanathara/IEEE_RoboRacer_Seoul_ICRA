@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Real parts collected for the new car (data for the precise SolidWorks assembly)
+Numbered parts list of every part that goes into the new car (Slash Ultimate base + Jetson Nano, 2x D435i, BNO085, Nucleo, FSESC 6.7 PRO, hall sensors, URM37, FS-iA10B, our plates, fasteners): 95 lines RRP-002 to RRP-096, each with part number, maker, link, dimensions, mass and a folder of CAD. Real CAD found for the D435i (Intel mesh), Jetson Nano, BNO085, XT60, TO-92; datasheet-sized models for motor, servo, VESC, batteries, receiver, URM37 and other boards; ISO models for all fasteners. Traxxas publishes no Slash CAD, so 40-odd Slash parts must be measured: 69-item VERIFY list. Blocked maker files (Intel/NVIDIA/ST STEP, Traxxas manuals) go through a one-click laptop script.
+Files: repo `cad/07_rr27-new-car-real-parts/RR27_new_car_real_parts_2026-12-16/` · Drive Parts Library 01_PARTS (RRP-002..RRP-096) + "RR27 new car - real parts collection (16 Dec 2026)"
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
