@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 16 Dec 2026
 
+### 3D print pack v1 (board trays and small mounts, ready to slice)
+13 printable parts to mount standard RR27-MS1 (20 mm deck grid, 2 thumb screws + 2 steel dowels per module, heat-set inserts): Jetson Nano tray, receiver / UBEC / kill-relay trays with clamp bars, XT60 holders, deck nut rails, thumb knobs, TPU cable clips and antenna holder. About 10 h, 131 g in total. One-page PRINT_LIST.md in print order, with a do-not-print-yet list (camera spine CF, VESC tray 6061, aluminium blocks, camera/box/body parts still changing).
+Files: repo `cad/11_rr27-print-pack-v1/` · Drive "RR27 print pack v1"
+
 ### Native SolidWorks car, stage 1 (editable parts, aero body)
 The new car rebuilt on Sd's laptop as native SolidWorks parts and assemblies (sketches and dimensions, one RR27_dimensions table): Slash Ultimate tub and running gear, electronics, and an aero body with the two D435i in a closed front face. Mated assembly 554 x 301 x 307 mm, 4,869 g (no wiring, diff gears or sway bars yet); overlaps cut from 117 to 10. Next: final modular 3D-printable mounts to standard RR27-MS1 and the load results, Pack and Go, STL.
 Files: repo `cad/09_rr27-solidworks-native/` (SLDPRT/SLDASM, repo only: Drive connector size limit) · Drive [stage 1 renders](https://drive.google.com/drive/folders/109w86itc3td1Dk-FH5mBhrzDHozY0bYo)
