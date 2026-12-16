@@ -69,11 +69,11 @@ def org():
     s=[f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg">',DEFS]
     s.append(box(150,4,220,30,"Ahmedabad University (SEAS)","Assoc. Dean approval, funding, purchase, travel",fill="#dfe7f2"))
     s.append(box(20,48,150,34,"Prof. Amol Gedam","Faculty mentor, power electronics,\nsafety sign-off, travel lead",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
-    s.append(box(185,48,150,34,"Dhairya Sanathara","Team lead: integration,\nregistration, admin, docs",fill="#dfe7f2"))
+    s.append(box(185,48,150,34,"Diyan Patel","Team lead: perception, simulation,\nGPU compute (BFMC exp.)",fill="#dfe7f2"))
     s.append(box(350,48,160,34,"Samarth Prashant Bankar","Technical mentor: author of BFMC\n2026 Brain + Embedded stack",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
     s.append(f'<line x1="260" y1="34" x2="260" y2="48" stroke="{GREY}" stroke-width="0.9"/>')
     s.append(f'<line x1="95" y1="41" x2="430" y2="41" stroke="{GREY}" stroke-width="0.9"/><line x1="95" y1="41" x2="95" y2="48" stroke="{GREY}"/><line x1="430" y1="41" x2="430" y2="48" stroke="{GREY}"/>')
-    kids=[("Diyan Patel","Perception, simulation,\nGPU compute (BFMC exp.)"),("Philip Ryan Rocha","Visual-inertial odometry,\nbenchmarks"),("Hirva Vekariya","Daily data + test lead:\nsim vs real bridge"),("Vehicle, embedded,\nelectrical","STM32 safety, power,\nchassis (shared)")]
+    kids=[("Dhairya Sanathara","Integration, registration,\nbudgets, documentation"),("Philip Ryan Rocha","Visual-inertial odometry,\nbenchmarks"),("Hirva Vekariya","Daily data + test lead:\nsim vs real bridge"),("Vehicle, embedded,\nelectrical","STM32 safety, power,\nchassis (shared)")]
     s.append(f'<line x1="260" y1="82" x2="260" y2="92" stroke="{GREY}"/><line x1="75" y1="92" x2="445" y2="92" stroke="{GREY}"/>')
     for i,(t,sub) in enumerate(kids):
         x=10+i*125; s.append(f'<line x1="{x+65}" y1="92" x2="{x+65}" y2="100" stroke="{GREY}"/>')

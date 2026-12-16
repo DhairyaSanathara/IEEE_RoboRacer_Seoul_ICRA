@@ -19,7 +19,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <div class=head><div><div class=kick>Ahmedabad University · School of Engineering and Applied Science</div>
 <h1>IEEE RoboRacer Autonomous Racing Competition at ICRA 2027</h1>
 <div class=sub>Competition document for the University administration · 32nd RoboRacer race · COEX, Seoul, 24-28 May 2027</div></div>
-<div class=meta>Prepared 15 Dec 2026<br>Team lead: Dhairya Sanathara<br>Faculty mentor: Prof. Amol Gedam<br>Version 1.0 (6 pages)</div></div>
+<div class=meta>Prepared 15 Dec 2026<br>Team lead: Diyan Patel<br>Faculty mentor: Prof. Amol Gedam<br>Version 1.1 (6 pages)</div></div>
 
 <div class=callout><b>Purpose.</b> This document explains, end to end, what the competition is, how a team qualifies, what it costs (as ranges, not guesses), who does what, how travel, visas and accommodation will be handled, what the University gains, and what is still unconfirmed. Every figure carries its basis. Where an organiser has not yet published something, it is marked <span class=tbc>TBC</span> rather than assumed.</div>
 
@@ -145,8 +145,8 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <div class=fig>{svg.org()}<div class=cap>Fig. 5. Team structure. Green = mentors. Amber = data and test lead.</div></div>
 <div class=cols><div>
 <ul class=tight>
-<li><b>Dhairya Sanathara</b> (team lead, B.Tech CSE): systems integration, registration, budgets, documentation, single point of contact for the University.</li>
-<li><b>Diyan Patel</b>: perception, simulation and GPU model profiling; brings hands-on Bosch Future Mobility Challenge experience.</li>
+<li><b>Diyan Patel</b> (team lead): single point of contact for the University; perception, simulation and GPU profiling; Bosch Future Mobility Challenge experience.</li>
+<li><b>Dhairya Sanathara</b> (B.Tech CSE): systems integration, registration, budgets and documentation.</li>
 <li><b>Philip Ryan Rocha</b>: visual-inertial odometry and benchmark runs.</li>
 <li><b>Hirva Vekariya</b> (joined last): <b>data and test lead</b>. Runs and logs tests in real time every day, keeps the run database, and compares each physical run with its simulation twin. Hirva is the bridge that turns engineers' changes into measured lap time, slip and failure data, so decisions are made on evidence rather than opinion.</li>
 <li><b>Samarth Prashant Bankar</b> (technical mentor): wrote the Brain (Jetson) and Embedded (STM32) software of the University's BFMC 2026 car; reviews every report and gate.</li>
@@ -196,7 +196,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <tr><td>4. Space and letters</td><td>A 12 × 8 m lab room from January; bonafide certificates, NOC and funding letter for visas; academic leave 22-30 May 2027.</td></tr>
 </table>
 <p class=small>Attachments: (A) Car-only import vs India comparison (Excel); (B) Final purchase list, 15 Dec 2026 (Excel). Reports 1-7 and the alignment review are available on request. Sources: icra2027-race.roboracer.ai (rules, registration, timeline, FAQ), 2027.ieee-icra.org (registration, visa, travel grants), f1tenth.github.io, BLS International Korea visa pages, IATA lithium battery guidance, Air India restricted items; all read 15 Dec 2026.</p>
-<div class=sign><div>Dhairya Sanathara<br><span>Team lead</span></div><div>Prof. Amol Gedam<br><span>Faculty mentor</span></div><div>Associate Dean, SEAS<br><span>Approval</span></div></div>
+<div class=sign><div>Diyan Patel<br><span>Team lead</span></div><div>Prof. Amol Gedam<br><span>Faculty mentor</span></div><div>Associate Dean, SEAS<br><span>Approval</span></div></div>
 </section>
 </body></html>"""
 open("../AU_RoboRacer_ICRA2027_Competition_Document.html","w").write(H)

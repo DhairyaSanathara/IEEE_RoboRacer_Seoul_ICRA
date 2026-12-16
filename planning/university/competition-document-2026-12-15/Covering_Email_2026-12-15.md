@@ -28,7 +28,7 @@ I would be grateful for a short meeting at your convenience to answer any questi
 Thank you for your support.
 
 Yours sincerely,
-Dhairya Sanathara
+Diyan Patel
 Team Lead, RoboRacer ICRA 2027 team
-B.Tech Computer Science and Engineering, School of Engineering and Applied Science
+School of Engineering and Applied Science
 Ahmedabad University
