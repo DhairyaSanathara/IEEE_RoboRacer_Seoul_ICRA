@@ -28,6 +28,19 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+- **Procurement-ready final purchase list** (thread "Pick one official dealer for car and spares"). This applies Sd's 16 Dec changes:
+  - Removed the USB Mini-B cable, Jetson fan, LiPo bag, heat-set inserts, Fevikwik, soldering iron, solder, flux, wire stripper, knife and sandpaper.
+  - Buy 1 drive battery first.
+  - Added the Fastrax FAST615 metric tool set (£20.89).
+  - Spare budget is now ₹25,000.
+  - Net ₹1,82,507 (UK ₹1,23,307 + VESC ₹9,855 + India ₹49,345); total ₹2,07,507.
+  - Wheelspin cart https://wheelspinmodels.co.uk/basket/7PRF81yOyR/ (47 lines / 60 items, all in stock).
+  - Robu lines re-checked in stock on 16 Dec.
+  - File IEEE_ICRA_2027_RoboRacer_Final_Purchase_List.xlsx has 4 sheets, as in Sd's layout. Drive id 1HxQ3VDvsjeu9UgPxQgOJfoSyS2GsBHrr; the 15 Dec version is trashed.
+  - Email Doc figures updated.
+
 ## 15 Dec 2026
 
 ### FINAL IEEE ICRA purchase Excel + 30-page Vehicle Lead Document (team only)
