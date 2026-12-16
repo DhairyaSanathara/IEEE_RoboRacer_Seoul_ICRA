@@ -1,0 +1,3965 @@
+{
+ "rows": [
+  {
+   "grp": "slash_lump",
+   "name": "Slash rolling chassis (kept Slash parts incl. motor + servo, est.)",
+   "m": 1650.0,
+   "c": [
+    0,
+    -8,
+    52
+   ],
+   "bb": null
+  },
+  {
+   "grp": "ours",
+   "name": "CP01",
+   "desc": "Bottom plate (main chassis)",
+   "mat": "Carbon fibre plate 3K twill, 3.0 mm (alt: 6061-T6 4 mm)",
+   "m": 174.3610657387055,
+   "c": [
+    -0.9234907382521796,
+    0.29872658959534165,
+    27.504463051194598
+   ],
+   "bb": [
+    -130.0,
+    -82.0,
+    26.0,
+    130.0,
+    82.0,
+    29.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP02",
+   "desc": "Top deck / upper brace (replaces tie bars 6823 F+R)",
+   "mat": "Carbon fibre plate 3K twill, 2.5 mm",
+   "m": 70.92564753244878,
+   "c": [
+    6.167778315944237,
+    -0.0005272777937094129,
+    87.49926713461014
+   ],
+   "bb": [
+    -172.0,
+    -31.685,
+    86.0,
+    172.0,
+    31.685,
+    89.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP03",
+   "desc": "Motor mount, L bracket (540 motor, slotted for gear mesh)",
+   "mat": "Aluminium 6061-T6 (or 7075-T6)",
+   "m": 41.732382006371864,
+   "c": [
+    -97.73872844625707,
+    -12.320019437607721,
+    47.70841526371649
+   ],
+   "bb": [
+    -102.0,
+    -50.0,
+    29.0,
+    -81.0,
+    18.0,
+    72.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP05a",
+   "desc": "Servo mount block",
+   "mat": "Aluminium 6061-T6",
+   "m": 8.658129551560087,
+   "c": [
+    44.93876925066363,
+    34.99999999999999,
+    38.99999999999999
+   ],
+   "bb": [
+    41.0,
+    24.0,
+    29.0,
+    49.0,
+    46.0,
+    49.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP05b",
+   "desc": "Servo mount block",
+   "mat": "Aluminium 6061-T6",
+   "m": 8.658129551560082,
+   "c": [
+    95.06123074933637,
+    35.000000000000014,
+    39.000000000000014
+   ],
+   "bb": [
+    91.0,
+    24.0,
+    29.0,
+    99.0,
+    46.0,
+    49.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP06",
+   "desc": "Battery hold-down strap",
+   "mat": "Carbon fibre plate 3K twill, 2.0 mm",
+   "m": 5.525483231402225,
+   "c": [
+    -36.72057112667946,
+    56.0,
+    55.99999999999998
+   ],
+   "bb": [
+    -123.0,
+    49.0,
+    55.0,
+    51.0,
+    63.0,
+    57.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP07a",
+   "desc": "Battery end stop",
+   "mat": "PETG (or TPU 95A)",
+   "m": 4.52912740096,
+   "c": [
+    -109.50000000000001,
+    45.49999999999999,
+    36.99999999999999
+   ],
+   "bb": [
+    -112.0,
+    23.0,
+    29.0,
+    -107.0,
+    68.0,
+    45.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP07b",
+   "desc": "Battery end stop",
+   "mat": "PETG (or TPU 95A)",
+   "m": 4.529127400959998,
+   "c": [
+    37.5,
+    45.5,
+    37.0
+   ],
+   "bb": [
+    35.0,
+    23.0,
+    29.0,
+    40.0,
+    68.0,
+    45.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP08",
+   "desc": "Electronics deck (Jetson, STM32, camera HAT, mast)",
+   "mat": "Carbon fibre plate 3K twill, 3.0 mm",
+   "m": 147.71897607245498,
+   "c": [
+    56.789730907209645,
+    -0.17920828203830452,
+    100.50052781592824
+   ],
+   "bb": [
+    -32.0,
+    -95.0,
+    99.0,
+    165.0,
+    95.0,
+    102.00000000000006
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP09",
+   "desc": "Stereo camera T-mast (one piece, fixed 120 mm baseline)",
+   "mat": "Aluminium 7075-T6 plate, 6 mm",
+   "m": 189.60747803242072,
+   "c": [
+    96.99999999999994,
+    1.2157879466957882e-16,
+    187.01239427805206
+   ],
+   "bb": [
+    94.0,
+    -82.0,
+    105.0,
+    100.0,
+    82.0,
+    234.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP10a",
+   "desc": "Mast foot block",
+   "mat": "Aluminium 7075-T6 (or 6061-T6)",
+   "m": 20.448590821582634,
+   "c": [
+    84.94603616311748,
+    -19.999999999999986,
+    115.07622391959652
+   ],
+   "bb": [
+    76.0,
+    -28.0,
+    102.0,
+    94.0,
+    -12.0,
+    128.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP10b",
+   "desc": "Mast foot block",
+   "mat": "Aluminium 7075-T6 (or 6061-T6)",
+   "m": 20.448590821582634,
+   "c": [
+    84.94603616311745,
+    19.99999999999999,
+    115.07622391959652
+   ],
+   "bb": [
+    76.0,
+    12.0,
+    102.0,
+    94.0,
+    28.0,
+    128.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11a",
+   "desc": "Signature box floor",
+   "mat": "Carbon fibre plate 3K twill, 2.0 mm",
+   "m": 42.389490475573204,
+   "c": [
+    -95.94535519978477,
+    0.021173655184107753,
+    90.00000000000003
+   ],
+   "bb": [
+    -155.0,
+    -60.0,
+    89.0,
+    -35.0,
+    60.0,
+    91.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11b",
+   "desc": "Signature box top plate + LiDAR mount (reserved)",
+   "mat": "Carbon fibre plate 3K twill, 2.0 mm",
+   "m": 43.76448326333892,
+   "c": [
+    -94.93847473651,
+    -6.549197690738544e-16,
+    306.99999999999994
+   ],
+   "bb": [
+    -155.0,
+    -60.0,
+    306.0,
+    -35.0,
+    60.0,
+    308.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11c",
+   "desc": "Signature box panel, front",
+   "mat": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "m": 42.383389396376764,
+   "c": [
+    -36.50000000000001,
+    4.501318492696458e-16,
+    198.8984641122012
+   ],
+   "bb": [
+    -38.0,
+    -60.0,
+    91.0,
+    -35.0,
+    60.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11d",
+   "desc": "Signature box panel, rear (power button)",
+   "mat": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "m": 42.23824781578093,
+   "c": [
+    -153.49999999999997,
+    4.66107548664708e-16,
+    198.8809339110088
+   ],
+   "bb": [
+    -155.0,
+    -60.0,
+    91.0,
+    -152.0,
+    60.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11e",
+   "desc": "Signature box panel, left",
+   "mat": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "m": 40.441500000000005,
+   "c": [
+    -95.0,
+    58.5,
+    198.49999999999997
+   ],
+   "bb": [
+    -152.0,
+    57.0,
+    91.0,
+    -38.0,
+    60.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11f",
+   "desc": "Signature box panel, right",
+   "mat": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "m": 40.441500000000005,
+   "c": [
+    -95.0,
+    -58.5,
+    198.49999999999997
+   ],
+   "bb": [
+    -152.0,
+    -60.0,
+    91.0,
+    -38.0,
+    -57.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11g1",
+   "desc": "Signature box corner post",
+   "mat": "Aluminium square bar 8 x 8 (6061-T6)",
+   "m": 34.302477288423624,
+   "c": [
+    -148.0,
+    53.00000000000001,
+    198.50000000000003
+   ],
+   "bb": [
+    -152.0,
+    49.0,
+    91.0,
+    -144.0,
+    57.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11g2",
+   "desc": "Signature box corner post",
+   "mat": "Aluminium square bar 8 x 8 (6061-T6)",
+   "m": 34.302477288423624,
+   "c": [
+    -148.0,
+    -53.00000000000001,
+    198.50000000000003
+   ],
+   "bb": [
+    -152.0,
+    -57.0,
+    91.0,
+    -144.0,
+    -49.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11g3",
+   "desc": "Signature box corner post",
+   "mat": "Aluminium square bar 8 x 8 (6061-T6)",
+   "m": 34.302477288423624,
+   "c": [
+    -42.00000000000001,
+    53.00000000000001,
+    198.5
+   ],
+   "bb": [
+    -46.0,
+    49.0,
+    91.0,
+    -38.0,
+    57.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP11g4",
+   "desc": "Signature box corner post",
+   "mat": "Aluminium square bar 8 x 8 (6061-T6)",
+   "m": 34.302477288423624,
+   "c": [
+    -42.00000000000001,
+    -53.00000000000001,
+    198.5
+   ],
+   "bb": [
+    -46.0,
+    -57.0,
+    91.0,
+    -38.0,
+    -49.0,
+    306.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP12",
+   "desc": "IMU isolator base",
+   "mat": "Aluminium 7075-T6",
+   "m": 12.903120057549401,
+   "c": [
+    4.000000000000001,
+    -34.0,
+    30.999999999999993
+   ],
+   "bb": [
+    -16.0,
+    -49.0,
+    29.0,
+    24.0,
+    -19.0,
+    33.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP13",
+   "desc": "IMU cradle (holds the BMI088 board)",
+   "mat": "Aluminium 7075-T6",
+   "m": 8.76120476387382,
+   "c": [
+    3.9999999999999987,
+    -34.00000000000001,
+    40.22633021527737
+   ],
+   "bb": [
+    -11.0,
+    -47.0,
+    38.0,
+    19.0,
+    -21.0,
+    43.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP14",
+   "desc": "Drivetrain encoder sensor bracket",
+   "mat": "PA12 / PETG (printed) or 6061",
+   "m": 4.499981946247414,
+   "c": [
+    47.99999999999962,
+    -18.79517351813084,
+    39.54536652683058
+   ],
+   "bb": [
+    37.0,
+    -24.0,
+    29.0,
+    59.0,
+    -15.0,
+    56.0
+   ]
+  },
+  {
+   "grp": "ours",
+   "name": "CP15",
+   "desc": "Front bumper plate (soft bumper carrier)",
+   "mat": "Carbon fibre plate 3K twill, 3.0 mm",
+   "m": 19.76078702111342,
+   "c": [
+    257.5000000000001,
+    1.8405532198199296e-15,
+    40.000000000000014
+   ],
+   "bb": [
+    256.0,
+    -60.0,
+    22.0,
+    259.0,
+    60.0,
+    58.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "NUCLEO",
+   "desc": "STM32 Nucleo-64 F401RE (low-level control: servo, VESC, IMU, encoder, e-stop)",
+   "m": 40,
+   "c": [
+    15.48887421310788,
+    -55.12068660655233,
+    111.69273574502655
+   ],
+   "bb": [
+    -20.0,
+    -90.99,
+    102.0,
+    50.0,
+    -7.5,
+    120.1
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "ISO1",
+   "desc": "Silicone vibration isolator M3, 8 x 5 (~100 Hz with 12 g)",
+   "m": 3.0,
+   "c": [
+    -6.000000000000002,
+    -43.0,
+    35.5
+   ],
+   "bb": [
+    -10.0,
+    -47.0,
+    33.0,
+    -2.0,
+    -39.0,
+    38.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "ISO2",
+   "desc": "Silicone vibration isolator M3, 8 x 5 (~100 Hz with 12 g)",
+   "m": 3.0,
+   "c": [
+    -6.000000000000002,
+    -25.000000000000004,
+    35.5
+   ],
+   "bb": [
+    -10.0,
+    -29.0,
+    33.0,
+    -2.0,
+    -21.0,
+    38.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "ISO3",
+   "desc": "Silicone vibration isolator M3, 8 x 5 (~100 Hz with 12 g)",
+   "m": 3.0,
+   "c": [
+    14.0,
+    -43.0,
+    35.5
+   ],
+   "bb": [
+    10.0,
+    -47.0,
+    33.0,
+    18.0,
+    -39.0,
+    38.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "ISO4",
+   "desc": "Silicone vibration isolator M3, 8 x 5 (~100 Hz with 12 g)",
+   "m": 3.0,
+   "c": [
+    13.999999999999998,
+    -25.000000000000004,
+    35.5
+   ],
+   "bb": [
+    10.0,
+    -29.0,
+    33.0,
+    18.0,
+    -21.0,
+    38.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "PBTN",
+   "desc": "Power push-button 16 mm, latching, red (main power, reachable on the rear face)",
+   "m": 12,
+   "c": [
+    -142.50785411828986,
+    -2.107954506199838e-16,
+    150.0
+   ],
+   "bb": [
+    -159.0,
+    -9.0,
+    141.0,
+    -125.0,
+    9.0,
+    159.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "FOAM",
+   "desc": "Soft front bumper: EVA foam 55 x 200 x 40 (>= 5 cm, rule)",
+   "m": 30,
+   "c": [
+    286.50000000000006,
+    2.530048897659237e-15,
+    40.00000000000001
+   ],
+   "bb": [
+    259.0,
+    -100.0,
+    20.0,
+    314.0,
+    100.0,
+    60.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "HW_DECK",
+   "desc": "CP08 deck standoffs M3 x 10 M-F hex (4) + M3 x 6 button heads",
+   "m": 3.0,
+   "c": [
+    40.841891159780936,
+    -0.6434733570523485,
+    95.13998588568487
+   ],
+   "bb": [
+    -30.75,
+    -23.175,
+    89.0,
+    102.85,
+    24.175,
+    103.65
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "HW_DECKNUT",
+   "desc": "M3 nylock under CP02 (rear-left deck post)",
+   "m": 3.0,
+   "c": [
+    -28.000000000000004,
+    20.999999999999996,
+    84.00000000000001
+   ],
+   "bb": [
+    -30.75,
+    17.825,
+    82.0,
+    -25.25,
+    24.175,
+    86.0
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "HW_MAST",
+   "desc": "Mast screws: 4 x M3 button heads through CP09 into CP10, 4 x M3 FCS up through CP08",
+   "m": 3.0,
+   "c": [
+    100.825,
+    7.594150166994574e-16,
+    117.00000000000003
+   ],
+   "bb": [
+    100.0,
+    -22.85,
+    108.15,
+    101.65,
+    22.85,
+    125.85
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "HW_BOX",
+   "desc": "Signature box screws: 8 x M3 into corner posts, 4 x M3 floor to CP02 + nylocks",
+   "m": 3.0,
+   "c": [
+    -82.02444813014087,
+    1.7144910070054345e-15,
+    134.12505396490252
+   ],
+   "bb": [
+    -150.85,
+    -55.85,
+    82.0,
+    -39.15,
+    55.85,
+    309.65
+   ]
+  },
+  {
+   "grp": "kept",
+   "name": "HW_LOW",
+   "desc": "IMU / encoder / standoffs in the box: isolator nuts, insert screws, M3 x 6 nylon standoffs",
+   "m": 3.0,
+   "c": [
+    4.0000000000000036,
+    -34.00000000000001,
+    43.750000000000014
+   ],
+   "bb": [
+    -8.2,
+    -45.2,
+    43.0,
+    16.2,
+    -22.8,
+    44.5
+   ]
+  },
+  {
+   "grp": "new",
+   "name": "RRP-060_Jetson_Nano_B01",
+   "rrp": "RRP-060",
+   "m": 140,
+   "c": [
+    20.69799797223937,
+    53.32302341548194,
+    123.19473080072886
+   ],
+   "bb": [
+    -27.998298275098307,
+    5.65061458210954,
+    110.0,
+    71.9982982750983,
+    86.34938541789045,
+    140.00000000000006
+   ],
+   "note": "on 4 x M2.5 x 8 standoffs; CP08 needs the 86 x 58 Nano hole pattern"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-095_standoff_Jetson_-21_17",
+   "rrp": "RRP-095",
+   "m": 1,
+   "c": [
+    -21.000000000000004,
+    17.0,
+    106.0
+   ],
+   "bb": [
+    -23.5,
+    14.5,
+    102.0,
+    -18.5,
+    19.5,
+    110.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-095_standoff_Jetson_-21_75",
+   "rrp": "RRP-095",
+   "m": 1,
+   "c": [
+    -21.000000000000004,
+    75.00000000000001,
+    106.0
+   ],
+   "bb": [
+    -23.5,
+    72.5,
+    102.0,
+    -18.5,
+    77.5,
+    110.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-095_standoff_Jetson_65_17",
+   "rrp": "RRP-095",
+   "m": 1,
+   "c": [
+    65.0,
+    17.0,
+    106.0
+   ],
+   "bb": [
+    62.5,
+    14.5,
+    102.0,
+    67.5,
+    19.5,
+    110.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-095_standoff_Jetson_65_75",
+   "rrp": "RRP-095",
+   "m": 1,
+   "c": [
+    65.0,
+    75.00000000000001,
+    106.0
+   ],
+   "bb": [
+    62.5,
+    72.5,
+    102.0,
+    67.5,
+    77.5,
+    110.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-061_Jetson_fan_40x40x20",
+   "rrp": "RRP-061",
+   "m": 15,
+   "c": [
+    22.000000000001044,
+    46.00000000000001,
+    150.00000000000006
+   ],
+   "bb": [
+    2.0,
+    26.0,
+    140.00000000000006,
+    42.0,
+    66.0,
+    160.00000000000006
+   ],
+   "note": "on the heatsink (VERIFY: B01 heatsink takes a 40 x 40 fan)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-062_RealSense_D435i_L",
+   "rrp": "RRP-062",
+   "m": 72,
+   "c": [
+    112.45947154553551,
+    60.000795097633784,
+    210.99999999241967
+   ],
+   "bb": [
+    100.4749999,
+    14.9999999,
+    198.4999999,
+    125.5250001,
+    105.0000001,
+    223.5000001
+   ],
+   "note": "on the mast front face; CP09 needs D435i holes (2 x M3 on the back, 45 mm apart) instead of the OV9281 34 x 34"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-062_RealSense_D435i_R",
+   "rrp": "RRP-062",
+   "m": 72,
+   "c": [
+    112.45947154553554,
+    -59.99920490236622,
+    210.99999999241973
+   ],
+   "bb": [
+    100.4749999,
+    -105.0000001,
+    198.4999999,
+    125.5250001,
+    -14.9999999,
+    223.5000001
+   ],
+   "note": "on the mast front face; CP09 needs D435i holes (2 x M3 on the back, 45 mm apart) instead of the OV9281 34 x 34"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-063_BNO085_Adafruit_4754",
+   "rrp": "RRP-063",
+   "m": 3,
+   "c": [
+    3.926517388362093,
+    -34.051975484515204,
+    42.08570325804673
+   ],
+   "bb": [
+    -8.7,
+    -45.43,
+    41.0,
+    16.7,
+    -22.57,
+    45.53
+   ],
+   "note": "cradle pocket was 16.4 x 17.4 for the BMI088: widen to 25.4 x 22.9 (VERIFY which board is owned)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-049_Drive_pack_3S_5200",
+   "rrp": "RRP-049",
+   "m": 370,
+   "c": [
+    -35.5,
+    45.5,
+    47.50000000000001
+   ],
+   "bb": [
+    -104.5,
+    22.5,
+    29.0,
+    33.5,
+    68.5,
+    66.0
+   ],
+   "note": "37 mm tall (VERIFY) vs about 26 mm for the stock pack: check CP06 strap height"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-050_Compute_pack_3S_2500",
+   "rrp": "RRP-050",
+   "m": 190,
+   "c": [
+    68.00000000000001,
+    -66.0,
+    41.0
+   ],
+   "bb": [
+    15.5,
+    -83.0,
+    29.0,
+    120.5,
+    -49.0,
+    53.0
+   ],
+   "note": "strap to CP01 through the old VESC zip-tie slots"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-047_FSESC_6.7_PRO_alu_case",
+   "rrp": "RRP-047",
+   "m": 380,
+   "c": [
+    -94.99999999999999,
+    -1.2061816039977926e-15,
+    106.25
+   ],
+   "bb": [
+    -145.0,
+    -46.0,
+    95.0,
+    -45.0,
+    46.0,
+    117.5
+   ],
+   "note": "case 100 x 92 x 22.5 (Flipsky page, VERIFY); fits inside the 114 x 114 box interior"
+  },
+  {
+   "grp": "new",
+   "name": "NEW_shelf_in_signature_box_PROVISIONAL",
+   "rrp": "-",
+   "m": 35,
+   "c": [
+    -95.0,
+    -1.0294224128725844e-15,
+    125.0
+   ],
+   "bb": [
+    -145.0,
+    -50.0,
+    123.5,
+    -45.0,
+    50.0,
+    126.5
+   ],
+   "note": "NEW part to design: PETG shelf on 4 corner clips, 6 mm above the VESC case"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-068_FlySky_FS-iA10B_receiver",
+   "rrp": "RRP-068",
+   "m": 19.3,
+   "c": [
+    -117.0,
+    24.999999999999996,
+    133.99999999999997
+   ],
+   "bb": [
+    -142.5,
+    8.0,
+    126.5,
+    -91.5,
+    42.0,
+    141.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-052_UBEC_5V_7A",
+   "rrp": "RRP-052",
+   "m": 20,
+   "c": [
+    -68.00000000000003,
+    28.000000000000007,
+    131.50000000000003
+   ],
+   "bb": [
+    -90.5,
+    15.5,
+    126.5,
+    -45.5,
+    40.5,
+    136.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-053_RC_relay_10A",
+   "rrp": "RRP-053",
+   "m": 15,
+   "c": [
+    -115.00000000000004,
+    -25.000000000000004,
+    135.5
+   ],
+   "bb": [
+    -135.0,
+    -36.0,
+    126.5,
+    -95.0,
+    -14.0,
+    144.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-057_Voltage_sensor_25V",
+   "rrp": "RRP-057",
+   "m": 3,
+   "c": [
+    -70.0,
+    -5.0,
+    133.0
+   ],
+   "bb": [
+    -85.0,
+    -12.0,
+    126.5,
+    -55.0,
+    2.0,
+    139.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-054_Fuse_holder_1",
+   "rrp": "RRP-054",
+   "m": 4,
+   "c": [
+    -73.0,
+    -30.0,
+    136.49999999999997
+   ],
+   "bb": [
+    -85.0,
+    -34.0,
+    126.5,
+    -61.0,
+    -26.0,
+    146.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-054_Fuse_holder_2",
+   "rrp": "RRP-054",
+   "m": 4,
+   "c": [
+    -73.0,
+    -42.0,
+    136.5
+   ],
+   "bb": [
+    -85.0,
+    -46.0,
+    126.5,
+    -61.0,
+    -38.0,
+    146.5
+   ],
+   "note": "on the box shelf"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-051_Bosch_power_board_PLACEHOLDER",
+   "rrp": "RRP-051",
+   "m": 50,
+   "c": [
+    -95.0,
+    -2.3684757858670006e-16,
+    186.0
+   ],
+   "bb": [
+    -135.0,
+    -30.0,
+    178.5,
+    -55.0,
+    30.0,
+    193.5
+   ],
+   "note": "outline UNKNOWN: placeholder 80 x 60 x 15 until measured (maybe in the BFMC Inventor export)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-067_URM37_rear",
+   "rrp": "RRP-067",
+   "m": 25,
+   "c": [
+    -161.25617907003732,
+    1.0815307900228766e-16,
+    200.00000000000068
+   ],
+   "bb": [
+    -169.10000000000002,
+    -11.0,
+    174.5,
+    -155.5,
+    11.0,
+    225.5
+   ],
+   "note": "on the box rear face, facing back (bracket = RRP-080, to design)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-069_Status_LED_4x4",
+   "rrp": "RRP-069",
+   "m": 3,
+   "c": [
+    -94.99999999999999,
+    -3.1251220103638364e-16,
+    309.5
+   ],
+   "bb": [
+    -111.0,
+    -16.0,
+    308.0,
+    -79.0,
+    16.0,
+    311.0
+   ],
+   "note": "on the box top, seen from every side"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-079_Magnet_collar_S1_PROVISIONAL",
+   "rrp": "RRP-079",
+   "m": 3,
+   "c": [
+    48.000140973383985,
+    0.0002044995700521001,
+    48.000111257571405
+   ],
+   "bb": [
+    43.9999999,
+    -10.5000001,
+    37.4999999,
+    52.0000001,
+    10.5000001,
+    58.5000001
+   ],
+   "note": "NEW part: PETG split collar 21 OD; bore 12.1 until the shaft OD is measured"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S1_0",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    48.0,
+    9.4,
+    48.0
+   ],
+   "bb": [
+    45.0,
+    8.4,
+    45.0,
+    51.0,
+    10.4,
+    51.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S1_1",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    47.99999999999999,
+    1.7347234759775463e-18,
+    57.39999999999999
+   ],
+   "bb": [
+    45.0,
+    -3.0,
+    56.4,
+    51.0,
+    3.0,
+    58.4
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S1_2",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    48.0,
+    -9.4,
+    48.0
+   ],
+   "bb": [
+    45.0,
+    -10.4,
+    45.0,
+    51.0,
+    -8.4,
+    51.0
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S1_3",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    48.0,
+    -8.994403401289729e-16,
+    38.6
+   ],
+   "bb": [
+    45.0,
+    -3.0000000000000013,
+    37.6,
+    51.0,
+    2.999999999999999,
+    39.6
+   ],
+   "note": ""
+  },
+  {
+   "grp": "new",
+   "name": "RRP-065_SS451A_S1",
+   "rrp": "RRP-065",
+   "m": 0.3,
+   "c": [
+    47.999999999999986,
+    -13.674700325410882,
+    50.323381568540526
+   ],
+   "bb": [
+    45.585,
+    -15.35,
+    43.1,
+    50.415,
+    -11.605,
+    52.9
+   ],
+   "note": "on CP14 bracket; air gap 3.4 mm to the magnets"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S2_0",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    -114.2,
+    7.071067811865476,
+    55.07106781186548
+   ],
+   "bb": [
+    -115.2,
+    4.0710678118654755,
+    52.071067811865476,
+    -113.2,
+    10.071067811865476,
+    58.071067811865476
+   ],
+   "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S2_1",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    -114.2,
+    -7.0710678118654755,
+    55.07106781186548
+   ],
+   "bb": [
+    -115.2,
+    -10.071067811865476,
+    52.071067811865476,
+    -113.2,
+    -4.071067811865475,
+    58.071067811865476
+   ],
+   "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S2_2",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    -114.2,
+    -7.071067811865478,
+    40.928932188134524
+   ],
+   "bb": [
+    -115.2,
+    -10.071067811865477,
+    37.928932188134524,
+    -113.2,
+    -4.071067811865477,
+    43.928932188134524
+   ],
+   "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+  },
+  {
+   "grp": "new",
+   "name": "RRP-066_Magnet_S2_3",
+   "rrp": "RRP-066",
+   "m": 0.42,
+   "c": [
+    -114.2,
+    7.071067811865474,
+    40.928932188134524
+   ],
+   "bb": [
+    -115.2,
+    4.071067811865474,
+    37.928932188134524,
+    -113.2,
+    10.071067811865474,
+    43.928932188134524
+   ],
+   "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+  },
+  {
+   "grp": "est",
+   "name": "Wiring, connectors, screws (est.)",
+   "m": 250.0,
+   "c": [
+    0,
+    0,
+    90
+   ],
+   "bb": null
+  }
+ ],
+ "slash": [
+  {
+   "name": "PROV_SLASH_DH6881_000",
+   "desc": "Housing, differential, front (with bulkhead)",
+   "grp": "Slash front",
+   "bb": [
+    115.09464253957482,
+    -40.0,
+    24.0,
+    184.0,
+    40.0,
+    86.0
+   ],
+   "vol": 104047.92939862875
+  },
+  {
+   "name": "PROV_SLASH_DH6880_001",
+   "desc": "Housing, differential, rear (with bulkhead)",
+   "grp": "Slash rear",
+   "bb": [
+    -188.0,
+    -40.0,
+    24.0,
+    -115.0946425395748,
+    40.0,
+    86.0
+   ],
+   "vol": 104174.01876755455
+  },
+  {
+   "name": "PROV_SLASH_SK6830_002",
+   "desc": "Bulkhead / skid plate, front (stock bumper mount)",
+   "grp": "Slash front",
+   "bb": [
+    100.0,
+    -44.5,
+    18.0,
+    256.0,
+    44.5,
+    50.0
+   ],
+   "vol": 66713.31177672705
+  },
+  {
+   "name": "PROV_SLASH_SK6829_003",
+   "desc": "Bulkhead / skid plate, rear",
+   "grp": "Slash rear",
+   "bb": [
+    -256.0,
+    -44.5,
+    17.999999999999993,
+    -100.0,
+    44.5,
+    50.0
+   ],
+   "vol": 66713.31177672709
+  },
+  {
+   "name": "PROV_SLASH_TW9038_004",
+   "desc": "Shock tower, front, extreme heavy duty",
+   "grp": "Slash front",
+   "bb": [
+    178.0,
+    -82.0,
+    52.0,
+    187.0,
+    82.0,
+    152.0
+   ],
+   "vol": 46678.59048165884
+  },
+  {
+   "name": "PROV_SLASH_TW9039_005",
+   "desc": "Shock tower, rear, extreme heavy duty",
+   "grp": "Slash rear",
+   "bb": [
+    -187.0,
+    -86.0,
+    52.0,
+    -178.0,
+    86.0,
+    165.0
+   ],
+   "vol": 50837.013556658756
+  },
+  {
+   "name": "PROV_SLASH_S3965_006",
+   "desc": "Screw 2.5x8mm cap-head machine (hex drive) CS",
+   "grp": "Hardware",
+   "bb": [
+    155.75,
+    33.5,
+    60.75,
+    160.25,
+    44.0,
+    65.25
+   ],
+   "vol": 72.71074601010466
+  },
+  {
+   "name": "PROV_SLASH_S2577_007",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    177.0,
+    15.15,
+    67.15,
+    188.65,
+    20.85,
+    72.85
+   ],
+   "vol": 100.80386774912898
+  },
+  {
+   "name": "PROV_SLASH_S3965_008",
+   "desc": "Screw 2.5x8mm cap-head machine (hex drive) CS",
+   "grp": "Hardware",
+   "bb": [
+    155.75,
+    -44.0,
+    60.75,
+    160.25,
+    -33.5,
+    65.25
+   ],
+   "vol": 72.71074601010466
+  },
+  {
+   "name": "PROV_SLASH_S2577_009",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    177.0,
+    -20.85,
+    67.15,
+    188.65,
+    -15.15,
+    72.85
+   ],
+   "vol": 100.80386774912898
+  },
+  {
+   "name": "PROV_SLASH_S2552_010",
+   "desc": "Screw 3x12mm countersunk machine (hex drive) CCS",
+   "grp": "Hardware",
+   "bb": [
+    129.0,
+    17.0,
+    18.0,
+    135.0,
+    23.0,
+    30.0
+   ],
+   "vol": 96.48333525958539
+  },
+  {
+   "name": "PROV_SLASH_S2552_011",
+   "desc": "Screw 3x12mm countersunk machine (hex drive) CCS",
+   "grp": "Hardware",
+   "bb": [
+    129.0,
+    -23.0,
+    18.0,
+    135.0,
+    -17.0,
+    30.0
+   ],
+   "vol": 96.48333525958539
+  },
+  {
+   "name": "PROV_SLASH_S3965_012",
+   "desc": "Screw 2.5x8mm cap-head machine (hex drive) CS",
+   "grp": "Hardware",
+   "bb": [
+    -168.25,
+    33.5,
+    60.75,
+    -163.75,
+    44.0,
+    65.25
+   ],
+   "vol": 72.71074601010466
+  },
+  {
+   "name": "PROV_SLASH_S2577_013",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.65,
+    15.15,
+    67.15,
+    -177.0,
+    20.85,
+    72.85
+   ],
+   "vol": 100.80386774912898
+  },
+  {
+   "name": "PROV_SLASH_S3965_014",
+   "desc": "Screw 2.5x8mm cap-head machine (hex drive) CS",
+   "grp": "Hardware",
+   "bb": [
+    -168.25,
+    -44.0,
+    60.75,
+    -163.75,
+    -33.5,
+    65.25
+   ],
+   "vol": 72.71074601010466
+  },
+  {
+   "name": "PROV_SLASH_S2577_015",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.65,
+    -20.85,
+    67.15,
+    -177.0,
+    -15.15,
+    72.85
+   ],
+   "vol": 100.80386774912898
+  },
+  {
+   "name": "PROV_SLASH_S2552_016",
+   "desc": "Screw 3x12mm countersunk machine (hex drive) CCS",
+   "grp": "Hardware",
+   "bb": [
+    -135.0,
+    17.0,
+    18.0,
+    -129.0,
+    23.0,
+    30.0
+   ],
+   "vol": 96.48333525958539
+  },
+  {
+   "name": "PROV_SLASH_S2552_017",
+   "desc": "Screw 3x12mm countersunk machine (hex drive) CCS",
+   "grp": "Hardware",
+   "bb": [
+    -135.0,
+    -23.0,
+    18.0,
+    -129.0,
+    -17.0,
+    30.0
+   ],
+   "vol": 96.48333525958539
+  },
+  {
+   "name": "PROV_SLASH_AR3655_018",
+   "desc": "Suspension arm, extreme heavy duty (front/rear, left/right)",
+   "grp": "Slash suspension",
+   "bb": [
+    136.0,
+    30.0,
+    25.0,
+    188.0,
+    94.0,
+    46.0
+   ],
+   "vol": 14221.518326978068
+  },
+  {
+   "name": "PROV_SLASH_P9042L_019",
+   "desc": "Hinge pin 3x52mm, inner (9042 suspension pin set)",
+   "grp": "HW",
+   "bb": [
+    134.0,
+    33.5,
+    28.5,
+    186.0,
+    36.5,
+    31.5
+   ],
+   "vol": 367.56634047000585
+  },
+  {
+   "name": "PROV_SLASH_P9042S_020",
+   "desc": "Hinge pin 3x32mm, front outer (9042 set)",
+   "grp": "HW",
+   "bb": [
+    146.0,
+    86.5,
+    28.5,
+    178.0,
+    89.5,
+    31.5
+   ],
+   "vol": 226.19467105846513
+  },
+  {
+   "name": "PROV_SLASH_AR3655_021",
+   "desc": "Suspension arm, extreme heavy duty (front/rear, left/right)",
+   "grp": "Slash suspension",
+   "bb": [
+    136.0,
+    -94.0,
+    25.0,
+    188.0,
+    -30.0,
+    46.0
+   ],
+   "vol": 14221.518326978068
+  },
+  {
+   "name": "PROV_SLASH_P9042L_022",
+   "desc": "Hinge pin 3x52mm, inner (9042 suspension pin set)",
+   "grp": "HW",
+   "bb": [
+    134.0,
+    -36.5,
+    28.5,
+    186.0,
+    -33.5,
+    31.5
+   ],
+   "vol": 367.56634047000585
+  },
+  {
+   "name": "PROV_SLASH_P9042S_023",
+   "desc": "Hinge pin 3x32mm, front outer (9042 set)",
+   "grp": "HW",
+   "bb": [
+    146.0,
+    -89.5,
+    28.5,
+    178.0,
+    -86.5,
+    31.5
+   ],
+   "vol": 226.19467105846513
+  },
+  {
+   "name": "PROV_SLASH_AR3655_024",
+   "desc": "Suspension arm, extreme heavy duty (front/rear, left/right)",
+   "grp": "Slash suspension",
+   "bb": [
+    -188.0,
+    30.0,
+    25.0,
+    -136.0,
+    94.0,
+    46.0
+   ],
+   "vol": 14221.518326978066
+  },
+  {
+   "name": "PROV_SLASH_P9042L_025",
+   "desc": "Hinge pin 3x52mm, inner (9042 suspension pin set)",
+   "grp": "HW",
+   "bb": [
+    -190.0,
+    33.5,
+    28.5,
+    -138.0,
+    36.5,
+    31.5
+   ],
+   "vol": 367.56634047000585
+  },
+  {
+   "name": "PROV_SLASH_P9050_026",
+   "desc": "Hinge pin 3x41mm, rear outer (with 9050 carriers)",
+   "grp": "HW",
+   "bb": [
+    -182.5,
+    86.5,
+    28.5,
+    -141.5,
+    89.5,
+    31.5
+   ],
+   "vol": 289.81192229365854
+  },
+  {
+   "name": "PROV_SLASH_AR3655_027",
+   "desc": "Suspension arm, extreme heavy duty (front/rear, left/right)",
+   "grp": "Slash suspension",
+   "bb": [
+    -188.0,
+    -94.0,
+    25.0,
+    -136.0,
+    -30.0,
+    46.0
+   ],
+   "vol": 14221.518326978063
+  },
+  {
+   "name": "PROV_SLASH_P9042L_028",
+   "desc": "Hinge pin 3x52mm, inner (9042 suspension pin set)",
+   "grp": "HW",
+   "bb": [
+    -190.0,
+    -36.5,
+    28.5,
+    -138.0,
+    -33.5,
+    31.5
+   ],
+   "vol": 367.56634047000585
+  },
+  {
+   "name": "PROV_SLASH_P9050_029",
+   "desc": "Hinge pin 3x41mm, rear outer (with 9050 carriers)",
+   "grp": "HW",
+   "bb": [
+    -182.5,
+    -89.5,
+    28.5,
+    -141.5,
+    -86.5,
+    31.5
+   ],
+   "vol": 289.81192229365854
+  },
+  {
+   "name": "PROV_SLASH_CB9032L_030",
+   "desc": "Caster block (C-hub), extreme heavy duty, left",
+   "grp": "Slash front",
+   "bb": [
+    152.6,
+    82.8,
+    24.0,
+    171.4,
+    110.0,
+    82.0
+   ],
+   "vol": 12028.707270188721
+  },
+  {
+   "name": "PROV_SLASH_CB9032R_031",
+   "desc": "Caster block (C-hub), extreme heavy duty, right",
+   "grp": "Slash front",
+   "bb": [
+    152.6,
+    -110.0,
+    24.0,
+    171.4,
+    -82.8,
+    82.0
+   ],
+   "vol": 12028.707271553394
+  },
+  {
+   "name": "PROV_SLASH_SB9037L_032",
+   "desc": "Steering block, extreme heavy duty, left",
+   "grp": "Slash front",
+   "bb": [
+    135.5,
+    93.0,
+    38.4999999,
+    172.0,
+    115.0,
+    71.5000001
+   ],
+   "vol": 12696.64982862651
+  },
+  {
+   "name": "PROV_SLASH_SB9037R_033",
+   "desc": "Steering block, extreme heavy duty, right",
+   "grp": "Slash front",
+   "bb": [
+    135.5,
+    -115.0,
+    38.4999999,
+    172.0,
+    -93.0,
+    71.5000001
+   ],
+   "vol": 12696.64991132075
+  },
+  {
+   "name": "PROV_SLASH_RC9050L_034",
+   "desc": "Carrier, stub axle, rear, extreme heavy duty, left",
+   "grp": "Slash rear",
+   "bb": [
+    -173.0,
+    82.8,
+    24.0,
+    -151.0,
+    114.0,
+    86.0
+   ],
+   "vol": 21984.158284486915
+  },
+  {
+   "name": "PROV_SLASH_RC9050R_035",
+   "desc": "Carrier, stub axle, rear, extreme heavy duty, right",
+   "grp": "Slash rear",
+   "bb": [
+    -173.0,
+    -114.0,
+    24.0,
+    -151.0,
+    -82.8,
+    86.0
+   ],
+   "vol": 21984.151165619045
+  },
+  {
+   "name": "PROV_SLASH_KP9043_036",
+   "desc": "Screw pin 3x16mm, extreme heavy duty (kingpin)",
+   "grp": "HW",
+   "bb": [
+    159.4,
+    101.4,
+    28.2,
+    164.6,
+    106.6,
+    46.0
+   ],
+   "vol": 148.84780486135537
+  },
+  {
+   "name": "PROV_SLASH_KP9043_037",
+   "desc": "Screw pin 3x16mm, extreme heavy duty (kingpin)",
+   "grp": "HW",
+   "bb": [
+    159.4,
+    101.4,
+    64.0,
+    164.6,
+    106.6,
+    81.8
+   ],
+   "vol": 148.84780486135537
+  },
+  {
+   "name": "PROV_SLASH_KP9043_038",
+   "desc": "Screw pin 3x16mm, extreme heavy duty (kingpin)",
+   "grp": "HW",
+   "bb": [
+    159.4,
+    -106.6,
+    28.2,
+    164.6,
+    -101.4,
+    46.0
+   ],
+   "vol": 148.84780486135537
+  },
+  {
+   "name": "PROV_SLASH_KP9043_039",
+   "desc": "Screw pin 3x16mm, extreme heavy duty (kingpin)",
+   "grp": "HW",
+   "bb": [
+    159.4,
+    -106.6,
+    64.0,
+    164.6,
+    -101.4,
+    81.8
+   ],
+   "vol": 148.84780486135537
+  },
+  {
+   "name": "PROV_SLASH_SA9056_040",
+   "desc": "Stub axle assembly, front, outer, extreme heavy duty (6 mm CV)",
+   "grp": "Slash driveline",
+   "bb": [
+    153.4,
+    76.0,
+    46.4,
+    170.60000000000002,
+    132.0,
+    63.6
+   ],
+   "vol": 3022.4006283126005
+  },
+  {
+   "name": "PROV_SLASH_B5117A_041",
+   "desc": "Ball bearing 6x12x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    156.0,
+    93.0,
+    49.0,
+    168.0,
+    97.0,
+    61.0
+   ],
+   "vol": 309.43431000798
+  },
+  {
+   "name": "PROV_SLASH_B5120A_042",
+   "desc": "Ball bearing 12x18x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    153.0,
+    111.0,
+    46.0,
+    171.0,
+    115.0,
+    64.0
+   ],
+   "vol": 515.7238500133004
+  },
+  {
+   "name": "PROV_SLASH_W3981_043",
+   "desc": "Washer, 6x9.5x0.5mm PTFE-coated (hub)",
+   "grp": "HW",
+   "bb": [
+    157.25,
+    115.2,
+    50.25,
+    166.75,
+    115.7,
+    59.75
+   ],
+   "vol": 20.82875929330027
+  },
+  {
+   "name": "PROV_SLASH_HB9069_044",
+   "desc": "Wheel hub, 12 mm hex (steel), extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    156.0,
+    114.8,
+    48.072,
+    168.0,
+    123.0,
+    61.928
+   ],
+   "vol": 699.7085080514931
+  },
+  {
+   "name": "PROV_SLASH_P2754_045",
+   "desc": "Stub axle pin 2x9.8mm (drives the 12 mm hex hub)",
+   "grp": "HW",
+   "bb": [
+    161.0,
+    118.5,
+    50.1,
+    163.0,
+    120.5,
+    59.900000000000006
+   ],
+   "vol": 30.787608005180005
+  },
+  {
+   "name": "PROV_SLASH_N3647_046",
+   "desc": "Nut, M4x0.7 flanged nylon locking (wheel nut)",
+   "grp": "Hardware",
+   "bb": [
+    156.75,
+    123.0,
+    49.75,
+    167.25,
+    128.0,
+    60.25
+   ],
+   "vol": 206.74113869714324
+  },
+  {
+   "name": "PROV_SLASH_SA9056_047",
+   "desc": "Stub axle assembly, front, outer, extreme heavy duty (6 mm CV)",
+   "grp": "Slash driveline",
+   "bb": [
+    153.4,
+    -132.0,
+    46.4,
+    170.60000000000002,
+    -76.0,
+    63.6
+   ],
+   "vol": 3022.4006283126005
+  },
+  {
+   "name": "PROV_SLASH_B5117A_048",
+   "desc": "Ball bearing 6x12x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    156.0,
+    -97.0,
+    49.0,
+    168.0,
+    -93.0,
+    61.0
+   ],
+   "vol": 309.43431000798
+  },
+  {
+   "name": "PROV_SLASH_B5120A_049",
+   "desc": "Ball bearing 12x18x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    153.0,
+    -115.0,
+    46.0,
+    171.0,
+    -111.0,
+    64.0
+   ],
+   "vol": 515.7238500133004
+  },
+  {
+   "name": "PROV_SLASH_W3981_050",
+   "desc": "Washer, 6x9.5x0.5mm PTFE-coated (hub)",
+   "grp": "HW",
+   "bb": [
+    157.25,
+    -115.7,
+    50.25,
+    166.75,
+    -115.2,
+    59.75
+   ],
+   "vol": 20.82875929330027
+  },
+  {
+   "name": "PROV_SLASH_HB9069_051",
+   "desc": "Wheel hub, 12 mm hex (steel), extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    156.0,
+    -123.0,
+    48.072,
+    168.0,
+    -114.8,
+    61.928
+   ],
+   "vol": 699.7085080514931
+  },
+  {
+   "name": "PROV_SLASH_P2754_052",
+   "desc": "Stub axle pin 2x9.8mm (drives the 12 mm hex hub)",
+   "grp": "HW",
+   "bb": [
+    161.0,
+    -120.5,
+    50.1,
+    163.0,
+    -118.5,
+    59.900000000000006
+   ],
+   "vol": 30.787608005180005
+  },
+  {
+   "name": "PROV_SLASH_N3647_053",
+   "desc": "Nut, M4x0.7 flanged nylon locking (wheel nut)",
+   "grp": "Hardware",
+   "bb": [
+    156.75,
+    -128.0,
+    49.75,
+    167.25,
+    -123.0,
+    60.25
+   ],
+   "vol": 206.74113869714324
+  },
+  {
+   "name": "PROV_SLASH_SA9055_054",
+   "desc": "Stub axle assembly, rear, outer, extreme heavy duty (6 mm CV)",
+   "grp": "Slash driveline",
+   "bb": [
+    -170.6,
+    76.0,
+    46.4,
+    -153.39999999999998,
+    132.0,
+    63.6
+   ],
+   "vol": 3022.4006283126005
+  },
+  {
+   "name": "PROV_SLASH_B5117A_055",
+   "desc": "Ball bearing 6x12x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -168.0,
+    93.0,
+    49.0,
+    -156.0,
+    97.0,
+    61.0
+   ],
+   "vol": 309.43431000798
+  },
+  {
+   "name": "PROV_SLASH_B5120A_056",
+   "desc": "Ball bearing 12x18x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -171.0,
+    111.0,
+    46.0,
+    -153.0,
+    115.0,
+    64.0
+   ],
+   "vol": 515.7238500133004
+  },
+  {
+   "name": "PROV_SLASH_W3981_057",
+   "desc": "Washer, 6x9.5x0.5mm PTFE-coated (hub)",
+   "grp": "HW",
+   "bb": [
+    -166.75,
+    115.2,
+    50.25,
+    -157.25,
+    115.7,
+    59.75
+   ],
+   "vol": 20.82875929330027
+  },
+  {
+   "name": "PROV_SLASH_HB9069_058",
+   "desc": "Wheel hub, 12 mm hex (steel), extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.0,
+    114.8,
+    48.072,
+    -156.0,
+    123.0,
+    61.928
+   ],
+   "vol": 699.7085080514931
+  },
+  {
+   "name": "PROV_SLASH_P2754_059",
+   "desc": "Stub axle pin 2x9.8mm (drives the 12 mm hex hub)",
+   "grp": "HW",
+   "bb": [
+    -163.0,
+    118.5,
+    50.1,
+    -161.0,
+    120.5,
+    59.900000000000006
+   ],
+   "vol": 30.787608005180005
+  },
+  {
+   "name": "PROV_SLASH_N3647_060",
+   "desc": "Nut, M4x0.7 flanged nylon locking (wheel nut)",
+   "grp": "Hardware",
+   "bb": [
+    -167.25,
+    123.0,
+    49.75,
+    -156.75,
+    128.0,
+    60.25
+   ],
+   "vol": 206.74113869714324
+  },
+  {
+   "name": "PROV_SLASH_SA9055_061",
+   "desc": "Stub axle assembly, rear, outer, extreme heavy duty (6 mm CV)",
+   "grp": "Slash driveline",
+   "bb": [
+    -170.6,
+    -132.0,
+    46.4,
+    -153.39999999999998,
+    -76.0,
+    63.6
+   ],
+   "vol": 3022.4006283126005
+  },
+  {
+   "name": "PROV_SLASH_B5117A_062",
+   "desc": "Ball bearing 6x12x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -168.0,
+    -97.0,
+    49.0,
+    -156.0,
+    -93.0,
+    61.0
+   ],
+   "vol": 309.43431000798
+  },
+  {
+   "name": "PROV_SLASH_B5120A_063",
+   "desc": "Ball bearing 12x18x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -171.0,
+    -115.0,
+    46.0,
+    -153.0,
+    -111.0,
+    64.0
+   ],
+   "vol": 515.7238500133004
+  },
+  {
+   "name": "PROV_SLASH_W3981_064",
+   "desc": "Washer, 6x9.5x0.5mm PTFE-coated (hub)",
+   "grp": "HW",
+   "bb": [
+    -166.75,
+    -115.7,
+    50.25,
+    -157.25,
+    -115.2,
+    59.75
+   ],
+   "vol": 20.82875929330027
+  },
+  {
+   "name": "PROV_SLASH_HB9069_065",
+   "desc": "Wheel hub, 12 mm hex (steel), extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.0,
+    -123.0,
+    48.072,
+    -156.0,
+    -114.8,
+    61.928
+   ],
+   "vol": 699.7085080514931
+  },
+  {
+   "name": "PROV_SLASH_P2754_066",
+   "desc": "Stub axle pin 2x9.8mm (drives the 12 mm hex hub)",
+   "grp": "HW",
+   "bb": [
+    -163.0,
+    -120.5,
+    50.1,
+    -161.0,
+    -118.5,
+    59.900000000000006
+   ],
+   "vol": 30.787608005180005
+  },
+  {
+   "name": "PROV_SLASH_N3647_067",
+   "desc": "Nut, M4x0.7 flanged nylon locking (wheel nut)",
+   "grp": "Hardware",
+   "bb": [
+    -167.25,
+    -128.0,
+    49.75,
+    -156.75,
+    -123.0,
+    60.25
+   ],
+   "vol": 206.74113869714324
+  },
+  {
+   "name": "PROV_SLASH_OY9057_068",
+   "desc": "Differential output yoke, extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    155.5,
+    29.0,
+    48.5,
+    168.5,
+    43.0,
+    61.5
+   ],
+   "vol": 1216.3294873559137
+  },
+  {
+   "name": "PROV_SLASH_DS9051_069",
+   "desc": "Driveshaft assembly, front, extreme heavy duty (6 mm axle)",
+   "grp": "Slash driveline",
+   "bb": [
+    155.5,
+    41.9999999,
+    47.9999999,
+    168.5,
+    86.0,
+    62.0000001
+   ],
+   "vol": 2822.5537464208796
+  },
+  {
+   "name": "PROV_SLASH_B5119_070",
+   "desc": "Ball bearing 10x15x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    150.5,
+    34.0,
+    47.5,
+    165.5,
+    38.0,
+    62.5
+   ],
+   "vol": 358.14156250923645
+  },
+  {
+   "name": "PROV_SLASH_OY9057_071",
+   "desc": "Differential output yoke, extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    155.5,
+    -43.0,
+    48.5,
+    168.5,
+    -29.0,
+    61.5
+   ],
+   "vol": 1216.3294873559137
+  },
+  {
+   "name": "PROV_SLASH_DS9051_072",
+   "desc": "Driveshaft assembly, front, extreme heavy duty (6 mm axle)",
+   "grp": "Slash driveline",
+   "bb": [
+    155.5,
+    -86.0,
+    47.9999999,
+    168.5,
+    -41.9999999,
+    62.0000001
+   ],
+   "vol": 2822.55374642088
+  },
+  {
+   "name": "PROV_SLASH_B5119_073",
+   "desc": "Ball bearing 10x15x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    150.5,
+    -38.0,
+    47.5,
+    165.5,
+    -34.0,
+    62.5
+   ],
+   "vol": 358.14156250923645
+  },
+  {
+   "name": "PROV_SLASH_OY9057_074",
+   "desc": "Differential output yoke, extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.5,
+    29.0,
+    48.5,
+    -155.5,
+    43.0,
+    61.5
+   ],
+   "vol": 1216.3294873559137
+  },
+  {
+   "name": "PROV_SLASH_DS9052_075",
+   "desc": "Driveshaft assembly, rear, extreme heavy duty (6 mm axle)",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.5,
+    41.9999999,
+    47.9999999,
+    -155.5,
+    86.0,
+    62.0000001
+   ],
+   "vol": 2822.5537464208796
+  },
+  {
+   "name": "PROV_SLASH_B5119_076",
+   "desc": "Ball bearing 10x15x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -173.5,
+    34.0,
+    47.5,
+    -158.5,
+    38.0,
+    62.5
+   ],
+   "vol": 358.14156250923645
+  },
+  {
+   "name": "PROV_SLASH_OY9057_077",
+   "desc": "Differential output yoke, extreme heavy duty",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.5,
+    -43.0,
+    48.5,
+    -155.5,
+    -29.0,
+    61.5
+   ],
+   "vol": 1216.3294873559137
+  },
+  {
+   "name": "PROV_SLASH_DS9052_078",
+   "desc": "Driveshaft assembly, rear, extreme heavy duty (6 mm axle)",
+   "grp": "Slash driveline",
+   "bb": [
+    -168.5,
+    -86.0,
+    47.9999999,
+    -155.5,
+    -41.9999999,
+    62.0000001
+   ],
+   "vol": 2822.55374642088
+  },
+  {
+   "name": "PROV_SLASH_B5119_079",
+   "desc": "Ball bearing 10x15x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -173.5,
+    -38.0,
+    47.5,
+    -158.5,
+    -34.0,
+    62.5
+   ],
+   "vol": 358.14156250923645
+  },
+  {
+   "name": "PROV_SLASH_DF6788_080",
+   "desc": "Differential, front, complete (13/37, with pinion)",
+   "grp": "Slash driveline",
+   "bb": [
+    137.563,
+    -18.0,
+    34.528999999999996,
+    178.469,
+    18.0,
+    75.471
+   ],
+   "vol": 20618.070347362467
+  },
+  {
+   "name": "PROV_SLASH_PN5379_081",
+   "desc": "Pinion gear, differential, 13T (input)",
+   "grp": "Slash driveline",
+   "bb": [
+    116.0,
+    -7.864,
+    41.143,
+    139.0,
+    7.864,
+    56.756
+   ],
+   "vol": 1238.0768193589797
+  },
+  {
+   "name": "PROV_SLASH_B5118_082",
+   "desc": "Ball bearing 8x16x5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    125.5,
+    -8.0,
+    41.0,
+    130.5,
+    8.0,
+    57.0
+   ],
+   "vol": 700.9018873864968
+  },
+  {
+   "name": "PROV_SLASH_B5118_083",
+   "desc": "Ball bearing 8x16x5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    117.5,
+    -8.0,
+    41.0,
+    122.5,
+    8.0,
+    57.0
+   ],
+   "vol": 700.9018873864968
+  },
+  {
+   "name": "PROV_SLASH_DF6789_084",
+   "desc": "Differential, rear, complete (13/37, with pinion)",
+   "grp": "Slash driveline",
+   "bb": [
+    -186.437,
+    -18.0,
+    34.528999999999996,
+    -145.531,
+    18.0,
+    75.471
+   ],
+   "vol": 20618.070347362467
+  },
+  {
+   "name": "PROV_SLASH_PN5379_085",
+   "desc": "Pinion gear, differential, 13T (input)",
+   "grp": "Slash driveline",
+   "bb": [
+    -139.0,
+    -7.864,
+    41.244,
+    -116.0,
+    7.864,
+    56.857
+   ],
+   "vol": 1238.0768193589797
+  },
+  {
+   "name": "PROV_SLASH_B5118_086",
+   "desc": "Ball bearing 8x16x5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -130.5,
+    -8.0,
+    41.0,
+    -125.5,
+    8.0,
+    57.0
+   ],
+   "vol": 700.9018873864969
+  },
+  {
+   "name": "PROV_SLASH_B5118_087",
+   "desc": "Ball bearing 8x16x5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -122.5,
+    -8.0,
+    41.0,
+    -117.5,
+    8.0,
+    57.0
+   ],
+   "vol": 700.9018873864968
+  },
+  {
+   "name": "PROV_SLASH_SS6893_088",
+   "desc": "Input shaft (slipper shaft) with bearing adapter and pin",
+   "grp": "Slash transmission",
+   "bb": [
+    -118.0,
+    -5.0,
+    43.0,
+    -70.0,
+    5.0,
+    53.0
+   ],
+   "vol": 1239.3583018411737
+  },
+  {
+   "name": "PROV_SLASH_SG3956_089",
+   "desc": "Spur gear, 54-tooth, 32-pitch (0.8 module)",
+   "grp": "Slash transmission",
+   "bb": [
+    -111.0,
+    -7.0,
+    41.0,
+    -105.0,
+    7.0,
+    55.0
+   ],
+   "vol": 796.2052421257971
+  },
+  {
+   "name": "PROV_SLASH_SC6878_090",
+   "desc": "Slipper clutch: pressure plate & hub, friction pads, spring",
+   "grp": "Slash transmission",
+   "bb": [
+    -121.2,
+    -15.0,
+    33.0,
+    -111.2,
+    15.0,
+    63.0
+   ],
+   "vol": 2320.5897734516607
+  },
+  {
+   "name": "PROV_SLASH_SC6878_091",
+   "desc": "Slipper clutch: pressure plate & hub, friction pads, spring",
+   "grp": "Slash transmission",
+   "bb": [
+    -104.8,
+    -15.0,
+    33.0,
+    -94.8,
+    15.0,
+    63.0
+   ],
+   "vol": 2320.58977345166
+  },
+  {
+   "name": "PROV_SLASH_N5552A_092",
+   "desc": "Nut, 5.0mm nylon locking (slipper)",
+   "grp": "Hardware",
+   "bb": [
+    -127.5,
+    -4.619,
+    44.0,
+    -122.0,
+    4.619,
+    52.0
+   ],
+   "vol": 172.569969837215
+  },
+  {
+   "name": "PROV_SLASH_PG3943_093",
+   "desc": "Pinion gear, 32-pitch, 15T (VERIFY stock tooth count)",
+   "grp": "Slash transmission",
+   "bb": [
+    -114.0,
+    -35.593,
+    41.212,
+    -103.0,
+    -22.007,
+    54.723
+   ],
+   "vol": 792.2996531759356
+  },
+  {
+   "name": "PROV_SLASH_S2743_094",
+   "desc": "Screw 3x4mm set (grub) machine (hex drive) GS",
+   "grp": "Hardware",
+   "bb": [
+    -104.0,
+    -30.3,
+    48.5,
+    -101.0,
+    -27.3,
+    52.5
+   ],
+   "vol": 26.055656914099387
+  },
+  {
+   "name": "PROV_SLASH_MO3351R_095",
+   "desc": "Motor, Velineon 3500 brushless (540 can)",
+   "grp": "Slash transmission",
+   "bb": [
+    -112.5,
+    -47.2,
+    29.6,
+    -47.5,
+    -10.400000000000002,
+    66.4
+   ],
+   "vol": 51131.63735438978
+  },
+  {
+   "name": "PROV_SLASH_EB3354R_096",
+   "desc": "Motor cover / endbell heat-sink cap, Velineon 3500",
+   "grp": "Slash transmission",
+   "bb": [
+    -47.5,
+    -47.8,
+    29.0,
+    -39.0,
+    -9.799999999999997,
+    67.0
+   ],
+   "vol": 7459.845799157485
+  },
+  {
+   "name": "PROV_SLASH_B5119_097",
+   "desc": "Ball bearing 10x15x4mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    -102.0,
+    -7.5,
+    40.5,
+    -98.0,
+    7.5,
+    55.5
+   ],
+   "vol": 358.14156250923634
+  },
+  {
+   "name": "PROV_SLASH_CD6855_098",
+   "desc": "Driveshaft, center (aluminium) with front drive hub 6888X",
+   "grp": "Slash transmission",
+   "bb": [
+    -98.0,
+    -6.0,
+    42.0,
+    110.0,
+    6.0,
+    54.0
+   ],
+   "vol": 11528.597841123341
+  },
+  {
+   "name": "PROV_SLASH_DH6888_099",
+   "desc": "Drive hub, center, rear (on slipper shaft) + 4x3 set screw",
+   "grp": "Slash transmission",
+   "bb": [
+    -118.0,
+    -6.0,
+    42.0,
+    -108.0,
+    6.0,
+    54.0
+   ],
+   "vol": 926.6912929926493
+  },
+  {
+   "name": "PROV_SLASH_S6888GS_100",
+   "desc": "Screw 4x3mm set (grub) machine (hex drive) GS",
+   "grp": "Hardware",
+   "bb": [
+    -114.0,
+    -2.0,
+    51.0,
+    -110.0,
+    2.0,
+    54.0
+   ],
+   "vol": 33.870687095261076
+  },
+  {
+   "name": "PROV_SLASH_S2575_101",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -88.85,
+    -2.85,
+    53.5,
+    -83.15,
+    2.85,
+    61.150000000000006
+   ],
+   "vol": 72.52953386682097
+  },
+  {
+   "name": "PROV_SLASH_S2575_102",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    109.15,
+    -2.85,
+    53.5,
+    114.85,
+    2.85,
+    61.150000000000006
+   ],
+   "vol": 72.52953386682098
+  },
+  {
+   "name": "PROV_SLASH_BC6845L_103",
+   "desc": "Steering bellcrank, left (with servo saver)",
+   "grp": "Slash steering",
+   "bb": [
+    108.0,
+    12.5,
+    62.0,
+    144.0,
+    35.74,
+    71.0
+   ],
+   "vol": 2027.219244761197
+  },
+  {
+   "name": "PROV_SLASH_BC6845R_104",
+   "desc": "Steering bellcrank, right",
+   "grp": "Slash steering",
+   "bb": [
+    107.99999999996615,
+    -22.0000000000165,
+    64.0,
+    116.0,
+    -13.999999999982649,
+    69.0
+   ],
+   "vol": 251.32741228789246
+  },
+  {
+   "name": "PROV_SLASH_BP6845_105",
+   "desc": "Bellcrank post support (on front housing)",
+   "grp": "Slash steering",
+   "bb": [
+    116.0,
+    -26.0,
+    30.0,
+    138.0,
+    26.0,
+    62.0
+   ],
+   "vol": 8309.325052701579
+  },
+  {
+   "name": "PROV_SLASH_B5114_106",
+   "desc": "Ball bearing 5x8x2.5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    120.0,
+    14.0,
+    62.25,
+    128.0,
+    22.0,
+    64.75
+   ],
+   "vol": 65.79437494413105
+  },
+  {
+   "name": "PROV_SLASH_B5114_107",
+   "desc": "Ball bearing 5x8x2.5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    120.0,
+    14.0,
+    68.25,
+    128.0,
+    22.0,
+    70.75
+   ],
+   "vol": 65.79437494413102
+  },
+  {
+   "name": "PROV_SLASH_S3967_108",
+   "desc": "Screw 3x10mm shoulder machine (hex drive) CSS",
+   "grp": "Hardware",
+   "bb": [
+    121.25,
+    15.25,
+    62.0,
+    126.75,
+    20.75,
+    75.0
+   ],
+   "vol": 159.8353949844715
+  },
+  {
+   "name": "PROV_SLASH_B5114_109",
+   "desc": "Ball bearing 5x8x2.5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    120.0,
+    -22.0,
+    62.25,
+    128.0,
+    -14.0,
+    64.75
+   ],
+   "vol": 65.79437494413105
+  },
+  {
+   "name": "PROV_SLASH_B5114_110",
+   "desc": "Ball bearing 5x8x2.5mm, rubber sealed",
+   "grp": "Hardware",
+   "bb": [
+    120.0,
+    -22.0,
+    68.25,
+    128.0,
+    -14.0,
+    70.75
+   ],
+   "vol": 65.79437494413102
+  },
+  {
+   "name": "PROV_SLASH_S3967_111",
+   "desc": "Screw 3x10mm shoulder machine (hex drive) CSS",
+   "grp": "Hardware",
+   "bb": [
+    121.25,
+    -20.75,
+    62.0,
+    126.75,
+    -15.25,
+    75.0
+   ],
+   "vol": 159.8353949844715
+  },
+  {
+   "name": "PROV_SLASH_TL5539_112",
+   "desc": "Toe link (steering), 58 mm turnbuckle, assembled with rod ends & hollow balls",
+   "grp": "Slash links",
+   "bb": [
+    134.9999999,
+    24.820717563880315,
+    62.018814303382676,
+    145.0000001,
+    103.06193981201939,
+    72.98808820391733
+   ],
+   "vol": 1708.229208602459
+  },
+  {
+   "name": "PROV_SLASH_HB5525_113",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    137.06122564062935,
+    27.06122564062935,
+    67.1,
+    142.93877435937065,
+    32.93877435937065,
+    71.9
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_114",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    137.06122564062935,
+    95.06122564062935,
+    63.1,
+    142.93877435937065,
+    100.93877435937065,
+    67.9
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_S2579_115",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    137.15,
+    95.15,
+    53.0,
+    142.85,
+    100.85,
+    69.65
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_S2577_116",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    137.15,
+    27.15,
+    62.0,
+    142.85,
+    32.85,
+    73.65
+   ],
+   "vol": 100.803867749129
+  },
+  {
+   "name": "PROV_SLASH_CL5539_117",
+   "desc": "Camber link, front, 58 mm turnbuckle, assembled",
+   "grp": "Slash links",
+   "bb": [
+    156.9999999,
+    20.673144464147057,
+    80.96348998188773,
+    167.0000001,
+    104.96090475699297,
+    96.73971573967394
+   ],
+   "vol": 1777.4110724595946
+  },
+  {
+   "name": "PROV_SLASH_HB5525_118",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    159.06122564062935,
+    23.06122564062935,
+    90.6,
+    164.93877435937065,
+    28.93877435937065,
+    95.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_119",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    159.06122564062935,
+    94.06122564062935,
+    82.6,
+    164.93877435937065,
+    99.93877435937065,
+    87.4
+   ],
+   "vol": 66.10940508927366
+  },
+  {
+   "name": "PROV_SLASH_S2579_120",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    159.15,
+    23.15,
+    80.5,
+    164.85,
+    28.85,
+    97.15
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_S2579_121",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    159.15,
+    94.15,
+    72.5,
+    164.85,
+    99.85,
+    89.15
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_CL3644_122",
+   "desc": "Camber link, rear, 39 mm turnbuckle (69 c-c), assembled",
+   "grp": "Slash links",
+   "bb": [
+    -167.0000001,
+    20.827919729651615,
+    85.35578353077385,
+    -156.9999999,
+    105.15476375109849,
+    96.4761779632684
+   ],
+   "vol": 1777.4110724595976
+  },
+  {
+   "name": "PROV_SLASH_HB5525_123",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    -164.93877435937065,
+    23.06122564062935,
+    90.6,
+    -159.06122564062935,
+    28.93877435937065,
+    95.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_124",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    -164.93877435937065,
+    94.06122564062935,
+    86.6,
+    -159.06122564062935,
+    99.93877435937065,
+    91.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_S2579_125",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -164.85,
+    23.15,
+    80.5,
+    -159.15,
+    28.85,
+    97.15
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_S2579_126",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -164.85,
+    94.15,
+    76.5,
+    -159.15,
+    99.85,
+    93.15
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_TL5539_127",
+   "desc": "Toe link (steering), 58 mm turnbuckle, assembled with rod ends & hollow balls",
+   "grp": "Slash links",
+   "bb": [
+    134.9999999,
+    -103.06193981201939,
+    62.018814303382676,
+    145.0000001,
+    -24.820717563880315,
+    72.98808820391733
+   ],
+   "vol": 1708.2292086024584
+  },
+  {
+   "name": "PROV_SLASH_HB5525_128",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    137.06122564062935,
+    -32.93877435937065,
+    67.1,
+    142.93877435937065,
+    -27.06122564062935,
+    71.9
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_129",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    137.06122564062935,
+    -100.93877435937065,
+    63.1,
+    142.93877435937065,
+    -95.06122564062935,
+    67.9
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_S2579_130",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    137.15,
+    -100.85,
+    53.0,
+    142.85,
+    -95.15,
+    69.65
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_S2577_131",
+   "desc": "Screw 3x10mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    137.15,
+    -32.85,
+    62.0,
+    142.85,
+    -27.15,
+    73.65
+   ],
+   "vol": 100.803867749129
+  },
+  {
+   "name": "PROV_SLASH_CL5539_132",
+   "desc": "Camber link, front, 58 mm turnbuckle, assembled",
+   "grp": "Slash links",
+   "bb": [
+    156.9999999,
+    -104.96090475699297,
+    80.96348998188773,
+    167.0000001,
+    -20.673144464147057,
+    96.73971573967394
+   ],
+   "vol": 1777.4110724595944
+  },
+  {
+   "name": "PROV_SLASH_HB5525_133",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    159.06122564062935,
+    -28.93877435937065,
+    90.6,
+    164.93877435937065,
+    -23.06122564062935,
+    95.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_134",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    159.06122564062935,
+    -99.93877435937065,
+    82.6,
+    164.93877435937065,
+    -94.06122564062935,
+    87.4
+   ],
+   "vol": 66.10940508927366
+  },
+  {
+   "name": "PROV_SLASH_S2579_135",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    159.15,
+    -28.85,
+    80.5,
+    164.85,
+    -23.15,
+    97.15
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_S2579_136",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    159.15,
+    -99.85,
+    72.5,
+    164.85,
+    -94.15,
+    89.15
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_CL3644_137",
+   "desc": "Camber link, rear, 39 mm turnbuckle (69 c-c), assembled",
+   "grp": "Slash links",
+   "bb": [
+    -167.0000001,
+    -105.15476375109849,
+    85.35578353077385,
+    -156.9999999,
+    -20.827919729651615,
+    96.4761779632684
+   ],
+   "vol": 1777.4110724595973
+  },
+  {
+   "name": "PROV_SLASH_HB5525_138",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    -164.93877435937065,
+    -28.93877435937065,
+    90.6,
+    -159.06122564062935,
+    -23.06122564062935,
+    95.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_HB5525_139",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    -164.93877435937065,
+    -99.93877435937065,
+    86.6,
+    -159.06122564062935,
+    -94.06122564062935,
+    91.4
+   ],
+   "vol": 66.10940508927368
+  },
+  {
+   "name": "PROV_SLASH_S2579_140",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -164.85,
+    -28.85,
+    80.5,
+    -159.15,
+    -23.15,
+    97.15
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_S2579_141",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -164.85,
+    -99.85,
+    76.5,
+    -159.15,
+    -94.15,
+    93.15
+   ],
+   "vol": 136.14678510201412
+  },
+  {
+   "name": "PROV_SLASH_SV2075_142",
+   "desc": "Servo, digital high-torque, waterproof (2075)",
+   "grp": "Slash steering",
+   "bb": [
+    43.0,
+    25.0,
+    26.0,
+    97.0,
+    45.0,
+    69.0
+   ],
+   "vol": 30789.230524234634
+  },
+  {
+   "name": "PROV_SLASH_S2575_143",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    43.65,
+    27.15,
+    45.5,
+    49.35,
+    32.85,
+    53.150000000000006
+   ],
+   "vol": 72.52953386682114
+  },
+  {
+   "name": "PROV_SLASH_S2575_144",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    43.65,
+    37.15,
+    45.5,
+    49.35,
+    42.85,
+    53.150000000000006
+   ],
+   "vol": 72.52953386682115
+  },
+  {
+   "name": "PROV_SLASH_S2575_145",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    90.65,
+    27.15,
+    45.5,
+    96.35,
+    32.85,
+    53.150000000000006
+   ],
+   "vol": 72.52953386682097
+  },
+  {
+   "name": "PROV_SLASH_S2575_146",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    90.65,
+    37.15,
+    45.5,
+    96.35,
+    42.85,
+    53.150000000000006
+   ],
+   "vol": 72.529533866821
+  },
+  {
+   "name": "PROV_SLASH_SH6846_147",
+   "desc": "Servo horn",
+   "grp": "Slash steering",
+   "bb": [
+    55.216,
+    15.0,
+    69.0,
+    64.784,
+    40.0,
+    72.5
+   ],
+   "vol": 628.1179807202094
+  },
+  {
+   "name": "PROV_SLASH_S2575_148",
+   "desc": "Screw 3x6mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    57.15,
+    32.15,
+    66.5,
+    62.85,
+    37.85,
+    74.15
+   ],
+   "vol": 72.52953386682114
+  },
+  {
+   "name": "PROV_SLASH_DL6846_149",
+   "desc": "Steering linkage (servo link, 3x20 turnbuckle) + rod ends",
+   "grp": "Slash links",
+   "bb": [
+    54.79638899045563,
+    12.9999999,
+    67.45919966675035,
+    117.38554400953277,
+    23.0000001,
+    78.02855484286582
+   ],
+   "vol": 1530.170968757253
+  },
+  {
+   "name": "PROV_SLASH_HB5525_150",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    57.06122564062935,
+    15.06122564062935,
+    72.1,
+    62.93877435937065,
+    20.93877435937065,
+    76.9
+   ],
+   "vol": 66.10940508927379
+  },
+  {
+   "name": "PROV_SLASH_HB5525_151",
+   "desc": "Hollow ball (rod-end ball)",
+   "grp": "HW",
+   "bb": [
+    109.06122564062935,
+    15.06122564062935,
+    68.6,
+    114.93877435937065,
+    20.93877435937065,
+    73.4
+   ],
+   "vol": 66.10940508927372
+  },
+  {
+   "name": "PROV_SLASH_SH3760A_152",
+   "desc": "Ultra Shock, long, grey, complete with spring (front)",
+   "grp": "Slash shocks",
+   "bb": [
+    167.6999999,
+    57.219793328339,
+    36.799999899999996,
+    189.3000001,
+    86.5968080988848,
+    149.2
+   ],
+   "vol": 16153.49353052312
+  },
+  {
+   "name": "PROV_SLASH_S2579_153",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    171.85,
+    75.15,
+    38.15,
+    188.5,
+    80.85,
+    43.85
+   ],
+   "vol": 136.14678510201443
+  },
+  {
+   "name": "PROV_SLASH_S2579_154",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    171.85,
+    63.15,
+    142.15,
+    188.5,
+    68.85,
+    147.85
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_SH3762A_155",
+   "desc": "Ultra Shock, xx-long, grey, complete with spring (rear)",
+   "grp": "Slash shocks",
+   "bb": [
+    -189.3000001,
+    58.68694611529783,
+    36.799999899999996,
+    -167.6999999,
+    87.0993032880434,
+    162.2
+   ],
+   "vol": 18096.013930286957
+  },
+  {
+   "name": "PROV_SLASH_S2579_156",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.5,
+    75.15,
+    38.15,
+    -171.85,
+    80.85,
+    43.85
+   ],
+   "vol": 136.1467851020144
+  },
+  {
+   "name": "PROV_SLASH_S2579_157",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.5,
+    65.15,
+    155.15,
+    -171.85,
+    70.85,
+    160.85
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_SH3760A_158",
+   "desc": "Ultra Shock, long, grey, complete with spring (front)",
+   "grp": "Slash shocks",
+   "bb": [
+    167.6999999,
+    -86.5968080988848,
+    36.799999899999996,
+    189.3000001,
+    -57.219793328339,
+    149.2
+   ],
+   "vol": 16153.493530523
+  },
+  {
+   "name": "PROV_SLASH_S2579_159",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    171.85,
+    -80.85,
+    38.15,
+    188.5,
+    -75.15,
+    43.85
+   ],
+   "vol": 136.14678510201443
+  },
+  {
+   "name": "PROV_SLASH_S2579_160",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    171.85,
+    -68.85,
+    142.15,
+    188.5,
+    -63.15,
+    147.85
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_SH3762A_161",
+   "desc": "Ultra Shock, xx-long, grey, complete with spring (rear)",
+   "grp": "Slash shocks",
+   "bb": [
+    -189.3000001,
+    -87.0993032880434,
+    36.799999899999996,
+    -167.6999999,
+    -58.68694611529783,
+    162.2
+   ],
+   "vol": 18096.013930287034
+  },
+  {
+   "name": "PROV_SLASH_S2579_162",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.5,
+    -80.85,
+    38.15,
+    -171.85,
+    -75.15,
+    43.85
+   ],
+   "vol": 136.1467851020144
+  },
+  {
+   "name": "PROV_SLASH_S2579_163",
+   "desc": "Screw 3x15mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -188.5,
+    -70.85,
+    155.15,
+    -171.85,
+    -65.15,
+    160.85
+   ],
+   "vol": 136.14678510201404
+  },
+  {
+   "name": "PROV_SLASH_BM6976_164",
+   "desc": "Body mount, front (clipless latch)",
+   "grp": "Slash body mounts",
+   "bb": [
+    183.0,
+    -11.63,
+    150.0,
+    187.0,
+    11.63,
+    186.0
+   ],
+   "vol": 2730.0110284707675
+  },
+  {
+   "name": "PROV_SLASH_S2593_165",
+   "desc": "Screw 3x14mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    180.35,
+    -2.85,
+    155.15,
+    196.0,
+    2.85,
+    160.85
+   ],
+   "vol": 129.078201631437
+  },
+  {
+   "name": "PROV_SLASH_BM10125_166",
+   "desc": "Body mount, rear (clipless) with inserts",
+   "grp": "Slash body mounts",
+   "bb": [
+    -190.0,
+    -44.278,
+    165.0,
+    -168.0,
+    44.278,
+    178.0
+   ],
+   "vol": 9660.886221894885
+  },
+  {
+   "name": "PROV_SLASH_S2578_167",
+   "desc": "Screw 3x12mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -181.85,
+    9.15,
+    158.0,
+    -176.15,
+    14.85,
+    171.65
+   ],
+   "vol": 114.94103469028295
+  },
+  {
+   "name": "PROV_SLASH_S2578_168",
+   "desc": "Screw 3x12mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -181.85,
+    -14.85,
+    158.0,
+    -176.15,
+    -9.15,
+    171.65
+   ],
+   "vol": 114.94103469028295
+  },
+  {
+   "name": "PROV_SLASH_RB6836_169",
+   "desc": "Bumper, rear, with bumper mount",
+   "grp": "Slash body mounts",
+   "bb": [
+    -284.0,
+    -81.106,
+    36.0,
+    -186.0,
+    81.106,
+    54.0
+   ],
+   "vol": 46680.92725965952
+  },
+  {
+   "name": "PROV_SLASH_S3937_170",
+   "desc": "Screw 4x12mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -205.8,
+    22.2,
+    32.0,
+    -198.2,
+    29.8,
+    46.2
+   ],
+   "vol": 225.75572097608205
+  },
+  {
+   "name": "PROV_SLASH_S3937_171",
+   "desc": "Screw 4x12mm button-head machine (hex drive) BCS",
+   "grp": "Hardware",
+   "bb": [
+    -205.8,
+    -29.8,
+    32.0,
+    -198.2,
+    -22.2,
+    46.2
+   ],
+   "vol": 225.75572097608205
+  },
+  {
+   "name": "PROV_SLASH_WH_SCT_173",
+   "desc": "Wheel, SCT 2.2/3.0, 12 mm hex (satin black)",
+   "grp": "Slash wheels",
+   "bb": [
+    122.4,
+    104.0,
+    15.399999999999999,
+    201.6,
+    149.0,
+    94.6
+   ],
+   "vol": 26999.37090770977
+  },
+  {
+   "name": "PROV_SLASH_TY_SCT_174",
+   "desc": "Tyre, SCT 4.3x1.7-2.2/3.0 with foam insert (glued)",
+   "grp": "Slash wheels",
+   "bb": [
+    106.587,
+    104.0,
+    -0.4590000000000032,
+    217.413,
+    149.0,
+    110.459
+   ],
+   "vol": 257825.96607938234
+  },
+  {
+   "name": "PROV_SLASH_WH_SCT_175",
+   "desc": "Wheel, SCT 2.2/3.0, 12 mm hex (satin black)",
+   "grp": "Slash wheels",
+   "bb": [
+    122.4,
+    -149.0,
+    15.399999999999999,
+    201.6,
+    -104.0,
+    94.6
+   ],
+   "vol": 26999.37090770976
+  },
+  {
+   "name": "PROV_SLASH_TY_SCT_176",
+   "desc": "Tyre, SCT 4.3x1.7-2.2/3.0 with foam insert (glued)",
+   "grp": "Slash wheels",
+   "bb": [
+    106.587,
+    -149.0,
+    -0.4590000000000032,
+    217.413,
+    -104.0,
+    110.459
+   ],
+   "vol": 257825.9660793824
+  },
+  {
+   "name": "PROV_SLASH_WH_SCT_177",
+   "desc": "Wheel, SCT 2.2/3.0, 12 mm hex (satin black)",
+   "grp": "Slash wheels",
+   "bb": [
+    -201.6,
+    104.0,
+    15.399999999999999,
+    -122.4,
+    149.0,
+    94.6
+   ],
+   "vol": 26999.37090770982
+  },
+  {
+   "name": "PROV_SLASH_TY_SCT_178",
+   "desc": "Tyre, SCT 4.3x1.7-2.2/3.0 with foam insert (glued)",
+   "grp": "Slash wheels",
+   "bb": [
+    -217.413,
+    104.0,
+    -0.4590000000000032,
+    -106.587,
+    149.0,
+    110.459
+   ],
+   "vol": 257825.96607938258
+  },
+  {
+   "name": "PROV_SLASH_WH_SCT_179",
+   "desc": "Wheel, SCT 2.2/3.0, 12 mm hex (satin black)",
+   "grp": "Slash wheels",
+   "bb": [
+    -201.6,
+    -149.0,
+    15.399999999999999,
+    -122.4,
+    -104.0,
+    94.6
+   ],
+   "vol": 26999.370907709814
+  },
+  {
+   "name": "PROV_SLASH_TY_SCT_180",
+   "desc": "Tyre, SCT 4.3x1.7-2.2/3.0 with foam insert (glued)",
+   "grp": "Slash wheels",
+   "bb": [
+    -217.413,
+    -149.0,
+    -0.4590000000000032,
+    -106.587,
+    -104.0,
+    110.459
+   ],
+   "vol": 257825.96607938246
+  }
+ ],
+ "consts": {
+  "D2TOP": 102.0,
+  "PTOP": 29.0,
+  "BOX": [
+   -155.0,
+   -35.0,
+   60.0
+  ],
+  "zf": 91.0,
+  "MAST_X": 94.0,
+  "MAST_T": 6.0,
+  "CAM_Y": 60.0,
+  "CAM_Z": 211.0,
+  "BOX_ZT": 306.0,
+  "BOX_FT": 2.0,
+  "IMU_C": [
+   4.0,
+   -34.0
+  ],
+  "SHAFT_Z": 48.0,
+  "SPUR_X": -108.0,
+  "CB": [
+   68.0,
+   -66.0
+  ]
+ },
+ "open": [
+  "S2 hall (RRP-065): no free spot at 1.5 mm from the spur magnets on either face in the provisional Slash transmission model. Not placed. Decide after measuring the real centre diff/gear cover, or use Traxxas 6538/6539 telemetry parts."
+ ]
+}

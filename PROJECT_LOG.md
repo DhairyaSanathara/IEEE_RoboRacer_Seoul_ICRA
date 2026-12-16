@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Vehicle design-lead package for the race car
+One engineering package around the RR27 car (Slash Ultimate running gear on our rev D plates, Jetson Nano + STM32, camera-only): master dimension table with formulas (the authority for the CAD threads), 27 mounting interfaces, mass + CG budget (4,722 g nominal incl. a 150 g body allowance, worst case 5,548 g, CG 92 mm, 48 % front, rollover 1.24 g), packaging/serviceability and thermal review, wiring plan (25 wires, fuses, 3-layer kill chain, grounding), rule matrix (33 lines), one VERIFY list of 98 checks in measuring order, and 18 conflicts between earlier documents. Main flags: weight at risk, signature box has zero size margin (make it 126 mm), VESC sealed in the box (heat + access), no free Jetson USB port, 5 V budget at the Nano's 4 A limit, ground clearance 47 vs 26 mm unresolved.
+Files: repo `planning/vehicle/design-lead-package-2026-12-16/` · Drive [Design lead package - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/1Q7QKIGpP9W8L84Fq5vauheSFLKKS3x8z)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
