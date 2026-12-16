@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Competition document revised from Sd's marked-up print
+Applied the hand-marked changes: roles corrected (Diyan Patel Team Lead + Electronics/PCB; Dhairya Sanathara Vehicle Engineer; Philip Ryan Rocha Perception Engineer; Hirva Vekariya System Tester; Samarth Prashant Bankar Technical Mentor, full-stack robotics + embedded), race described as multi-car, internal gate codes, travel-grant note, version line, lab-room request and car-carriage row removed, AU's BFMC entries 2021, 2022, 2024, 2025, 2026 highlighted, Mumbai departure preferred, signature by Prof. Sanjay Chaudhary (Associate Dean, SEAS). New totals ₹12.3 / 16.9 / 25.8 lakh. Email shortened to match.
+Files: repo `planning/university/competition-document-2026-12-15/` · Drive [Competition document for University (15 Dec 2026)](https://drive.google.com/drive/folders/1K_Ki8WvO7ZBnTTIKOAxRJY8lZoiC1RVE)
+
 ## 15 Dec 2026
 
 ### Competition document for the University (6 pages + email + car import vs India)

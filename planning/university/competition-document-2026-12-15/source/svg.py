@@ -46,7 +46,7 @@ def qualification():
     steps=[("1. Pre-register team","online form\nopens ~4 Feb 2027"),("2. ICRA 2027\nregistration","each competitor,\nfee paid (early Feb)"),
            ("3. Autonomous video\n+ priced hardware list","due when registration\ncloses ~18 Apr 2027"),("4. Organiser\napproval","registration becomes\nFINAL"),
            ("5. On-site registration\n+ technical inspection","25 May 2027, COEX"),("6. Qualification lap","1 lap, no touching\nor crashing"),
-           ("7. Time trial","27 May: fastest lap +\nconsecutive clean laps"),("8. Head-to-head","28 May: seeded by\ntime-trial points")]
+           ("7. Time trial","27 May: fastest lap +\nconsecutive clean laps"),("8. Multi-car race","28 May: many cars on\ntrack, order from trial")]
     bw,bh,gx=112,44,18
     for i,(t,sub) in enumerate(steps):
         row=i//4; col=i%4 if row==0 else 3-(i%4)
@@ -57,28 +57,28 @@ def qualification():
         if i==3: s.append(arrow(x+bw/2,y+bh,x+bw/2,y+95-1))
         if 4<=i<7: s.append(arrow(x,y+bh/2,x-gx+1,y+bh/2))
     # fail branches
-    s.append(text(8,72,"Gate failures:",6.8,RED,"start","bold"))
+    s.append(text(8,72,"Where a team can be stopped:",6.8,RED,"start","bold"))
     s.append(text(8,81,"no video / incomplete list by close: not final, cannot race",6.5,RED))
     s.append(text(8,165,"Inspection fail (size 266-326 x 511-625 mm, height <=400 mm, <=5 kg, 1 motor <=0.26 N m, <=4S drive battery,",6.5,RED))
     s.append(text(8,174,"kill switch, 5 cm soft front bumper, 12 x 12 cm signature panel, no GPS, all computing on board): fix and re-inspect.",6.5,RED))
-    s.append(text(8,188,"Amber boxes = the three places a team can be stopped. Every date is the organisers' own and marked 'subject to change'.",6.5,GREY))
+    s.append(text(8,188,"Amber boxes = the three checks a team must pass. All dates are the organisers' and subject to change.",6.5,GREY))
     s.append('</svg>'); return "".join(s)
 
 def org():
     W,H=520,158
     s=[f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg">',DEFS]
-    s.append(box(150,4,220,30,"Ahmedabad University (SEAS)","Assoc. Dean approval, funding, purchase, travel",fill="#dfe7f2"))
-    s.append(box(20,48,150,34,"Prof. Amol Gedam","Faculty mentor, power electronics,\nsafety sign-off, travel lead",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
-    s.append(box(185,48,150,34,"Diyan Patel","Team lead: perception, simulation,\nGPU compute (BFMC exp.)",fill="#dfe7f2"))
-    s.append(box(350,48,160,34,"Samarth Prashant Bankar","Technical mentor: author of BFMC\n2026 Brain + Embedded stack",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
+    s.append(box(150,4,220,30,"Ahmedabad University (SEAS)","Prof. Sanjay Chaudhary, Associate Dean",fill="#dfe7f2"))
+    s.append(box(20,48,150,34,"Prof. Amol Gedam","Faculty Mentor, Asst. Prof. (EE)\nsafety oversight, travel lead",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
+    s.append(box(185,48,150,34,"Diyan Patel","Team Lead\nElectronics / PCB Engineer",fill="#dfe7f2"))
+    s.append(box(350,48,160,34,"Samarth Prashant Bankar","Technical Mentor: full-stack robotics\n(BFMC 2026) + embedded systems",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
     s.append(f'<line x1="260" y1="34" x2="260" y2="48" stroke="{GREY}" stroke-width="0.9"/>')
     s.append(f'<line x1="95" y1="41" x2="430" y2="41" stroke="{GREY}" stroke-width="0.9"/><line x1="95" y1="41" x2="95" y2="48" stroke="{GREY}"/><line x1="430" y1="41" x2="430" y2="48" stroke="{GREY}"/>')
-    kids=[("Dhairya Sanathara","Integration, registration,\nbudgets, documentation"),("Philip Ryan Rocha","Visual-inertial odometry,\nbenchmarks"),("Hirva Vekariya","Daily data + test lead:\nsim vs real bridge"),("Vehicle, embedded,\nelectrical","STM32 safety, power,\nchassis (shared)")]
-    s.append(f'<line x1="260" y1="82" x2="260" y2="92" stroke="{GREY}"/><line x1="75" y1="92" x2="445" y2="92" stroke="{GREY}"/>')
+    kids=[("Dhairya Sanathara","Vehicle Engineer: chassis,\nsuspension, CAD"),("Philip Ryan Rocha","Perception Engineer:\ncameras, VIO, detection"),("Hirva Vekariya","System Tester: daily tests,\ndata, sim vs real")]
+    s.append(f'<line x1="260" y1="82" x2="260" y2="92" stroke="{GREY}"/><line x1="95" y1="92" x2="425" y2="92" stroke="{GREY}"/>')
     for i,(t,sub) in enumerate(kids):
-        x=10+i*125; s.append(f'<line x1="{x+65}" y1="92" x2="{x+65}" y2="100" stroke="{GREY}"/>')
-        s.append(box(x,100,120,36,t,sub,fill="#fdf3e1" if "Hirva" in t else LIGHT))
-    s.append(text(10,152,"Advisers: Prof. Shweta Agarwala (materials, chassis), Prof. Sanjay Chaudhary (Associate Dean, funding). AU HPC team for simulation compute.",6.6,GREY))
+        x=35+i*165; s.append(f'<line x1="{x+60}" y1="92" x2="{x+65}" y2="100" stroke="{GREY}"/>')
+        s.append(box(x,100,120,36,t,sub,fill=LIGHT))
+    s.append(text(10,152,"Advisers: Prof. Shweta Agarwala (materials, chassis). AU HPC team for simulation compute.",6.6,GREY))
     s.append('</svg>'); return "".join(s)
 
 def gantt():
@@ -90,10 +90,10 @@ def gantt():
     months=[(2026,12,"Dec")]+[(2027,m,n) for m,n in zip(range(1,7),["Jan","Feb","Mar","Apr","May","Jun"])]
     for y,m,n in months:
         xx=X(dt.date(y,m,1)); s.append(f'<line x1="{xx}" y1="12" x2="{xx}" y2="{H-6}" stroke="#dde3ec" stroke-width="0.5"/>'); s.append(text(xx+3,9,n,7,GREY))
-    rows=[("TEAM: buy + build (V0-V3)",D(12,20,2026),D(2,20),NAVY,"V0 buy 20 Dec, V1 15 Jan, V2 freeze 5 Feb, V3 own chassis 20 Feb"),
-          ("TEAM: A/B test, video (V4-V5)",D(2,20),D(3,15),NAVY,"V4 10 Mar, V5 video + list 15 Mar"),
-          ("TEAM: race-ready (V6)",D(3,15),D(4,30),NAVY,"V6 30 Apr"),
-          ("TEAM: freeze + daily drills",D(4,30),D(5,22),TEAL,""),
+    rows=[("TEAM: buy + build car",D(12,20,2026),D(2,20),NAVY,"order 20 Dec, driving 15 Jan, own chassis 20 Feb"),
+          ("TEAM: testing + video",D(2,20),D(3,15),NAVY,"video + hardware list ready 15 Mar"),
+          ("TEAM: race-ready",D(3,15),D(4,30),NAVY,"race-ready 30 Apr"),
+          ("TEAM: daily practice",D(4,30),D(5,22),TEAL,""),
           ("OFFICIAL: race registration",D(2,4),D(4,18),RED,"4 Feb - 18 Apr (video + list due at close)"),
           ("OFFICIAL: ICRA registration",D(2,1),D(4,9),RED,"opens early Feb; full refund until 9 Apr"),
           ("OFFICIAL: race week",D(5,24),D(5,28),RED,"24-28 May, COEX Seoul"),
@@ -137,9 +137,9 @@ def budget(tot):
     s.append('</svg>'); return "".join(s)
 
 def research():
-    W,H=520,175
+    W,H=520,156
     s=[f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg">',DEFS]
-    s.append(box(170,4,180,26,"One car, one dataset, four disciplines","every run logged by the data/test lead",fill="#dfe7f2"))
+    s.append(box(170,4,180,26,"One car, one dataset, four disciplines","every run logged by the system tester",fill="#dfe7f2"))
     cols=[("Materials science",["6061-T6 vs carbon-fibre deck:","mass, stiffness, crash damage","Printed PETG/TPU mounts","under repeated impact","Tyre compound vs grip on","off-road surfaces (6 sets, 3 levels)"]),
           ("Mechanical + control",["CoG height vs rollover on ramps","(stock vs own chassis A/B)","Traction control from two hall","sensors (front/rear slip)","Terrain-aware MPC / MPCC","on non-planar tracks"]),
           ("Computer science",["Real-time ROS 2 on embedded","Jetson: latency budgets","3-layer safety: 100 ms","STM32 dead-man watchdog","Sim-to-real transfer and","reproducible test pipeline"]),
@@ -148,7 +148,6 @@ def research():
         x=6+i*129; s.append(arrow(260,30,x+60,44))
         s.append(box(x,44,122,20,t,"",fill="#e3f1e6",stroke=GREEN,tc=GREEN))
         for k,l in enumerate(ls): s.append(text(x+4,76+k*9.5,l,6.5,"#1b2333","start","bold" if k%2==0 else "normal"))
-    s.append(text(6,140,"Output path: internal technical reports (7 written) -> workshop paper or poster at ICRA/IROS-family workshops -> journal/letters version",6.6,TEAL,"start","bold"))
-    s.append(text(6,150,"(e.g. IEEE RA-L) with an open dataset. Venues and deadlines to be confirmed per call. No paper is promised as accepted.",6.6,TEAL))
-    s.append(text(6,163,"Note: ICRA 2027 main paper deadline has passed; RAS student travel grants need an accepted paper, so they do not fund this trip.",6.4,GREY))
+    s.append(text(6,140,"Plan: technical reports -> workshop paper or poster at ICRA/IROS workshops -> journal version",6.6,TEAL,"start","bold"))
+    s.append(text(6,150,"(e.g. IEEE RA-L) with an open dataset. Venues to be chosen when calls open.",6.6,TEAL))
     s.append('</svg>'); return "".join(s)
