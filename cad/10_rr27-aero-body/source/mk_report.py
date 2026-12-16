@@ -9,9 +9,9 @@ tyre = C['tyre_min_clearance_mm'][0]
 def tab(rows, head):
     return '\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(str(c) for c in r) + ' |' for r in rows])
 
-md = f"""# RR27 aero body shell: design study (rev A, 16 Dec 2026)
+md = f"""# RR27 aero body shell: design study (rev B, 16 Dec 2026)
 
-ICRA 2027 RoboRacer car on the Traxxas Slash 4x4 Ultimate, camera-only (2 x RealSense D435i, Jetson Nano B01, FSESC 6.7 PRO in the signature box). This study defines the body's shape and the evidence for it. The editable SolidWorks car is built in the thread "Build editable realistic car in SolidWorks"; it mates these surfaces in.
+ICRA 2027 RoboRacer car on the Traxxas Slash 4x4 Ultimate, camera-only: **one RealSense D435i looking forward and one looking rearward** (Sd, 16 Dec), Jetson Nano B01, FSESC 6.7 PRO in the signature box. Rev B replaces rev A's two forward cameras. This study defines the body's shape and the evidence for it. The editable SolidWorks car is built in the thread "Build editable realistic car in SolidWorks"; it mates these surfaces in.
 
 **Labels used below.** COMP = computed from the geometry or from physics. EST = an estimate from reference data (Hoerner *Fluid-Dynamic Drag*, Hucho *Aerodynamics of Road Vehicles*, published RC and wheel data), good to roughly +/-30 %. No CFD was run (see section 8).
 
@@ -19,7 +19,7 @@ ICRA 2027 RoboRacer car on the Traxxas Slash 4x4 Ultimate, camera-only (2 x Real
 
 At the speeds this car really reaches, aerodynamic forces are small. Corners on a 1-1.5 m wide track are taken at 2-4 m/s, where the dynamic pressure is under 10 Pa. Straights reach 10-16 m/s. Even at 15 m/s, drag is about {dr[15]['faired']} N and lift about {li[15]['lift_N']:+.1f} N, against a car weight of about 46 N. So the shell is **not** a downforce device, and drag reduction buys only hundredths of a second per straight. It is designed, in this order, for:
 1. zero net lift and no nose-up pitching over crests and jumps on the 3D track,
-2. an unobstructed stereo view (nothing enters the cameras' depth field of view),
+2. an unobstructed view for both cameras (nothing enters either camera's depth field of view),
 3. cooling the Jetson, VESC and motor with ducted ram air,
 4. protecting the electronics from hits and dust,
 5. a mass inside the design lead's 150 g allowance (the car is ~4.72 kg against a 5 kg limit),
@@ -54,21 +54,36 @@ Each station is a superellipse section. `n` sets how square the section is (2 = 
 
 **Side pods (x -93 to 78, y centre +/-108).** The pods are 54 wide and run z 46-106, sitting in the front tyres' wake. They do three jobs: they clean the tyre wake along the sides, they house the cooling ducts (left pod to the VESC box, right pod to the motor), and they give side-impact protection to the battery bays.
 
-**Camera pod.** One pod carries both D435i side by side (glass at x 126, centres y +/-60, z 211). The rim is flush with the glass, so nothing sits ahead of it. The maximum section is 238 x 39; the plan taper is 11.5 deg and the top taper 4 deg, both under the ~12-15 deg separation limit. The tail at x 18 is 192 x 22. The pod sits 40 mm ahead of the signature box, and its wake partly shields the box's front face.
+**Front camera pod.** It carries one D435i on the centreline: glass at x 126, centre z 211, y 0. The rim is flush with the glass, so nothing sits ahead of it. The maximum section is 116 x 39: the 90 mm camera, a right-angle USB-C plug on one end, and the walls. The plan taper is 11.7 deg and the top taper 4 deg, both under the ~12-15 deg separation limit. The tail is at x 18, with an 84 x 21 base. The pod is now half as wide as rev A's twin-camera pod, which halves its drag and skin mass.
+- Height is unchanged: the camera still has to look over the 34 deg nose, so it stays at z 211.
+- The front keep-out still pins the nose and cowl tops. A single centred frustum at the cowl (x 190) is wider than the cowl, so the constraint is the same as before.
 
-**Pylon.** A NACA 0025 section, 70 mm chord, about 18 mm exposed between the cover and the pod. It carries both USB-C leads; the D435i port is on the end face, so use right-angle plugs. The camera bracket inside it bolts to the deck: it is structure, not body.
+**Rear camera.** One D435i looks backward from **inside the signature box**. Its glass sits flush in the box's rear face at x -158.5, y 0, centre z 230, behind a 90.6 x 25.6 slot. The box already has to exist, and it is the stiffest, best-protected and highest structure at the back of the car, so it becomes the rear camera housing. This choice was compared with two alternatives:
+- *On top of the box (z ~325):* the best view, but it raises the CG about 3.5 mm. It is also the first thing hit in a rollover, and it shakes on the tall box.
+- *On the pod tail, looking back over the box:* the box blocks the whole view.
+
+Points about the in-box position:
+- Its lower view ray clears the rear shock tower top, the shocks, the rear bumper and the rear tyres at full bump; see section 4 for the numbers. The camera must sit at z 225 or higher: at z 211 the lower ray only just clears the rear tower top (165).
+- The box's rear face sits in the car's separated wake, so the window costs no drag.
+- In off-road running the wake recirculates dust onto that glass. Wipe it between runs and check the depth fill rate before each run.
+- The URM37 moves below the window to z 110-162. The VESC outlet stays below z 105.
+- **Heat:** the D435i is rated for 0-35 C ambient, and the VESC sits in the same box. Separate the camera compartment from the VESC with the shelf as a baffle. Duct the VESC air in at the box base and out of the low rear slot, so hot air never passes the camera.
+- Mount the camera bracket to the box's aluminium corner posts (or to the deck through them), not to the PVC-foam panels, so it does not vibrate.
+- The USB-C lead goes forward through the box's front face into the cover, to the Jetson.
+
+**Pylon.** A NACA 0025 section, 70 mm chord, about 18 mm exposed between the cover and the pod. It carries the front camera's USB-C lead; the D435i port is on the end face, so use right-angle plugs. The camera bracket inside it bolts to the deck: it is structure, not body.
 
 **Jetson scoop.** A raised inlet, 44 x 13 mm (about 6 cm2), at x 84, centred on the fan (y +46), with its top at z 189, under the pod. It feeds a plenum over the 40 mm fan. Exhaust is through 2 x 4 gills, each 4 x 40 mm (12.8 cm2), on the cover shoulders at x -30 to 10. This is a low-pressure region, and the exhaust area is twice the inlet area. Cut the gills in SolidWorks after shelling.
 
-**Signature box.** 126 x 126 mm outside, which is the design lead's recommendation (3 mm margin each side on the 120 rule), at x -158 to -32, z 91-311. Vertical edges r <= 3, kept square so it reads as a 12 x 12 cm box. The VESC outlet is a 60 x 8 mm slot low in the rear face (VERIFY that a slot is acceptable to the organisers).
+**Signature box.** 126 x 126 mm outside, which is the design lead's recommendation (3 mm margin each side on the 120 rule), at x -158 to -32, z 91-311. Vertical edges r <= 3, kept square so it reads as a 12 x 12 cm box. The rear face has three openings: the rear camera window (z 217-243), the URM37 (z 110-162) and the VESC outlet slot (60 x 8 mm, below z 105). VERIFY with the organisers that openings in the rear face are acceptable; the side walls stay solid over the full 100-300 band.
 
 **Finish.** Light matte colour, painted inside the polycarbonate. The draft rules forbid finishes that stop other cars detecting this car, so no mirror, chrome or IR-absorbing black. Matte black only on the camera bezel, to cut reflections into the lenses.
 
 ## 4. Clearance checks (COMP, against the cad/08 assembly)
 
 - **Tyres.** The front tyre envelope (R 55.5, width 43) was swept from -25 to +25 deg of lock at -20 to +35 mm of bump; the rear from -20 to +40 mm. Minimum gap to the body: **{tyre['gap']} mm** ({tyre['wheel']}, steer {tyre['steer']} deg, bump {tyre['bump']} mm, at x {tyre['body_point'][0]} y {tyre['body_point'][1]} z {tyre['body_point'][2]}).
-- **Camera view.** Keep-out frusta start at each D435i glass edge: lower ray 34 deg, upper 32 deg, sides 46.5 deg. That is the depth FOV of 87 x 58 deg, plus 2 deg pitch-down allowance, plus 3 deg margin. Body points inside: {sum(C['keepout_points_inside'].values())}. Minimum gap under the lower ray (which already includes the 3 deg margin): {C['keepout_min_gap_below_lower_ray_main_body_mm']} mm.
-  - If the cameras are pitched down more than 2 deg, they see the **stock front shock tower top**, with or without a body. That is a chassis limit. To pitch further, raise the pod about 1.1 mm per extra degree.
+- **Camera view.** One keep-out frustum per camera, each starting at its D435i glass edges: lower ray 34 deg, upper 32 deg, sides 46.5 deg. That is the depth FOV of 87 x 58 deg, plus 2 deg pitch-down allowance, plus 3 deg margin. Body points inside: {sum(C['keepout_points_inside'].values())}. Front camera: minimum body gap under its lower ray (which already includes the 3 deg margin) is {C['keepout_min_gap_below_lower_ray_main_body_mm']} mm. Rear camera: the closest rear chassis point is {C['rear_view_min_gap_mm']['gap']} mm under its lower ray, at {C['rear_view_min_gap_mm']['at']}. Chassis parts inside either keep-out (excluding parts being replaced): front {len(C['chassis_points_in_camera_keepout']['front'])} (the stock front body post and its clip, which must be cut down anyway), rear {len(C['chassis_points_in_camera_keepout']['rear'])}.
+  - If the front camera is pitched down more than 2 deg, it sees the **stock front shock tower top**, with or without a body. That is a chassis limit. To pitch further, raise the pod about 1.1 mm per extra degree.
 - **Parts through the skin** (checked with 60 sample points per part, above the shell's open lower edge):
   - Old T-mast CP09, old signature-box panels and the old CP08 deck outline cross the skin. All three are being replaced, so they are not body problems.
   - Front shock bodies: 2 sample points at x 178-181, |y| 79, z 111-117 sit on the cowl's lower edge. Trim a 5 mm relief in the edge there.
@@ -123,6 +138,7 @@ So there is no useful downforce in corners, where grip matters. A wing adds mass
 - The pod's blunt front face costs some drag (Cd ~0.42 against ~0.1 for an aerofoil nose). That cost is accepted.
 - The cowl and nose are cut down to stay under the lower view ray. That is why the nose is a 34 deg wedge and not a long, low, flat nose.
 - Pitching the cameras down more than 2 deg would require raising the pod (see section 4).
+- Rear camera: anything added behind the box must stay out of its frustum. That rules out a tail fairing, a boat-tail on the box, a rear wing, an antenna or a tall rear bumper. This is a second reason to leave the back of the car bare.
 
 **Mass vs everything.** The body is estimated at {N['mass_g_EST']['total']} g against the design lead's 150 g allowance:
 {tab([(k, v) for k, v in N['mass_g_EST'].items()], ['item', 'g'])}
@@ -131,7 +147,7 @@ So there is no useful downforce in corners, where grip matters. A wing adds mass
 - Do not print the shell: printed PETG at 1 mm would be 350 g or more.
 - In the straight-line model, 350 g of body costs nothing measurable, because the car is traction-limited ({N['straight_line_mass_tradeoff']}). The real risk is the **5 kg rule**, not lap time.
 
-**Signature box vs aero.** The box is the single largest drag item: about one quarter of the faired CdA. An early version of this study added an elliptic nose fairing to the box. It was dropped, because the box must stay exposed and readable as a 12 x 12 cm box to other cars' sensors. The camera pod in front of it shields part of its face instead.
+**Signature box vs aero.** The box is the single largest drag item: about one quarter of the faired CdA. An early version of this study added an elliptic nose fairing to the box. It was dropped, because the box must stay exposed and readable as a 12 x 12 cm box to other cars' sensors. The front camera pod, now 116 wide against the 126 box, shields the middle of the box's face. The rear camera adds no drag: it sits in the box's rear face, which is already in the wake.
 
 ## 7. How the SolidWorks thread should use this
 1. Insert > Assembly > the `RR27_aero_body_ALL.step` parts are in the car frame. Mate the assembly origin to the car origin (ground, mid-wheelbase).
@@ -143,7 +159,7 @@ So there is no useful downforce in corners, where grip matters. A wing adds mass
 ## 8. Why no CFD (yet)
 A 3D RANS run of a 0.6 m car at Re 4e5 with rotating wheels and an open underbody needs a fine mesh and a transition model to beat the reference-based estimate. A coarse cloud run would produce precise-looking but unreliable numbers, and the decisions above do not depend on the third digit. If the team wants CFD later, the useful run is OpenFOAM simpleFoam (k-omega SST) on `RR27_aero_body_ALL.step` plus wheels, at 10 m/s, with a moving ground. It should check one thing only: whether the cowl crest separates and lifts the nose. A fan-and-scale test on the real car is cheaper and more convincing.
 
-## 9. VERIFY on the real car
+## 9. VERIFY on the real car (rev B adds the rear-camera checks)
 See `VERIFY_aero.md` (same folder).
 
 ## Files

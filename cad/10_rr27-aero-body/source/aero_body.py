@@ -55,19 +55,22 @@ PODS = [
 
 # ------------------------------------------------------------------ camera pod (both D435i side by side, glass flush at x 126)
 CAMPOD = [
-    #   x     wb    wt    zb    zt   nt   nb      (front rim flush with the D435i glass plane x 126: nothing ahead of the glass)
-    (126.0, 113.0, 113.0, 196.5, 226.5, 6.0, 6.0),
-    (123.0, 117.0, 117.0, 193.5, 229.5, 6.0, 6.0),
-    (116.0, 119.0, 119.0, 192.0, 231.0, 6.0, 6.0),  # max section 238 x 39
-    (88.0, 118.0, 118.0, 192.0, 231.0, 6.0, 6.0),
-    (53.0, 110.0, 110.0, 194.5, 228.0, 5.0, 5.0),
-    (18.0, 96.0, 96.0, 200.0, 222.0, 4.0, 4.0),     # tail: 11.5 deg plan taper, 4 deg top/bottom taper; base 192 x 22
+    #   x     wb    wt    zb    zt   nt   nb      (rev B: ONE forward D435i on the centreline; rim flush with its glass at x 126)
+    (126.0, 52.0, 52.0, 196.5, 226.5, 6.0, 6.0),
+    (123.0, 56.0, 56.0, 193.5, 229.5, 6.0, 6.0),
+    (116.0, 58.0, 58.0, 192.0, 231.0, 6.0, 6.0),   # max section 116 x 39 (camera 90 + right-angle USB-C plug + walls)
+    (95.0, 58.0, 58.0, 192.0, 231.0, 6.0, 6.0),
+    (55.0, 52.0, 52.0, 194.5, 228.5, 5.0, 5.0),
+    (18.0, 42.0, 42.0, 201.0, 222.0, 4.0, 4.0),     # tail: 11.7 deg plan taper, 4 deg top/bottom taper; base 84 x 21
 ]
-CAM_WIN = [(+60.0, 90.0, 25.0), (-60.0, 90.0, 25.0)]   # window centre y, width, height (D435i 90 x 25 x 25, capsule ends)
-CAM_WIN_Y = (60.0, -60.0)                               # D435i centres from cad/08: y = +/-60 (bbox 15..105)
+# cameras: (name, glass-plane x, centre y, centre z, look direction +1 forward / -1 rearward)
+CAMS = [('front', 126.0, 0.0, 211.0, +1), ('rear', -158.5, 0.0, 230.0, -1)]
+CAM_WIN_Y = (0.0,)                                      # front pod window centre(s)
+REAR_CAM = dict(x_glass=-158.5, y=0.0, z=230.0)         # rear D435i looks back through a window in the signature box rear face
+URM37_Z = (110.0, 162.0)                                # URM37 moved below the rear camera window
 
 # ------------------------------------------------------------------ pylon: NACA 0025, chord 70, carries both USB-C cables
-PYLON = dict(x_le=115.0, chord=70.0, tc=0.25, z0=160.0, z1=196.0)
+PYLON = dict(x_le=115.0, chord=70.0, tc=0.25, z0=160.0, z1=196.0)   # carries the front camera USB-C lead
 
 # ------------------------------------------------------------------ Jetson ram scoop (feeds the 40 mm fan from above)
 SCOOP = [
@@ -154,20 +157,21 @@ def build():
     b = BOX
     box = (cq.Workplane('XY', origin=(0, 0, b['z0'])).center((b['x0'] + b['x1']) / 2, 0)
            .rect(b['x1'] - b['x0'], 2 * b['hw']).extrude(b['z1'] - b['z0']).edges('|Z').fillet(b['r_edge'])).val()
-    S['RR27_AERO_04_signature_box_OML_reference'] = box
+    rw = (cq.Workplane('YZ', origin=(b['x0'] - 1.0, 0, 0)).center(REAR_CAM['y'], REAR_CAM['z'])
+          .slot2D(90.6, 25.6, 0).extrude(30.0)).val()
+    S['RR27_AERO_04_signature_box_OML_reference'] = box.cut(rw)
     return S
 
 
 def cone_solid(length=260.0):
-    """Camera keep-out: union of the two D435i depth frusta (lower ray 37 deg, upper 32 deg, +/-46.5 deg)."""
+    """Camera keep-outs: depth frustum of each D435i (lower ray FOV_DOWN_DEG, upper 32 deg, sides FOV_HALF_H_DEG), from its glass edges."""
     out = None
-    for yc in CAM_WIN_Y:
-        d = length
-        tl = math.tan(math.radians(FOV_DOWN_DEG)); tu = math.tan(math.radians(32.0)); th = math.tan(math.radians(FOV_HALF_H_DEG))
-        x0 = LENS_X + 0.5
-        p0 = [(x0, yc - 45, LENS_Z - 12.5), (x0, yc + 45, LENS_Z - 12.5), (x0, yc + 45, LENS_Z + 12.5), (x0, yc - 45, LENS_Z + 12.5)]
-        p1 = [(x0 + d, yc - 45 - th * d, LENS_Z - 12.5 - tl * d), (x0 + d, yc + 45 + th * d, LENS_Z - 12.5 - tl * d),
-              (x0 + d, yc + 45 + th * d, LENS_Z + 12.5 + tu * d), (x0 + d, yc - 45 - th * d, LENS_Z + 12.5 + tu * d)]
+    tl = math.tan(math.radians(FOV_DOWN_DEG)); tu = math.tan(math.radians(32.0)); th = math.tan(math.radians(FOV_HALF_H_DEG))
+    for name, x0, yc, zc, sx in CAMS:
+        d = length; x0 = x0 + 0.5 * sx
+        p0 = [(x0, yc - 45, zc - 12.5), (x0, yc + 45, zc - 12.5), (x0, yc + 45, zc + 12.5), (x0, yc - 45, zc + 12.5)]
+        p1 = [(x0 + sx * d, yc - 45 - th * d, zc - 12.5 - tl * d), (x0 + sx * d, yc + 45 + th * d, zc - 12.5 - tl * d),
+              (x0 + sx * d, yc + 45 + th * d, zc + 12.5 + tu * d), (x0 + sx * d, yc - 45 - th * d, zc + 12.5 + tu * d)]
         w0 = cq.Wire.makePolygon([cq.Vector(*p) for p in p0], close=True)
         w1 = cq.Wire.makePolygon([cq.Vector(*p) for p in p1], close=True)
         f = cq.Solid.makeLoft([w0, w1], True)

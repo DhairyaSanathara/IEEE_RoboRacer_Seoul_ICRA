@@ -8,11 +8,11 @@
  },
  "frontal_area_m2": {
   "baseline_assembly_COMP": 0.0566,
-  "faired_car_COMP": 0.0619,
-  "body_only_COMP": 0.0495,
+  "faired_car_COMP": 0.0579,
+  "body_only_COMP": 0.0455,
   "running_gear_outside_body_COMP": 0.0257
  },
- "body_plan_area_m2_COMP": 0.0812,
+ "body_plan_area_m2_COMP": 0.0784,
  "drag_buildup_faired": [
   {
    "item": "4 tyres (front exposed, rears ~50 % shielded)",
@@ -30,16 +30,16 @@
   },
   {
    "item": "Main body + side pods (rounded nose, tail butts into box)",
-   "area_m2": 0.023,
+   "area_m2": 0.0238,
    "Cd": 0.3,
-   "CdA_m2": 0.0069,
+   "CdA_m2": 0.0071,
    "source": "road-vehicle-like body near ground, Hucho Cd 0.25-0.40"
   },
   {
-   "item": "Camera pod (blunt face r6, l/d 2.8, tapered tail)",
-   "area_m2": 0.0094,
+   "item": "Front camera pod, one D435i (blunt face r6, l/d 2.8, tapered tail)",
+   "area_m2": 0.0046,
    "Cd": 0.42,
-   "CdA_m2": 0.0039,
+   "CdA_m2": 0.0019,
    "source": "Hoerner rounded-front short body Cd 0.35-0.55"
   },
   {
@@ -52,12 +52,12 @@
   {
    "item": "Signature box above cover (exposed, r3 edges)",
    "area_m2": 0.0168,
-   "Cd": 0.65,
-   "CdA_m2": 0.0109,
-   "source": "sharp square prism with free end Cd ~0.85, reduced by tandem shielding in the camera-pod wake (EST)"
+   "Cd": 0.7,
+   "CdA_m2": 0.0117,
+   "source": "sharp square prism with free end Cd ~0.85, partly shielded by the camera-pod wake (EST)"
   }
  ],
- "CdA_faired_m2_EST": 0.0366,
+ "CdA_faired_m2_EST": 0.0355,
  "drag_buildup_baseline": [
   {
    "item": "4 tyres",
@@ -110,63 +110,63 @@
    "v": 5,
    "q_Pa": 14.7,
    "base": 0.8,
-   "faired": 0.54,
+   "faired": 0.52,
    "power_base_W": 4.0,
-   "power_faired_W": 2.7
+   "power_faired_W": 2.6
   },
   {
    "v": 8,
    "q_Pa": 37.8,
    "base": 2.06,
-   "faired": 1.38,
+   "faired": 1.34,
    "power_base_W": 16.4,
-   "power_faired_W": 11.0
+   "power_faired_W": 10.7
   },
   {
    "v": 10,
    "q_Pa": 59.0,
    "base": 3.21,
-   "faired": 2.16,
+   "faired": 2.1,
    "power_base_W": 32.1,
-   "power_faired_W": 21.6
+   "power_faired_W": 21.0
   },
   {
    "v": 12,
    "q_Pa": 85.0,
    "base": 4.62,
-   "faired": 3.11,
+   "faired": 3.02,
    "power_base_W": 55.5,
-   "power_faired_W": 37.3
+   "power_faired_W": 36.2
   },
   {
    "v": 15,
    "q_Pa": 132.8,
    "base": 7.22,
-   "faired": 4.85,
+   "faired": 4.72,
    "power_base_W": 108.4,
-   "power_faired_W": 72.8
+   "power_faired_W": 70.8
   },
   {
    "v": 18,
    "q_Pa": 191.2,
    "base": 10.4,
-   "faired": 6.99,
+   "faired": 6.79,
    "power_base_W": 187.3,
-   "power_faired_W": 125.8
+   "power_faired_W": 122.3
   },
   {
    "v": 20,
    "q_Pa": 236.0,
    "base": 12.84,
-   "faired": 8.63,
+   "faired": 8.39,
    "power_base_W": 256.9,
-   "power_faired_W": 172.6
+   "power_faired_W": 167.8
   }
  ],
  "Re_car_10mps": 392157,
  "Re_pod_10mps": 71895,
  "lift": {
-  "ClA_m2_EST": 0.01,
+  "ClA_m2_EST": 0.0095,
   "note": "positive = lift",
   "table": [
    {
@@ -176,38 +176,38 @@
    },
    {
     "v": 5,
-    "lift_N": 0.15,
+    "lift_N": 0.14,
     "pct_weight": 0.3
    },
    {
     "v": 8,
-    "lift_N": 0.38,
+    "lift_N": 0.36,
     "pct_weight": 0.8
    },
    {
     "v": 10,
-    "lift_N": 0.59,
-    "pct_weight": 1.3
+    "lift_N": 0.56,
+    "pct_weight": 1.2
    },
    {
     "v": 12,
-    "lift_N": 0.85,
-    "pct_weight": 1.8
+    "lift_N": 0.81,
+    "pct_weight": 1.7
    },
    {
     "v": 15,
-    "lift_N": 1.33,
-    "pct_weight": 2.9
+    "lift_N": 1.26,
+    "pct_weight": 2.7
    },
    {
     "v": 18,
-    "lift_N": 1.92,
-    "pct_weight": 4.1
+    "lift_N": 1.81,
+    "pct_weight": 3.9
    },
    {
     "v": 20,
-    "lift_N": 2.36,
-    "pct_weight": 5.1
+    "lift_N": 2.24,
+    "pct_weight": 4.8
    }
   ]
  },
@@ -355,8 +355,8 @@
   {
    "straight_m": 25,
    "t_base_s": 2.447,
-   "t_faired_s": 2.42,
-   "saved_s": 0.027,
+   "t_faired_s": 2.418,
+   "saved_s": 0.029,
    "v_end_base": 15.7,
    "v_end_faired": 16.1
   }
@@ -371,23 +371,23 @@
   {
    "straight_m": 15,
    "no_body_4p55kg": 1.752,
-   "body_350g": 1.736,
-   "body_200g": 1.737
+   "body_350g": 1.735,
+   "body_200g": 1.736
   },
   {
    "straight_m": 25,
    "no_body_4p55kg": 2.452,
-   "body_350g": 2.419,
-   "body_200g": 2.42
+   "body_350g": 2.418,
+   "body_200g": 2.418
   }
  ],
  "straight_model": "from 4 m/s, 400 W at the wheels (Velineon 3500 on 3S, EST), traction 0.6 g, Crr 0.03, 4.85 kg, v capped at 95 % of no-load",
  "mass_g_EST": {
-  "main_shell_PC_0p5": 89,
-  "camera_pod_skin_PC_0p5": 42,
+  "main_shell_PC_0p5": 90,
+  "camera_pod_skin_PC_0p5": 22,
   "pylon_skin_printed": 12,
   "body_clips_magnets_inserts": 12,
-  "total": 155,
+  "total": 136,
   "budget_from_design_lead": 150
  }
 }
