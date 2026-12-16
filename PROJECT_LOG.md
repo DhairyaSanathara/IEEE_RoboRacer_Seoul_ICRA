@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Strength and load validation plan for the RR27 car
+Derived nine load cases from the 5 kg design mass, speed and geometry: foam crash 50 g, hard crash 100 g on parts, 0.43 m ramp landing 16 g, bottom-out 45 g, rollover 60 g upside down, cornering and braking 1.2-1.3 g, motor torque, vibration (first mode at least 150 Hz for camera and IMU mounts) and screw clamping. Checked 31 printed mounts and variants in PETG/TPU, including layer direction: 21 pass, 1 marginal, 9 fail as planned. The fixes are an aluminium spine for the camera pod (PETG gives 129 Hz), an aluminium VESC tray (too hot for PETG), a ribbed bumper carrier, screws instead of clips for the box shelf, and battery stops printed on their side. CP03, CP10 and CP11g stay metal. Also includes a SolidWorks Simulation how-to, the mount standard RR27-MS1 (shared with the SolidWorks car thread), print settings, 12 bench and track tests, and a 30-item VERIFY list.
+Files: repo `planning/vehicle/structural-validation-2026-12-16/` · Drive [Strength and load validation - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/10vdjnJO9cvbxKc2KbZ16b_JKqyKVhhtp)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
