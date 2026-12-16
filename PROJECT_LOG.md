@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### 3D "GP" training circuit for Gazebo (and AutoDRIVE export)
+New 129.6 m off-road circuit `rr3d_gp` built from our car's limits: 11 F1-style corners (hairpin, banked carousel, esses over a hill, chicane, off-camber, sweeper), kerbs, jumps, turf, start/finish and sector gates, racing line, occupancy + elevation maps. ROS 2 package `roboracer_tracks3d` launches it in Gazebo Harmonic with our car (2x D435i, IMU), lap timer and stack driver. Tested in the cloud: Gazebo laps 23.06 s at full pace (plan 22.89 s), clean. AutoDRIVE needs a Unity import (OBJ + waypoints provided). ICRA 2027 track specs still TBA. Draft PR on branch `claude/project-thread-94z91t`.
+Files: repo `software/sim2d-and-ros2/ros2_ws/src/roboracer_tracks3d/` + `software/sim3d/rr3d/gp.py` · Drive [RoboRacer GP 3D training track (16 Dec 2026)](https://drive.google.com/drive/folders/1J0viN5S2HuajM7rqKXC1OlrqqRLAJp5V)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked

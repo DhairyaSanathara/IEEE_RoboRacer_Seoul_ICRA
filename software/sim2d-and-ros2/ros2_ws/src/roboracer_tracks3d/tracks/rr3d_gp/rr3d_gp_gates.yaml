@@ -1,0 +1,42 @@
+# Timing gates for the RoboRacer GP circuit (generated)
+track: "rr3d_gp"
+length_m: 129.558
+direction: "clockwise"
+note: "A gate is crossed when the car's reference point moves across the segment left->right in the driving direction. Lap time = time between two start_finish crossings; the first crossing only arms the timer."
+gates:
+  - name: "start_finish"
+    kind: "line"
+    s: 0.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    heading: -0.00018
+    left: [0.0002, 1.25]
+    right: [-0.0002, -1.25]
+  - name: "speed_trap"
+    kind: "trap"
+    s: 2.102
+    x: 2.1021
+    y: -0.0004
+    z: 0.0
+    heading: -0.00018
+    left: [2.1023, 1.2496]
+    right: [2.1018, -1.2504]
+  - name: "sector_1"
+    kind: "sector"
+    s: 57.02
+    x: 27.4246
+    y: -14.7374
+    z: 0.0228
+    heading: -1.57042
+    left: [28.5746, -14.737]
+    right: [26.2746, -14.7379]
+  - name: "sector_2"
+    kind: "sector"
+    s: 84.02
+    x: 7.4257
+    y: -24.8694
+    z: 0.0
+    heading: -3.14141
+    left: [7.4259, -25.9534]
+    right: [7.4255, -23.7854]
