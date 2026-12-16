@@ -28,6 +28,18 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Competition document revised from Sd's marked-up print
+Applied the hand-marked changes: roles corrected (Diyan Patel Team Lead + Electronics/PCB; Dhairya Sanathara Vehicle Engineer; Philip Ryan Rocha Perception Engineer; Hirva Vekariya System Tester; Samarth Prashant Bankar Technical Mentor, full-stack robotics + embedded), race described as multi-car, internal gate codes, travel-grant note, version line, lab-room request and car-carriage row removed, AU's BFMC entries 2021, 2022, 2024, 2025, 2026 highlighted, Mumbai departure preferred, signature by Prof. Sanjay Chaudhary (Associate Dean, SEAS). Email shortened to match. Later the same day the hardware total was updated to the revised purchase list (₹2,08,636 = ₹1,83,636 + ₹25,000 spare), so totals are ₹12.0 / 16.6 / 25.5 lakh.
+Files: repo `planning/university/competition-document-2026-12-15/` · Drive [Competition document for University (15 Dec 2026)](https://drive.google.com/drive/folders/1K_Ki8WvO7ZBnTTIKOAxRJY8lZoiC1RVE)
+
+## 15 Dec 2026
+
+### Competition document for the University (6 pages + email + car import vs India)
+Six-page document for the University administration covering the competition and its history, qualification steps, IEEE/RAS membership and ICRA fees, costs as ranges (₹11.1 / 15.1 / 22.9 lakh, hardware fixed at ₹2,34,764), travel, visa (C-3-1 via BLS Mumbai) and accommodation, team roles incl. Hirva as data and test lead, assets, research plan, risks and approvals. Facts verified by three parallel research passes. Car-only Excel: Wheelspin Ultimate lands ₹1.45-1.69 lakh vs ₹58-59k in India (sold out).
+Files: repo `planning/university/competition-document-2026-12-15/` · Drive [Competition document for University (15 Dec 2026)](https://drive.google.com/drive/folders/1K_Ki8WvO7ZBnTTIKOAxRJY8lZoiC1RVE)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
