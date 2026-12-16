@@ -67,8 +67,8 @@ setup(Fs,[4,14,15,48,5,9,9,10,30,60],H,r,10)
 # ---------- India
 I=wb.create_sheet("3 India")
 title(I,"3. Buy in India (electronics, batteries, screws, tools, consumables)",[
- f"Robu.in first ({sum(1 for x in IN if x['seller']=='Robu.in')} lines, all re-checked IN STOCK 16 Dec 2026 at the same price); Flipkart for 5 small items Robu does not stock and IndiaMART for foam (checked 15 Dec). Prices incl GST, shipping extra.",
- "LiPo batteries are bought in India because Wheelspin does not export LiPos. Drive battery: buy 1 first, check the fit, then 3 more from the spare budget. Lines 38-40 are made in the lab or by a local shop (estimate)."])
+ f"Robu.in first ({sum(1 for x in IN if x['seller']=='Robu.in')} lines, re-checked IN STOCK 16 Dec 2026 at the same price, heat-set inserts 15 Dec); Flipkart for 5 small items Robu does not stock and IndiaMART for foam (checked 15 Dec). Prices incl GST, shipping extra.",
+ "LiPo batteries are bought in India because Wheelspin does not export LiPos. Drive battery: buy 1 first, check the fit, then 3 more from the spare budget. Lines 39-41 are made in the lab or by a local shop (estimate)."])
 cols=["#","Group","Item","Qty","Rs each","Rs line","Seller","Why we need it","Link"]
 H=5; hdr(I,H,cols); r=H+1; f=r; n=0
 for x in IN:

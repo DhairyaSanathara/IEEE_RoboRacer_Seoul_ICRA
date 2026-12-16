@@ -1,7 +1,7 @@
 from data5 import *
 # Sd 16 Dec: remove old #6, 11, 33, 36, 40, 41, 42, 44, 45; his attached file also drops #8 (fan) and #39 (iron); drive battery qty 1
 OLD={n:x['item'] for n,x in enumerate(IN,1)}
-DROP_MSG=[6,11,33,36,40,41,42,44,45]; DROP_FILE=[8,39]
+DROP_MSG=[6,11,36,40,41,42,44,45]; DROP_FILE=[8,39]
 REMOVED=[(n,OLD[n]) for n in sorted(DROP_MSG+DROP_FILE)]
 IN[:]=[x for n,x in enumerate(IN,1) if n not in DROP_MSG+DROP_FILE]
 for x in IN:
