@@ -28,6 +28,16 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Aero body shell rev B: one front camera, one rear camera
+Sd changed the camera plan to one D435i facing forward and one facing back. The front pod now holds one camera at the centre line (116 x 39 mm, x 18-126); the cowl and nose are unchanged. The rear D435i sits inside the signature box, glass flush in the box rear face at x -158.5, z 230 (keep it at z 225 or higher, or the rear tower and bumper enter its view). Its view clears the rear chassis by 22 mm. The URM37 moves to z 110-162 and the VESC outlet stays below z 105, with a heat baffle (the D435i is rated to 35 C). Drag area 0.035 vs 0.054 m2 today (estimate), shell mass about 136 g. Open item: check with the organisers that openings in the signature box rear face are allowed.
+Files: repo `cad/10_rr27-aero-body/` ([PR #16](https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA/pull/16)) · Drive [Aero body shell study (16 Dec 2026)](https://drive.google.com/drive/folders/1l6n6GwtsHNtLV_-a-RYgUb2L5lw-zZfb)
+
+### Aero body shell study (rev A)
+Defined the body's aerodynamic shape around the cad/08 car and the design lead's limits. The shell has a high nose (arms and tower run under it), a camera pod with nothing ahead of the D435i glass, a cover with a ducted Jetson scoop, and side pods that duct air to the VESC and motor. The signature box is left fully exposed. Checks: tyres clear by at least 6.4 mm at full lock and bump; nothing in the camera depth view. Drag area is about 1/3 lower than today's car (0.037 vs 0.054 m2, estimate). Lift is about +1.3 N at 15 m/s. Shell mass is about 155 g in 0.5 mm polycarbonate. Decision: no wing or diffuser, because they give under 1.5 N of downforce in corners.
+Files: repo `cad/10_rr27-aero-body/` ([PR #16](https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA/pull/16)) · Drive [Aero body shell study (16 Dec 2026)](https://drive.google.com/drive/folders/1l6n6GwtsHNtLV_-a-RYgUb2L5lw-zZfb)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
