@@ -2,15 +2,15 @@ import svg
 # ---------- budget (₹ lakh): label, low, high, typical, colour, basis ----------
 B=[("Hardware + spares (final list)",2.35,2.35,2.35,"#12305a","Final purchase list, 15 Dec: net ₹1,99,764 + fixed ₹35,000 spare = ₹2,34,764"),
    ("Import freight + customs",1.19,1.83,1.30,"#3f6ea5","Car (HS 9503 00 10, 100.6%) + Traxxas parts (9503 00 91, ~41.6%), FedEx ₹14-26k; depends on FedEx quote and broker"),
-   ("IEEE, RAS + ICRA registration",2.36,3.90,2.45,"#1f6f78","4 students × US$456 early (IEEE $25 + RAS $11 + ICRA $420) to $676 standard; 1 faculty $720-1,500; team fee TBA"),
-   ("Travel, 5 people",3.95,11.50,7.10,"#2f7d4f","Per person ₹0.79 / 1.42 / 2.30 lakh (flights, visa, 7 nights shared, food, transport, insurance)"),
+   ("IEEE, RAS + ICRA registration",2.78,4.53,2.86,"#1f6f78","5 students (4 members + technical mentor) × US$456 early (IEEE $25 + RAS $11 + ICRA $420) to $676 standard; 1 faculty $720-1,500; team fee TBA"),
+   ("Travel, 6 people",4.74,13.80,8.52,"#2f7d4f","Per person ₹0.79 / 1.42 / 2.30 lakh (flights, visa, 7 nights shared, food, transport, insurance)"),
    ("Car carriage (excess baggage)",0.10,0.30,0.20,"#8aa05a","Hard case as checked baggage; airline-dependent"),
    ("Lab test track",0.48,1.40,0.71,"#b7791f","Report 6: lean ₹48k, minimum viable ₹71k, full ₹1.40 lakh; not in the final purchase list"),
-   ("Contingency 10% (reg. + travel)",0.64,1.57,0.98,"#a6a6a6","Exchange rate, fare and hotel surges")]
+   ("Contingency 10% (reg. + travel)",0.76,1.86,1.16,"#a6a6a6","Exchange rate, fare and hotel surges")]
 tl=sum(r[1] for r in B); th=sum(r[2] for r in B); tt=sum(r[3] for r in B)
 def L(v): return f"{v:.2f}"
 brows="".join(f"<tr><td>{r[0]}</td><td class=r>{L(r[1])}</td><td class=r>{L(r[3])}</td><td class=r>{L(r[2])}</td><td class=n>{r[5]}</td></tr>" for r in B)
-brows+=f"<tr class=tot><td>Total programme envelope</td><td class=r>{L(tl)}</td><td class=r>{L(tt)}</td><td class=r>{L(th)}</td><td class=n>Plus the team entry fee (not yet announced). A sixth traveller adds ₹0.79-2.30 lakh + registration.</td></tr>"
+brows+=f"<tr class=tot><td>Total programme envelope</td><td class=r>{L(tl)}</td><td class=r>{L(tt)}</td><td class=r>{L(th)}</td><td class=n>Plus the team entry fee (not yet announced). Each further traveller adds ₹0.79-2.30 lakh + registration.</td></tr>"
 
 CSS=open("style.css").read()
 H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 2027 Competition Document</title><style>{CSS}</style></head><body>
@@ -27,10 +27,10 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <table class=kv>
 <tr><td>What</td><td>An international autonomous racing competition for 1/10-scale self-driving cars, held as an official competition of IEEE ICRA 2027, the flagship conference of the IEEE Robotics and Automation Society (RAS).</td></tr>
 <tr><td>When / where</td><td>On-site registration and practice 25 May, practice 26 May, qualification time trial 27 May, head-to-head race and awards 28 May 2027, COEX Convention Center, Seoul, South Korea (organiser timeline, "subject to change").</td></tr>
-<tr><td>Who</td><td>4 student members, 1 student technical mentor and 1 faculty mentor (Prof. Amol Gedam). Travelling party planned at 5 (4 students + faculty mentor); 6 if the student mentor travels.</td></tr>
+<tr><td>Who</td><td>4 student members, 1 student technical mentor and 1 faculty mentor (Prof. Amol Gedam). Travelling party of 6: the 4 students, the technical mentor (Samarth Prashant Bankar) and the faculty mentor.</td></tr>
 <tr><td>Team goal</td><td>Qualify on the first attempt, finish in the top 4 of our cup (which also earns a workshop presentation slot), and target the win; leave a documented car, code base and lab track that later batches inherit.</td></tr>
 <tr><td>Total envelope</td><td><b>₹{tl:.1f} lakh (low) · ₹{tt:.1f} lakh (typical) · ₹{th:.1f} lakh (high)</b>, of which hardware is fixed at ₹2,34,764 (final list). Detail in Section 6.</td></tr>
-<tr><td>Decisions asked</td><td>(1) approve the hardware list and the FedEx import; (2) approve IEEE/RAS memberships in January and ICRA registration once our video is recorded (by mid-March 2027); (3) sanction travel in principle for 5 people with a cap; (4) allot a 12 × 8 m lab space for the test track; (5) issue the letters needed for visas. Full list in Section 14.</td></tr>
+<tr><td>Decisions asked</td><td>(1) approve the hardware list and the FedEx import; (2) approve IEEE/RAS memberships in January and ICRA registration once our video is recorded (by mid-March 2027); (3) sanction travel in principle for 6 people (including both mentors) with a cap; (4) allot a 12 × 8 m lab space for the test track; (5) issue the letters needed for visas. Full list in Section 14.</td></tr>
 </table>
 
 <h2>2. The competition and its history</h2>
@@ -133,6 +133,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <li><b>Visa.</b> Indian passports need a visa (K-ETA does not apply). Type <b>C-3-1</b> covers conferences and competitions. Gujarat residents apply at the Korean Consulate in Mumbai through <b>BLS International</b>, Nariman Point, in person or via an accredited agent (no courier). Fee ₹4,700 standard / ₹7,400 express; 10 working days. Documents: passport (6+ months valid), photo, e-form, ICRA invitation letter (issued only after paid registration), <b>university bonafide certificate, NOC and funding letter</b>, 6 months' bank statements / sponsor letter. Window: late February to 15 April 2027. A refusal blocks reapplication for 3 months, so files must be complete first time.</li>
 <li><b>Accommodation.</b> Paid by participants. ICRA's official Housing Bureau opens with registration in February. Plan: twin/quad rooms or a serviced apartment one or two metro stops from COEX on Line 2 or 9; University pays the hotel directly against an invoice.</li>
 <li><b>Carrying the car.</b> In a hard case as checked baggage with a University equipment letter. LiPo batteries only in cabin bags, terminals taped, UN38.3 papers; Air India allows 2 spare packs ≤100 Wh per person (our 3S 5,200 mAh pack ≈ 58 Wh). Tools in checked bags.</li>
+<li><b>Technical mentor on site.</b> Samarth Prashant Bankar travels with the team: he wrote the car's software base and leads on-site repairs, inspection fixes and race-day software decisions.</li>
 <li><b>Duty of care.</b> Faculty mentor travels with the students; insurance with ≥US$50,000 medical cover; parental consent for students; daily check-ins; emergency contacts with the Indian Embassy, Seoul.</li>
 </ul></div></div>
 
@@ -149,7 +150,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <li><b>Dhairya Sanathara</b> (B.Tech CSE): systems integration, registration, budgets and documentation.</li>
 <li><b>Philip Ryan Rocha</b>: visual-inertial odometry and benchmark runs.</li>
 <li><b>Hirva Vekariya</b> (joined last): <b>data and test lead</b>. Runs and logs tests in real time every day, keeps the run database, and compares each physical run with its simulation twin. Hirva is the bridge that turns engineers' changes into measured lap time, slip and failure data, so decisions are made on evidence rather than opinion.</li>
-<li><b>Samarth Prashant Bankar</b> (technical mentor): wrote the Brain (Jetson) and Embedded (STM32) software of the University's BFMC 2026 car; reviews every report and gate.</li>
+<li><b>Samarth Prashant Bankar</b> (technical mentor): wrote the Brain and Embedded software of the BFMC 2026 car; reviews every gate; travels as on-site technical lead.</li>
 <li><b>Prof. Amol Gedam</b> (faculty mentor, Assistant Professor, Electrical Engineering; PhD power electronics, IIT Ropar): technical oversight of power and battery safety, gate reviews, travel lead.</li>
 </ul></div><div>
 <p><b>Strategy.</b> Camera-first car (no LiDAR, matching the 3D track) on a Traxxas Slash 4x4 Ultimate base inside the size band. Configuration A (stock chassis, autonomy first) is compared on the lab track with configuration B (our own 6061 aluminium plate chassis); the better one races. Safety is designed in: a 3-layer kill chain with a 100 ms STM32 dead-man watchdog, so the car stops if the computer goes silent.</p>
@@ -183,7 +184,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <tr><td>Visa delay or refusal</td><td>Medium</td><td>Apply from late February with complete University letters; express option; no non-refundable booking before visas except fares with change options.</td></tr>
 <tr><td>Cost overrun (exchange rate, fares, customs)</td><td>Medium</td><td>Ranges in Section 6; 10% contingency; FedEx quote before purchase; prices re-checked at order.</td></tr>
 <tr><td>Car damaged in testing or transit</td><td>Medium</td><td>₹35,000 spare budget; crash-spares kit; hard case; spare motor.</td></tr>
-<tr><td>Student safety abroad; exam clash</td><td>Low</td><td>Faculty mentor travels; insurance; dates 22-30 May checked against the academic calendar now.</td></tr>
+<tr><td>Student safety abroad; exam clash</td><td>Low</td><td>Faculty and technical mentors travel with the team; insurance; dates 22-30 May checked against the academic calendar now.</td></tr>
 <tr><td>Lab space not allotted</td><td>High</td><td>Request in this document; fallback: corridor/outdoor layouts A/B from Report 6.</td></tr>
 </table>
 <p class=small><b>Unconfirmed today (we will not assume these):</b> team entry fee; ICRA early-bird deadline; final race-specific rules and track; whether the US$5,000 cost cap applies in 2027; whether a camera-only car needs organiser confirmation (asked); FedEx freight quote and customs classification of parts; Cinerigs restock/quote; exact 2027 IEEE dues.</p>
@@ -192,7 +193,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <table class=kv>
 <tr><td>1. Hardware</td><td>Approve the purchase list, ₹2,34,764 (net ₹1,99,764 + ₹35,000 reserve), and the import of the UK order on the University's FedEx account (freight and customs est. ₹1.2-1.8 lakh).</td></tr>
 <tr><td>2. Memberships and registration</td><td>IEEE + RAS student memberships (US$36 each) in January; ICRA 2027 registration for travellers after gate V5 (by mid-March, inside the refund window); team entry fee when announced.</td></tr>
-<tr><td>3. Travel</td><td>In-principle sanction for 5 travellers (4 students + faculty mentor), typical ₹7.1 lakh, capped at the high case; final sanction once registration is confirmed.</td></tr>
+<tr><td>3. Travel</td><td>In-principle sanction for 6 travellers (4 students, technical mentor Samarth Prashant Bankar, faculty mentor Prof. Amol Gedam), typical ₹8.5 lakh, capped at the high case; final sanction once registration is confirmed.</td></tr>
 <tr><td>4. Space and letters</td><td>A 12 × 8 m lab room from January; bonafide certificates, NOC and funding letter for visas; academic leave 22-30 May 2027.</td></tr>
 </table>
 <p class=small>Attachments: (A) Car-only import vs India comparison (Excel); (B) Final purchase list, 15 Dec 2026 (Excel). Reports 1-7 and the alignment review are available on request. Sources: icra2027-race.roboracer.ai (rules, registration, timeline, FAQ), 2027.ieee-icra.org (registration, visa, travel grants), f1tenth.github.io, BLS International Korea visa pages, IATA lithium battery guidance, Air India restricted items; all read 15 Dec 2026.</p>

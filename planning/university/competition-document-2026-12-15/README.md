@@ -10,6 +10,6 @@ Six-page document for Ahmedabad University administration on the IEEE RoboRacer 
 | `Final_IEEE_ICRA_2027_RoboRacer_Purchase_List.xlsx` | Copy of the final purchase list (attachment C) |
 | `source/` | `gen.py` + `svg.py` + `style.css` build the HTML; `node pdf.js <html> <pdf>` prints it (Playwright). `mk_car_xlsx.py` builds the Excel. |
 
-Key numbers: hardware ₹2,34,764 fixed (net ₹1,99,764 + ₹35,000 reserve); total envelope ₹11.1 / 15.1 / 22.9 lakh (low / typical / high) for 5 travellers. Facts checked 15 Dec 2026 against icra2027-race.roboracer.ai, 2027.ieee-icra.org, BLS International (Korea visa), IATA and Air India battery rules.
+Key numbers: hardware ₹2,34,764 fixed (net ₹1,99,764 + ₹35,000 reserve); total envelope ₹12.4 / 17.1 / 26.1 lakh (low / typical / high) for 6 travellers (incl. technical mentor). Facts checked 15 Dec 2026 against icra2027-race.roboracer.ai, 2027.ieee-icra.org, BLS International (Korea visa), IATA and Air India battery rules.
 
 Drive: [Competition document for University (15 Dec 2026)](https://drive.google.com/drive/folders/1K_Ki8WvO7ZBnTTIKOAxRJY8lZoiC1RVE)
