@@ -1,0 +1,393 @@
+{
+ "speed": {
+  "motor_noload_rpm": 38850,
+  "wheel_noload_rpm": 3287,
+  "v_noload_3S_stock_mps": 19.1,
+  "v_noload_4p2V_cell_full_mps": 21.7,
+  "note": "Real top speed ~90-95 % of no-load (IR drop at ~10-20 A cruise). Track straights decide what is reached: see straight-line sim."
+ },
+ "frontal_area_m2": {
+  "baseline_assembly_COMP": 0.0566,
+  "faired_car_COMP": 0.0619,
+  "body_only_COMP": 0.0495,
+  "running_gear_outside_body_COMP": 0.0257
+ },
+ "body_plan_area_m2_COMP": 0.0812,
+ "drag_buildup_faired": [
+  {
+   "item": "4 tyres (front exposed, rears ~50 % shielded)",
+   "area_m2": 0.0143,
+   "Cd": 0.55,
+   "CdA_m2": 0.0079,
+   "source": "Wickern/Wäschle rotating exposed wheel Cd 0.4-0.7"
+  },
+  {
+   "item": "Suspension arms, links, shocks outside body",
+   "area_m2": 0.004,
+   "Cd": 0.9,
+   "CdA_m2": 0.0036,
+   "source": "bluff cylinders/plates, Hoerner Cd 0.8-1.2, area est"
+  },
+  {
+   "item": "Main body + side pods (rounded nose, tail butts into box)",
+   "area_m2": 0.023,
+   "Cd": 0.3,
+   "CdA_m2": 0.0069,
+   "source": "road-vehicle-like body near ground, Hucho Cd 0.25-0.40"
+  },
+  {
+   "item": "Camera pod (blunt face r6, l/d 2.8, tapered tail)",
+   "area_m2": 0.0094,
+   "Cd": 0.42,
+   "CdA_m2": 0.0039,
+   "source": "Hoerner rounded-front short body Cd 0.35-0.55"
+  },
+  {
+   "item": "Pylon NACA 0025 exposed 21 mm",
+   "area_m2": 0.0004,
+   "Cd": 0.12,
+   "CdA_m2": 0.0,
+   "source": "thick aerofoil at low Re"
+  },
+  {
+   "item": "Signature box above cover (exposed, r3 edges)",
+   "area_m2": 0.0168,
+   "Cd": 0.65,
+   "CdA_m2": 0.0109,
+   "source": "sharp square prism with free end Cd ~0.85, reduced by tandem shielding in the camera-pod wake (EST)"
+  }
+ ],
+ "CdA_faired_m2_EST": 0.0366,
+ "drag_buildup_baseline": [
+  {
+   "item": "4 tyres",
+   "area_m2": 0.0143,
+   "Cd": 0.55,
+   "CdA_m2": 0.0079,
+   "source": ""
+  },
+  {
+   "item": "Suspension, towers, shocks fully exposed",
+   "area_m2": 0.006,
+   "Cd": 0.9,
+   "CdA_m2": 0.0054,
+   "source": ""
+  },
+  {
+   "item": "Bare deck: Jetson, batteries, cables, plates",
+   "area_m2": 0.01,
+   "Cd": 0.95,
+   "CdA_m2": 0.0095,
+   "source": "bluff electronics stack"
+  },
+  {
+   "item": "T-mast + 2 cameras",
+   "area_m2": 0.006,
+   "Cd": 1.05,
+   "CdA_m2": 0.0063,
+   "source": "flat plate + boxes"
+  },
+  {
+   "item": "Signature box, sharp edges, z 90-311 exposed",
+   "area_m2": 0.024,
+   "Cd": 0.85,
+   "CdA_m2": 0.0204,
+   "source": "sharp square prism with free end"
+  }
+ ],
+ "CdA_baseline_m2_EST": 0.0544,
+ "CdA_uncertainty": "+/-30 % on each; the ratio faired/baseline is more reliable than the absolute values",
+ "drag_N": [
+  {
+   "v": 3,
+   "q_Pa": 5.3,
+   "base": 0.29,
+   "faired": 0.19,
+   "power_base_W": 0.9,
+   "power_faired_W": 0.6
+  },
+  {
+   "v": 5,
+   "q_Pa": 14.7,
+   "base": 0.8,
+   "faired": 0.54,
+   "power_base_W": 4.0,
+   "power_faired_W": 2.7
+  },
+  {
+   "v": 8,
+   "q_Pa": 37.8,
+   "base": 2.06,
+   "faired": 1.38,
+   "power_base_W": 16.4,
+   "power_faired_W": 11.0
+  },
+  {
+   "v": 10,
+   "q_Pa": 59.0,
+   "base": 3.21,
+   "faired": 2.16,
+   "power_base_W": 32.1,
+   "power_faired_W": 21.6
+  },
+  {
+   "v": 12,
+   "q_Pa": 85.0,
+   "base": 4.62,
+   "faired": 3.11,
+   "power_base_W": 55.5,
+   "power_faired_W": 37.3
+  },
+  {
+   "v": 15,
+   "q_Pa": 132.8,
+   "base": 7.22,
+   "faired": 4.85,
+   "power_base_W": 108.4,
+   "power_faired_W": 72.8
+  },
+  {
+   "v": 18,
+   "q_Pa": 191.2,
+   "base": 10.4,
+   "faired": 6.99,
+   "power_base_W": 187.3,
+   "power_faired_W": 125.8
+  },
+  {
+   "v": 20,
+   "q_Pa": 236.0,
+   "base": 12.84,
+   "faired": 8.63,
+   "power_base_W": 256.9,
+   "power_faired_W": 172.6
+  }
+ ],
+ "Re_car_10mps": 392157,
+ "Re_pod_10mps": 71895,
+ "lift": {
+  "ClA_m2_EST": 0.01,
+  "note": "positive = lift",
+  "table": [
+   {
+    "v": 3,
+    "lift_N": 0.05,
+    "pct_weight": 0.1
+   },
+   {
+    "v": 5,
+    "lift_N": 0.15,
+    "pct_weight": 0.3
+   },
+   {
+    "v": 8,
+    "lift_N": 0.38,
+    "pct_weight": 0.8
+   },
+   {
+    "v": 10,
+    "lift_N": 0.59,
+    "pct_weight": 1.3
+   },
+   {
+    "v": 12,
+    "lift_N": 0.85,
+    "pct_weight": 1.8
+   },
+   {
+    "v": 15,
+    "lift_N": 1.33,
+    "pct_weight": 2.9
+   },
+   {
+    "v": 18,
+    "lift_N": 1.92,
+    "pct_weight": 4.1
+   },
+   {
+    "v": 20,
+    "lift_N": 2.36,
+    "pct_weight": 5.1
+   }
+  ]
+ },
+ "rear_wing_alternative": [
+  {
+   "v": 5,
+   "downforce_N": 0.25,
+   "drag_N": 0.05
+  },
+  {
+   "v": 8,
+   "downforce_N": 0.65,
+   "drag_N": 0.13
+  },
+  {
+   "v": 12,
+   "downforce_N": 1.47,
+   "drag_N": 0.29
+  },
+  {
+   "v": 15,
+   "downforce_N": 2.29,
+   "drag_N": 0.45
+  }
+ ],
+ "ground_effect_floor_alternative": [
+  {
+   "v": 5,
+   "downforce_N": 0.57
+  },
+  {
+   "v": 8,
+   "downforce_N": 1.45
+  },
+  {
+   "v": 12,
+   "downforce_N": 3.27
+  },
+  {
+   "v": 15,
+   "downforce_N": 5.11
+  }
+ ],
+ "corner_speed_note": "Corners on a 1-1.5 m wide indoor track: radius 0.8-3 m, mu ~0.6 -> v = sqrt(mu g r) = 2.2-4.2 m/s, where q < 10 Pa",
+ "cooling": [
+  {
+   "item": "Jetson Nano (10 W mode)",
+   "heat_W": 10.0,
+   "dT_K": 10,
+   "need_Ls": 0.84,
+   "fan": "40x20 mm fan ~1.5 L/s at its operating point (EST)",
+   "ram": [
+    {
+     "v": 3,
+     "Ls": 0.93
+    },
+    {
+     "v": 5,
+     "Ls": 1.55
+    },
+    {
+     "v": 10,
+     "Ls": 3.1
+    }
+   ],
+   "design": "Scoop 44 x 14 mm (6.2 cm2) ahead of the fan; exhaust gills 2 x 4 slots 4 x 40 mm (12.8 cm2) on the cover shoulders x -30..10"
+  },
+  {
+   "item": "FSESC 6.7 PRO in signature box",
+   "heat_W": "5 avg / 20 peak (97 % eff., 150-600 W through it)",
+   "dT_K": 15,
+   "need_Ls": 1.12,
+   "ram": [
+    {
+     "v": 3,
+     "Ls": 0.48
+    },
+    {
+     "v": 5,
+     "Ls": 0.8
+    },
+    {
+     "v": 10,
+     "Ls": 1.6
+    }
+   ],
+   "design": "Left side-pod inlet 4 cm2 ducted to the box base; outlet slot 60 x 8 mm in the box rear face below z 110 (VERIFY rule)"
+  },
+  {
+   "item": "Velineon 3500 motor",
+   "heat_W": "25 avg / 100 peak (85-90 % eff.)",
+   "dT_K": 20,
+   "need_Ls": 2.53,
+   "ram": [
+    {
+     "v": 3,
+     "Ls": 0.72
+    },
+    {
+     "v": 5,
+     "Ls": 1.2
+    },
+    {
+     "v": 10,
+     "Ls": 2.4
+    }
+   ],
+   "design": "Right side-pod inlet 6 cm2 (30 x 20) aimed at the motor can; exit through the open body underside behind the rear axle"
+  }
+ ],
+ "cooling_drag": [
+  {
+   "v": 5,
+   "Ls": 3.55,
+   "momentum_drag_N": 0.021
+  },
+  {
+   "v": 10,
+   "Ls": 7.1,
+   "momentum_drag_N": 0.084
+  },
+  {
+   "v": 15,
+   "Ls": 10.65,
+   "momentum_drag_N": 0.189
+  }
+ ],
+ "straight_line": [
+  {
+   "straight_m": 8,
+   "t_base_s": 1.137,
+   "t_faired_s": 1.132,
+   "saved_s": 0.005,
+   "v_end_base": 10.0,
+   "v_end_faired": 10.1
+  },
+  {
+   "straight_m": 15,
+   "t_base_s": 1.75,
+   "t_faired_s": 1.736,
+   "saved_s": 0.014,
+   "v_end_base": 12.9,
+   "v_end_faired": 13.1
+  },
+  {
+   "straight_m": 25,
+   "t_base_s": 2.447,
+   "t_faired_s": 2.42,
+   "saved_s": 0.027,
+   "v_end_base": 15.7,
+   "v_end_faired": 16.1
+  }
+ ],
+ "straight_line_mass_tradeoff": [
+  {
+   "straight_m": 8,
+   "no_body_4p55kg": 1.138,
+   "body_350g": 1.132,
+   "body_200g": 1.132
+  },
+  {
+   "straight_m": 15,
+   "no_body_4p55kg": 1.752,
+   "body_350g": 1.736,
+   "body_200g": 1.737
+  },
+  {
+   "straight_m": 25,
+   "no_body_4p55kg": 2.452,
+   "body_350g": 2.419,
+   "body_200g": 2.42
+  }
+ ],
+ "straight_model": "from 4 m/s, 400 W at the wheels (Velineon 3500 on 3S, EST), traction 0.6 g, Crr 0.03, 4.85 kg, v capped at 95 % of no-load",
+ "mass_g_EST": {
+  "main_shell_PC_0p5": 89,
+  "camera_pod_skin_PC_0p5": 42,
+  "pylon_skin_printed": 12,
+  "body_clips_magnets_inserts": 12,
+  "total": 155,
+  "budget_from_design_lead": 150
+ }
+}

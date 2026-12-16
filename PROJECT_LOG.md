@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+### Aero body shell study (rev A)
+Defined the body's aerodynamic shape around the cad/08 car and the design lead's limits. The shell has a high nose (arms and tower run under it), a camera pod with nothing ahead of the D435i glass, a cover with a ducted Jetson scoop, and side pods that duct air to the VESC and motor. The signature box is left fully exposed. Checks: tyres clear by at least 6.4 mm at full lock and bump; nothing in the camera depth view. Drag area is about 1/3 lower than today's car (0.037 vs 0.054 m2, estimate). Lift is about +1.3 N at 15 m/s. Shell mass is about 155 g in 0.5 mm polycarbonate. Decision: no wing or diffuser, because they give under 1.5 N of downforce in corners.
+Files: repo `cad/10_rr27-aero-body/` · Drive [Aero body shell study (16 Dec 2026)](https://drive.google.com/drive/folders/1l6n6GwtsHNtLV_-a-RYgUb2L5lw-zZfb)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
