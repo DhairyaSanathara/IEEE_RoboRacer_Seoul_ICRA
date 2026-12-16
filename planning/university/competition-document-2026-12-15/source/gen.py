@@ -1,6 +1,6 @@
 import svg
 # ---------- budget (₹ lakh): label, low, high, typical, colour, basis ----------
-B=[("Hardware + spares (University purchase)",2.08,2.08,2.08,"#12305a","₹2,07,507 = final list ₹1,82,507 + ₹25,000 spare budget"),
+B=[("Hardware + spares (University purchase)",2.09,2.09,2.09,"#12305a","₹2,08,636 = final list ₹1,83,636 + ₹25,000 spare budget"),
    ("Import freight + customs (University purchase)",1.19,1.83,1.30,"#3f6ea5","Duty on the car ~100% and on Traxxas parts ~42%, plus FedEx ₹14-26k; final figure after the FedEx quote"),
    ("IEEE, RAS + ICRA registration",2.78,4.53,2.86,"#1f6f78","5 students (4 members + technical mentor) at US$456 each (early) to $676 (standard); faculty $720-1,500"),
    ("Travel, 6 people",4.74,13.80,8.52,"#2f7d4f","₹0.79 / 1.42 / 2.30 lakh per person: flights, visa, 7 nights shared, food, transport, insurance"),
@@ -31,7 +31,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <tr><td>When / where</td><td>Registration and practice 25-26 May, time trial 27 May, multi-car races and awards 28 May 2027, COEX Convention Center, Seoul, South Korea (organiser dates, subject to change).</td></tr>
 <tr><td>Who</td><td>Four students, technical mentor Samarth Prashant Bankar and faculty mentor Prof. Amol Gedam. All six travel.</td></tr>
 <tr><td>Our goal</td><td>Qualify on the first attempt, finish in the top 4 of our cup (the top 4 present at the workshop) and try to win. The car, code and test track stay with the University for future batches.</td></tr>
-<tr><td>Total budget</td><td><b>₹{tl:.1f} lakh (low) · ₹{tt:.1f} lakh (typical) · ₹{th:.1f} lakh (high)</b>. Hardware is fixed at ₹2,07,507. Details in Section 6.</td></tr>
+<tr><td>Total budget</td><td><b>₹{tl:.1f} lakh (low) · ₹{tt:.1f} lakh (typical) · ₹{th:.1f} lakh (high)</b>. Hardware is fixed at ₹2,08,636. Details in Section 6.</td></tr>
 <tr><td>Approvals needed</td><td>(1) the hardware list and FedEx import; (2) IEEE/RAS memberships in January and ICRA registration by mid-March; (3) travel for 6 people in principle, with a cap. See Section 14.</td></tr>
 </table>
 
@@ -94,10 +94,10 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 <table><tr><th>Part of budget</th><th>Where</th><th class=r>₹</th></tr>
 <tr><td>Car (Traxxas Slash 4x4 VXL Ultimate 68277-4), Traxxas spares, tyres, spare motor, tools</td><td>Wheelspin Models, UK (authorised Traxxas dealer)</td><td class=r>1,23,307</td></tr>
 <tr><td>VESC motor controller</td><td>Flipsky</td><td class=r>9,855</td></tr>
-<tr><td>Electronics, batteries, charger, hardware, tools</td><td>India (40 lines, in stock)</td><td class=r>49,345</td></tr>
-<tr class=sub><td>Net (under the ₹2,00,000 limit)</td><td></td><td class=r>1,82,507</td></tr>
+<tr><td>Electronics, batteries, charger, hardware, tools</td><td>India (41 lines, in stock)</td><td class=r>50,474</td></tr>
+<tr class=sub><td>Net (under the ₹2,00,000 limit)</td><td></td><td class=r>1,83,636</td></tr>
 <tr><td>Fixed spare budget (breakages, last-minute)</td><td>Reserve</td><td class=r>25,000</td></tr>
-<tr class=tot><td>Total requested for hardware</td><td></td><td class=r>2,07,507</td></tr></table>
+<tr class=tot><td>Total requested for hardware</td><td></td><td class=r>2,08,636</td></tr></table>
 <p class=small>Shop prices without duty or freight, as the University asked; import costs are shown separately above. Already owned and not bought again: Jetson Nano, 2× RealSense D435i, BNO085 IMU, STM32 Nucleo-F401RE, URM37, Bosch power board.</p>
 </div><div>
 <h3>Base car: import or buy in India (Excel attached)</h3>
@@ -191,7 +191,7 @@ H=f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>AU RoboRacer ICRA 
 
 <h2>14. Approvals requested from the University</h2>
 <table class=kv>
-<tr><td>1. Hardware</td><td>Approve the purchase list, ₹2,07,507 (net ₹1,82,507 + ₹25,000 spare budget), and the import of the UK order on the University's FedEx account (freight and customs est. ₹1.2-1.8 lakh).</td></tr>
+<tr><td>1. Hardware</td><td>Approve the purchase list, ₹2,08,636 (net ₹1,83,636 + ₹25,000 spare budget), and the import of the UK order on the University's FedEx account (freight and customs est. ₹1.2-1.8 lakh).</td></tr>
 <tr><td>2. Memberships and registration</td><td>IEEE + RAS student memberships (US$36 each) in January; ICRA 2027 registration for the travellers by mid-March (inside the refund window); team entry fee when announced.</td></tr>
 <tr><td>3. Travel</td><td>In-principle sanction for 6 travellers (4 students, technical mentor Samarth Prashant Bankar, faculty mentor Prof. Amol Gedam), typical ₹8.5 lakh, capped at the high case; final sanction once registration is confirmed.</td></tr>
 </table>
