@@ -28,6 +28,59 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 16 Dec 2026
+
+- **Procurement-ready final purchase list** (thread "Pick one official dealer for car and spares"). This applies Sd's 16 Dec changes:
+  - Removed the USB Mini-B cable, Jetson fan, LiPo bag, Fevikwik, soldering iron, solder, flux, wire stripper, knife and sandpaper.
+  - Buy 1 drive battery first.
+  - Added the Fastrax FAST615 metric tool set (£20.89).
+  - Spare budget is now ₹25,000.
+  - Heat-set inserts kept (Sd's card: the RR27-MS1 mounts need them).
+  - Net ₹1,83,636 (UK ₹1,23,307 + VESC ₹9,855 + India ₹50,474); total ₹2,08,636.
+  - Wheelspin cart https://wheelspinmodels.co.uk/basket/7PRF81yOyR/ (47 lines / 60 items, all in stock).
+  - Robu lines re-checked in stock on 16 Dec.
+  - File IEEE_ICRA_2027_RoboRacer_Final_Purchase_List.xlsx has 4 sheets, as in Sd's layout. Drive id 1fWzPTkadSA4FMKsksCWl-XnvZrnyE3ik; the 15 Dec version is trashed.
+  - Email Doc figures updated.
+
+## 15 Dec 2026
+
+### FINAL IEEE ICRA purchase Excel + 30-page Vehicle Lead Document (team only)
+Sd asked for a first-principles rethink of every part and a 30-page document. An independent audit found: 10 A kill relay could not sit in the 60-90 A drive path; no 12 AWG wire; no Traxxas-to-XT60 adapter for the fallback ESC; 7.5 A fuses too big; no compute-pack charge lead; Jetson fan, battery straps missing; TRX1654R not on the official parts list. Fixes: VESC now the Flipsky 6.7 PRO variant with a built-in 300 A anti-spark switch (US$107), relay wired into its switch loop, XT90-S + adapters removed; 12 AWG wire, XT60 plugs and Traxxas adapter added at Wheelspin; 5 A fuses; 2nd XT60/JST lead; fan; straps; TRX1654; trims (7 mm driver, nylocs, jumpers, LED spare, buck converter). Net Rs 1,99,764 (UK 1,21,205 + VESC 9,855 + India 68,704), total Rs 2,34,764. Cart https://wheelspinmodels.co.uk/basket/FWlRMgpF98/ (46 lines, 59 items, GBP 1,204.64). Files in planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/: Final_IEEE_ICRA_2027_RoboRacer_Purchase_List.xlsx (Drive 1J4piVnnyJ-xMhCCPIqmI52Ia5q9tM-MH) and RoboRacer_Vehicle_Lead_Document_TEAM_ONLY_2026-12-15.pdf (30 pages, 11 diagrams, 112 questions; Drive 1McysVw234P7kPrsuaLpf0O3dCkGDBRw-). Earlier approval xlsx and why-each-part PDF superseded (Drive copies trashed).
+
+### Wheel-speed hall sensor: Honeywell SS451A (through-hole) replaces the A1102 chip
+Sd asked how the SMD A1102 could be used. Swapped for Honeywell SS451A (Robu Rs 89, in stock): always-on omnipolar switch, 3-24 V so it runs on the STM32's 3.3 V, 3 through-hole legs (solder wires on, no PCB). Wiring pin 1 3.3 V, pin 2 GND, pin 3 to a timer input with pull-up. Net now Rs 1,99,404, total Rs 2,34,404. Wiring figure encoder/RoboRacer_hall_sensor_SS451A_wiring.png (Drive 1ETe0Fvq_jRwnasyDvbGwUD3hBSj6OZxw); approval xlsx Drive 1aCedqTQNOdtiwByoCGTsJov8_tKAfDmV, team PDF 1zSpwr7N69EoFn-7rQVvNbl2hNHtGHo_z (older copies trashed).
+
+### Purchase list for approval v2 (net Rs 1,99,568 + Rs 35,000 spare) and team-only "why each part" PDF
+Sd's new rule: net expense at most Rs 2,00,000 plus a fixed Rs 35,000 spare budget. Changes: one 512 GB microSD (team has a 256 GB), lab multimeter/caliper dropped, Robu replaces Flipkart where it stocks the item, one VESC only, one spare Velineon. Cuts: spare servo, spare front diff, steel CV front shafts, 4th pair of arms, 2nd charger, 2nd VESC. Independent review fixes: DRV5032 (duty-cycled, misses pulses) -> Allegro A1102; XT60-to-DC-jack lead (12 V into Jetson risk) -> XT60/JST lead to the Bosch board; 7.5 A blade fuses added; 6854X/6853X/6828X/1834 removed (not in the official 68277-4 parts list) -> CV stub axles 6754 + 6753. Wheelspin cart 42 lines / 56 items GBP 1,206.76 incl VAT: https://wheelspinmodels.co.uk/basket/tDpv6upiPj/ . UK Rs 1,21,417 + VESC Rs 8,657 + India Rs 69,494 = net Rs 1,99,568; total requested Rs 2,34,568. Files: planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/ (approval xlsx, TEAM_ONLY pdf with purpose + "without it" for every line, wiring, kill chain, tyre plan, rule checks, verify list). Drive 02_ORDERS: xlsx 1AzSaY5D7rTNAPK3H2JOHmPcaCB4agr4T, pdf 1_BKKtycNWfMLZhDGMjcYaCHXRxwAd8D5.
+
+### Final purchase list for the college (all checks done)
+One workbook: Summary, UK Wheelspin (47 lines/63 items, GBP 1,363.02 incl VAT, cart https://wheelspinmodels.co.uk/basket/eJgDXF1aHg/), VESC import (2x Flipsky FSESC 6.7 PRO, works on 3S), India (53 lines, all in stock), owned kit (2x D435i, URM37, Bosch power board...), tyre plan (6 full sets, 3 grip levels), race-day box, 27 rule/physics/power/data checks. Net Rs 2,23,107 + 35% misc Rs 78,087 = Rs 3,01,194; net is Rs 23,107 over the Rs 2 lakh cap (trim option listed). Fixes: 17 mm wrench did not fit M4 wheel nuts (7 mm drivers added), single tyre pairs replaced by full sets, Mini VESCs rejected (4S minimum).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/` · Drive Parts Library 02_ORDERS
+
+### Wheel-speed sensors: where they go on the Slash and how the data flows
+The Velineon motor is sensorless and the ESC gives no rpm, so speed comes from hall switches. S1: 4-magnet printed collar on the long front centre driveshaft, DRV5032 hall switch on a bracket on the tub floor 2-3 mm away. S2: magnets in the spur gear face, hall switch on the gear cover (the rear centre shaft is too short for a collar). Pulses go to STM32 timer capture, then UART to the Jetson, which fuses them with the IMU and camera odometry for speed control and traction control. India list v3 swaps the AS5600 for 4x DRV5032 + magnets (India Rs 47,367, project Rs 1,64,282).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/encoder/` · Drive [sensor positions](https://drive.google.com/file/d/17VBT4a_lO18BpSIA2WmXrnqten_2Whfr/view), [information flow](https://drive.google.com/file/d/1BVGjMynPTJxxaZEVimRLNeew_IhyItoT/view), [India list v3](https://drive.google.com/file/d/1IwtEaIZiLfWHFGyzH_uUu-6ukc4VwllD/view)
+
+- **15 Dec 2026 (Pick one official dealer):** Full build BOM v2 inside Rs 1.5 lakh: car + all Traxxas spares/mounts from Wheelspin UK (Rs 1,02,161 = GBP 846.19 ex VAT, 40 lines / 50 items in cart, share link https://wheelspinmodels.co.uk/basket/O2cPOM8szG/), screws/electronics/batteries/tools from India (Rs 41,388), Rs 6,400 buffer; total Rs 1,49,949. Tab 'Full BOM v2 (Wheelspin + India)' in the live spares sheet. Files: planning/purchasing/traxxas-order-wheelspin-2026-12-14/full_bom_v2/.
+
+## 14 Dec 2026
+
+### Final car = Ultimate; spares workbook grouped by how often parts fail
+Sd made the Slash 4x4 VXL Ultimate 68277-4 final (Wheelspin UK cart now holds only the car, ~Rs 1.47 lakh landed incl. clearance, leaving ~Rs 3.3k of the Rs 1.5 lakh cap). New spares workbook: G1 breaks every session (Rs 66k), G2 wears over weeks (Rs 1.34 lakh), G3 occasional but race-stopping (Rs 1.57 lakh), G4 our electronics + printed parts (Rs 22.5k); all spares Rs 3.80 lakh, so none fit inside the cap and need extra funds. Cinerigs (duty paid) used where stocked, else Wheelspin landed calc; estimates marked. Also set up the Drive Parts Library + Parts & Purchases Register sheet (master checklist, all parts by price).
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/spares_by_failure/RoboRacer_Spares_by_Failure_Group_2026-12-14.xlsx` · Drive [RoboRacer Parts Library](https://drive.google.com/drive/folders/1N-PXNXMyeDEuXcDTHI7lIcSxEwKsa1Yu)
+
+### Budget is Rs 1.5 lakh TOTAL including the car: Ultimate no longer fits
+Sd clarified the Rs 1.5 lakh includes the car. Imported Ultimate lands at ~Rs 1.44 lakh (FedEx Rs 15k est + 100.6% duty), leaving ~Rs 6k. Recommended: Slash VX3 68454-4 from Wheelspin (same Low-CG chassis, in stock, ~Rs 1.20 lakh landed) + Rs 21k essential spares from Cinerigs/Robu = Rs 1.41 lakh. Cheapest if it comes back in stock: Cinerigs VXL HD/VX3 at Rs 58-59k duty-paid. Decision card sent to Sd.
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Car_plus_Spares_within_1.5_lakh_TOTAL_2026-12-14.xlsx` · Drive Quotations folder (same name)
+
+### Spares cut to a Rs 1.5 lakh budget: India first, import only what India lacks
+Sd capped spares, hardware and tools at Rs 1.5 lakh (car separate) and asked to use Indian sources. New buy list: Rs 1.41 lakh = Cinerigs Mumbai (authorised Traxxas, duty paid) Rs 50k for 25 parts + Wheelspin UK import in the car's FedEx box Rs 86k for 29 parts India doesn't stock (incl. tyre sets 2 and 3) + generic Robu hardware/tools ~Rs 5k (estimate). Indian dealer prices are about half of a landed import.
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/RoboRacer_Spares_Buy_List_1.5_lakh_India_first_2026-12-14.xlsx` · Drive Quotations folder (same name)
+
+### Final call: buy the Slash Ultimate + all spares from one authorised Traxxas dealer (Wheelspin Models, UK)
+Funds are open, so we chose on reliability rather than price. Wheelspin Models (Cannock, UK) is on traxxas.com/findadealer, has the Slash 4X4 VXL Ultimate 68277-4 in stock (GBP 559) and stocks every spare on our 6-month list (76 lines, 123 pieces; only the hardware kit is due 17 Dec). It ships abroad without UK VAT. Order is GBP 1,995 ex VAT (about Rs 2.41 lakh), about Rs 5.6 lakh landed with 100.6% duty (HS 9503 00 10 car / 9503 00 91 parts; university not DSIR-registered). We picked the Ultimate over the VXL HD (which is on order, not in stock) because its extra parts carry over to our plate chassis. Ask Wheelspin to remove the TQi transmitter and Link module (ETA risk; we use the FS-i6X). Backup: Cinerigs Mumbai special order.
+Files: repo `planning/purchasing/traxxas-order-wheelspin-2026-12-14/` · Drive Quotations folder: [order sheet xlsx](https://drive.google.com/file/d/1TBpvrmZDb5ja9OcmGrbDxAZaYg3fisU5/view), [order brief](https://docs.google.com/document/d/1gSkg5011XX3c1l1i4-MG53dZsYTG5BPy43oDpuFOdp8/edit)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
