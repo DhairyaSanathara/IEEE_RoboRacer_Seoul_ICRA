@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 16 Dec 2026
 
+### Native SolidWorks car, stage 1 (editable parts, aero body)
+The new car rebuilt on Sd's laptop as native SolidWorks parts and assemblies (sketches and dimensions, one RR27_dimensions table): Slash Ultimate tub and running gear, electronics, and an aero body with the two D435i in a closed front face. Mated assembly 554 x 301 x 307 mm, 4,869 g (no wiring, diff gears or sway bars yet); overlaps cut from 117 to 10. Next: final modular 3D-printable mounts to standard RR27-MS1 and the load results, Pack and Go, STL.
+Files: repo `cad/09_rr27-solidworks-native/` (SLDPRT/SLDASM, repo only: Drive connector size limit) · Drive [stage 1 renders](https://drive.google.com/drive/folders/109w86itc3td1Dk-FH5mBhrzDHozY0bYo)
+
 ### First full assembly of the new car (STEP for SolidWorks)
 All collected parts placed on the Slash running gear and our rev D plates in one STEP assembly (4 sub-assemblies, 250 parts). Slash parts are PROVISIONAL (named PROV_SLASH_*, estimated shapes) until calipered. Checks: L 598 x W 298 x H 312 mm (rules pass), about 4.57 kg (limit 5), 0 unexpected clashes. Design changes found: CP08 needs Jetson Nano holes, CP09 mast needs D435i holes and a wider top bar, CP13 pocket must fit the BNO085, battery posts about 12 mm longer for the 37 mm drive pack, new shelf in the signature box; hall S2 has no free spot in the provisional transmission.
 Files: repo `cad/08_rr27-new-car-assembly/` · Drive "RR27 new car - real parts collection (16 Dec 2026)" / Assembly
