@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 18 Dec 2026
+
+### Laser-cut IMU base (acrylic DXF)
+Sd needs the IMU held level and steady on the car's 19 mm aluminium bracket. Made a 4-plate 3 mm acrylic stack (31 x 53 x 12 mm): glued base block with 4 captive M3 nuts bolts to the bracket's 4 holes; the IMU (BNO085) bolts flat on a removable deck that relocates on 2 snug holes. Rigid, no foam (13 Dec team decision). Bracket hole pattern measured from photos (about ±0.5 mm): cut the test coupon first.
+Files: repo `cad/13_imu-laser-base-2026-12-17/` · Drive [IMU laser-cut base (17 Dec 2026)](https://drive.google.com/drive/folders/1TEi9NZ4FbNHaaRfmRWfD0xWoPn_2pOkG)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
