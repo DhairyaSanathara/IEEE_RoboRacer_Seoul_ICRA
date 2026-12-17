@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 17 Dec 2026
 
+### IMU mount redesigned (rigid, keyed) for printing
+Sd reported that the BFMC IMU mount was a problem. New BNO085 mounts are rigid (13 Dec team decision): M-10 on the deck grid (60 x 40, 4 M2.5 inserts on the Adafruit 20.4 x 17.8 pattern, keyed with one dowel and one slot, +X arrow), and M-11a/b, which clamps onto the 20 x 20 carbon camera spine. Both are in the PRINT NOW folder. The power board tray M-12 is next, from the BFMC CAD outline.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
 ### PRINT NOW folder (only parts safe to print today)
 These 6 parts were checked against the SolidWorks car: deck nut rails (M-08a x4, M-08b x2), thumb knobs M-09 x16, XT60 holders M-05 x2, TPU cable clips M-06 x12 and the TPU antenna holder M-07. A settings sheet gives the print order. The Jetson tray and the receiver, UBEC and relay trays from pack v1 are withdrawn: they don't fit the car. Their final versions are waiting on caliper sizes.
 Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)

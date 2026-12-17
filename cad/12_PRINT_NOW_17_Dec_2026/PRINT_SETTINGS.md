@@ -22,3 +22,22 @@ Notes:
 - XT60 holder (M-05): if a socket is loose, add a drop of CA glue.
 
 NOT in this folder yet: the Jetson tray, the receiver/UBEC/relay trays, camera parts, box parts and the bumper. They come once you send caliper sizes for the receiver, UBEC and relay, and once the camera rework is finished.
+
+## Added 17 Dec: IMU mounts (rigid, redesigned)
+
+Print ONE of these: M-10 for the car as it is today (on the deck), or M-11a + M-11b once the carbon camera spine exists. All PETG, 100% infill, 6 walls, no supports.
+
+| # | File | Part | Qty | Orientation | Inserts | Screws / extras | Time | Mass |
+|---|---|---|---|---|---|---|---|---|
+| 7 | RR27-M-10_IMU-BNO085-rigid-deck-mount_PETG_x1.stl | IMU BNO085 rigid deck mount | 1 | flat, base down | 4x M2.5 heat-set (3.4 hole, 6 deep) | 4x M2.5x6 + 2x M3x12 thumb screws + 1 steel dowel 3x8 | ~45 min | ~12 g |
+| 8 | RR27-M-11a_IMU-spine-clamp_PETG_x1.stl | IMU spine clamp, lower half (20x20 tube) | 1 | U opening up, flat bottom down | - | 2x M3 nut in the traps | ~53 min | ~15 g |
+| 9 | RR27-M-11b_IMU-spine-clamp_PETG_x1.stl | IMU spine clamp, cap with BNO085 pad | 1 | flat, pad up | 4x M2.5 heat-set | 2x M3x30 SHCS + 4x M2.5x6 | ~39 min | ~10 g |
+
+Why this is better than the BFMC mount:
+- Rigid, with no foam or isolators. The team decided on 13 Dec that the IMU must move exactly with the camera.
+- Keyed with one dowel and one slot, so it only goes back one way. Taking it off doesn't ruin the IMU calibration.
+- The board sits on 4 brass M2.5 inserts, not on self-tapping screws into plastic.
+- An engraved arrow shows IMU +X = car forward.
+- The thumb screws sit clear of the board, so it comes off without tools.
+
+The power board tray (M-12) comes next, once its exact outline is read from the BFMC CAD.
