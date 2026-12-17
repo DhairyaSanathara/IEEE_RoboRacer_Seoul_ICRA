@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 17 Dec 2026
+
+### PRINT NOW folder (only parts safe to print today)
+These 6 parts were checked against the SolidWorks car: deck nut rails (M-08a x4, M-08b x2), thumb knobs M-09 x16, XT60 holders M-05 x2, TPU cable clips M-06 x12 and the TPU antenna holder M-07. A settings sheet gives the print order. The Jetson tray and the receiver, UBEC and relay trays from pack v1 are withdrawn: they don't fit the car. Their final versions are waiting on caliper sizes.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
 ## 16 Dec 2026
 
 ### 3D print pack v1 (board trays and small mounts, ready to slice)
