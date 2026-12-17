@@ -1,5 +1,10 @@
 # RR27 print pack v1 - print list (16 Dec 2026)
 
+> **STOP (checked against the SolidWorks car, 17 Dec):** print ONLY M-05, M-06, M-07, M-08a, M-08b, M-09.
+> Do NOT print M-01 (Jetson tray sits where the front camera mast stands; the SolidWorks car has a 140 x 80 tray instead) or
+> M-02/02b, M-03/03b, M-04/04b (all three do not fit together on the shelf in the 126 mm box). Already-printed ones are fine for bench tests.
+> Before the final trays: measure L x W x H of the receiver, UBEC and kill relay (sources disagree, e.g. receiver 47 x 26 or 51 x 34).
+
 Printer settings for all: 0.4 mm nozzle, 0.2 mm layers. PETG 240/80 C, TPU 95A 225/50 C slow (20-25 mm/s). Every part is already in its print orientation in the STL (flat face on the bed). No supports needed on any part.
 These parts follow mount standard RR27-MS1: 20 mm deck grid, each module held by 2 thumb screws on a diagonal + 2 steel dowels 3 x 8, boards on heat-set inserts. They depend only on the bought parts, not on the camera/body rework, so they are safe to print now. Times and masses are rough slicer-free estimates.
 
