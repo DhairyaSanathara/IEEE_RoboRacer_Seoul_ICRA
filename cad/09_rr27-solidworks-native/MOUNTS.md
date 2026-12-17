@@ -10,12 +10,12 @@ M3 inserts: brass, hole 4.0 mm, 5.7 long. Max 0.4 N m into PETG.
 | Part | What it is | Material | Pieces | Size (mm) | On the bed | Walls | Infill | Supports | Screws | Inserts | Each |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | RR27-M-33 | Jetson Nano B01 tray | PETG | 1 | 80 x 140 x 8 | flat, bosses up | 5 | 40 % | no | 4x M2.5x6, 2 thumb screws M3x12, 2 dowels 3x8 | 4x M2.5 | 22 g, 70 min |
-| RR27-M-35 | Nucleo F401RE tray | PETG | 1 | 80 x 120 x 12 | flat, bosses up | 5 | 40 % | no | 3x M3x10 (the hole by the pin header: M2.5), 2 thumb screws, 2 dowels | 2x M3, 1x M2.5 | 21 g, 65 min |
-| RR27-M-38 | Shelf over the FSESC, 20 mm insert grid, lifts out as one unit with 2 thumb screws | PETG | 1 | 119 x 119 x 7 | upside down, bosses up | 5 | 50 % | no | 2 thumb screws into the posts | M3: 1 per module hole used, 16 for all modules | 40 g, 125 min |
+| RR27-M-35b | Nucleo F401RE tray, bosses 8 mm | PETG | 1 | 80 x 120 x 12 | flat, bosses up | 5 | 40 % | no | 3x M3x10 (the hole by the pin header: M2.5), 2 thumb screws, 2 dowels | 2x M3, 1x M2.5 | 21 g, 65 min |
+| RR27-M-38b | Shelf over the FSESC with rim and ribs, 20 mm insert grid, lifts out as one unit | PETG | 1 | 119 x 119 x 8 | upside down, bosses up | 5 | 50 % | no | 3 thumb screws M3x12 and 1 flat-head M3 under the receiver tray | M3: 1 per module hole used, 16 for all modules | 51 g, 150 min |
 | RR27-M-34 | Fan guard, shares the 4 fan screws | PETG | 1 | 40 x 40 x 2 | flat | 4 | 100 % | no | the 4 fan screws | - | 2 g, 10 min |
 | RR27-M-36 | BNO085 mount, rigid on the camera bar right behind the front D435i, board level with the lens | PETG | 1 | 40 x 28 x 7 | flat, bosses up | 6 | 100 % | no | 2x M3x25 through the carbon bar, 4x M2.5x6 | 4x M2.5 (hole 3.4) | 5 g, 20 min |
-| RR27-M-26d | Front D435i clamp plate, 2 screws into the bar | PETG | 1 | 86 x 36 x 4 | flat | 6 | 100 % | no | 2x M3x30 into the bar, 2x M3x8 into the camera | - | 13 g, 45 min |
-| RR27-M-12 | BFMC power board tray, board stands on edge on 3 M2 inserts and 4 rests | PETG | 1 | 80 x 84 x 20 | on its back plate, bosses up | 5 | 50 % | no | 2 thumb screws M3x12, 3x M2x6 | 3x M2 (hole 3.2) | 22 g, 70 min |
+| RR27-M-26e | Front D435i clamp plate, 2 screws into the bar, sleeves in the two camera holes | PETG | 1 | 86 x 36 x 4 | flat | 6 | 100 % | no | 2x M3x30 into the bar, 2x M3x8 into the camera | 2 metal sleeves 3.2 x 5 x 4 | 13 g, 45 min |
+| RR27-M-12b | BFMC power board tray with side cheeks, board stands on edge on 3 M2 inserts and 4 rests | PETG | 1 | 86 x 84 x 20 | on its back plate, bosses up | 5 | 50 % | no | 2 thumb screws M3x12, 3x M2x6 | 3x M2 (hole 3.2) | 28 g, 75 min |
 | RR27-M-39a | receiver tray | PETG | 1 | 40 x 80 x 3 | flat | 4 | 60 % | no | 2 thumb screws, shared with the bridge | - | 11 g, 35 min |
 | RR27-M-39b | receiver bridge | PETG | 1 | 70 x 16 x 9 | on its side | 4 | 100 % | no | - | - | 3 g, 10 min |
 | RR27-M-40a | ubec tray | PETG | 1 | 20 x 80 x 3 | flat | 4 | 60 % | no | 2 thumb screws, shared with the bridge | - | 5 g, 20 min |
@@ -79,7 +79,7 @@ Measured from the BFMC 2026 Inventor files.
 | Front camera with IMU | body off, 2 thumb screws, 2 plugs. Dowels keep the position |
 | Rear camera | 2 screws from outside the box, 1 plug. Dowels keep the position |
 | Signature box | 2 thumb screws, rear camera plug, URM37 plug |
-| Shelf with all its modules | box off, 2 thumb screws, main plugs |
+| Shelf with all its modules | box and receiver tray off, 3 thumb screws, 1 flat-head screw, main plugs |
 | FSESC | box and shelf off, 2 thumb screws |
 
 Not tested yet: battery swap time, magnet strength, hold upside down at 60 to 90 g, camera mast vibration.

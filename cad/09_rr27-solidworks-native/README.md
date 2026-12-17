@@ -18,9 +18,9 @@ Other folders: `print/` STL and 3MF, `renders/` pictures, `scripts/` the C# code
 | Length | 554.0 mm | 511 to 625 |
 | Width | 300.9 mm | 266 to 326 |
 | Height | 306.9 mm | 400 |
-| Model weight | **5293 g, over** | 5000 |
+| Model weight | **5313 g, over** | 5000 |
 | Overlaps | 15, largest 0.6 mm3 | - |
-| Broken mates | 0 of 830 | - |
+| Broken mates | 0 of 833 | - |
 | Front bumper foam | 51.7 mm deep | 50 |
 | Box walls | 95 to 300.5 mm | 100 to 300 |
 | Front camera view | no part of the car in view | 87 x 58 degrees |
@@ -28,7 +28,7 @@ Other folders: `print/` STL and 3MF, `renders/` pictures, `scripts/` the C# code
 
 ## Weight
 
-The chassis in the model weighs 2616 g, with motor and servo. The team parts list says the complete Slash weighs 2280 g without battery, and that includes a body, speed controller and receiver that we do not use. So the model chassis is at least 340 g too heavy, because those parts are estimates and mostly solid. Corrected for that, the car is at most 4955 g, before wiring. Wiring is not modelled; 150 g is a guess, which gives 5105 g at most. **Weigh the real rolling chassis first**, this decides everything.
+The chassis in the model weighs 2616 g, with motor and servo. The team parts list says the complete Slash weighs 2280 g without battery, and that includes a body, speed controller and receiver that we do not use. So the model chassis is at least 340 g too heavy, because those parts are estimates and mostly solid. Corrected for that, the car is at most 4975 g, before wiring. Wiring is not modelled; 150 g is a guess, which gives 5125 g at most. **Weigh the real rolling chassis first**, this decides everything.
 
 Differential gears and sway bars are not modelled. They are already inside the 2280 g.
 
@@ -53,4 +53,5 @@ If the real car is too heavy: FSESC without its aluminium case, a smaller drive 
 - The D435i plug needs a right-angle USB-C connector: 20 mm of room beside the camera.
 - Carbon parts use a material from the SolidWorks library that is a bit denser than real plate, so they weigh slightly less in reality.
 - The IMU mounts M-10 and M-11 in `cad/12_PRINT_NOW_17_Dec_2026` are not used in this car. It uses M-36.
+- Four parts have a rev b shape in SolidWorks. The part files keep their old names; the print files are M-12b, M-35b, M-38b, and M-26e for `RR27-M-26d_d435i_clamp`. (`RR27-M-26e_mast_clamp_block` is a different part, aluminium.)
 - Not checked: camera mast vibration, strength, magnet force, battery swap time.

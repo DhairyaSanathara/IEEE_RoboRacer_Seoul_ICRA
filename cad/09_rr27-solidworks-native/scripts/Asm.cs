@@ -41,11 +41,11 @@ class Asm {
   // FSESC on its aluminium plate
   MT("RR27-M-37a_fsesc_plate",0,0,0); Put("EL","EL_FSESC_67_PRO",-99.5,0,97); Put("MT","RR27-M-37b_fsesc_corner_guide",-49.5,46,97); Put("MT","RR27-M-37b_fsesc_corner_guide",RZ90,-149.5,46,97); Put("MT","RR27-M-37b_fsesc_corner_guide",RZ180,-149.5,-46,97); Put("MT","RR27-M-37b_fsesc_corner_guide",RZ270,-49.5,-46,97); Th(-133,53,97); Th(-55,-53,97); Dw(-133,-53); Dw(-55,53); MT("HW_nut_M3",-133,53,92); MT("HW_nut_M3",-55,-53,92);
   // power shelf on 4 posts, modules on top
-  foreach(double x in new[]{-50.0,50}) foreach(double y in new[]{-54.0,54}) MT("EL_deck_pillar_45",BX+x,y,95); MT("RR27-M-38_power_shelf",BX,0,140); Th(BX-50,-54,143); Th(BX+50,54,143); double S=143;
+  foreach(double x in new[]{-50.0,50}) foreach(double y in new[]{-54.0,54}) MT("EL_deck_pillar_45",BX+x,y,95); MT("RR27-M-38_power_shelf",BX,0,140); Th(BX-50,-54,143); Th(BX+50,54,143); Th(BX+50,-54,143); double S=143;
   Action<string,string,double[,],double,double,double> Md=(id,nm,R,x,y,h)=>{ Put("MT","RR27-M-"+id+"a_"+nm+"_tray",R,BX+x,y,S); var u=new[]{R[0,1]*(id=="39"?-10:0),R[1,1]*(id=="39"?-10:0)}; Put("MT","RR27-M-"+id+"b_"+nm+"_bridge",R,BX+x+u[0],y+u[1],S+3.4); foreach(int s in new[]{1,-1}) Th(BX+x+u[0]+R[0,0]*s*h,y+u[1]+R[1,0]*s*h,S+5.8); };
   Md("39","receiver",I(),-20,40,30); Put("EL","EL_receiver_iA10B",RZ180,BX-20,34.5,S+2.4); Md("40","ubec",I(),-20,10,30); Put("EL","EL_UBEC_5V7A",BX-20,10,S+2.4); Md("41","kill_relay",I(),-20,-10,30); Put("EL","EL_RC_relay",BX-20,-10,S+2.4);
   foreach(double x in new[]{-30.0,30}){ Md("42","fuse",I(),x,-30,20); Put("EL","EL_fuse_holder",BX+x,-30,S+2.4); } Md("13","voltage_sensor",RZ90,50,10,20); Put("EL","EL_voltage_sensor",RZ90,BX+50,10,S+2.4);
-  MT("RR27-M-12_power_board_tray",BX+20,-50,S); Put("EL","EL_bosch_power_board",Cols(new double[]{1,0,0},new double[]{0,0,-1},new double[]{0,1,0}),BX+20,-51,S+44.5); Th(BX-10,-50,S+3.4); Th(BX+30,-50,S+3.4);
+  MT("RR27-M-12_power_board_tray",BX,-50,S); Put("EL","EL_bosch_power_board",Cols(new double[]{1,0,0},new double[]{0,0,-1},new double[]{0,1,0}),BX,-51,S+44.5); Th(BX-30,-50,S+3.4); Th(BX+10,-50,S+3.4);
   // box mounted: ultrasonic, LED
   Put("BD","RR27-M-15_urm37_bracket",-154.85,0,200); Put("BD","EL_URM37",-141.1,0,200); Put("BD","RR27-M-16_status_led_bezel",BX,0,303); Put("BD","EL_status_LED",BX,0,303); Th(-120,80,98); Th(-100,-80,98); Dw(-100,80); Dw(-120,-80);
   // plug, antennas, cable clips

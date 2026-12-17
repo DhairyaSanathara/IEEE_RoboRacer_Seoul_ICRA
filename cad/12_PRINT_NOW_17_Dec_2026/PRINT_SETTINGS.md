@@ -43,12 +43,12 @@ Why this is better than the BFMC mount:
 ## 17 Dec fixes after the strength re-check (replace the first versions of 10, 14, 15, 16)
 
 Do not print the first M-12, M-35, M-38 or M-26d: they have been taken out of this folder. Print the "b"/"e" versions below.
-- **15 M-38b box shelf:** the flat shelf shook at about 60 Hz, on the 62 Hz driveshaft line, and it carries the kill relay. It now has a 2.4 x 8 mm rim all round and one cross rib each way, on the boss side (underneath in the car), notched round the 4 corner posts and gapped at the cable slot (+11 g; about 160 Hz by the strength thread's estimate). **Fit all 4 corner screws**, not 2. Print as before: bosses and ribs up, no supports. The corner holes (108 x 100) match the posts in the SolidWorks car, and the 119 mm shelf fits the 122.8 mm inside of the 126 mm box.
-- **10 M-12b power board tray:** stood upright, the plain plate was floppy (about 26-38 Hz). It now has a 2.5 mm side cheek on each edge, 19.6 mm deep at the foot and 8 mm along the rest, so the plate becomes a channel (+6 g; beam estimate about 150 Hz). The cheeks sit just outside the board (0.5 mm gap) and below its seat. The part is now 86 mm wide instead of 80. Still check the 3 board holes on the real board first.
-- **16 M-26e camera clamp:** the two bar holes are now 5.1 mm for metal sleeves (3.2 ID x 5 OD x 4 long), so the PETG can't creep and let the camera tilt. Press the sleeves in before fitting.
+- **15 M-38b box shelf:** the flat shelf shook at about 60 Hz, on the 62 Hz driveshaft line, and it carries the kill relay. It now has a 2.4 x 8 mm rim all round and one cross rib each way, on the boss side (underneath in the car), notched round the 4 corner posts and gapped at the cable slot (+11 g; about 160 Hz by the strength thread's estimate). **Fit all 4 corner screws**, not 2. The rear corner on the receiver side lies under the receiver tray: use a flat-head M3x12 there, countersink that hole by hand with a drill, and fit it before that tray. The other three are thumb screws. Print as before: bosses and ribs up, no supports. The corner holes (108 x 100) match the posts in the SolidWorks car, and the 119 mm shelf fits the 122.8 mm inside of the 126 mm box.
+- **10 M-12b power board tray:** stood upright, the plain plate was floppy (about 26-38 Hz). It now has a 2.5 mm side cheek on each edge, 19.6 mm deep at the foot and 8 mm along the rest, so the plate becomes a channel (+6 g; beam estimate about 150 Hz). The cheeks sit just outside the board (0.5 mm gap) and below its seat. The part is now 86 mm wide instead of 80. **Position on the shelf:** centred, thumb screws in the grid holes 30 mm behind and 10 mm ahead of the shelf centre. One hole further forward it would hit the box wall by 1.6 mm. Still check the 3 board holes on the real board first.
+- **16 M-26e camera clamp:** the two **camera** screw holes (the inner pair, 45 mm apart) are now 5.1 mm for metal sleeves (3.2 ID x 5 OD x 4 long), so the PETG can't creep and let the camera tilt. Press the sleeves in before fitting.
 - **14 M-35b Nucleo tray:** the 2 M3 insert bosses are now OD 8 (were 7.6).
 - Pull-test every mount by hand before the car drives. Steel 3 x 8 dowels and 9 mm washers with M-33 and M-36.
-- The fixes were made on the laptop's STL files (tools/fix.py). The SolidWorks parts still have the old shapes until the laptop redraws them.
+- The fixes were made on the laptop's STL files (tools/fix.py). The SolidWorks parts now have the same shapes, and the full car has no new overlaps with them.
 
 ## Added 17 Dec, from the SolidWorks car
 
@@ -62,7 +62,7 @@ Checked in the full car model for overlaps: M-12 and M-36 touch nothing. Strengt
 | 13 | RR27-M-33_Jetson-Nano-tray | Jetson Nano tray, 140 x 80 | 5 | 40% | 4x M2.5 | 4x M2.5x6, 2 thumb screws, 2 dowels | ~70 min | ~22 g |
 | 14 | RR27-M-35b_Nucleo-F401RE-tray | Nucleo tray, M3 bosses OD 8 | 5 | 40% | 2x M3, 1x M2.5 by the pin header | 2x M3x10, 1x M2.5x8, 2 thumb screws, 2 dowels | ~65 min | ~21 g |
 | 15 | RR27-M-38b_Box-shelf-ribbed | Shelf in the signature box, rim + cross ribs | 5 | 50% | M3 at each module screw | **4** M3x12 thumb screws, one per corner | ~150 min | ~51 g |
-| 16 | RR27-M-26e_Front-camera-clamp-sleeved | Front D435i clamp plate, sleeve holes | 6 | 100% | 2 steel/brass sleeves 3.2 ID x 5 OD x 4 pressed into the bar holes | 2x M3x30, 2x M3x8 | ~45 min | ~13 g |
+| 16 | RR27-M-26e_Front-camera-clamp-sleeved | Front D435i clamp plate, sleeve holes | 6 | 100% | 2 steel/brass sleeves 3.2 ID x 5 OD x 4 pressed into the two camera holes | 2x M3x30, 2x M3x8 | ~45 min | ~13 g |
 
 **Power board.** Measured from our BFMC 2026 Inventor model: 80 x 57 mm, 2 mm thick, 30 mm tall at the switch. Three holes of 2.2 mm, at 4.1 / 28.9, 59.5 / 16 and 59.5 / 39 mm from the corner by the coils, away from the switch. The plugs are not in that model. **Before you print M-12b, lay a ruler on the real board and check the three holes.**
 

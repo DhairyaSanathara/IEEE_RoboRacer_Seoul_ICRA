@@ -320,3 +320,32 @@
 14:52:42 ENVELOPE length 554.0 width 300.9 height 306.9  z from -0.5 to 306.4 x -264.0 to 290.0
 14:52:47 MASS 5293 g  CG fwd -17.9 left 0.3 up 87.1  parts 286
 14:54:40 PACK True files 0 errors 0
+15:01:02 OK   RR27-M-38_power_shelf  bodies 1  cm3 43.84  box -59.5 -59.5 -5.0 59.5 59.5 3.0  links 0  33s
+15:01:57 OK   RR27-M-12_power_board_tray  bodies 1  cm3 24.53  box -43.0 -9.8 0.0 43.0 9.8 84.0  links 0  54s
+15:02:27 OK   RR27-M-35_nucleo_tray  bodies 1  cm3 19.99  box -29.8 -89.8 95.0 89.8 -10.2 106.5  links 0  29s
+15:02:48 OK   RR27-M-26d_d435i_clamp  bodies 1  cm3 10.36  box 96.6 -43.0 187.0 100.6 43.0 223.0  links 1  20s
+15:02:59 layout: 287 components, 191 planes, 22 axes, 123 different parts
+15:03:21 SA2_electronics inserted 21 of 21  22s
+15:04:12 ASM SA2_electronics comps 20 mates ok 60 bad 0 moved 0 73s
+15:04:44 SA4_mounts inserted 145 of 145  30s
+15:06:16 ASM SA4_mounts comps 144 mates ok 432 bad 0 moved 0 122s
+15:10:27 TOP saved True mates 12/12
+15:13:03 ENVELOPE length 554.0 width 300.9 height 306.9  z from -0.5 to 306.4 x -264.0 to 290.0
+15:13:08 MASS 5313 g  CG fwd -18.3 left 0.2 up 87.3  parts 287
+15:14:20 CLASHES 15
+15:14:20   clash 0.6 mm3  Nucleo_F401RE-1 | HW_M25x6-5
+15:14:20   clash 0.6 mm3  Nucleo_F401RE-1 | RR27-M-35_nucleo_tray-1
+15:14:20   clash 0.3 mm3  RR27-M-27a_rear_camera_bracket-1 | BX_signature_box-1
+15:14:20   clash 0.3 mm3  RR27-M-27a_rear_camera_bracket-1 | BX_signature_box-1
+15:14:20   clash 0.2 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:20   clash 0.2 mm3  DR_spur_54T-1 | DR_pinion_15T-1
+15:14:20   clash 0.1 mm3  EL_usb_cable_rear_camera-1 | RR27-M-38_power_shelf-1
+15:14:20   clash 0.1 mm3  EL_receiver_iA10B-1 | RR27-M-39b_receiver_bridge-1
+15:14:21   clash 0.1 mm3  EL_receiver_iA10B-1 | RR27-M-39b_receiver_bridge-1
+15:14:21   clash 0.0 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:21   clash 0.0 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:21   clash 0.0 mm3  ST_post_bracket-1 | HW_M3x10-5
+15:14:21   clash 0.0 mm3  ST_post_bracket-1 | HW_M3x10-10
+15:14:21   clash 0.0 mm3  SH_front_body-1 | RR27-M-25a_body_post_front-1
+15:14:21   clash 0.0 mm3  SH_front_body-2 | RR27-M-25a_body_post_front-2
+15:18:28 PACK True files 0 errors 0
