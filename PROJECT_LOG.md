@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 17 Dec 2026
 
+### BFMC car mounts as print-ready STLs
+13 STL files taken from the team's own BFMC 2026 CAD (nothing redrawn), each a closed body turned for the print bed. Group A is the team-made mounts: Jetson and camera deck, power board tray and posts, STM32 posts, IMU tray. Group B is chassis plastic that the photos show as factory parts, so print those only as spares. Metal plates, screws and the foam bumper are left out. Not sliced or test printed yet.
+Files: repo `cad/13_BFMC_mounts_print_17_Dec_2026/` · Drive [BFMC car mounts - print STLs (17 Dec 2026)](https://drive.google.com/drive/folders/1ppyt31696RZB401bThF1FacseAs1XBvQ)
+
 ### Strength re-check fixes: shelf, power board tray, camera clamp, Nucleo tray
 The strength thread re-checked the new mounts. The box shelf failed on vibration (about 60 Hz, on the 62 Hz driveshaft line, carrying the kill relay). The power board tray was too floppy standing upright. New versions replace the old ones in the PRINT NOW folder: M-38b (rim and cross ribs, 4 corner screws), M-12b (side cheeks make it a channel, about 150 Hz estimated), M-26e (5.1 mm holes for metal sleeves) and M-35b (M3 bosses OD 8). They were made by editing the laptop's STLs in the cloud. The SolidWorks parts still need the same changes.
 Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
