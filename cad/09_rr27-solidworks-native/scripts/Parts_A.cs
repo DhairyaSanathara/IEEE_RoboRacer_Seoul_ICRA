@@ -11,12 +11,12 @@ public class A : Pt { public A(string n):base(n){}
   p.Ext("Cross ribs","XY",25,29,false,new[]{-60.0,-20,20,60}.Select(x=>R(x-1.2,-62.5,x+1.2,62.5,0)).ToArray());
   p.Ext("Battery bay wall","XY",25,41,false,R(-89.5,5.4,55.5,60,2),R(-87.5,7.4,53.5,56.6,1));
   p.Ext("Compute bay wall","XY",25,37,false,R(-41,-62,72,-22.5,2),R(-39,-60.2,70,-24.5,1));
-  p.Ext("Deck pillar bosses","XY",24,47,false,C(-100,66,5),C(-100,-66,5),C(80,66,5),C(80,-66,5),R(-105,56,-95,66,0),R(-105,-66,-95,-56,0));
+  p.Ext("Deck pillar bosses","XY",24,47,false,C(-100,66,5),C(-100,-66,5),C(80,66,5),C(80,-66,5)); p.Ext("Deck pillar webs","XY",24,47,false,R(-105,56,-95,66,0),R(-105,-66,-95,-56,0));
   p.Ext("Servo posts","XY",25,49,false,R(54.5,27,60,43,1),R(108,27,113.5,43,1));
   p.Ext("Bulkhead bosses","XY",25,30,false,C(122,24,4.5),C(122,-24,4.5),C(108,42,4.5),C(108,-42,4.5),C(-122,24,4.5),C(-122,-24,4.5));
   p.Ext("Boss holes","XY",21,48,true,C(-100,66,1.3),C(-100,-66,1.3),C(80,66,1.3),C(80,-66,1.3),C(122,24,1.6),C(122,-24,1.6),C(108,42,1.6),C(108,-42,1.6),C(-122,24,1.6),C(-122,-24,1.6));
   p.Ext("Driveline notch front","YZ",126,140,true,Slot(0,38,0,60,30)); p.Ext("Driveline notch rear","YZ",-140,-126,true,Slot(0,38,0,60,30));
-  p.Ext("Battery clamp bosses","XY",36,47,false,C(-26,65,4.6),C(-2,65,4.6),C(10,-67,4.6),C(30,-67,4.6),R(5.4,-66,34.6,-62,0)); p.Ext("Battery clamp insert holes","XY",35,48,true,C(-26,65,2),C(-2,65,2),C(10,-67,2),C(30,-67,2)); p.Ext("Hall bracket seat","XY",25,30,true,R(53.7,-22.3,66.3,-11.7,0)); p.Ext("Servo clearance","XY",25.5,31,true,R(63.2,24.4,104.8,45.6,0));
+  p.Ext("Battery clamp bosses","XY",36,47,false,C(-26,65,4.6),C(-2,65,4.6),C(10,-67,4.6),C(30,-67,4.6)); p.Ext("Battery clamp web","XY",36,47,false,R(6,-66,34,-62,0)); p.Ext("Battery clamp insert holes","XY",35,48,true,C(-26,65,2),C(-2,65,2),C(10,-67,2),C(30,-67,2)); p.Ext("Hall bracket seat","XY",25,30,true,R(53.7,-22.3,66.3,-11.7,0)); p.Ext("Servo clearance","XY",25.5,31,true,R(63.2,24.4,104.8,45.6,0));
   p.Ext("Gear pocket","XY",23.6,30,true,R(-116,-53,-92,26,2));
   p.Ext("Drain slots","XY",21,26,true,Slot(-30,15,-8,15,4),Slot(-30,45,-8,45,4),Slot(30,-32,50,-32,4),Slot(30,-50,50,-50,4),Slot(84,0,100,0,8));
   p.Cham("Outer floor edge",1,(c,l,e)=>Math.Abs(c[2]-22)<0.01&&(Math.Abs(c[1])>60||Math.Abs(c[0])>117));

@@ -49,7 +49,7 @@ public class Pt {
   var f=(IFeature)fm.InsertRefPlane(8|(o<0?256:0),Math.Abs(o)/1000,0,0,0,0); if(f==null){ err.Add("plane "+nm); return null; } if(nm!=null) f.Name=nm; nm=f.Name; return nm; }
  public void Begin(string p,double o,string planeName){ m.ClearSelection2(true); if(!Sel(planeName,"PLANE",false,0)) err.Add("sel "+planeName); sm.InsertSketch(true); pl=p; off=o; var sk=m.GetActiveSketch2() as ISketch; T=(double[])sk.ModelToSketchTransform.ArrayData;
   int ax= p=="XY"?1:p=="YZ"?2:0; nsgn=Math.Sign(T[ax*3+2]); sm.AddToDB=true; sm.DisplayWhenAdded=false; }
- void Ln(double[] a,double[] b){ var p=S2(a[0],a[1]); var q=S2(b[0],b[1]); if(Math.Abs(p[0]-q[0])+Math.Abs(p[1]-q[1])<2e-6) return; if(sm.CreateLine(p[0],p[1],0,q[0],q[1],0)==null) err.Add("line"); }
+ public void Ln(double[] a,double[] b){ var p=S2(a[0],a[1]); var q=S2(b[0],b[1]); if(Math.Abs(p[0]-q[0])+Math.Abs(p[1]-q[1])<2e-6) return; if(sm.CreateLine(p[0],p[1],0,q[0],q[1],0)==null) err.Add("line"); }
  public void Draw(Loop l){ ents+=l.kind=="P"?l.p.Length*(l.r>0?2:1):1; if(l.kind=="C"){ var c=S2(l.cx,l.cy); if(sm.CreateCircleByRadius(c[0],c[1],0,l.r/1000)==null) err.Add("circle"); return; }
   if(l.kind=="S"||l.kind=="O"){ var q=new List<double>(); foreach(var v in l.p){ var s=S2(v[0],v[1]); q.Add(s[0]); q.Add(s[1]); q.Add(0);} if(l.kind=="S"){ q.Add(q[0]); q.Add(q[1]); q.Add(0);} if(sm.CreateSpline2(q.ToArray(),false)==null) err.Add("spline"); return; }
   int n=l.p.Length; var A=new double[n][]; var B=new double[n][]; var M=new double[n][];

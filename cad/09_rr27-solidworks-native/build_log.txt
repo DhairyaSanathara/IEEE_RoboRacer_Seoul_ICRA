@@ -311,3 +311,12 @@
 16:14:26 OK   WH_nut_M4  bodies 1  cm3 0.17  box -4.6 1.0 -4.6 4.6 6.0 4.6  links 0  17s
 16:14:46 OK   DR_stub_axle  bodies 1  cm3 2.80  box -8.4 76.0 -8.4 8.4 131.5 8.4  links 0  20s
 16:14:46 layout: 167 components, 126 planes, 22 axes, 81 different parts
+19:28:03 STALL RR27-M-27a_rear_camera_bracket try 1: SolidWorks restarted
+12:58:00 IMPORT RR27-M-05_xt60_double_holder saved True bodies 1 sw-box mm -19.80 -15.00 0.00 19.80 15.00 22.00  16s
+12:58:06 IMPORT RR27-M-06_cable_clip saved True bodies 1 sw-box mm -10.00 -5.00 0.00 10.00 5.00 11.45  4s
+12:58:10 IMPORT RR27-M-07_antenna_holder saved True bodies 1 sw-box mm -15.00 -6.00 0.00 29.00 6.00 25.00  4s
+12:58:23 IMPORT RR27-M-08a_nut_rail_5 saved True bodies 1 sw-box mm -49.00 -5.00 0.00 49.00 5.00 4.00  4s
+12:58:27 IMPORT RR27-M-08b_nut_rail_8 saved True bodies 1 sw-box mm -79.00 -5.00 0.00 79.00 5.00 4.00  4s
+14:52:42 ENVELOPE length 554.0 width 300.9 height 306.9  z from -0.5 to 306.4 x -264.0 to 290.0
+14:52:47 MASS 5293 g  CG fwd -17.9 left 0.3 up 87.1  parts 286
+14:54:40 PACK True files 0 errors 0

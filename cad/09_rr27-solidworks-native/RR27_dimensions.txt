@@ -20,8 +20,8 @@
 "BOX_W"= 126mm 'signature box outside size. RULE says 120 x 120; 126 leaves margin, VERIFY with the organisers
 "BOX_TOP"= 303mm 'RULE: walls must cover 100 to 300
 "BOX_X"= -93.5mm 'signature box centre
-"CAM_Z"= 211mm 'camera optical centre height (ours)
-"CAM_PITCH"= 96mm 'distance between the two D435i (ours)
+"CAM_Z"= 211mm 'front camera optical centre height (ours)
+"CAM_R_Z"= 262mm 'rear camera optical centre height (ours)
 "JET_X"= 86mm 'Jetson Nano B01 hole pattern
 "JET_Y"= 58mm 'Jetson Nano B01 hole pattern
 "BODY_T"= 0.5mm 'body shell thickness (ours)
