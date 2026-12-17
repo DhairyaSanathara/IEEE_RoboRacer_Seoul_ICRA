@@ -20,3 +20,8 @@ The SolidWorks model is **5.29 kg**, which is 290 g over the 5.0 kg rule. That m
 
 ## Not re-checked here
 The 16 Dec checks already cover M-05 XT60 holder, M-06 clips, M-07 antenna holder, M-08 nut rails, M-09 thumb knobs and M-10/M-11 bench IMU mounts. They are all PASS when built as listed: the nut rails are bonded and loaded in compression.
+
+## Update 17 Dec (after fixes, commit a9b583f)
+- **M-38b shelf: PASS.** The 2.4 x 8 rim and cross ribs raise the section stiffness about 10x, from 198 to about 1,940 mm4. The first mode goes from about 58-84 Hz to about **180-250 Hz**: the low figure is for 4-corner support, the high one for the beam bound. Both are above the 100 Hz tray rule. The fit is confirmed in the SolidWorks car: the pillars are at (±50, ±54), matching the 108 x 100 holes, and the box is 126 outside, 122.8 inside.
+- **M-12b power-board tray (upright): PASS.** With the cheeks it becomes a channel, at about **115-210 Hz**. The lower figure uses the mean cheek depth and the higher one the root depth. The SolidWorks thread estimated 158 Hz. Clamping two M3 at the root adds under 1% compliance. The old part was 23-38 Hz, depending on the board mass assumed.
+- **M-26e (5.1 mm holes for sleeves) and M-35b (OD 8 bosses): PASS.**
