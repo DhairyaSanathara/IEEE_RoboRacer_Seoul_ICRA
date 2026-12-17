@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 17 Dec 2026
+
+### Strength re-check of the 17 Dec "print now" mounts
+Re-checked the mounts from the SolidWorks thread (M-12, M-26d, M-33, M-34, M-35, M-36, M-38) using geometry measured from their STLs. M-38 box shelf fails on vibration: its flat 3 mm floor resonates at about 60 Hz, near the drivetrain, and it carries the kill relay. Fix: add a rim and cross ribs, and use 4 screws. M-12 power-board tray fails only if it stands upright held by its bottom edge (~26 Hz); fix with a gusset or a top tie. M-26d camera clamp needs metal compression sleeves. The rest pass. The model mass is 5.29 kg, 290 g over the rule.
+Files: repo `planning/vehicle/structural-validation-2026-12-16/recheck-2026-12-17/` · Drive [Strength and load validation - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/10vdjnJO9cvbxKc2KbZ16b_JKqyKVhhtp)
+
 ## 16 Dec 2026
 
 ### Aluminium vs carbon fibre verdict for every plate and metal part
