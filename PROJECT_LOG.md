@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 17 Dec 2026
 
+### Power board tray M-12, IMU mount M-36 and 5 more printed parts
+Built in SolidWorks on the laptop and checked in the full car with no clashes. M-12 holds the BFMC power board (80 x 57) upright on the box shelf. It uses 3 M2 inserts on integral posts, rests under the free edges, cable-tie slots and 2 thumb screws. This replaces the BFMC loose 5 mm tubes and the unsupported overhang. Check the 3 board holes on the real board before printing. M-36 is the rigid BNO085 mount on the camera bar and is the one to print (M-10/M-11 are bench only: too wide for the deck gap, and the camera blocks them). Also added: M-33 Jetson Nano tray, M-34 fan guard, M-35 Nucleo tray, M-38 box shelf, M-26d front camera clamp (items 12-16). None has had a strength test yet. The model weighs 5.29 kg, over the 5 kg limit: weigh the real chassis.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
 ### IMU mount redesigned (rigid, keyed) for printing
 Sd reported that the BFMC IMU mount was a problem. New BNO085 mounts are rigid (13 Dec team decision): M-10 on the deck grid (60 x 40, 4 M2.5 inserts on the Adafruit 20.4 x 17.8 pattern, keyed with one dowel and one slot, +X arrow), and M-11a/b, which clamps onto the 20 x 20 carbon camera spine. Both are in the PRINT NOW folder. The power board tray M-12 is next, from the BFMC CAD outline.
 Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
