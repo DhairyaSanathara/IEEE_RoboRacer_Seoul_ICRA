@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 17 Dec 2026
 
+### Strength re-check fixes: shelf, power board tray, camera clamp, Nucleo tray
+The strength thread re-checked the new mounts. The box shelf failed on vibration (about 60 Hz, on the 62 Hz driveshaft line, carrying the kill relay). The power board tray was too floppy standing upright. New versions replace the old ones in the PRINT NOW folder: M-38b (rim and cross ribs, 4 corner screws), M-12b (side cheeks make it a channel, about 150 Hz estimated), M-26e (5.1 mm holes for metal sleeves) and M-35b (M3 bosses OD 8). They were made by editing the laptop's STLs in the cloud. The SolidWorks parts still need the same changes.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
 ### Power board tray M-12, IMU mount M-36 and 5 more printed parts
 Built in SolidWorks on the laptop and checked in the full car with no clashes. M-12 holds the BFMC power board (80 x 57) upright on the box shelf. It uses 3 M2 inserts on integral posts, rests under the free edges, cable-tie slots and 2 thumb screws. This replaces the BFMC loose 5 mm tubes and the unsupported overhang. Check the 3 board holes on the real board before printing. M-36 is the rigid BNO085 mount on the camera bar and is the one to print (M-10/M-11 are bench only: too wide for the deck gap, and the camera blocks them). Also added: M-33 Jetson Nano tray, M-34 fan guard, M-35 Nucleo tray, M-38 box shelf, M-26d front camera clamp (items 12-16). None has had a strength test yet. The model weighs 5.29 kg, over the 5 kg limit: weigh the real chassis.
 Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
