@@ -28,6 +28,22 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 17 Dec 2026
+
+### Strength re-check of the 17 Dec "print now" mounts
+Re-checked the mounts from the SolidWorks thread (M-12, M-26d, M-33, M-34, M-35, M-36, M-38) using geometry measured from their STLs. M-38 box shelf fails on vibration: its flat 3 mm floor resonates at about 60 Hz, near the drivetrain, and it carries the kill relay. Fix: add a rim and cross ribs, and use 4 screws. M-12 power-board tray fails only if it stands upright held by its bottom edge (~26 Hz); fix with a gusset or a top tie. M-26d camera clamp needs metal compression sleeves. The rest pass. The model mass is 5.29 kg, 290 g over the rule.
+Files: repo `planning/vehicle/structural-validation-2026-12-16/recheck-2026-12-17/` · Drive [Strength and load validation - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/10vdjnJO9cvbxKc2KbZ16b_JKqyKVhhtp)
+
+## 16 Dec 2026
+
+### Aluminium vs carbon fibre verdict for every plate and metal part
+Compared the two materials part by part on the same load cases (mass, CG, bending and twist stiffness, bottom-strike strength, failure mode, heat, threads, cost). Verdict: a 7075-T6 3 mm bottom plate; CF top deck, electronics deck, box plates and strap; a 20x20 CF square-tube camera spine; 6061 for the motor mount, VESC tray and blocks. Versus the CAD that is +15 g, with the CG 4.7 mm lower (rollover 1.24 -> 1.30 g). All-aluminium would be 96 g over the 5 kg limit. Also includes material tests M1-M6 and the list of software to install.
+Files: repo `planning/vehicle/structural-validation-2026-12-16/aluminium-vs-carbon-fibre/` · Drive [Strength and load validation - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/10vdjnJO9cvbxKc2KbZ16b_JKqyKVhhtp)
+
+### Strength and load validation plan for the RR27 car
+Derived nine load cases from the 5 kg design mass, speed and geometry: foam crash 50 g, hard crash 100 g on parts, 0.43 m ramp landing 16 g, bottom-out 45 g, rollover 60 g upside down, cornering and braking 1.2-1.3 g, motor torque, vibration (first mode at least 150 Hz for camera and IMU mounts) and screw clamping. Checked 31 printed mounts and variants in PETG/TPU, including layer direction: 21 pass, 1 marginal, 9 fail as planned. The fixes are an aluminium spine for the camera pod (PETG gives 129 Hz), an aluminium VESC tray (too hot for PETG), a ribbed bumper carrier, screws instead of clips for the box shelf, and battery stops printed on their side. CP03, CP10 and CP11g stay metal. Also includes a SolidWorks Simulation how-to, the mount standard RR27-MS1 (shared with the SolidWorks car thread), print settings, 12 bench and track tests, and a 30-item VERIFY list.
+Files: repo `planning/vehicle/structural-validation-2026-12-16/` · Drive [Strength and load validation - RR27 race car (16 Dec 2026)](https://drive.google.com/drive/folders/10vdjnJO9cvbxKc2KbZ16b_JKqyKVhhtp)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
