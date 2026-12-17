@@ -1,0 +1,1 @@
+./CloseAll.exe > ../run27.txt; ./Asm.exe skel 1 2 4 3 top >> ../run27.txt 2>&1; echo ASM $? >> ../run27.txt; ./Check.exe env clash > ../run28.txt 2>&1; ./Check.exe fov > ../run29.txt 2>&1; ./CloseAll.exe >/dev/null; ./Out.exe print > ../run30.txt 2>&1; echo CHAIN DONE >> ../run30.txt

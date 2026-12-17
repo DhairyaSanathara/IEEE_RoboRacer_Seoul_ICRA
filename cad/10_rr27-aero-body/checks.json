@@ -1,0 +1,236 @@
+{
+ "tyre_min_clearance_mm": [
+  {
+   "gap": 6.4,
+   "wheel": "front",
+   "side": 1,
+   "steer": 25,
+   "bump": 35,
+   "body_point": [
+    134,
+    85,
+    135
+   ]
+  },
+  {
+   "gap": 6.4,
+   "wheel": "front",
+   "side": -1,
+   "steer": -25,
+   "bump": 35,
+   "body_point": [
+    125,
+    -81,
+    126
+   ]
+  },
+  {
+   "gap": 6.9,
+   "wheel": "front",
+   "side": -1,
+   "steer": -20,
+   "bump": 35,
+   "body_point": [
+    105,
+    -83,
+    104
+   ]
+  },
+  {
+   "gap": 7.6,
+   "wheel": "front",
+   "side": -1,
+   "steer": 25,
+   "bump": 35,
+   "body_point": [
+    203,
+    -78,
+    122
+   ]
+  },
+  {
+   "gap": 7.6,
+   "wheel": "front",
+   "side": 1,
+   "steer": 20,
+   "bump": 35,
+   "body_point": [
+    106,
+    83,
+    109
+   ]
+  },
+  {
+   "gap": 8.2,
+   "wheel": "front",
+   "side": 1,
+   "steer": -25,
+   "bump": 35,
+   "body_point": [
+    207,
+    75,
+    110
+   ]
+  }
+ ],
+ "keepout_points_inside": {
+  "RR27_AERO_01_main_body_OML": 0,
+  "RR27_AERO_02_camera_pod_OML": 0,
+  "RR27_AERO_03_pylon_NACA0025": 0
+ },
+ "keepout_min_gap_below_lower_ray_main_body_mm": 0.6,
+ "asm_parts_crossing_main_skin": [
+  {
+   "bbox": [
+    168,
+    57,
+    37,
+    189,
+    87,
+    149
+   ],
+   "pts_outside": 2,
+   "pts_inside": 21,
+   "outside_extent": [
+    178,
+    79,
+    111,
+    181,
+    79,
+    117
+   ]
+  },
+  {
+   "bbox": [
+    183,
+    -12,
+    150,
+    187,
+    12,
+    186
+   ],
+   "pts_outside": 53,
+   "pts_inside": 15,
+   "outside_extent": [
+    183,
+    -8,
+    173,
+    187,
+    8,
+    186
+   ]
+  },
+  {
+   "bbox": [
+    180,
+    -3,
+    155,
+    196,
+    3,
+    161
+   ],
+   "pts_outside": 31,
+   "pts_inside": 38,
+   "outside_extent": [
+    181,
+    -2,
+    157,
+    196,
+    2,
+    161
+   ]
+  },
+  {
+   "bbox": [
+    -32,
+    -95,
+    99,
+    165,
+    95,
+    102
+   ],
+   "pts_outside": 3,
+   "pts_inside": 50,
+   "outside_extent": [
+    -32,
+    -95,
+    99,
+    92,
+    95,
+    102
+   ]
+  },
+  {
+   "bbox": [
+    94,
+    -82,
+    105,
+    100,
+    82,
+    234
+   ],
+   "pts_outside": 44,
+   "pts_inside": 17,
+   "outside_extent": [
+    94,
+    -82,
+    174,
+    100,
+    82,
+    234
+   ]
+  },
+  {
+   "bbox": [
+    -38,
+    -60,
+    91,
+    -35,
+    60,
+    306
+   ],
+   "pts_outside": 3,
+   "pts_inside": 29,
+   "outside_extent": [
+    -35,
+    -60,
+    306,
+    -35,
+    60,
+    306
+   ]
+  },
+  {
+   "bbox": [
+    -28,
+    7,
+    110,
+    72,
+    86,
+    112
+   ],
+   "pts_outside": 2,
+   "pts_inside": 62,
+   "outside_extent": [
+    -28,
+    86,
+    110,
+    -28,
+    86,
+    112
+   ]
+  }
+ ],
+ "body_envelope_mm": {
+  "min": [
+   -158.0,
+   -134.1,
+   40.0
+  ],
+  "max": [
+   258.0,
+   133.9,
+   311.0
+  ]
+ }
+}

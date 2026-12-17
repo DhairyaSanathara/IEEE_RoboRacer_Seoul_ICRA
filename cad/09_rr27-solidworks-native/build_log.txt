@@ -1,0 +1,351 @@
+13:19:11 WARN TEST  bodies 8  cm3 204.77  box -90.0 -60.0 -20.0 300.0 50.0 210.0  links 0  67s  !! eq D1@Floor; eq D19@Floor
+13:24:52 WARN CH_tub  bodies 1  cm3 164.74  box -134.0 -73.0 22.0 134.0 73.0 49.0  links 2  106s  !! FEATURE FAILED Outer floor radius; FEATURE FAILED Wall top radius
+13:25:38 OK   FR_bulkhead  bodies 1  cm3 99.56  box -46.0 -40.0 24.0 22.0 40.0 86.0  links 4  46s
+13:26:34 WARN SU_a_arm  bodies 1  cm3 14.80  box -34.0 30.0 25.0 34.0 93.0 45.0  links 4  56s  !! FEATURE FAILED Truss ribs
+13:26:56 OK   WH_wheel  bodies 1  cm3 37.60  box -40.5 -20.5 -40.5 40.5 20.5 40.5  links 0  23s
+13:27:36 OK   WH_tyre  bodies 1  cm3 79.70  box -55.5 -21.5 -55.5 55.5 21.5 55.5  links 0  39s
+13:29:28 WARN CH_tub  bodies 1  cm3 164.74  box -134.0 -73.0 22.0 134.0 73.0 49.0  links 2  91s  !! FEATURE FAILED Outer floor edge
+13:29:55 WARN CH_nerf_bar  bodies 1  cm3 16.67  box -76.1 62.3 28.0 75.9 98.0 44.0  links 0  27s  !! FEATURE FAILED Rail radius
+13:30:42 OK   FR_bulkhead  bodies 1  cm3 99.56  box -46.0 -40.0 24.0 22.0 40.0 86.0  links 4  47s
+13:30:59 WARN FR_skid_plate  bodies 1  cm3 0.81  box 36.0 -2.0 21.8 66.2 2.0 42.0  links 0  16s  !! FEATURE FAILED Skid; FEATURE FAILED Plan taper; FEATURE FAILED Holes; no edges Edges
+13:31:23 OK   FR_shock_tower_front  bodies 1  cm3 35.30  box 16.0 -80.0 52.0 25.0 80.0 152.0  links 0  24s
+13:31:47 OK   RR_shock_tower_rear  bodies 1  cm3 38.30  box 16.0 -82.0 52.0 25.0 82.0 165.0  links 0  24s
+13:32:05 OK   FR_tie_bar  bodies 1  cm3 9.16  box -22.0 -32.6 86.0 18.0 32.6 92.0  links 0  17s
+13:33:08 WARN SU_a_arm  bodies 1  cm3 15.16  box -34.0 30.0 25.0 34.0 93.0 45.0  links 4  63s  !! FEATURE FAILED Diagonal rib A; FEATURE FAILED Diagonal rib B
+13:33:21 OK   SU_pin_inner  bodies 1  cm3 0.35  box -27.0 -1.5 -1.5 23.0 1.5 1.5  links 0  12s
+13:33:32 OK   SU_pin_outer  bodies 1  cm3 0.26  box -18.5 -1.5 -1.5 18.5 1.5 1.5  links 0  11s
+13:33:54 WARN SU_caster_block  bodies 3  cm3 2.75  box -9.4 82.8 24.8 9.4 109.0 82.0  links 3  22s  !! FEATURE FAILED C frame; FEATURE FAILED Axle window; no edges Edge break
+13:34:19 OK   SU_steering_block_L  bodies 1  cm3 12.03  box -26.6 93.0 38.6 11.0 115.0 71.4  links 1  24s
+13:34:43 OK   SU_steering_block_R  bodies 1  cm3 12.03  box -11.0 93.0 38.6 26.6 115.0 71.4  links 1  24s
+13:35:09 WARN SU_rear_carrier  bodies 1  cm3 16.14  box -11.0 82.8 24.8 11.0 115.0 86.0  links 3  25s  !! FEATURE FAILED Edge break
+13:35:31 OK   WH_wheel  bodies 1  cm3 37.60  box -40.5 -20.5 -40.5 40.5 20.5 40.5  links 0  22s
+13:36:07 OK   WH_tyre  bodies 1  cm3 79.70  box -55.5 -21.5 -55.5 55.5 21.5 55.5  links 0  35s
+13:36:23 OK   WH_hex_hub  bodies 1  cm3 0.66  box -6.0 -10.5 -6.9 6.0 -3.6 6.9  links 0  16s
+13:36:40 OK   WH_nut_M4  bodies 1  cm3 0.19  box -4.6 1.0 -4.6 4.6 6.0 4.6  links 0  17s
+13:36:58 OK   WH_bearing_5x11x4  bodies 1  cm3 0.25  box -5.5 -2.0 -5.5 5.5 2.0 5.5  links 0  18s
+13:37:17 OK   WH_bearing_8x16x5  bodies 1  cm3 0.65  box -8.0 -2.0 -8.0 8.0 2.0 8.0  links 0  18s
+13:37:38 OK   DR_stub_axle  bodies 1  cm3 2.81  box -8.4 76.0 -8.4 8.4 131.5 8.4  links 0  21s
+13:38:01 OK   DR_cvd_shaft  bodies 1  cm3 2.54  box -7.6 43.5 -6.4 7.6 83.2 6.4  links 0  22s
+13:54:23 STALL BD_aero_body try 1: SolidWorks restarted
+14:12:00 OK   BD_aero_body  bodies 1  cm3 342.14  box -252.0 -153.2 16.3 238.5 153.0 212.5  links 1  76s
+14:13:44 OK   BD_camera_canopy  bodies 1  cm3 77.42  box -33.5 -118.9 144.4 150.0 106.9 298.0  links 1  92s
+14:14:06 OK   BD_eva_bumper  bodies 1  cm3 545.36  box 238.3 -116.0 35.0 290.0 116.0 89.0  links 0  21s
+14:14:42 WARN BX_signature_box  bodies 1  cm3 249.31  box -60.0 -60.0 95.0 60.0 60.0 300.5  links 3  35s  !! eq D2@Outside sketch; eq D3@Outside sketch; eq D4@Outside sketch
+14:15:04 OK   BX_lid  bodies 1  cm3 35.59  box -60.0 -60.0 300.5 60.0 60.0 303.0  links 3  21s
+14:15:39 WARN SU_caster_block  bodies 2  cm3 9.34  box -9.4 82.8 24.8 9.4 110.0 82.0  links 3  35s  !! FEATURE FAILED Edge break
+14:16:42 OK   SU_a_arm  bodies 1  cm3 15.73  box -34.0 30.0 25.0 34.0 93.0 45.0  links 4  61s
+14:17:45 OK   CH_tub  bodies 1  cm3 166.04  box -134.0 -73.0 22.0 134.0 73.0 49.0  links 2  62s
+14:18:11 OK   CH_nerf_bar  bodies 1  cm3 16.29  box -76.1 62.3 28.0 75.9 98.0 44.0  links 0  25s
+14:19:01 OK   FR_bulkhead  bodies 1  cm3 99.56  box -46.0 -40.0 24.0 22.0 40.0 86.0  links 4  49s
+14:19:23 OK   FR_skid_plate  bodies 1  cm3 47.06  box -60.0 -40.0 17.5 70.0 40.0 44.0  links 0  21s
+14:19:54 OK   FR_shock_tower_front  bodies 1  cm3 33.93  box 16.0 -80.0 52.0 33.8 80.0 142.0  links 0  30s
+14:20:25 OK   RR_shock_tower_rear  bodies 1  cm3 38.89  box 16.0 -82.0 52.0 33.8 82.0 165.0  links 0  30s
+14:20:55 OK   SU_rear_carrier  bodies 1  cm3 16.13  box -11.0 82.8 24.8 11.0 115.0 86.0  links 3  29s
+14:21:28 OK   EL_deck  bodies 1  cm3 106.12  box -155.0 -88.0 92.0 98.0 88.0 95.0  links 2  33s
+14:21:57 OK   EL_camera_pylon  bodies 1  cm3 61.13  box 20.5 -93.0 95.0 91.5 93.0 213.0  links 1  28s
+14:22:19 OK   BD_bumper_carrier  bodies 1  cm3 29.77  box 232.2 -96.0 37.0 236.6 96.0 84.0  links 0  21s
+14:22:48 WARN BD_rear_bumper  bodies 1  cm3 32.72  box -264.0 -100.0 36.0 -232.3 100.0 58.0  links 0  28s  !! FEATURE FAILED Edges
+14:23:11 OK   BX_shelf  bodies 1  cm3 43.76  box -150.0 -56.5 97.0 -40.0 56.5 136.0  links 0  23s
+14:24:35 OK   CH_battery_hold_down  bodies 1  cm3 5.02  box -24.0 3.0 29.0 -8.0 64.0 73.0  links 0  26s
+14:27:26 STALL SH_front_body try 1: SolidWorks restarted
+14:28:50 OK   SH_front_body  bodies 1  cm3 9.55  box -10.4 -10.4 43.8 10.4 10.4 99.4  links 0  25s
+14:29:12 OK   SH_front_shaft  bodies 1  cm3 2.09  box -10.2 -10.2 -4.6 10.2 10.2 43.7  links 0  20s
+14:29:28 OK   SH_front_spring  bodies 1  cm3 0.78  box -10.2 -10.5 14.7 10.2 10.5 68.6  links 0  16s
+14:32:19 STALL SH_rear_body try 1: SolidWorks restarted
+14:36:51 STALL SH_rear_body try 2: SolidWorks restarted
+14:40:21 OK   SH_rear_body  bodies 1  cm3 11.91  box -10.4 -10.4 53.4 10.4 10.4 122.0  links 0  24s
+14:40:41 OK   SH_rear_shaft  bodies 1  cm3 2.18  box -10.2 -10.2 -4.6 10.2 10.2 53.4  links 0  19s
+14:40:57 OK   SH_rear_spring  bodies 1  cm3 0.78  box -10.2 -10.2 14.7 10.2 10.2 91.3  links 0  15s
+14:41:21 OK   LK_toe  bodies 1  cm3 2.38  box -4.8 -4.8 -3.6 73.0 4.8 3.6  links 0  23s
+14:41:45 OK   LK_camber_front  bodies 1  cm3 2.45  box -4.8 -4.8 -3.6 76.3 4.8 3.6  links 0  23s
+14:42:10 OK   LK_camber_rear  bodies 1  cm3 2.25  box -4.8 -4.8 -3.6 66.9 4.8 3.6  links 0  23s
+14:42:33 OK   LK_servo  bodies 1  cm3 1.75  box -4.8 -4.8 -3.6 42.9 4.8 3.6  links 0  23s
+14:42:55 OK   ST_bellcrank_L  bodies 1  cm3 1.82  box -16.5 -6.2 63.2 20.5 16.5 71.0  links 0  21s
+14:43:17 OK   ST_bellcrank_R  bodies 1  cm3 1.82  box -16.5 -16.5 63.2 20.5 6.2 71.0  links 0  21s
+14:43:40 OK   ST_post_bracket  bodies 1  cm3 5.31  box 117.0 -30.0 30.0 130.0 30.0 71.5  links 0  22s
+14:43:57 OK   ST_tie_link  bodies 1  cm3 1.29  box 108.0 -22.0 59.0 116.0 22.0 63.9  links 0  16s
+14:44:27 OK   ST_servo_2075  bodies 1  cm3 30.81  box -27.0 -10.0 26.0 27.0 10.0 69.0  links 0  29s
+14:44:45 OK   ST_servo_horn  bodies 1  cm3 0.72  box -4.9 -20.5 0.0 4.9 5.0 4.5  links 0  17s
+14:45:09 OK   DR_motor_velineon_3500  bodies 1  cm3 46.79  box -20.0 -18.0 -18.0 54.0 18.0 18.0  links 0  24s
+14:45:29 OK   DR_pinion_15T  bodies 1  cm3 0.95  box -3.5 -6.8 -6.7 6.5 6.8 6.8  links 0  19s
+14:45:52 OK   DR_spur_54T  bodies 1  cm3 3.38  box -2.5 -22.4 -22.4 2.5 22.4 22.4  links 0  22s
+14:46:11 OK   DR_centre_diff  bodies 1  cm3 7.65  box -17.0 -11.9 -11.9 9.0 11.9 11.9  links 0  18s
+14:46:29 OK   DR_centre_shaft  bodies 1  cm3 11.92  box 0.0 -5.8 -5.8 216.0 5.8 5.8  links 0  17s
+14:47:35 WARN DR_motor_mount  bodies 1  cm3 8.04  box -94.0 -50.0 25.0 -90.0 10.0 69.0  links 2  30s  !! eq D2@Motor boss bore sketch
+14:47:57 WARN DR_gear_cover  bodies 1  cm3 8.06  box -115.0 -52.0 24.0 -94.4 24.0 72.0  links 0  21s  !! no edges Outer radius
+14:48:33 OK   BD_camera_canopy  bodies 1  cm3 35.32  box -32.0 -112.2 143.7 178.5 112.1 300.9  links 1  33s
+14:49:43 OK   BD_aero_body  bodies 1  cm3 139.11  box -252.0 -153.9 15.6 238.5 158.4 194.9  links 1  70s
+14:50:12 OK   BX_signature_box  bodies 1  cm3 263.84  box -63.0 -63.0 95.0 63.0 63.0 300.5  links 3  28s
+14:50:31 OK   BX_lid  bodies 1  cm3 39.27  box -63.0 -63.0 300.5 63.0 63.0 303.0  links 3  19s
+14:50:53 OK   BX_shelf  bodies 1  cm3 43.76  box -150.0 -56.5 97.0 -40.0 56.5 136.0  links 0  21s
+14:51:25 OK   EL_deck  bodies 1  cm3 113.94  box -155.0 -87.9 92.0 124.0 87.9 95.0  links 2  31s
+14:51:55 OK   EL_camera_pylon  bodies 1  cm3 60.85  box 56.5 -93.0 95.0 125.5 93.0 213.0  links 1  29s
+14:52:27 OK   SU_caster_block  bodies 1  cm3 10.55  box -13.0 82.8 24.8 13.0 110.0 82.0  links 3  31s
+14:52:58 OK   SU_rear_carrier  bodies 1  cm3 17.71  box -13.0 82.8 24.8 13.0 115.0 86.0  links 3  30s
+14:53:30 OK   BD_rear_bumper  bodies 1  cm3 32.52  box -264.0 -100.0 36.0 -232.3 100.0 58.0  links 0  31s
+14:53:48 OK   EL_deck_pillar_45  bodies 1  cm3 1.66  box -3.5 -4.0 0.0 3.5 4.0 45.0  links 0  17s
+14:54:03 OK   EL_standoff_M25x8  bodies 1  cm3 0.14  box -2.5 -2.9 0.0 2.5 2.9 8.0  links 0  15s
+14:54:21 OK   EL_imu_mount  bodies 1  cm3 2.29  box -20.0 -21.0 80.0 10.0 11.0 92.0  links 0  18s
+14:54:40 OK   EL_hall_bracket  bodies 1  cm3 0.90  box 54.0 -22.0 25.0 66.0 -12.0 56.0  links 0  18s
+14:54:57 OK   EL_magnet_collar  bodies 1  cm3 2.13  box -4.0 -10.5 -10.5 4.0 10.5 10.5  links 0  16s
+14:55:12 OK   EL_magnet_6x2  bodies 1  cm3 0.06  box -3.0 -3.0 8.4 3.0 3.0 10.4  links 0  14s
+14:55:28 OK   BD_body_post_rear  bodies 1  cm3 2.37  box -6.0 -6.0 0.0 6.0 6.0 82.0  links 0  16s
+14:55:47 OK   EL_drive_pack_3S5200  bodies 1  cm3 232.58  box -69.0 -23.0 0.0 72.0 23.0 37.0  links 0  18s
+14:56:45 OK   EL_compute_pack_3S2500  bodies 1  cm3 84.48  box -52.5 -17.0 0.0 55.5 17.0 24.0  links 0  21s
+14:57:09 OK   EL_FSESC_67_PRO  bodies 1  cm3 152.00  box -54.0 -46.0 0.0 50.0 46.0 22.5  links 0  24s
+14:57:31 OK   EL_receiver_iA10B  bodies 1  cm3 16.64  box -23.5 -13.1 0.0 23.5 13.1 15.0  links 0  20s
+14:57:48 OK   EL_UBEC_5V7A  bodies 1  cm3 5.70  box -21.5 -8.5 0.0 25.0 8.5 8.0  links 0  17s
+14:58:08 OK   EL_RC_relay  bodies 1  cm3 6.70  box -19.0 -8.0 0.0 19.0 8.0 17.0  links 0  19s
+14:58:24 OK   EL_fuse_holder  bodies 1  cm3 2.86  box -12.5 -4.5 0.0 12.5 4.5 17.0  links 0  15s
+14:58:44 OK   EL_URM37  bodies 1  cm3 7.82  box -14.0 -25.5 -11.0 9.0 25.5 11.0  links 0  19s
+14:59:01 OK   EL_status_LED  bodies 1  cm3 2.27  box -16.0 -16.0 0.0 16.0 16.0 3.2  links 0  16s
+14:59:22 OK   EL_fan_40x20  bodies 1  cm3 16.15  box -20.0 -20.0 0.0 20.0 20.0 20.0  links 0  21s
+14:59:40 OK   HW_M3x10  bodies 1  cm3 0.11  box -2.8 -2.8 -10.0 2.8 2.8 3.0  links 0  17s
+14:59:56 OK   HW_M25x6  bodies 1  cm3 0.06  box -2.3 -2.3 -6.0 2.3 2.3 2.5  links 0  16s
+15:00:32 OK   BD_camera_canopy  bodies 1  cm3 35.94  box -30.0 -117.3 142.6 178.0 111.3 301.7  links 1  32s
+15:01:00 OK   EL_camera_pylon  bodies 1  cm3 64.98  box 56.5 -93.0 95.0 125.5 93.0 224.0  links 1  28s
+15:01:06 IMPORT D435i_A saved True bodies 2 sw-box mm -44.91 -13.15 -25.06 45.57 13.15 0.00  4s
+15:01:10 IMPORT D435_B saved True bodies 7 sw-box mm -45.37 -12.37 -0.23 45.37 12.37 24.00  4s
+15:01:27 IMPORT BNO085_Adafruit_4754 saved True bodies 55 sw-box mm 0.00 0.00 0.00 25.40 22.86 4.53  16s
+15:01:31 IMPORT SS451A_TO92 saved True bodies 1 sw-box mm -1.15 -1.33 -2.50 3.69 2.42 7.30  3s
+15:03:05 IMPORT Nucleo_F401RE saved True bodies 518 sw-box mm -35.00 -8.42 -42.70 35.00 12.28 41.25  93s
+15:14:56 IMPORT Jetson_Nano_B01 saved True bodies 893 sw-box mm -4.00 -19.03 -2.23 96.00 62.00 28.28  710s
+15:17:38 OK   EL_hall_bracket  bodies 1  cm3 0.89  box 54.0 -22.0 25.0 66.0 -12.0 56.0  links 0  18s
+15:18:35 OK   EL_deck  bodies 1  cm3 113.94  box -155.0 -87.9 92.0 124.0 87.9 95.0  links 2  31s
+15:18:50 OK   EL_standoff_M3x10  bodies 1  cm3 0.21  box -2.8 -3.2 0.0 2.8 3.2 10.0  links 0  14s
+15:18:52 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:20:02 WARN RR27_skeleton  bodies 0  cm3 0.00  box 0.0 0.0 0.0 0.0 0.0 0.0  links 11  70s  !! eq D1@PX_m104; eq D1@PX_m93p5; eq D1@PY_m28p8
+15:20:08 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:20:11 SA1_slash_rolling_chassis inserted 0 of 109  3s
+15:21:05 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:21:06 cannot load C:\Users\Dhairya_Sd\Downloads\RoboRacer\01_CAD_working\RR27_SW_native\parts\DR_diff_output.SLDPRT 2097152
+15:21:13 SA1_slash_rolling_chassis inserted 0 of 109  9s
+15:24:50 OK   DR_diff_output  bodies 1  cm3 1.41  box -6.4 27.0 -6.4 6.4 42.8 6.4  links 0  15s
+15:24:52 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:26:08 OK   RR27_skeleton  bodies 0  cm3 0.00  box 0.0 0.0 0.0 0.0 0.0 0.0  links 14  75s
+15:26:09 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:27:06 SA1_slash_rolling_chassis inserted 109 of 109  57s
+15:28:23 ASM SA1_slash_rolling_chassis comps 108 mates ok 284 bad 0 moved 0 135s
+15:28:45 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:29:22 SA2_electronics inserted 48 of 48  37s
+15:29:40   mate? ..\bought\D435i_A:Front Plane>PX_126 e0 nosel1
+15:29:40   mate? ..\bought\D435i_A:Right Plane>PY_48 e0 nosel1
+15:29:40   mate? ..\bought\D435i_A:Top Plane>PZ_211 e0 nosel1
+15:29:40   mate? ..\bought\D435i_A:Front Plane>PX_126 e0 nosel1
+15:29:40   mate? ..\bought\D435i_A:Right Plane>PY_m48 e0 nosel1
+15:29:40   mate? ..\bought\D435i_A:Top Plane>PZ_211 e0 nosel1
+15:30:32 ASM SA2_electronics comps 47 mates ok 134 bad 6 moved 0 107s
+15:30:50 SA3_aero_body inserted 13 of 13  16s
+15:31:09 ASM SA3_aero_body comps 12 mates ok 36 bad 0 moved 0 35s
+15:34:48 TOP saved True mates 9/9
+15:35:27 mass parts\BD_eva_bumper 30 g True
+15:35:30 mass parts\EL_FSESC_67_PRO 380 g True
+15:35:33 mass parts\EL_drive_pack_3S5200 370 g True
+15:35:35 mass parts\EL_compute_pack_3S2500 190 g True
+15:35:39 mass parts\EL_receiver_iA10B 19 g True
+15:35:41 mass parts\EL_UBEC_5V7A 20 g True
+15:35:44 mass parts\EL_RC_relay 15 g True
+15:35:46 mass parts\EL_fuse_holder 4 g True
+15:35:49 mass parts\EL_URM37 25 g True
+15:35:55 mass parts\EL_status_LED 5 g True
+15:35:58 mass parts\EL_fan_40x20 15 g True
+15:36:00 mass parts\DR_motor_velineon_3500 262 g True
+15:36:03 mass parts\ST_servo_2075 45 g True
+15:36:05 mass parts\DR_centre_diff 60 g True
+15:45:51 mass bought\Jetson_Nano_B01 140 g True
+15:45:54 mass bought\D435i_A 72 g True
+15:46:10 mass bought\Nucleo_F401RE 40 g True
+15:46:16 mass bought\BNO085_Adafruit_4754 3 g True
+15:46:38 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:46:38 skip SA2_electronics
+15:47:18 ENVELOPE length 554.0 width 300.9 height 306.7  z from -0.5 to 306.2 x -264.0 to 290.0
+15:47:24 MASS 5061 g  CG fwd -11.3 left 0.6 up 83.1  parts 167
+15:48:50 CLASHES 117
+15:48:51   clash 3166.2 mm3  BD_aero_body-1 | EL_drive_pack_3S5200-1
+15:48:51   clash 1777.8 mm3  BD_aero_body-1 | EL_compute_pack_3S2500-1
+15:48:51   clash 1374.5 mm3  CH_tub-1 | CH_nerf_bar-1
+15:48:51   clash 1373.1 mm3  CH_tub-1 | CH_nerf_bar-2
+15:48:51   clash 1313.5 mm3  BD_aero_body-1 | FR_bulkhead-1
+15:48:51   clash 1312.0 mm3  BD_aero_body-1 | FR_bulkhead-2
+15:48:51   clash 1290.9 mm3  WH_wheel-1 | WH_tyre-1
+15:48:51   clash 1290.9 mm3  WH_wheel-4 | WH_tyre-4
+15:48:51   clash 1290.9 mm3  WH_wheel-2 | WH_tyre-2
+15:48:51   clash 1290.9 mm3  WH_wheel-3 | WH_tyre-3
+15:48:51   clash 1290.9 mm3  WH_wheel-4 | WH_tyre-4
+15:48:51   clash 1290.9 mm3  WH_wheel-1 | WH_tyre-1
+15:48:51   clash 1290.9 mm3  WH_wheel-2 | WH_tyre-2
+15:48:51   clash 1290.9 mm3  WH_wheel-3 | WH_tyre-3
+15:48:51   clash 1121.9 mm3  BD_aero_body-1 | CH_nerf_bar-2
+15:48:51   clash 1121.8 mm3  CH_nerf_bar-1 | BD_aero_body-1
+15:48:51   clash 1017.2 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 742.8 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 396.8 mm3  BD_aero_body-1 | ST_servo_2075-1
+15:48:51   clash 356.8 mm3  BD_aero_body-1 | FR_skid_plate-2
+15:48:51   clash 348.7 mm3  BD_aero_body-1 | SU_a_arm-1
+15:48:51   clash 348.7 mm3  BD_aero_body-1 | SU_a_arm-2
+15:48:51   clash 325.7 mm3  BD_aero_body-1 | SU_a_arm-3
+15:48:51   clash 325.7 mm3  BD_aero_body-1 | SU_a_arm-4
+15:48:51   clash 325.2 mm3  BD_aero_body-1 | FR_skid_plate-1
+15:48:51   clash 204.8 mm3  FR_bulkhead-1 | ST_bellcrank_R-1
+15:48:51   clash 204.8 mm3  FR_bulkhead-1 | ST_bellcrank_L-1
+15:48:51   clash 180.9 mm3  FR_bulkhead-1 | LK_toe-1
+15:48:51   clash 180.9 mm3  FR_bulkhead-1 | LK_toe-2
+15:48:51   clash 139.9 mm3  CH_tub-1 | CH_battery_hold_down-1
+15:48:51   clash 117.7 mm3  BD_aero_body-1 | DR_motor_mount-1
+15:48:51   clash 111.2 mm3  SU_a_arm-3 | SU_rear_carrier-1
+15:48:51   clash 111.2 mm3  SU_a_arm-4 | SU_rear_carrier-2
+15:48:51   clash 111.2 mm3  SU_a_arm-1 | SU_caster_block-1
+15:48:51   clash 111.2 mm3  SU_a_arm-2 | SU_caster_block-2
+15:48:51   clash 79.5 mm3  BD_aero_body-1 | ST_post_bracket-1
+15:48:51   clash 79.5 mm3  BD_aero_body-1 | ST_post_bracket-1
+15:48:51   clash 79.2 mm3  CH_tub-1 | EL_hall_bracket-1
+15:48:51   clash 73.9 mm3  BD_aero_body-1 | SU_pin_inner-3
+15:48:51   clash 73.9 mm3  BD_aero_body-1 | SU_pin_inner-4
+15:48:51   clash 73.2 mm3  BD_aero_body-1 | SU_pin_inner-1
+15:48:51   clash 73.2 mm3  BD_aero_body-1 | SU_pin_inner-2
+15:48:51   clash 72.0 mm3  BD_aero_body-1 | DR_gear_cover-1
+15:48:51   clash 54.2 mm3  FR_bulkhead-1 | SU_a_arm-1
+15:48:51   clash 54.2 mm3  FR_bulkhead-2 | SU_a_arm-4
+15:48:51   clash 54.2 mm3  FR_bulkhead-2 | SU_a_arm-3
+15:48:51   clash 54.2 mm3  FR_bulkhead-1 | SU_a_arm-2
+15:48:51   clash 53.2 mm3  BX_signature_box-1 | Nucleo_F401RE-1
+15:48:51   clash 51.5 mm3  CH_tub-1 | CH_battery_hold_down-1
+15:48:51   clash 47.5 mm3  BD_aero_body-1 | DR_spur_54T-1
+15:48:51   clash 45.1 mm3  BD_aero_body-1 | SU_a_arm-1
+15:48:51   clash 45.1 mm3  BD_aero_body-1 | SU_a_arm-2
+15:48:51   clash 44.9 mm3  BD_aero_body-1 | SU_a_arm-4
+15:48:51   clash 44.9 mm3  BD_aero_body-1 | SU_a_arm-3
+15:48:51   clash 44.1 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 36.4 mm3  BX_signature_box-1 | Jetson_Nano_B01-1
+15:48:51   clash 35.5 mm3  FR_bulkhead-1 | DR_diff_output-2
+15:48:51   clash 35.5 mm3  FR_bulkhead-2 | DR_diff_output-3
+15:48:51   clash 35.5 mm3  FR_bulkhead-2 | DR_diff_output-4
+15:48:51   clash 35.5 mm3  FR_bulkhead-1 | DR_diff_output-1
+15:48:51   clash 28.4 mm3  SU_caster_block-2 | SU_steering_block_R-1
+15:48:51   clash 28.4 mm3  SU_caster_block-1 | SU_steering_block_L-1
+15:48:51   clash 28.4 mm3  SU_caster_block-2 | SU_steering_block_R-1
+15:48:51   clash 28.4 mm3  SU_caster_block-1 | SU_steering_block_L-1
+15:48:51   clash 25.6 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 20.8 mm3  BD_aero_body-1 | FR_bulkhead-1
+15:48:51   clash 20.8 mm3  BD_aero_body-1 | FR_bulkhead-1
+15:48:51   clash 20.7 mm3  BD_aero_body-1 | FR_bulkhead-2
+15:48:51   clash 20.7 mm3  BD_aero_body-1 | FR_bulkhead-2
+15:48:51   clash 15.8 mm3  DR_stub_axle-4 | WH_nut_M4-4
+15:48:51   clash 15.8 mm3  DR_stub_axle-3 | WH_nut_M4-3
+15:48:51   clash 15.8 mm3  DR_stub_axle-2 | WH_nut_M4-2
+15:48:51   clash 15.8 mm3  DR_stub_axle-1 | WH_nut_M4-1
+15:48:51   clash 15.5 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 14.9 mm3  BX_signature_box-1 | Nucleo_F401RE-1
+15:48:51   clash 14.1 mm3  BD_aero_body-1 | FR_bulkhead-1
+15:48:51   clash 14.1 mm3  BD_aero_body-1 | FR_bulkhead-1
+15:48:51   clash 14.0 mm3  BD_aero_body-1 | FR_bulkhead-2
+15:48:51   clash 14.0 mm3  BD_aero_body-1 | FR_bulkhead-2
+15:48:51   clash 11.0 mm3  BX_signature_box-1 | Nucleo_F401RE-1
+15:48:51   clash 10.3 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 10.3 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 8.2 mm3  CH_tub-1 | ST_servo_2075-1
+15:48:51   clash 8.1 mm3  EL_imu_mount-1 | BNO085_Adafruit_4754-1
+15:48:51   clash 8.1 mm3  EL_imu_mount-1 | BNO085_Adafruit_4754-1
+15:48:51   clash 5.8 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 5.8 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.9 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.8 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.8 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.8 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.7 mm3  BD_aero_body-1 | DR_motor_velineon_3500-1
+15:48:51   clash 4.0 mm3  BD_aero_body-1 | EL_hall_bracket-1
+15:48:51   clash 4.0 mm3  BD_aero_body-1 | EL_hall_bracket-1
+15:48:51   clash 3.6 mm3  DR_stub_axle-2 | WH_wheel-2
+15:48:51   clash 3.6 mm3  DR_stub_axle-4 | WH_wheel-4
+15:48:51   clash 3.6 mm3  DR_stub_axle-3 | WH_wheel-3
+15:48:51   clash 3.6 mm3  DR_stub_axle-1 | WH_wheel-1
+15:48:51   clash 3.5 mm3  CH_tub-1 | CH_nerf_bar-2
+15:48:51   clash 3.3 mm3  CH_tub-1 | BD_aero_body-1
+15:48:51   clash 2.5 mm3  BD_aero_body-1 | HW_M3x10-10
+15:48:51   clash 2.5 mm3  BD_aero_body-1 | HW_M3x10-5
+15:48:51   clash 0.5 mm3  SU_a_arm-4 | SH_rear_shaft-2
+15:48:51   clash 0.5 mm3  SU_a_arm-1 | SH_front_shaft-1
+15:48:51   clash 0.5 mm3  SU_a_arm-3 | SH_rear_shaft-1
+15:48:51   clash 0.5 mm3  SU_a_arm-2 | SH_front_shaft-2
+15:48:51   clash 0.3 mm3  BX_signature_box-1 | Nucleo_F401RE-1
+15:48:51   clash 0.3 mm3  BX_signature_box-1 | Nucleo_F401RE-1
+15:48:51   clash 0.2 mm3  ST_post_bracket-1 | HW_M3x10-5
+15:48:51   clash 0.2 mm3  ST_post_bracket-1 | HW_M3x10-10
+15:48:51   clash 0.2 mm3  DR_spur_54T-1 | DR_pinion_15T-1
+15:48:51   clash 0.0 mm3  EL_camera_pylon-1 | HW_M3x10-9
+15:54:01 OK   BD_aero_body  bodies 1  cm3 86.38  box -252.0 -153.9 27.3 238.5 158.4 191.0  links 1  75s
+15:54:38 OK   BD_camera_canopy  bodies 1  cm3 40.18  box -30.0 -106.9 142.6 178.0 117.3 301.7  links 1  36s
+15:55:18 OK   EL_deck  bodies 1  cm3 97.05  box -155.0 -87.9 92.0 124.0 87.9 95.0  links 2  40s
+15:55:40 OK   EL_imu_mount  bodies 1  cm3 2.26  box -20.0 -21.0 80.0 10.0 11.0 92.0  links 0  20s
+15:56:13 OK   BX_signature_box  bodies 2  cm3 169.82  box -63.0 -63.0 95.0 63.0 63.0 300.5  links 3  33s
+15:56:55 OK   EL_camera_pylon  bodies 1  cm3 56.37  box 56.5 -93.0 95.0 125.5 93.0 224.0  links 1  40s
+15:57:25 OK   BD_bumper_carrier  bodies 1  cm3 20.91  box 232.2 -96.0 37.0 236.6 96.0 84.0  links 0  29s
+15:58:22 OK   BX_signature_box  bodies 1  cm3 171.05  box -63.0 -63.0 95.0 63.0 63.0 300.5  links 3  34s
+15:58:26 layout: 167 components, 126 planes, 22 axes, 81 different parts
+15:59:03 SA2_electronics inserted 48 of 48  38s
+15:59:07   mate? EL_standoff_M25x8:Front Plane>PX_m18 e0 nosel2
+15:59:08   mate? EL_standoff_M25x8:Front Plane>PX_m18 e0 nosel2
+15:59:08   mate? EL_standoff_M25x8:Front Plane>PX_68 e0 nosel2
+15:59:08   mate? EL_standoff_M25x8:Front Plane>PX_68 e0 nosel2
+15:59:09   mate? EL_standoff_M3x10:Front Plane>PX_m0p32 e0 nosel2
+15:59:09   mate? EL_standoff_M3x10:Front Plane>PX_0p95 e0 nosel2
+15:59:10   mate? EL_standoff_M3x10:Front Plane>PX_51p75 e0 nosel2
+15:59:10   mate? EL_fan_40x20:Front Plane>PX_24 e0 nosel2
+15:59:23   mate? ..\bought\Jetson_Nano_B01:Right Plane>PX_68 e0 nosel2
+15:59:23   mate? ..\bought\Nucleo_F401RE:Front Plane>PX_13 e0 nosel2
+16:00:23 ASM SA2_electronics comps 47 mates ok 130 bad 10 moved 0 118s
+16:00:45 SA3_aero_body inserted 13 of 13  19s
+16:01:05 ASM SA3_aero_body comps 12 mates ok 36 bad 0 moved 0 39s
+16:10:02 OK   CH_tub  bodies 1  cm3 165.68  box -134.0 -73.0 22.0 134.0 73.0 49.0  links 2  68s
+16:10:32 OK   CH_nerf_bar  bodies 1  cm3 14.33  box -75.4 64.1 27.8 75.4 98.0 44.0  links 0  29s
+16:11:35 OK   FR_bulkhead  bodies 1  cm3 105.15  box -46.0 -40.0 24.0 22.0 40.0 86.0  links 4  62s
+16:12:31 OK   SU_a_arm  bodies 1  cm3 15.14  box -33.2 30.0 25.0 33.2 93.0 45.0  links 4  55s
+16:13:02 OK   SU_steering_block_L  bodies 1  cm3 11.97  box -26.6 93.0 39.0 11.0 115.0 71.0  links 1  31s
+16:13:34 OK   SU_steering_block_R  bodies 1  cm3 11.97  box -11.0 93.0 39.0 26.6 115.0 71.0  links 1  31s
+16:14:08 OK   WH_tyre  bodies 1  cm3 85.15  box -55.5 -21.5 -55.5 55.5 21.5 55.5  links 0  34s
+16:14:26 OK   WH_nut_M4  bodies 1  cm3 0.17  box -4.6 1.0 -4.6 4.6 6.0 4.6  links 0  17s
+16:14:46 OK   DR_stub_axle  bodies 1  cm3 2.80  box -8.4 76.0 -8.4 8.4 131.5 8.4  links 0  20s
+16:14:46 layout: 167 components, 126 planes, 22 axes, 81 different parts
+19:28:03 STALL RR27-M-27a_rear_camera_bracket try 1: SolidWorks restarted
+12:58:00 IMPORT RR27-M-05_xt60_double_holder saved True bodies 1 sw-box mm -19.80 -15.00 0.00 19.80 15.00 22.00  16s
+12:58:06 IMPORT RR27-M-06_cable_clip saved True bodies 1 sw-box mm -10.00 -5.00 0.00 10.00 5.00 11.45  4s
+12:58:10 IMPORT RR27-M-07_antenna_holder saved True bodies 1 sw-box mm -15.00 -6.00 0.00 29.00 6.00 25.00  4s
+12:58:23 IMPORT RR27-M-08a_nut_rail_5 saved True bodies 1 sw-box mm -49.00 -5.00 0.00 49.00 5.00 4.00  4s
+12:58:27 IMPORT RR27-M-08b_nut_rail_8 saved True bodies 1 sw-box mm -79.00 -5.00 0.00 79.00 5.00 4.00  4s
+14:52:42 ENVELOPE length 554.0 width 300.9 height 306.9  z from -0.5 to 306.4 x -264.0 to 290.0
+14:52:47 MASS 5293 g  CG fwd -17.9 left 0.3 up 87.1  parts 286
+14:54:40 PACK True files 0 errors 0
+15:01:02 OK   RR27-M-38_power_shelf  bodies 1  cm3 43.84  box -59.5 -59.5 -5.0 59.5 59.5 3.0  links 0  33s
+15:01:57 OK   RR27-M-12_power_board_tray  bodies 1  cm3 24.53  box -43.0 -9.8 0.0 43.0 9.8 84.0  links 0  54s
+15:02:27 OK   RR27-M-35_nucleo_tray  bodies 1  cm3 19.99  box -29.8 -89.8 95.0 89.8 -10.2 106.5  links 0  29s
+15:02:48 OK   RR27-M-26d_d435i_clamp  bodies 1  cm3 10.36  box 96.6 -43.0 187.0 100.6 43.0 223.0  links 1  20s
+15:02:59 layout: 287 components, 191 planes, 22 axes, 123 different parts
+15:03:21 SA2_electronics inserted 21 of 21  22s
+15:04:12 ASM SA2_electronics comps 20 mates ok 60 bad 0 moved 0 73s
+15:04:44 SA4_mounts inserted 145 of 145  30s
+15:06:16 ASM SA4_mounts comps 144 mates ok 432 bad 0 moved 0 122s
+15:10:27 TOP saved True mates 12/12
+15:13:03 ENVELOPE length 554.0 width 300.9 height 306.9  z from -0.5 to 306.4 x -264.0 to 290.0
+15:13:08 MASS 5313 g  CG fwd -18.3 left 0.2 up 87.3  parts 287
+15:14:20 CLASHES 15
+15:14:20   clash 0.6 mm3  Nucleo_F401RE-1 | HW_M25x6-5
+15:14:20   clash 0.6 mm3  Nucleo_F401RE-1 | RR27-M-35_nucleo_tray-1
+15:14:20   clash 0.3 mm3  RR27-M-27a_rear_camera_bracket-1 | BX_signature_box-1
+15:14:20   clash 0.3 mm3  RR27-M-27a_rear_camera_bracket-1 | BX_signature_box-1
+15:14:20   clash 0.2 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:20   clash 0.2 mm3  DR_spur_54T-1 | DR_pinion_15T-1
+15:14:20   clash 0.1 mm3  EL_usb_cable_rear_camera-1 | RR27-M-38_power_shelf-1
+15:14:20   clash 0.1 mm3  EL_receiver_iA10B-1 | RR27-M-39b_receiver_bridge-1
+15:14:21   clash 0.1 mm3  EL_receiver_iA10B-1 | RR27-M-39b_receiver_bridge-1
+15:14:21   clash 0.0 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:21   clash 0.0 mm3  EL_UBEC_5V7A-1 | RR27-M-40b_ubec_bridge-1
+15:14:21   clash 0.0 mm3  ST_post_bracket-1 | HW_M3x10-5
+15:14:21   clash 0.0 mm3  ST_post_bracket-1 | HW_M3x10-10
+15:14:21   clash 0.0 mm3  SH_front_body-1 | RR27-M-25a_body_post_front-1
+15:14:21   clash 0.0 mm3  SH_front_body-2 | RR27-M-25a_body_post_front-2
+15:18:28 PACK True files 0 errors 0

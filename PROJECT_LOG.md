@@ -28,6 +28,42 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 17 Dec 2026
+
+### Strength re-check fixes: shelf, power board tray, camera clamp, Nucleo tray
+The strength thread re-checked the new mounts. The box shelf failed on vibration (about 60 Hz, on the 62 Hz driveshaft line, carrying the kill relay). The power board tray was too floppy standing upright. New versions replace the old ones in the PRINT NOW folder: M-38b (rim and cross ribs, 4 corner screws), M-12b (side cheeks make it a channel, about 150 Hz estimated), M-26e (5.1 mm holes for metal sleeves) and M-35b (M3 bosses OD 8). They were made by editing the laptop's STLs in the cloud. The SolidWorks parts still need the same changes.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
+### Power board tray M-12, IMU mount M-36 and 5 more printed parts
+Built in SolidWorks on the laptop and checked in the full car with no clashes. M-12 holds the BFMC power board (80 x 57) upright on the box shelf. It uses 3 M2 inserts on integral posts, rests under the free edges, cable-tie slots and 2 thumb screws. This replaces the BFMC loose 5 mm tubes and the unsupported overhang. Check the 3 board holes on the real board before printing. M-36 is the rigid BNO085 mount on the camera bar and is the one to print (M-10/M-11 are bench only: too wide for the deck gap, and the camera blocks them). Also added: M-33 Jetson Nano tray, M-34 fan guard, M-35 Nucleo tray, M-38 box shelf, M-26d front camera clamp (items 12-16). None has had a strength test yet. The model weighs 5.29 kg, over the 5 kg limit: weigh the real chassis.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
+### IMU mount redesigned (rigid, keyed) for printing
+Sd reported that the BFMC IMU mount was a problem. New BNO085 mounts are rigid (13 Dec team decision): M-10 on the deck grid (60 x 40, 4 M2.5 inserts on the Adafruit 20.4 x 17.8 pattern, keyed with one dowel and one slot, +X arrow), and M-11a/b, which clamps onto the 20 x 20 carbon camera spine. Both are in the PRINT NOW folder. The power board tray M-12 is next, from the BFMC CAD outline.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
+### PRINT NOW folder (only parts safe to print today)
+These 6 parts were checked against the SolidWorks car: deck nut rails (M-08a x4, M-08b x2), thumb knobs M-09 x16, XT60 holders M-05 x2, TPU cable clips M-06 x12 and the TPU antenna holder M-07. A settings sheet gives the print order. The Jetson tray and the receiver, UBEC and relay trays from pack v1 are withdrawn: they don't fit the car. Their final versions are waiting on caliper sizes.
+Files: repo `cad/12_PRINT_NOW_17_Dec_2026/` · Drive [PRINT NOW 17 Dec 2026](https://drive.google.com/drive/folders/1tDyXWW-FYG3X59s7RHPHt4GIWWW1wQNx)
+
+## 16 Dec 2026
+
+### 3D print pack v1 (board trays and small mounts, ready to slice)
+13 printable parts to mount standard RR27-MS1 (20 mm deck grid, 2 thumb screws + 2 steel dowels per module, heat-set inserts): Jetson Nano tray, receiver / UBEC / kill-relay trays with clamp bars, XT60 holders, deck nut rails, thumb knobs, TPU cable clips and antenna holder. About 10 h, 131 g in total. One-page PRINT_LIST.md in print order, with a do-not-print-yet list (camera spine CF, VESC tray 6061, aluminium blocks, camera/box/body parts still changing).
+Files: repo `cad/11_rr27-print-pack-v1/` · Drive "RR27 print pack v1"
+
+### Native SolidWorks car, stage 1 (editable parts, aero body)
+The new car rebuilt on Sd's laptop as native SolidWorks parts and assemblies (sketches and dimensions, one RR27_dimensions table): Slash Ultimate tub and running gear, electronics, and an aero body with the two D435i in a closed front face. Mated assembly 554 x 301 x 307 mm, 4,869 g (no wiring, diff gears or sway bars yet); overlaps cut from 117 to 10. Next: final modular 3D-printable mounts to standard RR27-MS1 and the load results, Pack and Go, STL.
+Files: repo `cad/09_rr27-solidworks-native/` (SLDPRT/SLDASM, repo only: Drive connector size limit) · Drive [stage 1 renders](https://drive.google.com/drive/folders/109w86itc3td1Dk-FH5mBhrzDHozY0bYo)
+
+### First full assembly of the new car (STEP for SolidWorks)
+All collected parts placed on the Slash running gear and our rev D plates in one STEP assembly (4 sub-assemblies, 250 parts). Slash parts are PROVISIONAL (named PROV_SLASH_*, estimated shapes) until calipered. Checks: L 598 x W 298 x H 312 mm (rules pass), about 4.57 kg (limit 5), 0 unexpected clashes. Design changes found: CP08 needs Jetson Nano holes, CP09 mast needs D435i holes and a wider top bar, CP13 pocket must fit the BNO085, battery posts about 12 mm longer for the 37 mm drive pack, new shelf in the signature box; hall S2 has no free spot in the provisional transmission.
+Files: repo `cad/08_rr27-new-car-assembly/` · Drive "RR27 new car - real parts collection (16 Dec 2026)" / Assembly
+
+### Real parts collected for the new car (data for the precise SolidWorks assembly)
+Numbered parts list of every part that goes into the new car (Slash Ultimate base + Jetson Nano, 2x D435i, BNO085, Nucleo, FSESC 6.7 PRO, hall sensors, URM37, FS-iA10B, our plates, fasteners): 95 lines RRP-002 to RRP-096, each with part number, maker, link, dimensions, mass and a folder of CAD. Real CAD found for the D435i (Intel mesh), Jetson Nano, BNO085, XT60, TO-92; datasheet-sized models for motor, servo, VESC, batteries, receiver, URM37 and other boards; ISO models for all fasteners. Traxxas publishes no Slash CAD, so 40-odd Slash parts must be measured: 69-item VERIFY list. Blocked maker files (Intel/NVIDIA/ST STEP, Traxxas manuals) go through a one-click laptop script.
+Files: repo `cad/07_rr27-new-car-real-parts/RR27_new_car_real_parts_2026-12-16/` · Drive Parts Library 01_PARTS (RRP-002..RRP-096) + "RR27 new car - real parts collection (16 Dec 2026)"
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
