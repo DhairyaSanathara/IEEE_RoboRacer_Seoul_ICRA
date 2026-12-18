@@ -1,0 +1,4 @@
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$p=[int](Get-Content "$PSScriptRoot\sw.pid")
+foreach($w in [Windows.Automation.AutomationElement]::RootElement.FindAll('Children',$cond)){ "WIN $($w.Current.ClassName) | $($w.Current.Name)"; if($w.Current.ClassName -in '#32770','swWelcomeScreen'){ $w.FindAll('Descendants',[Windows.Automation.Condition]::TrueCondition) | Select-Object -First 25 | ForEach-Object { "    $($_.Current.Name)" } } }
+try{ $sw=[Runtime.InteropServices.Marshal]::GetActiveObject('SldWorks.Application'); foreach($n in 'StartupProcessCompleted','Visible','CommandInProgress'){ "$n " + [System.__ComObject].InvokeMember($n,'GetProperty',$null,$sw,$null) } ; "docs " + [System.__ComObject].InvokeMember('GetDocumentCount','InvokeMethod',$null,$sw,$null) }catch{ "COM: $($_.Exception.Message)" }

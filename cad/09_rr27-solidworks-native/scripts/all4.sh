@@ -1,0 +1,1 @@
+for p in CH_tub CH_nerf_bar FR_bulkhead SU_a_arm SU_steering_block_L SU_steering_block_R WH_tyre WH_nut_M4 DR_stub_axle; do timeout 200 ./BuildC7.exe $p; done; ./Asm.exe skel 1 2 3 top; ./Check.exe env clash shots; ./Mlist.exe | tail -1; echo DONE
