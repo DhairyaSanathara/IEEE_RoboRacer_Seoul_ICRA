@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RoboRacer ICRA 2027 Report 3 - Vehicle Development Dossier</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.75in 0.8in 0.75in; }
+html { font-family: 'Noto Serif', serif; font-size: 9.4pt; line-height: 1.42; color: #222; }
+body { margin: 0; }
+h1, h2, h3, h4, .sans { font-family: 'Carlito', sans-serif; }
+h1 { color: #1d3a5c; font-size: 19pt; margin: 0 0 8pt; page-break-before: always; break-after: avoid; }
+h1.nobreak { page-break-before: auto; }
+h2 { color: #1a7f8e; font-size: 13pt; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { color: #1d3a5c; font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: left; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+table.avoid { break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.2pt; line-height: 1.32; break-inside: auto; }
+tr { break-inside: avoid; }
+th { background: #17304d; color: #fff; font-family: 'Noto Serif', serif; font-weight: bold; text-align: left; padding: 4pt 5pt; font-size: 8pt; }
+td { border: 0.6pt solid #b9c3cc; padding: 3.5pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f3f6f8; }
+.box { background: #dcedf1; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.box .t { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 10.5pt; margin-bottom: 3pt; }
+.warn { background: #fdf3dc; border-left: 3pt solid #c8761a; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.warn .t { font-family: 'Carlito'; font-weight: bold; color: #c8761a; font-size: 10.5pt; margin-bottom: 3pt; }
+.lab { font-family: 'Carlito'; font-weight: bold; font-size: 7.6pt; padding: 0.5pt 3.5pt; border-radius: 2pt; color: #fff; white-space: nowrap; }
+.C { background: #2c7a4b; } .R { background: #1a7f8e; } .V { background: #c8761a; } .X { background: #b23a3a; } .I { background: #6b7785; }
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+figure img { width: 100%; }
+figcaption { font-size: 8pt; color: #555; font-style: italic; margin-top: 2pt; text-align: left; }
+.eq { font-family: 'DejaVu Serif', serif; text-align: center; margin: 6pt 0 8pt; font-size: 9.6pt; background: #f3f6f8; padding: 5pt; break-inside: avoid; }
+.small { font-size: 8pt; color: #555; }
+.cover { }
+.cover .brand { font-family: 'Carlito'; font-weight: bold; color: #1a7f8e; font-size: 13pt; letter-spacing: 1pt; text-align: center; margin-top: 1.0in; }
+.cover .title { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 27pt; line-height: 1.12; text-align: center; margin: 10pt 0 12pt; }
+.cover .rule { border-top: 1.2pt solid #1d3a5c; margin: 0 0 12pt; }
+.cover .sub { text-align: center; color: #1a7f8e; font-style: italic; font-size: 11.5pt; margin-bottom: 26pt; }
+.cover .meta { text-align: center; font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 11pt; margin-bottom: 40pt; }
+.cover .prep { text-align: center; color: #777; font-size: 8.6pt; line-height: 1.6; }
+.cover .thesis { margin-top: 1.1in; }
+.two { display: flex; gap: 12pt; } .two > div { flex: 1; }
+.toc td { border: none; padding: 1.5pt 4pt; background: none !important; font-size: 9pt; }
+.toc td.n { width: 22pt; color: #1a7f8e; font-family: 'Carlito'; font-weight: bold; }
+.pb { page-break-before: always; }
+.avoid { break-inside: avoid; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.8pt; }
+</style></head><body>
