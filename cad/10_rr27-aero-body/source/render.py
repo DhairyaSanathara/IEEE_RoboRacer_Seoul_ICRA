@@ -70,8 +70,11 @@ for xc in (162, -162):
 tl = math.tan(math.radians(A.FOV_DOWN_DEG)); tu = math.tan(math.radians(32))
 ax.plot([A.LENS_X, 330], [A.LENS_Z - 12.5, A.LENS_Z - 12.5 - tl * (330 - A.LENS_X)], 'b-', lw=1.2)
 ax.plot([A.LENS_X, 330], [A.LENS_Z + 12.5, A.LENS_Z + 12.5 + tu * (330 - A.LENS_X)], 'b-', lw=1.2)
+zr = A.REAR_CAM['z']; xr = A.REAR_CAM['x_glass']
+ax.plot([xr, -310], [zr - 12.5, zr - 12.5 - tl * (xr + 310)], 'm-', lw=1.2); ax.plot([xr, -310], [zr + 12.5, zr + 12.5 + tu * (xr + 310)], 'm-', lw=1.2)
+ax.text(-305, 335, 'rear D435i keep-out\n(glass in box rear face, z 230)', color='m', fontsize=7)
 ax.text(250, 205, 'camera keep-out\n(depth VFOV 58 deg + 2 deg pitch\n+ 3 deg margin, lower ray 34 deg)', color='b', fontsize=7)
-ax.axhspan(100, 300, xmin=0, xmax=1, color='g', alpha=0.05); ax.text(-300, 303, 'signature box band z 100-300 (rule), box 126 x 126 kept fully exposed above the cover', color='g', fontsize=7)
+ax.axhspan(100, 300, xmin=0, xmax=1, color='g', alpha=0.05); ax.text(-300, 303, 'signature box band z 100-300 (rule); box 126 x 126 fully exposed; rear camera window z 230', color='g', fontsize=7)
 ax.axhline(0, color='k', lw=1); ax.axhline(400, color='r', lw=0.6, ls=':'); ax.text(-300, 392, 'height limit 400', color='r', fontsize=7)
 ax.plot([-284, 314], [-12, -12], 'k|-', lw=0.6); ax.text(0, -25, 'overall 598 (rule 511-625)', ha='center', fontsize=7)
 for st in A.MAIN: ax.plot([st[0], st[0]], [st[3], st[4]], color='w', lw=0.4)
@@ -91,6 +94,7 @@ for sy in (1, -1):
 th = math.tan(math.radians(A.FOV_HALF_H_DEG))
 for yc in A.CAM_WIN_Y:
     ax.plot([A.LENS_X, 330], [yc + 45, yc + 45 + th * (330 - A.LENS_X)], 'b-', lw=0.6); ax.plot([A.LENS_X, 330], [yc - 45, yc - 45 - th * (330 - A.LENS_X)], 'b-', lw=0.6)
+ax.plot([xr, -310], [45, 45 + th * (xr + 310)], 'm-', lw=0.6); ax.plot([xr, -310], [-45, -45 - th * (xr + 310)], 'm-', lw=0.6)
 ax.axhline(163, color='r', lw=0.6, ls=':'); ax.axhline(-163, color='r', lw=0.6, ls=':'); ax.text(-300, 166, 'width limit 326', color='r', fontsize=7)
 ax.set_aspect('equal'); ax.set_xlim(-310, 340); ax.set_ylim(-200, 200); ax.set_title('PLAN (dashed = front tyres at 25 deg lock)', fontsize=9); ax.grid(alpha=0.2)
 # front

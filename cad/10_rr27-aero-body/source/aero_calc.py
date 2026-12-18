@@ -70,16 +70,16 @@ R['body_plan_area_m2_COMP'] = round(A_plan, 4)
 
 # ---------------------------------------------------------------- 3 drag build-up (EST coefficients, COMP areas)
 A_tyre = 0.111 * 0.043
-pod_A = 0.238 * 0.0393
+pod_A = 0.116 * 0.0393
 box_exp_A = 0.126 * (0.311 - 0.178)
 body_A = R['frontal_area_m2']['body_only_COMP'] - pod_A - box_exp_A - 0.0175 * 0.021
 items_fair = [
     ('4 tyres (front exposed, rears ~50 % shielded)', 3.0 * A_tyre, 0.55, 'Wickern/Wäschle rotating exposed wheel Cd 0.4-0.7'),
     ('Suspension arms, links, shocks outside body', 0.0040, 0.9, 'bluff cylinders/plates, Hoerner Cd 0.8-1.2, area est'),
     ('Main body + side pods (rounded nose, tail butts into box)', body_A, 0.30, 'road-vehicle-like body near ground, Hucho Cd 0.25-0.40'),
-    ('Camera pod (blunt face r6, l/d 2.8, tapered tail)', pod_A, 0.42, 'Hoerner rounded-front short body Cd 0.35-0.55'),
+    ('Front camera pod, one D435i (blunt face r6, l/d 2.8, tapered tail)', pod_A, 0.42, 'Hoerner rounded-front short body Cd 0.35-0.55'),
     ('Pylon NACA 0025 exposed 21 mm', 0.0175 * 0.021, 0.12, 'thick aerofoil at low Re'),
-    ('Signature box above cover (exposed, r3 edges)', box_exp_A, 0.65, 'sharp square prism with free end Cd ~0.85, reduced by tandem shielding in the camera-pod wake (EST)'),
+    ('Signature box above cover (exposed, r3 edges)', box_exp_A, 0.70, 'sharp square prism with free end Cd ~0.85, partly shielded by the camera-pod wake (EST)'),
 ]
 items_base = [
     ('4 tyres', 3.0 * A_tyre, 0.55, ''),

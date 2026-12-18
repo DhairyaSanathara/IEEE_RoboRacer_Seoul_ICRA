@@ -16,12 +16,13 @@ rows = [
     ('Cover over deck', 'Top z 175-178 for x -37..80 (Jetson fan top 160 + 15 mm air); half-width 96 max; flat open floor line z 46'),
     ('Tail', 'Kamm base at x -37 (half-width 88-90, z 46-176) butting 5 mm into the signature box front face; nothing aft of the box front'),
     ('Side pods', 'x -93..+78, centred y +-108, half-width 27 (bottom) / 22 (top), z 46-106; open nose = duct inlet; L -> VESC box base, R -> motor'),
-    ('Camera pod', 'Rim flush with D435i glass at x 126 (nothing ahead of the glass); max section 238 x 39 at x 116-88; tail x 18, 192 x 22 base; plan taper 11.5 deg, top 4 deg; front edge radius ~6'),
-    ('Camera windows', '2 x slot 90.6 x 25.6 at y +-60, centre z 211; keep-out: lower ray 34 deg, upper 32 deg, sides 46.5 deg from the glass edges'),
-    ('Pylon', 'NACA 0025, chord 70, LE x 115, z 160-196 exposed above cover ~18 mm; carries both USB-C leads; bracket inside bolts to the deck'),
+    ('Front camera pod', 'ONE forward D435i on the centreline, glass at x 126, centre z 211; rim flush with the glass (nothing ahead of it); max section 116 x 39 at x 116-95; tail x 18, 84 x 21 base; plan taper 11.7 deg, top 4 deg; front edge radius ~6'),
+    ('Rear camera', 'ONE rearward D435i inside the signature box, glass flush in the box rear face at x -158.5, y 0, centre z 230 (window slot 90.6 x 25.6). Its view clears the rear tower, shocks, bumper and tyres (see checks). URM37 moves below it to z 110-162. Camera compartment above the shelf, baffled from the VESC (D435i rated 0-35 C ambient)'),
+    ('Keep-outs', 'Each camera: lower ray 34 deg, upper 32 deg, sides 46.5 deg from its glass edges (depth FOV 87 x 58 + 2 deg pitch + 3 deg margin). Front one pins the nose/cowl tops; the rear one must stay clear of anything added behind the box'),
+    ('Pylon', 'NACA 0025, chord 70, LE x 115, z 160-196 exposed above cover ~18 mm; carries the front USB-C lead; bracket inside bolts to the deck'),
     ('Jetson scoop', 'Inlet lip x 84, 44 wide x 13 high (~6 cm2), centre y +46, top z 189; plenum to the 40 mm fan; exhaust gills 2 x 4 slots 4 x 40 at x -30..10 on the shoulders'),
-    ('Signature box', '126 x 126 (x -158..-32, |y| 63), z 91-311, vertical edges r <= 3; fully exposed above z 176 and from behind; VESC outlet slot 60 x 8 low in the rear face (VERIFY rule)'),
-    ('Clearances (checked)', 'Tyre envelope (R 55.5, +-25 deg lock, +35 bump front / +40 rear) min gap %.1f mm; camera keep-out: 0 body points inside, min %.1f mm under the lower ray' % (tyre['gap'], C['keepout_min_gap_below_lower_ray_main_body_mm'])),
+    ('Signature box', '126 x 126 (x -158..-32, |y| 63), z 91-311, vertical edges r <= 3; fully exposed above z 176 and from behind; rear-face openings: camera window z 217-243, URM37 z 110-162, VESC outlet slot 60 x 8 below z 105 (VERIFY with organisers)'),
+    ('Clearances (checked)', 'Tyre envelope (R 55.5, +-25 deg lock, +35 bump front / +40 rear) min gap %.1f mm; front keep-out: 0 body points inside, min %.1f mm under the lower ray; rear keep-out: rear chassis min %.1f mm under its lower ray' % (tyre['gap'], C['keepout_min_gap_below_lower_ray_main_body_mm'], C['rear_view_min_gap_mm']['gap'])),
     ('Material / mass', 'Vacuum-formed polycarbonate 0.5 mm (pod 0.5 mm, pylon printed skin): %d g est. vs 150 g budget. Finish: light matte (rule: no mirror / IR-absorbing paint)' % N['mass_g_EST']['total']),
     ('Mounting', 'Stock Slash front body post (x 183, top z 186) must be cut to <= z 150 or removed; 4 magnets / clips on deck standoffs; quick-release for battery access'),
 ]
@@ -35,7 +36,7 @@ th {{ background: #eef1f5; text-align: left; }} td.k {{ font-weight: bold; width
 .kpi {{ display: flex; gap: 4px; margin: 4px 0; }} .kpi div {{ flex: 1; border: 1px solid #ccd; border-radius: 3px; padding: 3px; text-align: center; }}
 .kpi b {{ display: block; font-size: 11pt; }} img {{ width: 100%; }} .note {{ font-size: 7.2pt; color: #444; }}
 </style></head><body>
-<h1>RR27 aero body shell - controlling dimensions (rev A, 16 Dec 2026)</h1>
+<h1>RR27 aero body shell - controlling dimensions (rev B, 16 Dec 2026: one camera forward, one rearward)</h1>
 <div class="sub">ICRA 2027 RoboRacer car on Traxxas Slash 4x4 Ultimate. Master geometry: <b>RR27_aero_body_ALL.step</b> + section curves <b>sections_sldcrv/*.sldcrv</b> (SolidWorks: Insert > Curve > Curve Through XYZ Points, then Lofted Surface / Boss). Edit <b>aero_body.py</b> station tables and re-run to change it.</div>
 <div class="kpi">
 <div><b>{N['speed']['v_noload_3S_stock_mps']} m/s</b>no-load top speed, 3S, stock 11.82:1 (COMP)</div>
@@ -47,7 +48,7 @@ th {{ background: #eef1f5; text-align: left; }} td.k {{ font-weight: bold; width
 <div class="wrap"><div class="l"><img src="data:image/png;base64,{img}"></div>
 <div class="r"><table>{''.join(f'<tr><td class="k">{k}</td><td>{v}</td></tr>' for k, v in rows)}</table>
 <div style="display:flex; gap:6px; margin-top:4px"><img src="data:image/png;base64,{iso}" style="height:205px; width:auto">
-<div class="note"><b>Why the body is shaped like this:</b> at the speeds this car really reaches (corners 2-4 m/s, straights 8-16 m/s) every aero force is under ~5 % of the car's weight, so the shell is designed for (1) zero net lift and no nose-up moment over crests, (2) an unobstructed stereo view, (3) cooling the Jetson, VESC and motor, (4) protecting the electronics, (5) staying inside a 150 g budget, and only then for drag. Downforce devices (wing, diffuser) are deliberately NOT used: under 1.5 N in any corner, and a ground-effect floor would ground out on the 3D track. Estimates (EST) are reference-based (Hoerner, Hucho); COMP values are computed from the geometry. Full study: RR27_aero_study.md.</div></div>
+<div class="note"><b>Why the body is shaped like this:</b> at the speeds this car really reaches (corners 2-4 m/s, straights 8-16 m/s) every aero force is under ~5 % of the car's weight, so the shell is designed for (1) zero net lift and no nose-up moment over crests, (2) an unobstructed view for both cameras, (3) cooling the Jetson, VESC and motor, (4) protecting the electronics, (5) staying inside a 150 g budget, and only then for drag. Downforce devices (wing, diffuser) are deliberately NOT used: under 1.5 N in any corner, and a ground-effect floor would ground out on the 3D track. Estimates (EST) are reference-based (Hoerner, Hucho); COMP values are computed from the geometry. Full study: RR27_aero_study.md.</div></div>
 </div></div></body></html>'''
 open(os.path.join(od, 'spec_sheet.html'), 'w').write(html)
 print('ok')
