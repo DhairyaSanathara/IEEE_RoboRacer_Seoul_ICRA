@@ -30,6 +30,55 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 13 Dec 2026
 
+### India alternatives to the Slash 68386-4: workbook sheet "India alternatives"
+Sd asked for every genuine alternative that is available in India. Checked: Cinerigs, Havoc Hobby, MRC Hobbies, CrazyRC, Daddy Drones and Ubuy India (Amazon.in blocks automated browsers).
+- No Slash 4x4 is in stock at any Indian dealer.
+- In stock today:
+  - Slash VX3 68454-4 on Ubuy India: Rs 51,207 plus customs, about Rs 1.14 lakh landed.
+  - Ford Fiesta ST Rally BL-2S on Ubuy India: Rs 45,186 plus customs, about Rs 1.01 lakh landed.
+  - Losi Baja Rey 1/10 at Havoc: Rs 1,18,750.
+- On pre-order at CrazyRC: Fiesta VXL (Rs 83,299) and Fiesta BL-2S (Rs 63,799).
+- These fail the rules: Arrma Senton 223S (over 5 kg with the kit), Rustler 4x4, Vorteks, Granite, Raptor R and Baja Rey 2.0.
+- The cheapest route is still a Cinerigs backorder (Rs 58-59k).
+
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/` (xlsx, INDIA_ALTERNATIVES_2026-12-13.md) · Drive chassis purchase folder
+
+### Realistic stock Slash 68386-4 look in Fusion (body on/off) + race car rev F
+Sd wanted the car to look like the Traxxas 68386-4 gallery photos. Built in Sd's Fusion (project "RR27 Full Car (Slash 68386-4)"): "RR27 Slash 68386-4 - realistic stock look (body on)" = Slash running gear on aluminium tub v3 + lugged tyres, split-spoke beadlock wheels, tube bumper, skid plate and a short-course body traced from the Traxxas side/front spec photos (516 x 276 mm, 193 mm high; open bed and cab windows; hide the "Body shell" body to see the chassis). Also "RR27 full car rev F" = rev E race car with the same realistic wheels and bumper. Look-alike only, not Traxxas CAD (none is published).
+Files: repo `cad/05_rr27-own-chassis/realistic_slash_68386-4/` · Drive chassis purchase folder (RR27_Slash_68386-4_realistic_look.zip, RR27_slash_realistic_overview.png)
+
+### Full car rev E: Slash 68386-4 on the aluminium tub v3, new Fusion project
+Built in Sd's Fusion as a new project "RR27 Full Car (Slash 68386-4)": aluminium tub v3 replacing the plastic 6822 tub, Traxxas running gear (our model from the Traxxas drawings; no real Traxxas CAD exists), real maker CAD for the Jetson Orin Nano, Nucleo-F401RE and other electronics, and the RR27 race kit (deck, camera mast, signature box, bumper). Our own plate parts CP01/03/05/06/07 removed. 598 x 298 x 310 mm, inside the size band. Stock motor and servo mounts still to be modelled.
+Files: repo `cad/05_rr27-own-chassis/fullcar_revE_alu_tub/` · Drive chassis purchase folder (renders)
+
+### Aluminium tub v3: flat drop-in plate replacing the Slash 4x4 tub, built in Fusion
+Sd confirmed the target: a flat aluminium plate with the 6822 footprint and the Traxxas hole pattern, so every 68386-4 part bolts on and only the plastic tub is replaced. v3 = 6061-T6 4 mm plate 310 x 180 mm (29 holes, slots, motor clearance) + 11 aluminium standoffs for the moulded lugs, built in Sd's Fusion (roboraccer, "RR27 aluminium tub v3 - flat drop-in plate for Slash 4x4 (6822)"); DXF exported from Fusion. Shape from the Traxxas drawing + 6822 product photos; same concept as commercial CF Slash 4x4 chassis kits. Positions are estimates: acrylic test fit on the real car before waterjet. Supersedes v1.
+Files: repo `cad/05_rr27-own-chassis/alu_tub_v3/` · Drive chassis purchase folder (RR27_AluTub_v3.zip)
+
+### Aluminium tub v1: shape of the real Slash 6822, built in Sd's Fusion
+Redrawn to the real tub: 310 x 180 mm (published 6822 spec), layout traced from the Traxxas 68386-4 chassis drawing, 25 mounting holes for the Traxxas parts, 6061-T6 4 mm. Built in Fusion (project roboraccer). Holes are approximate until the real tub is measured; rev0 superseded.
+Files: repo `cad/05_rr27-own-chassis/alu_tub_v1/` · Drive chassis purchase folder (RR27_AluTub_v1.zip)
+
+### Aluminium tub (1:1 replacement of Slash tub 6822), preliminary DXF + measuring guide
+Sd's decision: the aluminium chassis is a direct copy of the plastic tub, so every Traxxas part bolts on as on the tub. Preliminary DXF (6061-T6 4 mm, 278 x 164 mm, 22 holes, positions estimated) for an acrylic test fit; measuring guide for the real 6822 tub; rev1 after measuring is the waterjet file. The rev D waterjet plates are on hold.
+Files: repo `cad/05_rr27-own-chassis/alu_tub_rev0/` · Drive chassis purchase folder (RR27_AluTub_PRELIM_rev0.zip) · [measuring guide](https://claude.ai/artifact/2LrDo81roiYpmKeZfW7z9z)
+
+### Waterjet DXF pack: aluminium chassis plates for the Slash 4x4 VXL 68386-4
+Waterjet-ready DXFs (layers CUT + PILOT, mm) from the rev D design: CP01 bottom plate 6061-T6 4 mm (replaces tub 6822), CP02 top deck 3 mm (replaces tie bars 6823), CP06 battery strap 2 mm. Countersinks and the 2 dowel reams are done after cutting. Check the acrylic CP01 on the real bulkheads before cutting metal.
+Files: repo `cad/05_rr27-own-chassis/waterjet_revD/` · Drive [chassis purchase folder](https://drive.google.com/drive/folders/1kxSwEWSOFyDtxm70L09-wcCAO6n9ZFF2) (RR27_waterjet_DXF_revD.zip)
+
+### Pitch doc Rev B: bought car as backup base, VXL HD over VX3
+Added "Our point of view: the bought car is the backup base": why we buy a full car even though we make our own chassis (backup we can always race, measuring template, cheapest source of running gear and wheels, autonomy starts 15 Jan), how each part moves between the stock tub and our plate, and a base package (VXL HD RTR, spare 6822 tub, spare wheels/tyres, crash spares, about ₹77-79k). Pick changed to Slash 4x4 VXL HD 68386-4 (cheap 6822 tub in India, mature spares, motor clearly passes torque); VX3 only if VXL HD stays out of stock.
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why Rev B](https://docs.google.com/document/d/1xrbsLoZEVVIURzZ5CnEpBK0GC95SAS0oR_w4Z-VxL0o/edit)
+
+### Pitch document: what to buy and why
+One document to pitch the purchase. It covers: the rules we must meet, how options were scored, the full chassis comparison and why the Slash 4x4 from Cinerigs wins, why the electronics are bought separately, a buy / don't buy list, the budget (about ₹1.2 lakh of POs, about US$2.2k against the US$5k cap), risks, and talking points. Recommendation: Slash VX3 68454-4 (only if KV ≥ 3184 is confirmed, else VXL HD), then our own 6061 plate chassis (Config B).
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/WHAT_TO_BUY_AND_WHY.md` · Drive [What to buy and why](https://docs.google.com/document/d/1xrbsLoZEVVIURzZ5CnEpBK0GC95SAS0oR_w4Z-VxL0o/edit)
+
+### Chassis and parts purchase comparison workbook + laptop folder
+Excel workbook with every Report 3 link and new options: 26 full-chassis offers and 74 part offers in 14 categories, each with rule PASS/FAIL (size band, height, mass, torque/KV, 4S), landed INR, weighted score and rank, Verified (Yes/No/Pending), notes, a verification checklist, cost-cap check and a sheet for our own 6061 aluminium chassis with the Slash geometry (Config B). Top picks: Slash 4x4 VXL HD or VX3 68454-4 from Cinerigs (both 85/100), then Config B. New in-band options found: Team Associated Pro4 SC10, Arrma Senton 4x4 223S, Tekno SCT410 2.0 (aluminium kit). Organised folder with manuals, datasheets and design files on Sd's laptop (Downloads\RoboRacer_Chassis_Purchase).
+Files: repo `planning/purchasing/chassis-purchase-2026-12-13/` · Drive [Chassis purchase comparison (13 Dec 2026)](https://drive.google.com/drive/folders/1kxSwEWSOFyDtxm70L09-wcCAO6n9ZFF2)
+
 ### Metal (aluminium) chassis options checked
 Every Traxxas option in Report 3 has a plastic main chassis. No aluminium Slash 4x4 chassis is on sale now (the STRC LCG kit is discontinued). The only ready-made aluminium car in our size band is the Losi Tenacity TT Pro (4 mm 6061, 536 x 297 mm), which is mostly discontinued and would cost ~₹1.1-1.2 lakh landed. Recommendation: our own 6061 plate chassis on Slash running gear (Config B).
 Files: same sellers doc, section "Update: which options have a METAL chassis?"

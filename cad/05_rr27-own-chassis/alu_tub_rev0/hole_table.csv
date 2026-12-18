@@ -1,0 +1,23 @@
+x_mm,y_mm,dia_mm,purpose (ESTIMATED - verify on the real 6822 tub)
+122,32,3.4,front bulkhead/diff housing clip (3937 screw)
+122,-32,3.4,front bulkhead/diff housing clip (3937 screw)
+108,40,3.4,front bulkhead/diff housing clip (3937 screw)
+108,-40,3.4,front bulkhead/diff housing clip (3937 screw)
+-140,32,3.4,rear bulkhead/diff housing clip (3937 screw)
+-140,-32,3.4,rear bulkhead/diff housing clip (3937 screw)
+-126,40,3.4,rear bulkhead/diff housing clip (3937 screw)
+-126,-40,3.4,rear bulkhead/diff housing clip (3937 screw)
+-88,-40,3.4,motor mount 6860 foot (2577 screw)
+-88,6,3.4,motor mount 6860 foot (2577 screw)
+-103,31,3.4,battery hold-down post 5827 (M3 aluminium post)
+52,31,3.4,battery hold-down post 5827 (M3 aluminium post)
+45,29,3.4,servo 2075 mount bracket (aluminium angle)
+45,41,3.4,servo 2075 mount bracket (aluminium angle)
+95,29,3.4,servo 2075 mount bracket (aluminium angle)
+95,41,3.4,servo 2075 mount bracket (aluminium angle)
+-32,-55,3.4,ESC / VESC mount
+6,-55,3.4,ESC / VESC mount
+-60,68,3.4,deck / body-mount standoff
+-60,-68,3.4,deck / body-mount standoff
+100,62,3.4,deck / body-mount standoff
+100,-62,3.4,deck / body-mount standoff
