@@ -1,0 +1,7 @@
+# 16-bit PNG elevation map of the drivable surface (row 0 = top = max y).
+# z = z_min + (value - 1) * z_scale ; value 0 = not drivable (wall / outside)
+image: rr3d_gp_elevation.png
+resolution: 0.05
+origin: [-15.1499, -29.0433, 0.0]
+z_min: -0.29402
+z_scale: 0.000011048

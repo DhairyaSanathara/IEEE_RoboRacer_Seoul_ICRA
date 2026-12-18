@@ -1,0 +1,25 @@
+{
+ "length_m": 129.56,
+ "footprint_m": [
+  40.74,
+  27.36
+ ],
+ "z_range_m": [
+  -0.294,
+  0.43
+ ],
+ "width_range_m": [
+  1.9,
+  2.8
+ ],
+ "plan_lap_s": 22.89,
+ "v_max_plan": 8.0,
+ "v_min_plan": 1.89,
+ "layout_free": {
+  "main_straight": 16.597,
+  "south_run": 3.543,
+  "final_angle": -140.0
+ },
+ "car": "sim car offroad10 (organiser 1/10 off-road: wheelbase 0.325, track 0.255, max 8 m/s)",
+ "mu_plan": 0.576
+}

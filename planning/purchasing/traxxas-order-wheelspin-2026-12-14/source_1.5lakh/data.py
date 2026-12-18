@@ -1,0 +1,76 @@
+GBP=120.73; DUTY=2.006; FRT=1.10
+def imp(gbp_incl): return round(gbp_incl/1.2*GBP*DUTY*FRT)
+CI="https://cinerigs.in/product/"; WS="https://wheelspinmodels.co.uk/i/"
+RB="https://robu.in/?post_type=product&s="
+# (section, part, desc, source, unit INR landed, qty, link, note)
+C=[
+("Suspension","TRX3655 (BK)","Heavy-duty suspension arms, L+R pair (front or rear)","Cinerigs (India)",1495,4,CI+"traxxas-heavy-duty-suspension-arms-3655-black/","8 arms = 2 full sets"),
+("Steering","TRX6845X","Steering bellcranks / servo saver / horn","Cinerigs (India)",1550,2,CI+"traxxas-steering-bellcranks-servo-horn-steering-6845x/",""),
+("Steering","TRX6846","Steering linkage 3x20 turnbuckle + rod ends","Cinerigs (India)",450,2,CI+"traxxas-linkage-steering-3x20mm-turnbuckle-rod-ends-hollow-balls-6846/",""),
+("Steering","TRX2075X","Waterproof high-torque metal-gear servo (spare)","Cinerigs (India)",7500,1,CI+"traxxas-waterproof-high-torque-metal-gear-servo-2075x/",""),
+("Steering","TRX2072X","Servo metal gear set","Cinerigs (India)",2500,1,CI+"traxxas-gear-set-metal-2072x/",""),
+("Driveline","TRX6882X","Differential gear set","Cinerigs (India)",2000,2,CI+"traxxas-differential-gear-set-6882x/",""),
+("Driveline","TRX6879","Ring + pinion gear, rear diff","Cinerigs (India)",2050,1,CI+"traxxas-differential-ring-and-pinion-gear-6879/",""),
+("Driveline","TRX5379X","Ring + pinion gear, front diff","Cinerigs (India)",1869,1,CI+"traxxas-ring-gear-differential-pinion-gear-differential-5379x/",""),
+("Driveline","TRX6783","Centre differential gear set","Cinerigs (India)",1400,1,CI+"traxxas-center-differential-gear-set-6783/",""),
+("Driveline","TRX6881","Front differential housing","Cinerigs (India)",700,1,CI+"traxxas-front-differential-housing-6881/",""),
+("Driveline","TRX6888X","Front drive hub, hardened steel","Cinerigs (India)",650,1,CI+"traxxas-drive-hub-front-hardened-steel-screw-pin-6888x/",""),
+("Driveline","TRX3956","Spur gear 54T 32P","Cinerigs (India)",650,3,CI+"traxxas-54-tooth-spur-gear-32-pitch-3956/",""),
+("Driveline","TRX3956X","Spur gear 54T STEEL","Cinerigs (India)",2000,1,CI+"traxxas-spur-gear-steel-54-tooth-3956x/","Long-life spur"),
+("Driveline","TRX6852A","Driveshaft assembly, rear, extreme HD (1)","Cinerigs (India)",1800,2,CI+"traxxas-rear-extreme-heavy-duty-driveshaft-assembly-6852a/",""),
+("Driveline","TRX2754","Stub axle pins (4)","Cinerigs (India)",200,2,CI+"traxxas-stub-axle-pins-2754/",""),
+("Bearings","TRX5119","Ball bearings 10x15x4 (2)","Cinerigs (India)",950,1,CI+"traxxas-blue-seal-ball-bearings-10x15x4-mm-5119/",""),
+("Wheels","TRX1654","12 mm hex wheel hubs (2) + pins","Cinerigs (India)",400,2,CI+"traxxas-12-mm-hex-wheel-hubs-1654/",""),
+("Wheels","TRX1654X","Aluminium 12 mm hex hubs, blue (2)","Cinerigs (India)",1100,1,CI+"traxxas-blue-aluminum-12-mm-hex-hubs-2-1654x/",""),
+("Wheels","TRX5480X","17 mm wheel wrench","Cinerigs (India)",416,1,CI+"traxxas-17-mm-wheel-wrench-5480x/",""),
+("Shocks","TRX7464T","GTR long shock shafts, TiN (2)","Cinerigs (India)",1250,1,CI+"traxxas-hardened-steel-shaft-gtr-7464t/",""),
+("Shocks","TRX7468X","GTR caps + spring retainers","Cinerigs (India)",623,2,CI+"traxxas-caps-spring-retainers-gtr-shock-upper-cap-hollow-balls-bottom-cap-retainer-lower-retainer-7468x/",""),
+("Oils","TRX5032","Shock oil 30 wt","Cinerigs (India)",1050,1,CI+"traxxas-premium-shock-oil-30wt-5032/",""),
+("Oils","TRX5034","Shock oil 50 wt","Cinerigs (India)",1050,1,CI+"traxxas-premium-shock-oil-40wt-5034/",""),
+("Oils","TRX5136X","Differential oil kit 10K/30K/50K","Cinerigs (India)",2900,1,CI+"traxxas-differential-oil-kit-5136x/",""),
+("Oils","TRX5130","Differential oil 100K (centre diff)","Cinerigs (India)",1060,1,CI+"traxxas-differential-oil-100k-wt-5130/",""),
+]
+W=[ # import from Wheelspin (not stocked in India), price listed incl UK VAT
+("Driveline","TRX6851X","Driveshaft assembly, front, HD (1)",11.64,2,"traxxas-driveshaft-assembly-front-heavy-duty-74352",""),
+("Driveline","TRX6757","Rebuild kit, steel CV driveshafts (Ultimate has steel CVs)",18.76,1,"traxxas-rebuild-kit-steelsplined-124944",""),
+("Driveline","TRX6854X","Stub axles front HD (2)/yokes/pins",9.26,1,"traxxas-stub-axles-front-heavy-duty-2-yokes-2-109686",""),
+("Driveline","TRX6853X","Stub axles rear HD (2)/pins",7.08,1,"traxxas-stub-axles-rear-heavy-duty-2pins-2-74354",""),
+("Driveline","TRX6855","Centre driveshaft, aluminium",11.64,1,"traxxas-driveshaft-center-6061t6-aluminum-74356",""),
+("Driveline","TRX3945X","Pinion 15T 32P hardened",8.31,1,"traxxas-32dp-hardened-pinion-gear-gear-3.2mm-299300",""),
+("Driveline","TRX3944X","Pinion 14T 32P hardened",8.31,1,"traxxas-32dp-hardened-pinion-gear-gear-3.2mm-298345","Lower gearing for ~4 kg car"),
+("Suspension","TRX6832","Caster blocks L+R (plastic backup)",5.94,1,"traxxas-caster-blocks-chubs-left-right-74339",""),
+("Suspension","TRX6837","Steering blocks L+R (plastic backup)",5.94,1,"traxxas-steering-blocks-left-right-74343",""),
+("Suspension","TRX1952","Stub axle carriers rear (plastic backup)",3.56,1,"traxxas-carriers-stub-axle-rear-2-10011",""),
+("Suspension","TRX6834","Suspension pin set complete",4.70,1,"traxxas-suspension-pin-set-complete-front-and-74340",""),
+("Suspension","TRX3643","Camber link turnbuckles 49 mm (2)",8.79,1,"traxxas-turnbuckles-camber-link-49mm-82mm-8634",""),
+("Suspension","TRX3644","Camber link turnbuckles 39 mm (2)",8.31,1,"traxxas-turnbuckles-camber-link-39mm-69mm-8633",""),
+("Suspension","TRX5525","Rod ends (12) / hollow balls (12)",10.40,1,"traxxas-rod-ends-12-hollow-balls-12-525",""),
+("Chassis","TRX7430X","Bulkhead front (LCG)",7.08,1,"traxxas-bulkhead-front-310487",""),
+("Chassis","TRX7429","Bulkhead rear (LCG)",7.08,1,"traxxas-bulkhead-rear-177834",""),
+("Chassis","TRX6839","Shock tower front",7.08,1,"traxxas-shock-tower-front-74345",""),
+("Chassis","TRX6838","Shock tower rear",7.08,1,"traxxas-shock-tower-rear-74344",""),
+("Shocks","TRX7463","GTR shock rebuild kit",5.94,2,"traxxas-rebuild-kit-gtr-longxxlong-shocks-207654",""),
+("Shocks","TRX7448","GTR long springs 0.892 (stiff, front)",5.94,1,"traxxas-spring-shock-white-gtr-long-0.892-rate-207650","Heavier car"),
+("Shocks","TRX7449","GTR xx-long springs 1.004 (stiff, rear)",5.94,1,"traxxas-spring-shock-white-gtr-xxlong-1.004-207651","Heavier car"),
+("Bearings","TRX6786","Ball bearing kit, complete Slash 4x4",29.40,1,"traxxas-ball-bearing-kit-slash-4x4stampede-364408",""),
+("Hardware","TRX6787","Hardware kit: every screw on the Slash 4x4",31.30,1,"traxxas-hardware-kit-hoss-4x4-vxlslash-364410","All original bolts/screws"),
+("Body","TRX1834","Body clips (12)",2.33,3,"traxxas-body-clips-12-standard-size-110",""),
+("Body","TRX6966","Latch mounts/retainers (clipless body)",8.31,1,"traxxas-latch-mounts-retainers-front-rear-361317",""),
+("Body","TRX6967","Body latches front+rear",9.26,1,"traxxas-latch-body-mounts-front-rear-361318",""),
+("Tyres","TRX5863R","Tyre set 2: S1 ultra-soft racing compound, glued, 12 mm hex (pair)",29.40,2,"traxxas-tires-wheels-assembled-glued-s1-260633","Set 1 = tyres on the car"),
+("Tyres","TRX6964","Tyre set 3: SCT off-road racing tyres, glued, 12 mm hex (pair)",29.40,2,"traxxas-tyres-wheels-assembled-glued-sct-361315",""),
+]
+W=[w for w in W if w[3]]
+G=[ # generic, India, ESTIMATE until a specific listing is chosen
+("Hardware","Generic","M3 + M4 stainless button/socket head bolt assortment (for our own mounts)","Robu.in",1500,1,RB+"allen+bolt+kit","ESTIMATE"),
+("Hardware","Generic","M3 + M4 nylock nuts and washers","Robu.in",400,1,RB+"nylock+nut","ESTIMATE"),
+("Hardware","Generic","M3 nylon/brass standoffs and spacers","Robu.in",400,1,RB+"m3+spacer","ESTIMATE"),
+("Tools","Generic","Hex driver set 1.5/2.0/2.5/3.0 mm + nut drivers 5.5/7 mm","Robu.in",1200,1,RB+"hex+screwdriver","ESTIMATE"),
+("Consumables","Generic","Medium threadlocker (blue, 243-type) + CA tyre glue","Robu.in",600,1,RB+"thread+locker","ESTIMATE"),
+("Consumables","Generic","Cable ties, heat shrink, double-sided foam tape","Robu.in",500,1,RB+"cable+tie","ESTIMATE"),
+]
+OPT=[
+("Optional","TRX3355R","VXL-3s ESC (spare)","Cinerigs (India)",16400,1,CI+"traxxas-velineon-vxl-3s-electronic-speed-control-3355r/","Add if budget allows"),
+("Optional","TRX7421","Low-CG chassis conversion kit (spare tub)","Wheelspin (import)",imp(66.45),1,WS+"traxxas-slash-4x4-low-cg-chassis-conversion-196757/","Tubs rarely break"),
+("Optional","TRX3351R","Velineon 3500 motor (spare)","Wheelspin (import)",imp(106.35),1,WS+"velineon-3500-motor-brushless-bullet-231747/",""),
+]

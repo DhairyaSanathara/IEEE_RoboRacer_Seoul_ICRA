@@ -1,0 +1,66 @@
+newmtl carpet
+Kd 0.300 0.310 0.330
+Ka 0.300 0.310 0.330
+d 1
+illum 2
+
+newmtl turf
+Kd 0.200 0.550 0.200
+Ka 0.200 0.550 0.200
+d 1
+illum 2
+
+newmtl kerb_red
+Kd 0.800 0.100 0.100
+Ka 0.800 0.100 0.100
+d 1
+illum 2
+
+newmtl kerb_white
+Kd 0.920 0.920 0.920
+Ka 0.920 0.920 0.920
+d 1
+illum 2
+
+newmtl ramp
+Kd 0.800 0.620 0.350
+Ka 0.800 0.620 0.350
+d 1
+illum 2
+
+newmtl wall_yellow
+Kd 0.950 0.780 0.100
+Ka 0.950 0.780 0.100
+d 1
+illum 2
+
+newmtl wall_black
+Kd 0.080 0.080 0.080
+Ka 0.080 0.080 0.080
+d 1
+illum 2
+
+newmtl paint_white
+Kd 0.970 0.970 0.970
+Ka 0.970 0.970 0.970
+d 1
+illum 2
+
+newmtl paint_black
+Kd 0.050 0.050 0.050
+Ka 0.050 0.050 0.050
+d 1
+illum 2
+
+newmtl gate_red
+Kd 0.850 0.150 0.150
+Ka 0.850 0.150 0.150
+d 1
+illum 2
+
+newmtl gate_blue
+Kd 0.100 0.350 0.850
+Ka 0.100 0.350 0.850
+d 1
+illum 2
+

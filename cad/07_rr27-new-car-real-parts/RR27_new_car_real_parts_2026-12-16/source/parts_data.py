@@ -1,0 +1,110 @@
+# RR27 new car - parts collection data (16 Dec 2026). One row per part that goes INTO the car.
+# q = CAD quality: A maker's own CAD/mesh | B third-party model of the real part | C our model from datasheet numbers | S standard part (ISO dims) | D no CAD: measure
+# st = where it comes from: KIT (inside Slash Ultimate box) | UK (Wheelspin list) | VESC (Flipsky) | IN (India list) | OWN (team owns) | MAKE (we make)
+WS='https://wheelspinmodels.co.uk/i/'
+TRX_PL='Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)'
+P=[]
+def add(sub,name,pn,maker,qty,st,dims,mass,q,src='',ds='',cad=None,verify='',notes='',gen=None):
+    P.append(dict(sub=sub,name=name,pn=pn,maker=maker,qty=qty,st=st,dims=dims,mass=mass,q=q,src=src,ds=ds,cad=cad or [],verify=verify,notes=notes,gen=gen))
+# ---------------- 1 Base car, chassis and body (Traxxas, in the box) ----------------
+S='1 Chassis & body'
+add(S,'Chassis (LCG tub)','7422','Traxxas',1,'KIT','Car L 568, W 296, H 193, WB 324, ground clearance 47 (Traxxas page)','car RTR 2,280 g without battery (Traxxas)', 'D',src='https://traxxas.com/slash-4x4-vxl-ultimate-68277-4',ds=TRX_PL,verify='Tub outline, all hole positions, floor thickness, battery bay 165 x 49.5 x 23/25 mm (Traxxas): measure and photograph from top/side with a ruler in frame',notes='No public CAD exists for any Slash part (Traxxas publishes none; GitHub/GrabCAD searched 16 Dec). Start from our estimated Fusion model "RR27 Traxxas Slash 4x4 VXL detailed chassis" and correct it with calipers.')
+add(S,'Bulkhead, front','7430X','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Bolt pattern to tub, diff seat, tower holes')
+add(S,'Bulkhead, rear','7429','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Bolt pattern to tub, diff seat, tower holes')
+add(S,'Bulkhead tie bars, front + rear (aluminium)','6823','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Our deck may replace these (rev A plan CP02): measure hole spacing',notes='Ultimate colour variant 6823G/6823 - check box')
+add(S,'Shock tower, front','6839 (Ultimate may ship 6839X alu)','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Which tower is fitted (plastic 6839 or 7075 6839X); hole heights')
+add(S,'Shock tower, rear','6838','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Hole heights')
+add(S,'Skid plate, front','7437','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Bumper, front + support','6835X','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Our 50 mm EVA soft bumper mounts here: measure face and holes')
+add(S,'Bumper, rear + mount','6836X','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Nerf bars (2)','7423','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Overall width with nerf bars vs 326 mm max')
+add(S,'Battery hold-down + retainers','7426 (7426X tall option)','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Does the Bonka hard-case pack fit under 7426, or is 7426X (tall) needed')
+add(S,'Receiver box (sealed)','7424','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,notes='Stock TQi receiver lives here; FlySky receiver may go here instead')
+add(S,'Body mount front / rear (clipless)','6976 / 10125','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Body latches + latch mounts','6967 / 6966','Traxxas',1,'KIT','-','-','D',src=WS+'traxxas-latch-body-mounts-front-rear-3',ds=TRX_PL)
+add(S,'Body, Slash 4x4 green (painted)','6932-GRN','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,notes='Race may run without body; signature box needs a clear view')
+# ---------------- 2 Suspension & steering ----------------
+S='2 Suspension & steering'
+add(S,'Suspension arms (front/rear, L+R)','3655 (colour)','Traxxas',4,'KIT','-','-','D',src=WS+'traxxas-suspension-arms-1-left-1-right',ds=TRX_PL,verify='Arm length and pin spacing (sets track width)')
+add(S,'Suspension pin set (front + rear)','6834','Traxxas',1,'KIT','pins 3 mm dia (VERIFY)','-','D',ds=TRX_PL,verify='Pin diameters and lengths')
+add(S,'Caster blocks (C-hubs), aluminium','6832X','Traxxas',2,'KIT','-','-','D',ds=TRX_PL,verify='Ultimate alu or plastic 6832; caster angle')
+add(S,'Steering blocks, aluminium','6837X','Traxxas',2,'KIT','-','-','D',ds=TRX_PL,verify='Kingpin length, bearing seats 5x11x4 + 8x16x5? (check)')
+add(S,'Rear stub-axle carriers, aluminium','1952X','Traxxas',2,'KIT','-','-','D',ds=TRX_PL,verify='Ultimate alu or plastic 1952; toe angle')
+add(S,'Camber links front, 7075 tubes','3643X','Traxxas',2,'KIT','83 mm c-c (parts list)','-','D',ds=TRX_PL)
+add(S,'Camber links rear, 7075 tubes','3644X','Traxxas',2,'KIT','-','-','D',ds=TRX_PL,verify='Length c-c')
+add(S,'Toe links, 7075 tubes','6742X','Traxxas',2,'KIT','-','-','D',ds=TRX_PL,verify='Length c-c')
+add(S,'GTR shocks, front (long) and rear (xx-long), hard-anodised','GTR long / xx-long (7466X bodies)','Traxxas',4,'KIT','-','-','D',ds=TRX_PL,verify='Eye-to-eye extended + compressed, body dia, spring OD; exact PN on box')
+add(S,'Springs, GTR long 0.892 (front) / xx-long 1.004 (rear)','7448 / 7449','Traxxas',2,'UK','-','-','D',src=WS+'traxxas-spring-shock-white-gtr-long-0.',verify='Free length, wire dia, OD')
+add(S,'Sway bar kit front + rear, links','6898 / 6895 / 6897','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Is the sway bar kit fitted on the Ultimate (parts list shows it)')
+add(S,'Steering bellcranks / servo saver / drag link','6845X (+ 6845A alu drag link)','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Steering linkage (servo to bellcrank)','7438','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Steering servo, digital high-speed, metal gear, waterproof','2075R','Traxxas',1,'KIT','55.1 x 21.6 x 42.9 mm overall (servodatabase, 2075X body)','57 g (servodatabase, 2075X)','C',src='https://servodatabase.com/servo/traxxas/2075x',verify='2075R body/ear sizes, horn spline, output shaft position',gen=('servo',dict(L=40.5,W=20.0,H=37.5,ear_L=55.1,ear_t=2.5,ear_z=27.0,shaft_off=10.0,top_H=42.9)))
+# ---------------- 3 Drivetrain ----------------
+S='3 Drivetrain'
+add(S,'Brushless motor Velineon 3500 kV (sensorless)','3351R','Traxxas',1,'KIT','can 36 dia x 56.3, overall 77, shaft 20.3 long (dealer page); shaft dia 3.175 (1/8 in, VERIFY - page says 2.8)','274 g on dealer page (VERIFY: weigh)','C',src='https://www.superstitionhobbies.com/products/traxxas-3351-motor-velineon-3',ds='TRA-3351R manual: https://cdn.shopify.com/s/files/1/0024/8617/3749/files/TRA-3351R_manual.pdf',verify='Shaft dia, mount-hole pattern (25 mm, M3 typical 540), can length, weight, 3.5 mm bullets',gen=('motor',dict(D=36.0,L=56.3,shaft_d=3.175,shaft_L=20.3,holes_pcd=25.0,hole_d=3.0)))
+add(S,'Pinion 15T 32P hardened (stock)','3945X','Traxxas',1,'UK','15T, 32 DP (0.8 module)','-','D',src=WS+'traxxas-32dp-hardened-pinion-gear-gear',verify='Bore (3 or 3.175 mm), width')
+add(S,'Spur gear 54T 0.8 module (centre diff)','3956R','Traxxas',1,'KIT','54T, module 0.8: pitch dia 43.2 mm','-','D',src=WS+'traxxas-spur-gear-54tooth-0.8-metric-p',verify='Face width; room for 4x 6x2 magnets in the face (hall S2)')
+add(S,'Centre differential, complete','6814 (Ultimate: centre diff, no slipper)','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Housing size, output positions')
+add(S,'Motor mount 6061 + motor plate','7460R / 7490','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,verify='Slot length (gear mesh range)')
+add(S,'Gear cover / wire retainer','7477','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,notes='Hall S2 mounts on this cover')
+add(S,'Centre driveshafts, front and rear','6855 (front, 6061) + rear centre shaft','Traxxas',2,'KIT','rear shaft about 20 mm long (Sd photo 15 Dec)','-','D',src=WS+'traxxas-driveshaft-center-6061t6-alumi',verify='Front shaft OD and length for the S1 magnet collar')
+add(S,'Differential, front (13/37)','6788','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'Differential, rear (13/37)','6789','Traxxas',1,'KIT','-','-','D',ds=TRX_PL)
+add(S,'CV driveshafts, steel-spline, front / rear','6851R / 6852R','Traxxas',4,'KIT','-','-','D',ds=TRX_PL,verify='Plunge length')
+add(S,'Stub axles front / rear, steel-spline CV','6754 / 6753','Traxxas',4,'KIT','-','-','D',ds=TRX_PL)
+add(S,'12 mm hex wheel hubs + axle pins','1654','Traxxas',4,'KIT','12 mm hex','-','D',src=WS+'traxxas-12mm-hex-wheel-hubs-2-stub-axl')
+add(S,'Wheel nuts M4 flanged serrated','1747R (alu) / 3647 (steel)','Traxxas',4,'KIT','M4, 7 mm hex','-','S',ds=TRX_PL,cad=[('gen:flange_nut_m4','M4_flange_nut_ISO4161_like.step')])
+add(S,'Wheels + tyres, SCT 2.2/3.0, 12 mm hex (race: Louise Maglev mounted)','L-T3145SBTR (race) / stock BFGoodrich','Louise RC / Traxxas',4,'UK','Tyre dia about 110 mm (VERIFY), width about 43','-','D',src=WS+'louise-rc-sc-maglev-tyres-mounted-on-b',verify='Tyre OD, width, wheel offset for each of the 4 tyre types')
+add(S,'Ball bearings 5x11x4 (wheels)','5116','Traxxas',8,'KIT','5 x 11 x 4 mm','about 1.5 g','S',cad=[('gen:bearing_5x11x4','bearing_5x11x4.step')])
+add(S,'Ball bearings 10x15x4 / 12x18x4 / 6x12x4 / 8x16x5 / 5x8x2.5 (diffs, steering)','5119 / 5120 / 5117 / 5118 / 5114','Traxxas',1,'KIT','sizes as named','-','S',cad=[('gen:bearing_10x15x4','bearing_10x15x4.step'),('gen:bearing_12x18x4','bearing_12x18x4.step'),('gen:bearing_6x12x4','bearing_6x12x4.step'),('gen:bearing_8x16x5','bearing_8x16x5.step'),('gen:bearing_5x8x2.5','bearing_5x8x2p5.step')],verify='Count of each size on the car')
+# ---------------- 4 Power and motor control ----------------
+S='4 Power & motor control'
+add(S,'VESC motor controller FSESC 6.7 PRO, aluminium case + anti-spark switch','FSESC 6.7 PRO','Flipsky',1,'VESC','case 100 x 92 x 22.5 mm (Flipsky page, VERIFY: may be the larger case drawing)','380 g with case (Flipsky)','C',src='https://flipsky.net/products/fs-esc-6-6',ds='Flipsky product page (specs copied into PART.md)',verify='Case size, mounting tabs, where the switch and leads exit; weigh it',cad=[('raw/vesc_ucsd.step','VESC6_board_with_mount_UCSD-ECE148_reference.step')],gen=('box',dict(L=100.0,W=92.0,H=22.5)),notes='Alternative 3rd-party VESC-6 board model included (UCSD ECE148, 58 x 141 x 38 with mount) - NOT the Flipsky case')
+add(S,'Stock ESC VXL-3s (fallback, not fitted in race)','3355R','Traxxas',1,'KIT','-','-','D',ds=TRX_PL,notes='Removed for race: VESC replaces it')
+add(S,'Drive battery 3S 5200 mAh 45C hard case','Bonka 3S 5200 45C','Bonka',1,'IN','about 138 x 46 x 37 mm typical hard case (VERIFY)','about 370 g (VERIFY)','C',src='https://robu.in/product/bonka-11-1v-5200mah-45c-3s-hardcase-lithium-po',verify='Real size vs bay 165 x 49.5 x 23/25 mm; connector (Robu says T-plug on some listings, we want XT60); weight',gen=('box',dict(L=138.0,W=46.0,H=37.0)))
+add(S,'Compute battery 3S 2500 mAh 3C','Pro-Range 3S 2500 3C (TX pack)','Pro-Range',1,'IN','about 105 x 34 x 24 mm (VERIFY)','about 190 g (VERIFY)','C',src='https://robu.in/product/orange-11-1v-2500mah-3c-3s-tx-lithium-polymer-',verify='Size, weight, connector (JST? XT60?)',gen=('box',dict(L=105.0,W=34.0,H=24.0)))
+add(S,'Bosch BFMC power board (compute rail)','BFMC kit power board','Bosch (BFMC kit)',1,'OWN','-','-','D',verify='Board outline, holes, height, input range (3S OK?). Its model may be in the team BFMC Inventor export on the laptop',notes='Carry-over from BFMC 2026 car')
+add(S,'UBEC 5 V 7 A (servo supply)','UBEC-5V/7A','generic',1,'IN','about 45 x 25 x 10 mm (VERIFY)','about 20 g (VERIFY)','C',src='https://robu.in/product/ubec-5v-7a/',verify='Size, weight',gen=('box',dict(L=45.0,W=25.0,H=10.0)))
+add(S,'RC relay switch 10 A (kill chain layer 3)','10A RC relay PWM','generic',1,'IN','about 40 x 22 x 18 mm (VERIFY)','about 15 g (VERIFY)','C',src='https://robu.in/product/10a-rc-tx-controlled-relay-switch-pwm-receiver',verify='Size, holes',gen=('box',dict(L=40.0,W=22.0,H=18.0)))
+add(S,'Blade fuse holder (medium/ATO, PCB) + 5 A fuse','Littelfuse 0287005 + holder','Littelfuse / generic',2,'IN','ATO fuse 19.1 x 5.1 x 18.5 mm (Littelfuse ATO std)','-','C',src='https://robu.in/product/0287005-pxcn-littlefuse-32v-1ka-blade-fuse-5a-',gen=('box',dict(L=24.0,W=8.0,H=20.0)),verify='Holder size')
+add(S,'XT60 connectors (pack, VESC, compute)','XT60 M/F','Amass',6,'UK','XT60: 15.5 x 8 x 16 mm housing (Amass)','about 3 g pair','B',cad=[('raw/xt60_m_openhornet.step','XT60_M_PCB_KiCad.step'),('raw/xt60_f_openhornet.step','XT60_F_PCB_KiCad.step'),('raw/xt60_m_opatiny.step','XT60_M_alt.step')],notes='PCB-mount models of the same housing; our plugs are cable-mount (same body)')
+add(S,'Bullet connectors 3.5 mm (motor leads)','GC3510-F','Amass',6,'IN','3.5 mm','-','D')
+add(S,'Battery voltage sensor 0-25 V','25V voltage sensor module','generic',1,'IN','about 30 x 14 x 13 mm (VERIFY)','3 g','C',src='https://robu.in/product/voltage-sensor-module/',gen=('box',dict(L=30.0,W=14.0,H=13.0)),verify='Size')
+add(S,'Wire 12 AWG (drive) / 17 AWG (compute)','RDNAC010140 / 17AWG','Radient / generic',1,'UK','-','-','D',notes='Route in SolidWorks as sweep, not a part')
+add(S,'LiPo straps 30 cm','Pro-Range strap','Pro-Range',3,'IN','-','-','D')
+# ---------------- 5 Compute, sensors, radio ----------------
+S='5 Compute & sensors'
+add(S,'NVIDIA Jetson Nano Developer Kit B01 (carrier P3449 + module P3448 + heatsink)','945-13450-0000-100','NVIDIA',1,'OWN','100 x 79 x 30.21 mm (NVIDIA data sheet); holes M2.5 at 86 x 58','about 140 g (VERIFY: weigh)','B',src='https://developer.nvidia.com/embedded/jetson-nano-developer-kit',ds='Jetson Nano Developer Kit User Guide DA_09402_003; data sheet (Farnell 3799946)',cad=[('rcm/jetson_nano_dev_kit_b01.stl','Jetson_Nano_DevKit_B01_ros-mobile-robots.stl'),('raw/jetson_nano_jetcar.step','Jetson_Nano_simplified_JetCar.step'),('rcm/jetson_nano_dev_kit_b01.md','Jetson_Nano_model_provenance.md')],verify='Weight; whether the team unit is B01 or A02; fan fitted',notes='NVIDIA\'s own STEP (Jetson_Nano_Dev_Kit_3D_b01.stp) needs a developer login: laptop download list')
+add(S,'Cooling fan 5 V 40 x 40 x 20 (Jetson)','4020 5V','generic',1,'IN','40 x 40 x 20 mm, holes 32 mm','about 15 g','C',src='https://robu.in/product/dc-5v-4020-cooling-fan-for-jetson-nano/',gen=('fan',dict(S=40.0,T=20.0,pitch=32.0)))
+add(S,'Intel RealSense D435i depth camera','82635DSD435IMP','Intel',2,'OWN','90 x 25 x 25 mm; 1/4-20 tripod + 2x M3 on back (Intel datasheet)','72 g (Intel)','A',src='https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/downloads.html',ds='Intel RealSense D400 series datasheet',cad=[('raw/d435_intel_official_mesh.stl','D435_Intel_official_mesh_realsense-ros.stl'),('raw/d435_intel_official_mesh.dae','D435_Intel_official_mesh_realsense-ros.dae'),('raw/d435_robotont.stp','D435_robotont_solid.step'),('raw/d435_vigil.step','D435_envelope.step')],verify='M3 hole spacing on the back; USB-C cable bend radius',notes='Intel mesh from IntelRealSense/realsense-ros (official). D435i housing = D435. Intel STEP from intel.com is a laptop download.')
+add(S,'IMU BNO085 breakout (Adafruit 4754 assumed)','Adafruit 4754','Adafruit (CEVA BNO085)',1,'OWN','25.4 x 17.8 mm board (Adafruit)','3 g','A',src='https://www.adafruit.com/product/4754',cad=[('raw/adafruit_4754_bno085.step','Adafruit_4754_BNO085_STEMMA_QT.step'),('raw/gy_bno085.step','GY-BNO085_clone_board.step')],verify='Which BNO085 board the team owns (Adafruit 4754, SparkFun, or GY clone): check silkscreen')
+add(S,'STM32 Nucleo-64 F401RE (MB1136)','NUCLEO-F401RE','STMicroelectronics',1,'OWN','82.5 x 70 mm board; 3 holes (rev D: (-9.2,-36.2) (39.1,-37.4) (23.8,-88.24))','about 35 g (VERIFY)','B',src='https://www.st.com/en/evaluation-tools/nucleo-f401re.html',ds='UM1724 user manual; mb1136 manufacturing files',cad=[('raw/nucleo64_enclosure_bottom.step','Nucleo64_enclosure_bottom_reference.step')],verify='Weight',notes='Rev D rebuilt the board from ST manufacturing files inside Fusion (RR27 final car rev D). ST\'s own 3D STEP is a laptop download (st.com blocked here).')
+add(S,'Hall switch Honeywell SS451A (wheel speed S1, S2)','SS451A','Honeywell',2,'IN','TO-92 4.0 x 3.0 x 4.5 body','0.3 g','A',src='https://robu.in/product/honeywell-board-mount-hall-effect-magnetic-sen',ds='https://www.farnell.com/datasheets/3154558.pdf',cad=[('raw/kicad_TO-92_Inline.step','TO-92_Inline_KiCad.step')],verify='Pin order against the datasheet before soldering')
+add(S,'Neodymium disc magnets 6 x 2 mm','N35 6x2','generic',8,'IN','6 dia x 2 mm','0.42 g each (calc)','S',cad=[('gen:magnet_6x2','magnet_6x2.step')])
+add(S,'Ultrasonic sensor DFRobot URM37 V5.0','SEN0001','DFRobot',1,'OWN','board 51 x 22 mm (DFRobot wiki)','about 25 g (DFRobot)','C',src='https://wiki.dfrobot.com/SEN0001',verify='Transducer dia/height, hole positions',gen=('urm37',dict(L=51.0,W=22.0,t=1.6,tr_d=16.0,tr_h=12.0,pitch=26.0)))
+add(S,'RC receiver FlySky FS-iA10B','FS-iA10B','FlySky',1,'IN','51 x 34 x 15 mm, 2 antennas 26 mm (FlySky sheet)','19.3 g (FlySky)','C',src='https://robu.in/product/flysky-fs-ia10b-radio-receiver',ds='https://www.rcscomponents.kiev.ua/datasheets/FS-IA10B-inf.pdf',gen=('box',dict(L=51.0,W=34.0,H=15.0)))
+add(S,'Status LED WS2812B 4x4 module','WS2812B 4x4','generic',1,'IN','about 32 x 32 mm (VERIFY)','3 g','C',src='https://robu.in/product/ws2812b-4-x-4-rgb-led-module/',gen=('box',dict(L=32.0,W=32.0,H=3.0)),verify='Board size and holes')
+add(S,'microSD 512 GB (in Jetson)','SanDisk Ultra GO 512 GB','SanDisk',1,'IN','15 x 11 x 1 mm','0.5 g','S')
+add(S,'USB cables: D435i USB-C (x2), STM32 Mini-B (ferrite)','-','generic',3,'IN','-','-','D',verify='Bend radius and plug length (keep-out volumes in CAD)')
+# ---------------- 6 Parts we make (CAD = ours, to be redesigned for this car) ----------------
+S='6 Parts we design'
+add(S,'Electronics deck (acrylic / CF plate)','CP08 (rev C/D)','AU team',1,'MAKE','rev C: CP08 on 10 mm standoffs','-','A',cad=[('rev:CP08.step','CP08_electronics_deck_revC.step')],notes='Rev C was for Orin + OV9281; redesign holes for Jetson Nano (86 x 58) + Nucleo + Bosch board')
+add(S,'Camera mast (2x D435i)','CP09 (rev C)','AU team',1,'MAKE','-','-','A',cad=[('rev:CP09.step','CP09_camera_mast_revC.step')],notes='Rev C mast was for 2x OV9281 at 120 mm baseline: redesign for 2x D435i')
+add(S,'Mast foot blocks','CP10a/b','AU team',2,'MAKE','-','-','A',cad=[('rev:CP10a.step','CP10a.step'),('rev:CP10b.step','CP10b.step')])
+add(S,'Signature box 12 x 12 cm (rule)','CP11 (rev C)','AU team',1,'MAKE','120 x 120, between 100 and 300 mm height (rules)','-','A',cad=[('rev:CP11a.step','CP11a.step'),('rev:CP11b.step','CP11b.step'),('rev:CP11c.step','CP11c.step'),('rev:CP11d.step','CP11d.step')])
+add(S,'IMU base + cradle','CP12 / CP13','AU team',1,'MAKE','-','-','A',cad=[('rev:CP12.step','CP12_IMU_base.step'),('rev:CP13.step','CP13_IMU_cradle.step')],notes='Team decision 13 Dec: IMU rigid with camera (no isolators)')
+add(S,'Hall sensor bracket (S1)','CP14','AU team',1,'MAKE','-','-','A',cad=[('rev:CP14.step','CP14_hall_bracket.step')])
+add(S,'Soft front bumper, EVA 50 mm (rule: >= 5 cm)','CP15','AU team',1,'MAKE','-','-','A',cad=[('rev:CP15.step','CP15_front_bumper.step')])
+add(S,'Magnet collar for front centre shaft (S1), PETG','new','AU team',1,'MAKE','-','-','D',verify='Needs measured shaft OD (part 6855)',notes='Option: Traxxas 6538 spur-gear magnet holder / 6539 centre-diff magnet holder (official telemetry parts) for S2')
+add(S,'URM37 rear bracket','new','AU team',1,'MAKE','-','-','D')
+# ---------------- 7 Fasteners and standard hardware we add ----------------
+S='7 Fasteners (we add)'
+for n,d,L in [('M2.5 x 6',2.5,6),('M2.5 x 8',2.5,8),('M2.5 x 10',2.5,10),('M3 x 8',3,8),('M3 x 10',3,10),('M3 x 12',3,12),('M3 x 16',3,16),('M3 x 20',3,20),('M3 x 25',3,25)]:
+    add(S,f'Socket head cap screw ISO 4762 {n}','ISO 4762','Robu kit (12.9 alloy)',0,'IN',f'd {d}, L {L}','-','S',cad=[(f'gen:shcs_{d}_{L}',f'ISO4762_{n.replace(" ","").replace(".","p")}.step')])
+add(S,'Countersunk screw ISO 10642 M3 x 10 (deck)','ISO 10642','Robu kit',0,'IN','M3 x 10','-','S',cad=[('gen:csk_3_10','ISO10642_M3x10.step')])
+add(S,'Button head ISO 7380 M3 x 6/8/10/12 (Traxxas-style)','ISO 7380','Traxxas kit / Robu kit',0,'KIT','-','-','S',cad=[(f'gen:bhcs_3_{L}',f'ISO7380_M3x{L}.step') for L in (6,8,10,12)])
+add(S,'Nyloc nut ISO 10511 M3 / M4','ISO 10511','Robu / Traxxas 2745',0,'IN','-','-','S',cad=[('gen:nyloc_3','ISO10511_M3.step'),('gen:nyloc_4','ISO10511_M4.step')])
+add(S,'Hex nut ISO 4032 M2.5 / M3','ISO 4032','Robu',0,'IN','-','-','S',cad=[('gen:hexnut_2.5','ISO4032_M2p5.step'),('gen:hexnut_3','ISO4032_M3.step')])
+add(S,'Washer ISO 7089 M2.5 / M3','ISO 7089','Robu',0,'IN','-','-','S',cad=[('gen:washer_2.5','ISO7089_M2p5.step'),('gen:washer_3','ISO7089_M3.step')])
+add(S,'Hex standoff M3 male-female 10 / 15 / 20 (brass, 5.5 AF)','M3 brass pillar','Pro-Range kit',0,'IN','5.5 mm across flats (VERIFY kit)','-','S',cad=[(f'gen:standoff_{L}',f'standoff_M3_MF_{L}mm.step') for L in (10,15,20)],verify='Across-flats size and lengths in the kit')
+add(S,'Heat-set insert M3 (and M2.5)','brass knurled','Robu kit',0,'IN','M3: OD 4.6 x 5.7 typical (VERIFY kit)','-','S',cad=[('gen:insert_3','heat_set_insert_M3.step')],verify='Insert OD and length (sets the printed hole size)')

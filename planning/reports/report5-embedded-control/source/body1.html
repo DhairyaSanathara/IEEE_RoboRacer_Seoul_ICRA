@@ -1,0 +1,83 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 5</div>
+<div class="title">Embedded Control and<br>Vehicle Integration Dossier</div>
+<div class="rule"></div>
+<div class="sub">STM32 firmware, VESC, safety chain: who controls what</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy), Report 2 (Team Operating System), Report 3 (Vehicle Development Dossier) and the TEAMDISCUSSION review<br>
+Prepared from a line-by-line reading of the BFMC 2026 Embedded and Brain repositories, the Car1 Drive folder, the knowledge-base datasheets and primary web sources<br>
+Companion to Report 4 (Autonomy Software), Report 6 (Lab Track) and Report 7 (Testing and Validation)<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+The BFMC firmware is a good, honest base: clean, small, well documented, and it already gets the hard parts of micro-ROS on a Nucleo right. What it is not yet is a <b>safety gate</b>. Today one task does everything, so a stuck I²C read or an assertion can freeze the actuators at their last value, and nothing on the car can stop it without the Jetson. For ICRA we keep the Jetson → STM32 → actuator chain, but we turn the STM32 into the single owner of “may the car move”: it reads the RC receiver itself, runs a mode manager, enforces limits and a fast deadman, and talks to a VESC whose motor-current limit makes the torque rule provable. Under all of that sits a hardware RC e-stop that removes drive power with no computer in the path.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 5 is the embedded and vehicle-integration companion in the Report 3–7 set. Report 3 decided the hardware; Report 4 covers the Jetson software; Report 6 the lab track; Report 7 the test programme. This report answers four questions: what Samarth’s BFMC 2026 firmware does and how good it is; who on the car is allowed to command what; how the VESC, encoders, IMU and power system are integrated; and what firmware work must be done, in which order, before each programme gate (V0–V6).</p>
+<p>Samarth asked for his code to be dissected and for suggestions that help us win. Section 2 does that with file paths and line numbers so every finding can be checked in a minute. Strengths are listed first, because most of the design should be kept. Test procedures belong to Report 7; here we give requirements and acceptance criteria only.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Read in the source code, a datasheet, an official page or a team file for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>An estimate or a value that must be measured on the real part or confirmed with a supplier or the organisers.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two sources disagree; the canon value is kept and the conflict is listed in Section 10.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics or indirect evidence, not stated by any source.</td></tr></table>
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary</td></tr>
+<tr><td class="n">1</td><td>Scope, inputs and the electronics we have</td></tr>
+<tr><td class="n">2</td><td>Dissection of the BFMC 2026 firmware and its Jetson interface</td></tr>
+<tr><td class="n">3</td><td>Who controls what: authority matrix, buses and mode logic</td></tr>
+<tr><td class="n">4</td><td>VESC integration and provable torque compliance</td></tr>
+<tr><td class="n">5</td><td>Sensing at the embedded level: encoders, BNO085, timestamps</td></tr>
+<tr><td class="n">6</td><td>Safety and kill chain</td></tr>
+<tr><td class="n">7</td><td>Power integration</td></tr>
+<tr><td class="n">8</td><td>Firmware upgrade backlog and the MCU question</td></tr>
+<tr><td class="n">9</td><td>Migration path: Car1 → Config A → Config B without rework</td></tr>
+<tr><td class="n">10</td><td>Decisions, risks, conflicts and questions for Samarth</td></tr>
+<tr><td class="n">A</td><td>Appendix: what was read, and sources</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The BFMC 2026 Embedded firmware (STM32F401RE, FreeRTOS, micro-ROS) reads a BNO085 at 100 Hz, publishes <code>sensor_msgs/Imu</code>, subscribes to <code>bfmc_msgs/ControlCommand</code> and drives a servo and a QuicRun ESC with 50 Hz PWM, with a 500 ms deadman. <span class="lab C">CONFIRMED</span> It is unusually well documented for a student project (design decisions, trade-offs, an FMEA and an “engineering constants bible”), and it has already solved the real-world traps: the BNO085 interrupt race, UART overrun lock-up, batched SH-2 reports, quaternion normalisation, reset on CPU faults. Those parts should be kept. Its limits are architectural: one task does sensing, comms and actuation in sequence; the safety logic lives in the same loop as blocking I/O; the watchdog is off; the STM32 cannot move or stop the car without the Jetson; and the QuicRun has no current limit, so torque compliance cannot be shown.</p>
+<div class="box"><div class="t">Who controls what (one paragraph)</div>
+<b>The Jetson decides where to go</b> (steering angle and a speed or current request, plus a software stop). <b>The STM32 decides whether the car may move</b>: it owns the mode (SAFE, MANUAL, AUTO, ESTOP, FAULT), reads the RC receiver directly, applies steering, rate and speed limits and a 100 ms deadman, and is the only device that commands the VESC and the servo. <b>The VESC decides how much torque is physically possible</b>: its motor-current limit is the torque cap, and its own timeout brakes the motor if the STM32 goes silent. <b>The RC operator can always take over or kill</b>, and <b>the hardware e-stop removes drive power</b> through a receiver channel and a power switch, with no computer in the path.</div>
+<div class="box"><div class="t">The ten decisions this report recommends</div>
+<ol style="margin-bottom:0">
+<li><b>Keep the chain Jetson → STM32 → VESC</b>; do not let the Jetson drive the VESC directly over USB as the F1TENTH stack does. The STM32 is the safety gate. Fallback: VESC in PPM mode driven by STM32 PWM (no new driver needed). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Stage the VESC link</b>: stage 1 (Config A, V1b) STM32 PWM → VESC PPM input, with VESC telemetry read by the Jetson over USB; stage 2 (by V4) STM32 ↔ VESC UART for current/brake commands and telemetry at 50 Hz. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Set the VESC motor-current limit to 90 A (provisional)</b>. It gives 0.213 N·m under the FOC current convention and 0.246 N·m under the strict 9.549/KV convention, both under the 0.2607 N·m cap. The rule’s 8.3/KV figure matches the VESC’s FOC peak-phase current convention (8.27/KV). Prove it on a bench with a torque arm. <span class="lab R">RECOMMENDED</span> <span class="lab I">INFERRED</span></li>
+<li><b>Split the firmware into tasks by criticality</b>: a never-blocking safety/actuation task at the highest priority, then comms, sensors, VESC and telemetry. Enable the IWDG, make <code>Error_Handler</code> and <code>configASSERT</code> drive outputs safe and reset. <span class="lab R">RECOMMENDED</span></li>
+<li><b>The STM32 reads the FS-iA6B over iBUS</b> and runs the mode manager; it must boot to SAFE and allow MANUAL driving with no Jetson present. Set receiver failsafe explicitly. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Deadman 100 ms, on the local monotonic tick</b>, not on the synchronised ROS epoch; firmware-side limits on steering, slew, throttle and brake. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Power the Nucleo from the powerboard 5 V AUX rail</b> (E5V), not from Jetson USB, so layer 2 survives a Jetson reboot; switch the MCU clock from HSI (±1 %, −4/+4 % over temperature) to the 8 MHz ST-LINK clock. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Hall encoder on the centre shaft with two sensors (quadrature) and timer input capture</b>, period-based speed at low speed; reserve two timer channels for rear-wheel encoders. <span class="lab R">RECOMMENDED</span></li>
+<li><b>BNO085: switch to the Game Rotation Vector (no magnetometer), stop zeroing tilt at boot, timestamp each sample at the interrupt</b>; the D435i IMU stays the VIO IMU (canon decision 8). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Keep the F401RE and micro-ROS through V1b; decide at V2 with measured RAM and latency</b>. Buy one Nucleo-F446RE (pin-compatible, 128 KB RAM) as spare and upgrade path. <span class="lab R">RECOMMENDED</span></li>
+</ol></div>
+<h3>The three biggest risks</h3>
+<table>
+<tr><th style="width:24%">Risk</th><th>Why it matters</th><th style="width:34%">Mitigation and gate</th></tr>
+<tr><td>Actuators freeze at last value on a firmware hang</td><td><code>Error_Handler</code> and <code>configASSERT</code> spin with interrupts off while TIM2 keeps generating the last pulse; IWDG is disabled. With the QuicRun that means last throttle. <span class="lab C">CONFIRMED</span></td><td>P0 items 1–3 in Section 8, before any driving on Car1 at speed (V1, 15 Jan).</td></tr>
+<tr><td>Torque compliance cannot be shown at inspection</td><td>Inspection may reject a car without evidence; the organisers have not stated their Kt convention. <span class="lab V">VERIFY</span></td><td>VESC limit + bench torque test + organiser e-mail (V0). Evidence pack by V5.</td></tr>
+<tr><td>Kill chain depends on a computer</td><td>Today every stop path goes through the Jetson or the STM32 loop. The rule requires a remote kill switch; Report 3 and canon require three independent layers.</td><td>RC receiver into STM32 + hardware cut on the drive battery, tested on Car1 by V1 and re-tested at V4 (Section 6).</td></tr>
+</table>
+
+<h1>1. Scope, inputs and the electronics we have</h1>
+<h2>1.1 What was read</h2>
+<p>Every first-party source file of the Embedded repository was read (<code>Core/Src/freertos.c</code>, <code>bno085.c</code>, <code>it_transport.c</code>, <code>main.c</code>, <code>stm32f4xx_it.c</code>, <code>gpio.c</code>, <code>tim.c</code>, <code>usart.c</code>, <code>i2c.c</code>, <code>microros_time.c</code>, <code>FreeRTOSConfig.h</code>, <code>Makefile</code>) together with its docs (design decisions 01–15, trade-offs 01–10, FMEA, task graph, wiring guide, constants). On the Brain side we read the Docker files, the safety package, the message definitions and the launch files that touch the STM32 link. Nothing was built or run. Full list in Appendix A.</p>
+<h2>1.2 The electronics on hand and planned</h2>
+<table>
+<tr><th style="width:20%">Item</th><th style="width:40%">Key facts for embedded integration</th><th>Status / role</th></tr>
+<tr><td>Jetson Orin Nano Super 8 GB</td><td>JetPack 6.x, Ubuntu 22.04, ROS 2 Humble; DC jack 9–20 V, 3.5 A max; 7–25 W; 4 × USB 3.2 Type-A; 40-pin 3.3 V header incl. UART; optional CAN header J17. <span class="lab C">CONFIRMED</span> [S7]</td><td>Owned. Autonomy computer (Report 4).</td></tr>
+<tr><td>STM32 Nucleo-F401RE</td><td>Cortex-M4F 84 MHz, 512 KB flash, 96 KB SRAM; 3 × USART, 3 × I²C, 4 × SPI, USB FS OTG, 11 timers incl. two 32-bit with encoder mode; <b>no CAN peripheral</b>; HSI ±1 % at 25 °C, −4/+4 % from −10 to 85 °C. ST-LINK V2-1 provides USART2 as a USB virtual COM port. <span class="lab C">CONFIRMED</span> [S5, S6]</td><td>Owned. Safety gate and I/O.</td></tr>
+<tr><td>VESC 6 MkVI (Trampa)</td><td>3S–12S; 80 A continuous / 120 A burst (canon; a third-party table says 150 A peak); USB, UART, CAN, PPM, hall/encoder port; FOC; programmable motor and battery current limits; telemetry. <span class="lab X">CONFLICT</span> on peak figure [S1, S2]</td><td>PO-02, order after organiser torque reply (latest 10 Jan).</td></tr>
+<tr><td>Velineon 3500 (3351R)</td><td>Sensorless brushless, 3500 RPM/V, 36 × 56.1 mm, 248 g, 12 AWG, 3.5 mm bullets; Traxxas advises motor below 200 °F (93 °C); 65 A constant / 100 A burst (canon). <span class="lab C">CONFIRMED</span> [S3]</td><td>Ships in the Slash 4x4 VXL (PO-01).</td></tr>
+<tr><td>QuicRun Fusion SE 1800 KV</td><td>Integrated FOC motor + ESC, 40 A cont. / 120 A peak, 2–3S, BEC 6/7.4 V at 4 A; PWM input only; no telemetry, no current limit. <span class="lab C">CONFIRMED</span> [S4]</td><td>Car1 only.</td></tr>
+<tr><td>BNO085</td><td>9-axis with on-chip fusion (SH-2/SHTP); BFMC reads it over I²C 400 kHz with INTN on PB4; nRESET not wired. <span class="lab C">CONFIRMED</span></td><td>Owned. Vehicle reference / backup heading.</td></tr>
+<tr><td>RealSense D435i</td><td>Active IR stereo, global-shutter depth, BMI055 IMU (accel 62.5/250 Hz, gyro 200/400 Hz), USB-C 3.1, ~3.4 W. <span class="lab C">CONFIRMED</span> [S8]</td><td>Owned. Front camera; its IMU feeds VIO.</td></tr>
+<tr><td>FlySky FS-i6X + FS-iA6B</td><td>6 PWM outputs, PPM, i-BUS servo and sensor ports; 4.0–8.4 V; latency &lt;15 ms; range &gt;300 m. <span class="lab C">CONFIRMED</span> [S10]</td><td>PO-04.</td></tr>
+<tr><td>BFMC Powerboard v0.2</td><td>Two battery inputs (ideal-diode OR), UVLO 7.0 V / restart 7.35 V, 18/12.1/9 V boost 6 A, 5 V RPI 4 A, 3 × 5 V AUX 1 A eFused, 6 V servo 5 A, 100 A Hall current sense and battery-voltage ADC outputs. <span class="lab C">CONFIRMED</span> (Car1 Drive folder)</td><td>Owned. Compute-side power, validate per canon decision 14.</td></tr>
+<tr><td>Hall encoder set</td><td>Hall board + magnets + hub on the centre shaft; option of two rear-wheel encoders (canon decision 9).</td><td>PO-06.</td></tr>
+<tr><td>Steering servo</td><td>Car1: SRT DL3017 LV (4.8–6.0 V only). Slash: Traxxas 2075. <span class="lab V">VERIFY</span> which one goes on Config A/B and its stall current.</td><td>Owned / in Slash.</td></tr>
+</table>

@@ -1,0 +1,4 @@
+param($p) # list windows and dialogs of ONE SolidWorks process
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$c=New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$p)
+foreach($w in [Windows.Automation.AutomationElement]::RootElement.FindAll('Children',$c)){ "WIN $($w.Current.ClassName) | $($w.Current.Name) | $($w.Current.NativeWindowHandle)"; $d=New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'); $l=@($w.FindAll('Children',$d)); if($w.Current.ClassName -eq '#32770'){$l+=$w}; foreach($x in $l){ " DLG $($x.Current.Name) | $($x.Current.NativeWindowHandle)"; $x.FindAll('Descendants',[Windows.Automation.Condition]::TrueCondition) | select -First 20 | % { "    $($_.Current.ControlType.ProgrammaticName) | $($_.Current.Name) | $($_.Current.NativeWindowHandle)" } } }

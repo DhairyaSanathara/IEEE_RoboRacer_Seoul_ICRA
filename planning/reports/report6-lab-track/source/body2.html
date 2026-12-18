@@ -1,0 +1,109 @@
+<h1>3. PR 2 reviewed: what we keep and what we correct</h1>
+<p>PR 2 (11 December 2026, <code>docs/track/</code>: README, BOM, three layouts with DXF, set-out CSVs, F1TENTH-format centrelines, occupancy maps and generator scripts) is a sound flat-track plan. It was written before the canon decisions on the Slash, the one-car-first phasing and the six-environment validation track. Every file was read for this review.</p>
+<table><tr><th style="width:32%">PR 2 item</th><th style="width:11%">Verdict</th><th>Reason and change</th></tr>
+<tr><td>Width 1.0–1.5 m, walls ≥30 cm, yellow/orange walls with black diagonal stripes, never solid black</td><td>Keep</td><td>Matches 2026 race practice; wall look matters even more for a camera-first car.</td></tr>
+<tr><td>4 mm sunpack strips on ply L-feet with half bricks, ~₹40/m</td><td>Keep, strengthen</td><td>Feet every 0.5 m (not 0.6 m) with sand bags; EVA impact panels behind every corner outer wall. A 4.5 kg car leaving a crest hits harder than a 3.8 kg car on a flat floor. <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Aluminium flexible duct as an “optional upgrade” for hairpins</td><td>Drop</td><td>PR 2 itself notes reflections confuse depth cameras. For a D435i car, do not train or test on shiny walls unless the organisers announce them. <span class="lab X">CONFLICT</span> with camera-first (resolved: drop).</td></tr>
+<tr><td>Option B chicane, tightest centreline radius 0.70 m</td><td>Correct</td><td>At or below the Slash’s estimated minimum turning radius (0.67–0.76 m, VERIFY). B3 keeps corners ≥1.1 m; tight turns become a deliberate, adjustable cone section (S3).</td></tr>
+<tr><td>Clearance chart built for 20 mm clearance and 0.33 m wheelbase</td><td>Correct</td><td>Redrawn for the Slash (Figure 1) and to be re-run with Phase 1 measurements.</td></tr>
+<tr><td>3D features: 0.10 m top-flat ramp 1:8, 0.17 m mini ramp, 0.25 m bridge, wave, 0.08 m kicker, 40 mm curbs, turf and carpet patches</td><td>Keep, extend</td><td>Ramp, bridge and crest merge into the adjustable hill/bridge module M6. Added: loose gravel, rock garden, steep ramp, cross-slope, uneven descent (Samarth §11). Jumps stay out of the January plan until suspension travel is measured (R3).</td></tr>
+<tr><td>“18 mm ply top (it carries people)” on the bridge</td><td>Correct</td><td>Nobody stands on modules during sessions; 18 mm is chosen for stiffness and screw holding, not people.</td></tr>
+<tr><td>Floor friction by side pull with a luggage scale; cover windows; test with lights dimmed</td><td>Keep, formalise</td><td>Becomes the friction sled (I6) and the lighting kit (I7) with session records.</td></tr>
+<tr><td>Phone slow-motion lap timing, later an ESP32 IR beam</td><td>Keep, bring forward</td><td>ESP32 gates by V1b; overhead tag tracker added for trajectories and drift.</td></tr>
+<tr><td>2D outputs: occupancy map, centreline CSV, DXF</td><td>Keep, add 3D</td><td>Same generator approach, plus heightmap/mesh and friction zones for the 3D twin (Section 10).</td></tr>
+<tr><td>BOM Option B ≈ ₹22,755 (walls, ramps, surfaces)</td><td>Superseded</td><td>Walls and flat surfaces carry over almost unchanged. The six modules, instrumentation and safety add the rest (Section 12).</td></tr>
+<tr><td>Weekly layout change; log of layout version, best lap, clean laps, crashes</td><td>Keep</td><td>Except during the A/B track freeze (21 Feb – 9 Mar).</td></tr></table>
+
+<h1>4. Track concept: one room, two modes, a module kit</h1>
+<p>The track is a kit of parts that serves three users. The vehicle team needs controlled, one-variable mechanical tests (Samarth’s A vs B). The autonomy team needs laps: race-like loops with walls, surface changes and elevation, plus ground truth for localisation. Report 7 needs both to be repeatable. One room and one set of modules can do all three if the modules can be rearranged quickly and reset exactly.</p>
+<div class="two"><div>
+<h3>Race-loop mode</h3>
+<p>Walls up, modules inserted in the four straights of Layout B3 (Figure 2): hill/bridge on the long straight, gravel on the right, cross-slope, cone chicane and half-width rocks on the top, the surface-transition strip on the left. The infield holds the steep ramp, a 1 m-radius skidpad, the tilt table and the friction pad. Used for autonomous laps, controller tuning, VIO drift per lap, endurance sessions and perception data.</p>
+</div><div>
+<h3>Validation-bay mode</h3>
+<p>The same modules laid out in three straight lanes with run-up and run-out (Figure 3). Every run is a single pass over one environment, with timing gates at entry and exit and an overhead camera on the module. Used for the Report 7 A/B experiments, ramp-angle sweeps and rollover/slide tests. Changing mode takes about two hours with three people (Section 7).</p>
+</div></div>
+<figure><img src="fig/layout_loop.png"><figcaption>Figure 2. Layout B3 in race-loop mode for a 12 × 8 m room. Lane 1.22 m, lap 28.1 m, walls 56 m. Gates G0–G2 split the lap into three sectors; C1–C4 are overhead camera footprints at 3.2 m height; P1–P8 are surveyed reference points; black marks are AprilTag boards. Module positions are defaults: each straight accepts any module of 2.44 m multiples.</figcaption></figure>
+<figure><img src="fig/layout_bay.png" style="width:92%"><figcaption>Figure 3. The same room in validation-bay mode. Red lines are timing gates at module entry and exit; dotted rectangles are overhead camera footprints. The operator desk, fixtures and module rack sit along one wall, outside the lanes.</figcaption></figure>
+<p><b>Other rooms.</b> PR 2 Option A (8 × 6 m, 1.0 m lane, 17.6 m lap) takes one module per straight and the bay one lane at a time; Option C (20 × 10 m hall, 1.5 m lane, 46 m lap, track split with a bridge) is the hall-day layout for higher speeds and head-to-head. The B3 geometry is produced by the same PR 2 generator (a stadium centreline in <code>options.py</code>), so set-out CSVs, DXF and maps come for free.</p>
+
+<h1>5. The six validation environments (M1–M6)</h1>
+<p>Each module below has the same fields: size, materials (all available from Indian timber markets, hardware shops, quarries or online), cost, build method, adjustability, how it is reset to a repeatable state, what it measures, and safety. Costs are line totals from Section 12, December 2026 prices, ±30%. Measurement procedures and repeat counts are Report 7’s; the “measures” rows only say what the module makes observable.</p>
+<figure><img src="fig/sections.png"><figcaption>Figure 4. Cross-sections of the main modules (vertical scales exaggerated except M4 and M5). The hill/bridge module M6 also provides the crest (S1) and the bridge (S4).</figcaption></figure>
+
+<h3>M1 Flat high-grip surface and skidpad</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>Straight strip 1.22 × 4.88 m (two sheet lengths) + painted skidpad circle R 1.0 m (needs a 2.6 m clear square).</td></tr>
+<tr><td>Materials, cost</td><td>Low-pile carpet runner (~₹35/sq ft) taped to the floor; floor tape for the circle and distance marks every 0.5 m. ₹2,500.</td></tr>
+<tr><td>Build</td><td>Roll out, tape edges with feathered tape (step ≤7 mm), mark start line, 1 m and 3 m braking lines.</td></tr>
+<tr><td>Adjustability</td><td>Swap the carpet for bare floor or vinyl (S2 parts) to change μ; skidpad radius 0.8–1.5 m by tape.</td></tr>
+<tr><td>Reset</td><td>Vacuum; re-tape lifted edges; friction sled reading at start of session (target within ±0.03 of the reference value).</td></tr>
+<tr><td>Measures</td><td>Acceleration and braking distance, steering step response, steady-state cornering on the skidpad (lateral acceleration, understeer), controller tracking error on a clean surface: the baseline every other module is compared to.</td></tr>
+<tr><td>Safety</td><td>Run-up and run-out ≥2 m; foam at the end of the lane in bay mode.</td></tr></table>
+
+<h3>M2 Loose gravel (two trays)</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>Two trays 2.44 × 1.22 m, 45 mm walls, 30 mm loose bed (≈0.09 m³, ~140 kg each).</td></tr>
+<tr><td>Materials, cost</td><td>12 mm BWR ply base on battens; 2 × 1 in. battens on edge as walls; washed 6–12 mm aggregate (bulk 20 mm aggregate is ~₹1,650/tonne in Bengaluru [S7]; a small bagged, delivered lot budgeted at ₹2,500); tarpaulin under; notched screed board; 1:6 entry wedges. ₹9,375.</td></tr>
+<tr><td>Build</td><td>Glue-and-screw frame, seal the ply, add 10 × 10 mm cleats every 300 mm across the base so the bed does not slide as a sheet. Store gravel in 25 kg bags when moving trays.</td></tr>
+<tr><td>Adjustability</td><td>Depth 0–40 mm; grain size (6 mm vs 12 mm); one tray can sit on the M4 ramp up to ~12° (gravel slides off steeper beds). Scale note: 6–12 mm stones under a 110 mm tyre behave like coarse gravel under a full-size tyre. <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Reset</td><td>Rake, then pull the 30 mm-notched screed board end to end twice; check depth at 6 marked points with a depth pin (±3 mm). Photograph from C-camera for the log.</td></tr>
+<tr><td>Measures</td><td>Wheel slip ratio (encoder vs overhead-camera speed), traction-limited acceleration, climbing on loose ground (with M4), terrain classification and VIO behaviour on low-texture, moving ground.</td></tr>
+<tr><td>Safety</td><td>Dust: washed stone only, vacuum after use, cover camera lens and Jetson inlet between runs, wear masks when pouring. Lift trays empty only.</td></tr></table>
+
+<h3>M3 Rock garden (bolt-on grid)</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>2.44 × 1.22 m, 18 mm ply, M8 T-nut grid at 100 mm pitch (up to 288 positions; ~150 fitted at first).</td></tr>
+<tr><td>Materials, cost</td><td>18 mm BWR ply; M8 T-nuts and bolts; “rocks” cut from timber offcuts in heights 20, 30, 40, 50, 60 mm, chamfered and painted with textured grey paint; 10 real river stones bonded to ply pucks for appearance. ₹8,060.</td></tr>
+<tr><td>Build</td><td>Drill the grid with a template on the college drill press, hammer in T-nuts from below, edge-band. Each rock has a centre bolt hole and a number.</td></tr>
+<tr><td>Adjustability</td><td>Layout cards: RG-1 sparse 20–30 mm; RG-2 Samarth’s scenario B (a 40 mm rock, another offset to the right wheel, a depression made by removing blocks between two raised ones, a narrow passage); RG-3 50–60 mm articulation course. Half-width use in race-loop mode with a flat bypass lane.</td></tr>
+<tr><td>Reset</td><td>Bolt rocks to the card’s grid coordinates (e.g. <code>RG-2: R07@C4,R3 h40</code>). Repeatability is the grid itself: ±1 mm position, exact height.</td></tr>
+<tr><td>Measures</td><td>Clearance failures (underbody strikes), ground-contact losses per wheel, pitch/roll excursions, camera vibration and VIO drift over rough ground, mechanical damage per 10 passes. This is where Configuration B’s skid plate and suspension changes should show up. [TD scenario B]</td></tr>
+<tr><td>Safety</td><td>Slow passes first (≤1 m/s); check bolts are flush in empty holes; inspect rocks for splinters.</td></tr></table>
+
+<h3>M4 Inclined ramp (adjustable 0–30°)</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>Deck 2.44 × 1.22 m; rise 0.42 m at 10°, 0.83 m at 20°, 1.22 m at 30°; 300 mm radiused toe; 100 mm side rails; foam catch at the top.</td></tr>
+<tr><td>Materials, cost</td><td>18 mm BWR ply deck on a 2 × 2 in. sal frame; 1.2 m piano hinge to a base board; two ply A-frame legs with pin holes every 2.5°; interchangeable skins (carpet from M1, turf, bare painted ply, a gravel tray up to ~12°). ₹10,400.</td></tr>
+<tr><td>Build</td><td>Frame and deck glued and screwed; legs drilled from a full-size printed template, then the angle checked with the inclinometer at each hole and the real angle written next to it.</td></tr>
+<tr><td>Adjustability</td><td>0–30° in 2.5° steps; skin changes μ; toe piece removable for “start on the slope” tests.</td></tr>
+<tr><td>Reset</td><td>Pin the legs, read the angle at three points (±0.3°), re-measure skin μ with the sled tilted to the ramp angle.</td></tr>
+<tr><td>Measures</td><td>Maximum sustainable climbing angle per surface and configuration (ramp completion %), restart on a slope, front/rear load transfer effects of battery position (Configuration B rail), motor current and temperature on the climb, VIO behaviour when the horizon tilts.</td></tr>
+<tr><td>Safety</td><td>The top edge is up to 1.2 m high: foam catch and a spotter at the top for angles above 15°; the car is driven, not released, down; nobody leans over the deck while the car is armed.</td></tr></table>
+
+<h3>M5 Cross-slope (and tilt table F1)</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>Deck 2.44 m long × 1.22 m across, tilted about a long edge 0–30° (high edge 0.61 m at 30°); 20 mm removable trip strip on the low edge; entry and exit wedges for race-loop use at ≤10°.</td></tr>
+<tr><td>Materials, cost</td><td>As M4 (18 mm ply, frame, hinge, legs), turf or carpet skin, strap anchors. ₹7,820. Tilt table F1 (0.8 × 0.6 m, to 70°, strap and rope winch) ₹2,500.</td></tr>
+<tr><td>Adjustability</td><td>Angle 0–30°; skin; trip strip on/off; straight pass or a constant-radius arc marked on the deck.</td></tr>
+<tr><td>Reset</td><td>Pin, inclinometer at three points, check trip strip screws.</td></tr>
+<tr><td>Measures</td><td>Downhill drift and slide onset angle, lateral load transfer during a turn on the slope, tripped rollover (with strip), roll angle from the IMU vs overhead camera; on F1 the static wheel-lift angle that Report 3 compares with t/2h.</td></tr>
+<tr><td>Safety</td><td>Foam on the low side; car tethered on F1; start below 10° and step up.</td></tr></table>
+
+<h3>M6 Uneven descent, crest and bridge (hill/bridge module)</h3>
+<table class="avoid"><tr><th style="width:18%">Field</th><th>Specification</th></tr>
+<tr><td>Size</td><td>Up-ramp 2.44 m + top 1.22 m + down-ramp 2.44 m = 6.1 m, 1.22 m wide. Top height 0.15 / 0.25 / 0.30 / 0.43 m by stacking crib boxes: ramp angles 3.5°, 5.9°, 7.0°, 10.0°. At 0.30 m it reproduces the ICRA 2026 bridge angle (7.2°).</td></tr>
+<tr><td>Materials, cost</td><td>12 mm BWR ply ramp decks on ribs every 300 mm (PR 2 method); 18 mm top; 12 mm ply crib boxes; sal frames; M8 T-nut rows every 300 mm on the down-ramp for half-round bump strips (20/30/40 mm); 150 mm side barriers for bridge mode; anti-slip rubber under every foot. ₹15,860.</td></tr>
+<tr><td>Build</td><td>Three bolt-together sections (up / top / down) so each piece is a two-person lift; ramp ends feathered to ≤2 mm.</td></tr>
+<tr><td>Adjustability</td><td>Height by crib boxes; smooth or bumped descent; barriers on (bridge) or off (open crest); can be placed as a track split with the flat lane beside it (Option C).</td></tr>
+<tr><td>Reset</td><td>Crib box stack checked by label; height at the top measured at four corners (±3 mm); bump strips to the card positions.</td></tr>
+<tr><td>Measures</td><td>Braking and speed control downhill, suspension response and ground-contact losses on the bumped descent, pitch disturbance and wheel lift at the crest, camera field-of-view loss over the crest and the VIO response to it (Samarth scenario D), localisation on a raised section with barriers.</td></tr>
+<tr><td>Safety</td><td>Side barriers at 0.30 m and above; foam at the bottom run-out; no jumps off the top.</td></tr></table>
+<div class="box"><div class="t">Six environments, one mechanical question each</div>
+M1 asks how the car behaves when nothing is difficult; M2 when grip is loose; M3 when the ground is broken; M4 how steep it can climb; M5 how it behaves leaning sideways; M6 how it handles coming down and cresting. Configuration A and B differ only in structure, so any difference between them on a module is a mechanical result, which is the point of Samarth’s experiment. [TD §11]</div>
+
+<h1>6. Scenario features, walls and surfaces (S1–S6)</h1>
+<p>Samarth’s scenarios A–G imagine a track with sections A–J. [TD “Why a custom RoboRacer…”] Most of them are covered by the six modules; the rest are cheap additions.</p>
+<table><tr><th style="width:24%">Scenario feature</th><th style="width:36%">How it is provided</th><th>Notes, cost</th></tr>
+<tr><td>S1 Crest and landing (scenario D)</td><td>Smooth face of M6; optional 0.08 m half-width kicker from PR 2 after Phase 1 suspension measurement</td><td>Included in M6; kicker ~₹1,000 from offcuts</td></tr>
+<tr><td>S2 Surface transitions (scenario E, section H)</td><td>4 × 1.22 m strip: carpet → coir/packed → gravel tray → vinyl; feathered edges ≤7 mm; gravel tray with 1:6 wedges</td><td>₹2,150 (flat parts); gravel from M2</td></tr>
+<tr><td>S3 Tight technical section (scenario F, section I)</td><td>Cone chicane inside the lane on B3’s top straight; adjustable gate width 1.0–1.22 m and offset; PR 2 Option B chicane as a variant</td><td>₹1,800</td></tr>
+<tr><td>S4 Elevated bridge (section E)</td><td>M6 with barriers at 0.30 m (bridge angle) or 0.43 m (organiser jumbo height); split lane beside it on Layout C</td><td>Extra crib boxes ₹2,300</td></tr>
+<tr><td>S5 Head-to-head width (scenario G, section J)</td><td>1.5–2.0 m section with 30 cm side-by-side start gap marked; on Layout C or by moving B3’s inner wall on one straight</td><td>₹1,500 extra wall</td></tr>
+<tr><td>S6 Open borders</td><td>Walls removed on one straight; boundary marked by turf edging or tape only</td><td>₹1,800</td></tr>
+<tr><td>Off-camber corner (section F)</td><td>M5 at ≤10° with entry/exit wedges in race-loop mode</td><td>In M5</td></tr>
+<tr><td>Obstacles (registration video)</td><td>Two 40 cm cardboard boxes, as PR 2</td><td>₹160</td></tr></table>
+<h2>6.1 Walls</h2>
+<p>Keep PR 2’s striped sunpack walls for most of the loop: they are cheap, bend to any radius and look like the 2026 delimiters. Three changes for the heavier car: feet every 0.5 m with sand-bag ballast (sand from the same supplier as the gravel); EVA impact panels behind the outer wall of every corner and at the end of each bay lane; and one straight of cardboard boxes, the other wall type the organisers used, so the perception data is not all one texture. Head-to-head contact is not a reason for stiffer walls: the car should stop, not bounce back into the lane.</p>
+<h2>6.2 Floor and surfaces</h2>
+<p>The lab floor (vitrified tile, Kota stone or epoxy) is the base surface; clean it before each session because dust changes grip. Surface patches use the PR 2 materials (carpet, artificial turf 25–35 mm, vinyl) plus coir matting as a “packed earth” look-alike. Every surface gets a measured μ (Section 8.6) and a short code (FL, CP, TF, CO, GR, VN) used in file names and in the twin. No traction compounds or tyre treatments on any test surface: the rule bans them on tyres, and the lab should not depend on them either. [CANON rules]</p>

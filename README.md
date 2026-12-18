@@ -11,6 +11,9 @@ This repo holds everything for our IEEE RoboRacer (formerly F1TENTH) entry at IC
 > Every file here is also kept in the team Google Drive folder **RoboRacer**. If one copy is lost, the other is the backup.
 
 ## Start here
+- **Where is the latest of everything?** Google Drive: [00 START HERE - Drive index](https://docs.google.com/document/d/1j0LTxtf7Jmjkn1QxOoMQOWmJa45agsV8V4TtTQAPbFs/edit) (repo copy: [`docs/DRIVE_INDEX.md`](docs/DRIVE_INDEX.md)).
+- **Build the car now:** print [`cad/12_PRINT_NOW_17_Dec_2026/`](cad/12_PRINT_NOW_17_Dec_2026/), cut [`cad/13_imu-laser-base-2026-12-17/`](cad/13_imu-laser-base-2026-12-17/), master dimensions in [`planning/vehicle/design-lead-package-2026-12-16/`](planning/vehicle/design-lead-package-2026-12-16/), real parts and CAD in [`cad/07_rr27-new-car-real-parts/`](cad/07_rr27-new-car-real-parts/) and [`cad/08_rr27-new-car-assembly/`](cad/08_rr27-new-car-assembly/).
+- **Purchases:** the current purchase list is `IEEE_ICRA_2027_RoboRacer_Final_Purchase_List.xlsx` (16 Dec, ₹2,08,636 incl. ₹25,000 buffer) at [`planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/`](planning/purchasing/traxxas-order-wheelspin-2026-12-14/final/) (other purchase lists there are older versions).
 0. [`PROJECT_LOG.md`](PROJECT_LOG.md): dated log of everything that has happened, with links to the files (same log in Drive). Every new piece of work adds an entry.
 1. [`planning/master-plan/master-status-and-plan-2026-12-09.md`](planning/master-plan/master-status-and-plan-2026-12-09.md): official rules as live, where we stand, the gap list and the plan to May 2027.
 2. [`knowledge-base/README.md`](knowledge-base/README.md): official pages, 57 f1tenth repos rated, datasheets, design reference, rule checks.
