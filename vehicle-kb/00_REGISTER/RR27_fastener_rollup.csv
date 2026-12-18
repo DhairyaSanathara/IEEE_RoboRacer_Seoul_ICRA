@@ -1,0 +1,19 @@
+Fastener ID,Name,Total on car,Where (mount x qty),On purchase list?
+RRP-081,Socket head cap screw ISO 4762 M2.5 x 6,8,"RR27-M-33 x4, RR27-M-36 x4",yes
+RRP-083,Socket head cap screw ISO 4762 M2.5 x 10,1,RR27-M-35b x1,yes
+RRP-084,Socket head cap screw ISO 4762 M3 x 8,16,"RR27-M-16 x2, RR27-M-18b x2, RR27-M-25a x2, RR27-M-25b x2, RR27-M-26e x2, RR27-M-27a x2, RR27-M-37a x4",yes
+RRP-085,Socket head cap screw ISO 4762 M3 x 10,8,"RR27-M-05 x4, RR27-M-15 x2, RR27-M-35b x2",yes
+RRP-086,Socket head cap screw ISO 4762 M3 x 12,31,"RR27-M-12b x2, RR27-M-13a x2, RR27-M-18a x2, RR27-M-19 x2, RR27-M-24 x4, RR27-M-26a x2, RR27-M-33 x2, RR27-M-35b x2, RR27-M-38b x3, RR27-M-39a x2, RR27-M-40a x2, RR27-M-41a x2, RR27-M-42a x4",yes
+RRP-089,Socket head cap screw ISO 4762 M3 x 25,2,RR27-M-36 x2,yes
+RRP-094,Washer ISO 7089 M2.5 / M3,12,RR27-M-06 x12,yes
+RRP-096,Heat-set insert M3 (and M2.5),37,"RR27-M-15 x2, RR27-M-18a x2, RR27-M-19 x2, RR27-M-25a x2, RR27-M-25b x2, RR27-M-33 x4, RR27-M-35b x3, RR27-M-36 x4, RR27-M-38b x16",yes
+RRP-117,Steel dowel pin 3 x 8 mm (ISO 8734 / ISO 2338 m6),8,"RR27-M-26a x2, RR27-M-27a x2, RR27-M-33 x2, RR27-M-35b x2",NO
+RRP-118,Metal compression sleeve 3.2 ID x 5 OD x 4 mm,2,RR27-M-26e x2,NO
+RRP-119,Countersunk screw ISO 10642 M3 x 12,1,RR27-M-38b x1,NO
+RRP-120,Socket head cap screw ISO 4762 M3 x 30,2,RR27-M-26e x2,NO
+RRP-121,Socket head cap screw ISO 4762 M2 x 6 + M2 heat-set insert,3,RR27-M-12b x3,NO
+RRP-126,Neodymium disc magnet 10 x 3 mm (body posts),4,"RR27-M-25a x2, RR27-M-25b x2",NO
+RRP-131,"Washer large M3, 9 mm OD (ISO 7093)",4,"RR27-M-33 x2, RR27-M-36 x2",NO
+RRP-132,Socket head cap screw ISO 4762 M3 x 6,17,"RR27-M-06 x12, RR27-M-07 x1, RR27-M-15 x4",NO
+RRP-133,Socket head cap screw ISO 4762 M2.5 x 12,2,RR27-M-17b x2,NO
+RRP-134,M3 hex nut ISO 4032 for deck nut rails,36,"RR27-M-08a x20, RR27-M-08b x16",yes

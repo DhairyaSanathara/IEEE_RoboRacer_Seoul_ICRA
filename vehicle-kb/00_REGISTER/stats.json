@@ -1,0 +1,34 @@
+{
+ "total": 198,
+ "by_status": {
+  "IN-KIT": 44,
+  "ON-LIST": 56,
+  "OWNED": 6,
+  "OPTION": 5,
+  "NOT-ON-LIST": 13,
+  "MAKE": 15,
+  "PRINT-NOW": 14,
+  "WAIT": 16,
+  "MEASURE-FIRST": 13,
+  "BENCH-ONLY": 4,
+  "WITHDRAWN": 7,
+  "STUDY": 5
+ },
+ "files": 245,
+ "thumb": 27,
+ "gaps": 142,
+ "counts": {
+  "01": 13,
+  "02": 14,
+  "03": 12,
+  "04": 4,
+  "05": 13,
+  "06": 8,
+  "07": 12,
+  "08": 52,
+  "09": 19,
+  "10": 11,
+  "11": 26,
+  "12": 14
+ }
+}

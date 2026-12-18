@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 19 Dec 2026
+
+### Vehicle engineering knowledge base (screws to sockets)
+One knowledge base for the physical car: 198 items (Slash parts, electronics, connectors, wiring, fasteners, inserts, bearings, 52 printed mounts, machined/CF/laser parts, aero, tools) in 12 systems, one folder per part with PART.md, CAD (STEP/STL/3MF/SLDPRT), drawings, datasheets and preview images; master register (xlsx/csv + live Google Sheet), fastener roll-up and a gaps list. Keeps the Parts Library RRP numbering and RR27-M mount names. Found 13 needed items not on the purchase list (dowels, M3x30/M3x6/M2.5x12/M2x6, 9 mm washers, sleeves, 10x3 magnets, CF tube, 6061 stock, CF plate), ~27 thumb screws vs 16 knobs, and the M-26d/M-26e name clash.
+Files: repo [`vehicle-kb/`](vehicle-kb/) (PR #21) · Drive [00 RR27 Vehicle KB - START HERE](https://docs.google.com/document/d/1KunlchwvAw6tGZEQCAQ1RU9L1HIZU6Dv_t-eIYPLEyM), [05_VEHICLE_KB](https://drive.google.com/drive/folders/1uRRZxJ53XXj7cvBizqdcgoEVMN-4MgrH), [Master register sheet](https://docs.google.com/spreadsheets/d/11OQ8Xg24mgri-FdQSPtSCAfmAtUi1rVGfit16y_nFf0)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
