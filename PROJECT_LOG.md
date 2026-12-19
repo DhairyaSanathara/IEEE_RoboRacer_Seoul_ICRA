@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 2026-12-19
+
+### Bosch test car: open mount kit RR27-TB (2 cameras, ultrasonic, low CoG)
+New screw-on PETG mounts for the BFMC/Bosch car (no body): open 20 mm grid deck with the Jetson low and central, UPS removed, power board centred, IMU at the CoM, front + rear D435i on 20x20 posts with swap-in pitch wedges, URM37 at the nose, drill jig. Clash-checked against the team CAD. CoG 64 mm, 52.6 % front, rollover 1.18 g (mounts alone drop CoG 5 mm; second camera adds it back). Only 2 new holes, bottom plate right edge (x -34.3 and +31.7, 4.5 mm in); nothing drilled in the spine.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, drilling PDF, README) · Drive [Bosch test-bed open mounts RR27-TB (19 Dec 2026)](https://drive.google.com/drive/folders/1CYel0hH3LE6hkMB7KXTdI7hAcKBMTph0) (56 MB full reference STL is repo only)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
