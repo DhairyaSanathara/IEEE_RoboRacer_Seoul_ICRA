@@ -1,5 +1,7 @@
 # RR27-TB: open mount kit for the Bosch test car (19 Dec 2026)
 
+> **HOLD (19 Dec 2026, 10:30 IST):** do NOT print TB-07, TB-09, TB-11 or TB-12 from these files (rev 1 or rev 2), and do not buy screws from section 8 yet. The SolidWorks rebuild found: clamp-nut pockets closed inside the wall (TB-07/09/11), gussets over the lower clamp holes (TB-07/09), TB-07 outer screws with nothing to screw into, and TB-12 holes that miss the carriage at 10 deg and more. Corrected parts, print files and screw list come from the native SolidWorks build in `solidworks/`. The other parts are fine to print.
+
 The team's BFMC/Bosch car (Reely chassis, team Odysiix CAD) becomes the IEEE RoboRacer ICRA 2027 **test bed** until the Slash-based RR27 car arrives.
 There is no body and no top. It is a set of screwed-on, visible, PETG mounts that carry everything the car already has
 (battery, motor + ESC, Jetson, Bosch power board, Nucleo-F401RE, BNO085) plus **2x D435i (front + rear)** and **1x URM37 ultrasonic at the front**.

@@ -1,5 +1,7 @@
 # PRINT SETTINGS: RR27-TB Bosch test-bed mounts (19 Dec 2026)
 
+> **HOLD (19 Dec 2026, 10:30 IST):** do NOT print TB-07, TB-09, TB-11 or TB-12 from these files (rev 1 or rev 2), and do not buy screws from section 8 yet. The SolidWorks rebuild found: clamp-nut pockets closed inside the wall (TB-07/09/11), gussets over the lower clamp holes (TB-07/09), TB-07 outer screws with nothing to screw into, and TB-12 holes that miss the carriage at 10 deg and more. Corrected parts, print files and screw list come from the native SolidWorks build in `solidworks/`. The other parts are fine to print.
+
 Material **PETG** for every part. The STLs are already turned to the print orientation, so drop them on the bed as they come.
 
 **Rev 2 (19 Dec):** TB-04 and TB-05 fixed (board posts now tied to the frame). Old copies of those two files must not be printed.
