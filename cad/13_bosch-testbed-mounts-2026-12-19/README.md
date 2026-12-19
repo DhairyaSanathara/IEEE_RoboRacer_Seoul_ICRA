@@ -7,6 +7,8 @@ Camera height is adjustable; the whole car stays well under the 400 mm height li
 
 Everything was designed against the team's own CAD of the car (`Final+Assembly.stl`, split into its 2,785 parts and measured), and clash-checked against it.
 
+> **Rev 2 (19 Dec 2026, later the same day):** TB-04 (power board tray) and TB-05 (Nucleo tray) fixed. In rev 1, two of the board posts on TB-04 sat inside a window and printed as loose pieces, and two posts on TB-05 hung over a window edge. Each post now sits on a 6.5 mm pad with ribs tied to the frame. **If you downloaded the STLs before this fix, throw away the old TB-04 and TB-05 files.** Every STL is now checked to be one solid piece.
+
 ## 1. What is in this folder
 
 | Path | What |
@@ -54,7 +56,7 @@ No jig yet? Print page 2 of the drawing at 100 %, check the 100 mm bar, tape it 
 | Layout | Mass | CoG x, y, z (mm) | Front | Left | Rollover (track/2 ÷ h) | Izz |
 |---|---|---|---|---|---|---|
 | Old BFMC (1 camera on the tower, UPS, outboard board) | 2,138 g | 4.2, -1.1, 60.3 | 51.8 % | 49.3 % | 1.25 g | 0.012 kg·m² |
-| **This kit, 2x D435i at 150 mm + URM37** | **2,253 g** | **6.0, 1.8, 64.0** | **52.6 %** | 51.2 % | **1.18 g** | 0.022 kg·m² |
+| **This kit, 2x D435i at 150 mm + URM37** | **2,259 g** | **6.2, 1.8, 64.0** | **52.7 %** | 51.2 % | **1.18 g** | 0.022 kg·m² |
 | This kit with the same single camera as the old car | 2,103 g | 16.9, 1.9, 57.4 | 57.3 % | 51.3 % | 1.31 g | 0.018 kg·m² |
 | Both, no cameras | old 2,066 g / new 1,930 g | z 58.1 / **52.9** | 51.0 / 51.2 % | | 1.30 / **1.42 g** | |
 

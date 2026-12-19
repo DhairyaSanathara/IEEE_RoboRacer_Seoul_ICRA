@@ -2,6 +2,8 @@
 
 Material **PETG** for every part. The STLs are already turned to the print orientation, so drop them on the bed as they come.
 
+**Rev 2 (19 Dec):** TB-04 and TB-05 fixed (board posts now tied to the frame). Old copies of those two files must not be printed.
+
 General settings (OrcaSlicer / PrusaSlicer / Cura): 0.4 mm nozzle, 0.2 mm layers, nozzle 235-245 °C, bed 75-85 °C, part fan 30-50 %, **no supports**, brim 5 mm on tall thin parts (posts, legs).
 Holes are modelled at final size: M3 clearance 3.4, M3 insert 4.0 (for 4.0 x 5.7 inserts), M2.5 insert 3.4, M2 insert 3.2. Do one test coupon first if your printer runs tight.
 Heat-set inserts: iron at 230-240 °C, push straight, let them cool before loading.

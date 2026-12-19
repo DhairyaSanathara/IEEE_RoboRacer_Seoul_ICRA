@@ -113,7 +113,7 @@
    "name": "BFMC power board tray (3x M2, board turned 90 deg, centred)",
    "mat": "PETG",
    "qty": 1,
-   "volume_cm3": 9.85,
+   "volume_cm3": 12.34,
    "bbox": [
     -3.5,
     -55.0,
@@ -123,9 +123,9 @@
     87.0
    ],
    "centroid": [
-    26.69,
-    -0.52,
-    79.75
+    26.7,
+    -0.87,
+    79.7
    ],
    "print_file": "RR27-TB-04_BFMC-power-board-tray_PETG_x1.stl",
    "infill": "40%",
@@ -140,19 +140,19 @@
    "name": "STM32 Nucleo-F401RE tray over the steering (BFMC height)",
    "mat": "PETG",
    "qty": 1,
-   "volume_cm3": 13.31,
+   "volume_cm3": 16.28,
    "bbox": [
     60.0,
-    -42.11,
+    -44.81,
     77.24,
     134.0,
     42.0,
     84.24
    ],
    "centroid": [
-    95.97,
-    1.25,
-    78.84
+    96.85,
+    0.93,
+    78.82
    ],
    "print_file": "RR27-TB-05_STM32-Nucleo-F401RE-tray-over-the-steering_PETG_x1.stl",
    "infill": "40%",

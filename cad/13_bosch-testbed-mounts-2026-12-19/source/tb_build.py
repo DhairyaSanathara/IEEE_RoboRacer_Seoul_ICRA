@@ -210,7 +210,8 @@ def build_pb_tray():
         t = t.union(box(min(x, PB_X0 + 30) - 5, max(x, PB_X0 + 30) + 5, y - 5 if y < 0 else 35, y + 5 if y > 0 else -35, z0, z1)) if False else t
     for (x, y) in PB_EARS:
         t = t.union(box(x - 5, x + 5, (y - 5) if y < 0 else 35, -35 if y < 0 else (y + 5), z0, z1)).union(cyl(x, y, z0, z1, 5))
-    for (x, y) in PB_HOLES:
+    for (x, y) in PB_HOLES:   # ribs + pad tie every board post to the frame (posts must never sit in a window)
+        t = t.union(box(x - 3, x + 3, -40, 40, z0, z1)).union(box(PB_X0 + 2, PB_X0 + 61, y - 3, y + 3, z0, z1)).union(cyl(x, y, z0, z1, 6.5))
         t = t.union(cyl(x, y, z0, z1 + PB_BOSS, 3.5))
     for (x, y) in PB_HOLES:
         t = t.cut(cyl(x, y, z1 + PB_BOSS - 5, z1 + PB_BOSS + 1, M2_INS / 2))
@@ -229,7 +230,8 @@ def build_nucleo_tray():
     t = box(NUC_X0 - 2, 134.0, -42.0, 42.0, z0, z1)
     for x0, x1, y0, y1 in [(70, 88, -34, -8), (70, 88, 8, 22), (100, 124, -26, -2), (100, 124, 2, 26)]:
         t = t.cut(box(x0, x1, y0, y1, z0 - 1, z1 + 1).edges("|Z").fillet(3))
-    for (x, y) in NUC_HOLES:
+    for (x, y) in NUC_HOLES:   # ribs + pad under every board post (posts must never overhang a window)
+        t = t.union(box(x - 3, x + 3, -42.0, 42.0, z0, z1)).union(box(NUC_X0 - 2, 134.0, y - 3, y + 3, z0, z1)).union(cyl(x, y, z0, z1, 6.5))
         t = t.union(cyl(x, y, z1, z1 + NUC_BOSS, 3.8))
     for (x, y) in NUC_HOLES:
         t = t.cut(cyl(x, y, z1 + NUC_BOSS - 5, z1 + NUC_BOSS + 1, M3_INS / 2))

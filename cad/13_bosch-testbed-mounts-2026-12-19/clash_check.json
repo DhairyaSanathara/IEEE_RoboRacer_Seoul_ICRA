@@ -170,19 +170,19 @@
  {
   "new": "RR27-TB-07",
   "other": "URM37 (51x22, transducers)",
-  "points": 564,
-  "max_depth_mm": 1.7
+  "points": 532,
+  "max_depth_mm": 1.69
  },
  {
   "new": "RR27-TB-12",
   "other": "RR27-TB-14-10",
-  "points": 523,
+  "points": 564,
   "max_depth_mm": 0.0
  },
  {
   "new": "RR27-TB-12_rear",
   "other": "RR27-TB-14-05_rear",
-  "points": 608,
+  "points": 537,
   "max_depth_mm": 0.0
  }
 ]
