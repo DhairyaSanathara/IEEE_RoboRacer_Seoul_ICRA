@@ -1,0 +1,4 @@
+// Brings the Hardware note of parts built before the final screw list up to date.
+using System; using System.IO; using SolidWorks.Interop.sldworks;
+class Props { [STAThread] static void Main(){ G.Connect(); int e=0,w=0; foreach(var a in new[]{ new[]{"RR27-TB-02a_right_leg_rear","2x M3 heat-set insert, 1x M3x8 countersunk ISO 10642 from below, 1x M3x8 SHCS from the deck"}, new[]{"RR27-TB-02b_right_leg_front","2x M3 heat-set insert, 1x M3x8 countersunk ISO 10642 from below, 1x M3x8 SHCS from the deck"}, new[]{"RR27-TB-09_rear_saddle","2x M3x20 SHCS from behind + nyloc in front of the tower, 4x M3x6 SHCS + M3 nut (post clamp)"} }){
+  var d=(IModelDoc2)G.sw.OpenDoc6(Path.GetFullPath(G.Root+@"parts\"+a[0]+".SLDPRT"),1,1,"",ref e,ref w); ((ICustomPropertyManager)d.Extension.get_CustomPropertyManager("")).Add3("Hardware",30,a[1],2); G.Log("PROP "+a[0]+" "+d.Save3(1,ref e,ref w)); G.sw.CloseDoc(d.GetTitle()); } } }

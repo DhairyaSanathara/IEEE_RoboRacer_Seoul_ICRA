@@ -1,0 +1,320 @@
+10:09:50 OK   RR27-TB-05s_nucleo_spacer  bodies 1  cm3 0.82  box 125.6 4.1 57.2 133.6 12.1 77.2  links 3  56s
+10:11:04 OK   RR27-TB-02a_right_leg_rear  bodies 1  cm3 3.97  box -41.8 -67.5 26.7 -26.8 -55.0 73.0  links 20  73s
+10:11:40    wedge dim D1@Wedge@Part3.Part = 30.000
+10:11:40    wedge dim D19@Wedge@Part3.Part = 15.000
+10:11:40    wedge dim D1@Wedge sketch@Part3.Part = 2.000
+10:11:40    wedge dim D2@Wedge sketch@Part3.Part = 9.053
+10:11:40    wedge dim D3@Wedge sketch@Part3.Part = 20.000
+10:11:40    wedge dim D4@Wedge sketch@Part3.Part = 20.000
+10:12:03    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+10:12:06    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+10:12:08    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:12:10    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+10:12:11    TB-14-20 cm3 6.369 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:12:17 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  72s
+10:13:23    wedge dim D1@Wedge@Part4.Part = 30.000
+10:13:23    wedge dim D19@Wedge@Part4.Part = 15.000
+10:13:23    wedge dim D1@Wedge sketch@Part4.Part = 2.000
+10:13:23    wedge dim D2@Wedge sketch@Part4.Part = 9.053
+10:13:23    wedge dim D3@Wedge sketch@Part4.Part = 20.000
+10:13:23    wedge dim D4@Wedge sketch@Part4.Part = 20.000
+10:14:08    TB-14-00 cm3 6.375 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:09    TB-14-05 cm3 6.375 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:10    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:11    TB-14-15 cm3 6.373 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:13    TB-14-20 cm3 6.369 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:18 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  95s
+10:17:28 OK   RR27-TB-01_main_deck  bodies 1  cm3 64.22  box -115.0 -66.0 58.7 58.0 66.0 78.0  links 41  190s
+10:20:04 OK   RR27-TB-07_nose_module  bodies 1  cm3 38.49  box 137.8 -43.0 44.7 192.0 44.0 79.7  links 29  154s
+10:22:01 OK   RR27-TB-09_rear_saddle  bodies 1  cm3 26.95  box -139.2 -52.2 74.2 -110.8 55.8 119.2  links 25  114s
+10:23:31 OK   RR27-TB-11_camera_carriage  bodies 1  cm3 19.01  box -14.2 -14.2 -20.0 17.8 14.2 20.0  links 19  89s
+10:24:22    wedge dim D1@Wedge@Part9.Part = 30.000
+10:24:22    wedge dim D19@Wedge@Part9.Part = 15.000
+10:24:22    wedge dim D1@Wedge sketch@Part9.Part = 2.000
+10:24:22    wedge dim D2@Wedge sketch@Part9.Part = 9.053
+10:24:22    wedge dim D3@Wedge sketch@Part9.Part = 20.000
+10:24:22    wedge dim D4@Wedge sketch@Part9.Part = 20.000
+10:24:41    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+10:24:44    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+10:24:46    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:24:48    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+10:24:50    TB-14-20 cm3 10.702 box 0.00 -15.00 -20.00 16.56 15.00 20.00
+10:24:55 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  79s
+10:27:15 OK   RR27-TB-07_nose_module  bodies 1  cm3 38.49  box 137.8 -43.0 44.7 192.0 44.0 79.7  links 29  140s
+10:28:45 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 11.42  box 0.0 -27.0 -20.0 29.0 27.0 20.0  links 0  90s
+10:30:40 OK   RR27-TB-04_power_board_tray  bodies 1  cm3 10.85  box -3.5 -55.0 78.0 55.5 55.0 87.0  links 24  115s
+10:32:30 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 14.50  box 60.0 -42.1 77.2 134.0 42.0 84.2  links 27  110s
+10:34:05 OK   RR27-TB-03_jetson_tray  bodies 1  cm3 14.45  box -106.5 -55.0 78.0 -10.5 55.0 87.0  links 20  94s
+10:35:33 OK   RR27-TB-02b_right_leg_front  bodies 1  cm3 3.97  box 24.2 -67.5 26.7 39.2 -55.0 73.0  links 20  88s
+10:36:56 OK   RR27-TB-06_imu_mount  bodies 1  cm3 2.27  box -12.6 -13.7 58.7 13.7 14.3 65.7  links 12  83s
+10:37:58 OK   RR27-TB-08_urm37_cap  bodies 1  cm3 1.44  box 184.0 -29.0 76.7 192.0 30.0 80.7  links 7  61s
+10:38:58 OK   RR27-TB-10a_post_140  bodies 1  cm3 23.51  box 142.0 -9.5 49.7 162.0 10.5 189.7  links 4  60s
+10:39:59 OK   RR27-TB-10b_post_100  bodies 1  cm3 16.79  box -135.0 -9.5 91.2 -115.0 10.5 191.2  links 4  61s
+10:41:04 OK   RR27-TB-13_module_plate  bodies 1  cm3 2.50  box -81.0 41.0 78.0 -39.0 63.0 81.0  links 7  65s
+10:42:05 OK   BOSCH_upper_deck  bodies 2  cm3 8.17  box -78.4 -36.0 55.2 133.1 32.6 58.7  links 4  60s
+10:43:34 OK   BOSCH_bottom_plate  bodies 1  cm3 49.98  box -136.9 -67.0 24.7 163.0 68.0 26.7  links 10  89s
+10:44:35 OK   BOSCH_rear_shock_tower  bodies 1  cm3 5.37  box -125.4 -48.2 51.2 -120.4 51.8 84.3  links 2  60s
+10:45:44 OK   BOSCH_bumper_holder  bodies 1  cm3 84.85  box 140.2 -64.3 26.7 201.1 62.1 44.7  links 2  68s
+10:46:48 OK   BOSCH_standoff_M3x20  bodies 1  cm3 0.22  box -2.5 -2.5 0.0 2.5 2.5 20.0  links 0  64s
+10:47:49 OK   HW_M3x6_SHCS  bodies 1  cm3 0.11  box -2.8 -2.8 -6.0 2.8 2.8 3.0  links 0  61s
+10:48:49 OK   HW_M3x8_SHCS  bodies 1  cm3 0.12  box -2.8 -2.8 -8.0 2.8 2.8 3.0  links 0  59s
+10:49:47 OK   HW_M3x10_SHCS  bodies 1  cm3 0.13  box -2.8 -2.8 -10.0 2.8 2.8 3.0  links 0  58s
+10:50:47 OK   HW_M3x12_SHCS  bodies 1  cm3 0.15  box -2.8 -2.8 -12.0 2.8 2.8 3.0  links 0  60s
+10:51:49 OK   HW_M3x16_SHCS  bodies 1  cm3 0.18  box -2.8 -2.8 -16.0 2.8 2.8 3.0  links 0  61s
+10:52:50 OK   HW_M3x20_SHCS  bodies 1  cm3 0.20  box -2.8 -2.8 -20.0 2.8 2.8 3.0  links 0  61s
+10:54:01 OK   HW_M3x25_SHCS  bodies 1  cm3 0.24  box -2.8 -2.8 -25.0 2.8 2.8 3.0  links 0  71s
+10:56:20 OK   RR27-TB-04_power_board_tray  bodies 1  cm3 12.34  box -3.5 -55.0 78.0 55.5 55.0 87.0  links 34  136s
+10:58:39 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 16.24  box 60.0 -44.8 77.2 134.0 42.0 84.2  links 42  139s
+10:58:48 PROBE BNO085_Adafruit_4754.SLDPRT car-axes box 0.00 0.00 0.00 4.53 25.40 22.86 bodies 55
+10:58:51 PROBE D435i_A.SLDPRT car-axes box -25.05 -44.90 -12.50 0.00 45.00 12.50 bodies 2
+10:58:54 PROBE EL_bosch_power_board.SLDPRT car-axes box -40.00 -28.50 0.00 40.00 28.50 30.00 bodies 1
+10:58:56 PROBE EL_URM37.SLDPRT car-axes box -14.00 -25.50 -11.00 9.00 25.50 11.00 bodies 1
+11:00:19 PROBE Jetson_Nano_B01.SLDPRT car-axes box -2.23 -4.00 -19.03 28.28 96.00 62.00 bodies 893
+11:01:00 PROBE Nucleo_F401RE.SLDPRT car-axes box -42.70 -35.00 -8.42 41.25 35.00 12.28 bodies 518
+11:10:15 REF saved True 554s
+11:12:02 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 12.27  box 0.0 -27.0 -22.0 29.0 27.0 22.0  links 0  105s
+11:12:09 MASS parts\BOSCH_bottom_plate.SLDPRT set TrueTrueTrue saved True reads 150.0 g  CoG car axes 8.9 -2.4 25.7
+11:12:11 MASS parts\BOSCH_upper_deck.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 45.1 -1.6 57.1
+11:12:14 MASS parts\BOSCH_bumper_holder.SLDPRT set TrueTrueTrue saved True reads 45.0 g  CoG car axes 173.1 0.1 35.7
+11:12:16 MASS parts\BOSCH_rear_shock_tower.SLDPRT set TrueTrueTrue saved True reads 5.0 g  CoG car axes -122.9 0.9 71.5
+11:12:23 OK   HW_M3x30_SHCS  bodies 1  cm3 0.28  box -2.8 -2.8 -30.0 2.8 2.8 3.0  links 0  16s
+11:12:37 OK   HW_M3x8_CSK  bodies 1  cm3 0.07  box -3.0 -3.0 -8.0 3.0 3.0 0.0  links 0  13s
+11:12:58 MASS bought\Jetson_Nano_B01.SLDPRT set TrueTrueTrue saved True reads 200.0 g  CoG car axes 9.1 44.4 26.4
+11:13:03 MASS bought\EL_bosch_power_board.SLDPRT set TrueTrueTrue saved True reads 50.0 g  CoG car axes -7.5 -4.4 3.7
+11:13:15 MASS bought\Nucleo_F401RE.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 0.9 0.0 2.0
+11:13:18 MASS bought\BNO085_Adafruit_4754.SLDPRT set TrueTrueTrue saved True reads 3.0 g  CoG car axes 1.1 12.6 11.4
+11:13:21 MASS bought\D435i_A.SLDPRT set TrueTrueTrue saved True reads 72.0 g  CoG car axes 0.0 0.0 0.0
+11:13:25 OK   HW_M3x30_CSK  bodies 1  cm3 0.22  box -3.0 -3.0 -30.0 3.0 3.0 0.0  links 0  48s
+11:13:27 MASS bought\EL_URM37.SLDPRT set TrueTrueTrue saved True reads 25.0 g  CoG car axes -3.9 0.0 -0.6
+11:13:33 OK   HW_M25x6_SHCS  bodies 1  cm3 0.06  box -2.3 -2.3 -6.0 2.3 2.3 2.5  links 0  8s
+11:13:39 EXC reference\BOSCH_kept_parts_reference.SLDPRT|1228|-1.38 2.92 42.37 Object reference not set to an instance of an object.
+11:13:45 OK   HW_M25x8_SHCS  bodies 1  cm3 0.07  box -2.3 -2.3 -8.0 2.3 2.3 2.5  links 0  12s
+11:13:51 OK   HW_M2x6_SHCS  bodies 1  cm3 0.04  box -1.9 -1.9 -6.0 1.9 1.9 2.0  links 0  6s
+11:13:57 OK   HW_quarter20_tripod  bodies 1  cm3 0.47  box -5.5 -5.5 -6.4 5.5 5.5 3.0  links 0  5s
+11:14:02 OK   HW_insert_M3  bodies 1  cm3 0.03  box -2.0 -2.0 0.0 2.0 2.0 5.7  links 0  4s
+11:14:07 OK   HW_insert_M25  bodies 1  cm3 0.02  box -1.7 -1.7 0.0 1.7 1.7 4.0  links 0  5s
+11:14:12 OK   HW_insert_M2  bodies 1  cm3 0.02  box -1.6 -1.6 0.0 1.6 1.6 4.0  links 0  4s
+11:14:17 OK   HW_washer_M3  bodies 1  cm3 0.02  box -3.5 -3.5 0.0 3.5 3.5 0.5  links 0  4s
+11:14:22 OK   HW_sleeve_32x5x4  bodies 1  cm3 0.05  box -2.5 -2.5 0.0 2.5 2.5 4.0  links 0  4s
+11:14:27 OK   HW_nut_M3  bodies 1  cm3 0.05  box -2.8 -3.2 0.0 2.8 3.2 2.4  links 0  5s
+11:14:32 OK   HW_nyloc_M3  bodies 1  cm3 0.08  box -2.8 -3.2 0.0 2.8 3.2 4.0  links 0  5s
+11:15:22 OK   RR27-TB-10c_post_220  bodies 1  cm3 36.94  box -10.0 -10.0 0.0 10.0 10.0 220.0  links 6  49s
+11:16:21 OK   RR27-TB-J1_drill_jig  bodies 1  cm3 39.13  box -50.3 -67.5 24.9 -18.3 50.0 85.0  links 10  59s
+11:17:07 layout 169 components, 49 different parts
+11:19:38 inserted 169 of 169
+11:23:34   moved h1 HW_insert_M3 1.99
+11:23:35   mate? h2 HW_M3x10_SHCS #2 distance side
+11:23:35   moved h2 HW_M3x10_SHCS 1.99
+11:23:36   moved h3 HW_insert_M3 1.99
+11:23:37   mate? h4 HW_M3x16_SHCS #2 distance side
+11:23:37   moved h4 HW_M3x16_SHCS 1.99
+11:23:38   moved h5 HW_insert_M3 1.99
+11:23:39   mate? h6 HW_M3x10_SHCS #2 distance side
+11:23:39   moved h6 HW_M3x10_SHCS 1.99
+11:23:40   moved h7 HW_insert_M3 1.99
+11:23:41   mate? h8 HW_M3x16_SHCS #2 distance side
+11:23:41   moved h8 HW_M3x16_SHCS 1.99
+11:23:42   mate? h9 HW_M3x6_SHCS #2 distance side
+11:23:42   moved h9 HW_M3x6_SHCS 1.69
+11:23:43   moved h10 HW_nut_M3 1.69
+11:23:44   mate? h11 HW_M3x6_SHCS #2 distance side
+11:23:44   moved h11 HW_M3x6_SHCS 1.69
+11:23:45   moved h12 HW_nut_M3 1.69
+11:23:46   moved h13 HW_sleeve_32x5x4 2.55
+11:23:47   moved h14 HW_M3x8_SHCS 2.55
+11:23:48   moved h15 HW_sleeve_32x5x4 2.55
+11:23:49   moved h16 HW_M3x8_SHCS 2.55
+11:23:50   moved h17 HW_quarter20_tripod 3.39
+11:23:56   moved h18 HW_insert_M3 1.96
+11:23:57   mate? h19 HW_M3x10_SHCS #2 distance side
+11:23:58   moved h19 HW_M3x10_SHCS 1.96
+11:23:58   moved h20 HW_insert_M3 1.96
+11:24:00   mate? h21 HW_M3x12_SHCS #2 distance side
+11:24:00   moved h21 HW_M3x12_SHCS 1.96
+11:24:04   moved h22 HW_insert_M3 1.96
+11:24:05   mate? h23 HW_M3x10_SHCS #2 distance side
+11:24:05   moved h23 HW_M3x10_SHCS 1.96
+11:24:06   moved h24 HW_insert_M3 1.96
+11:24:08   mate? h25 HW_M3x12_SHCS #2 distance side
+11:24:08   moved h25 HW_M3x12_SHCS 1.96
+11:24:09   mate? h26 HW_M3x6_SHCS #2 distance side
+11:24:09   moved h26 HW_M3x6_SHCS 1.67
+11:24:10   moved h27 HW_nut_M3 1.67
+11:24:12   mate? h28 HW_M3x6_SHCS #2 distance side
+11:24:12   moved h28 HW_M3x6_SHCS 1.67
+11:24:13   moved h29 HW_nut_M3 1.67
+11:24:15   moved h30 HW_sleeve_32x5x4 2.50
+11:24:16   moved h31 HW_M3x8_SHCS 2.50
+11:24:17   moved h32 HW_sleeve_32x5x4 2.50
+11:24:18   moved h33 HW_M3x8_SHCS 2.50
+11:24:19   moved h34 HW_quarter20_tripod 3.23
+11:24:25   mate? nucleo ..\bought\Nucleo_F401RE #3 face not found (target)
+11:25:22   moved h35 HW_M3x30_SHCS 1.63
+11:25:25   moved h36 HW_M3x30_SHCS 1.63
+11:25:27   moved h37 HW_M3x25_SHCS 1.63
+11:25:33   moved h38 HW_nyloc_M3 1.65
+11:25:35   moved h39 HW_M3x25_SHCS 1.63
+11:25:37   moved h40 HW_nyloc_M3 1.65
+11:25:39   moved h41 HW_M3x8_SHCS 1.63
+11:25:48   moved h42 HW_M3x8_CSK 1.53
+11:25:49   moved h43 HW_insert_M3 1.92
+11:25:50   moved h44 HW_insert_M3 1.92
+11:25:52   moved h45 HW_M3x8_SHCS 1.63
+11:25:54   moved h46 HW_M3x8_CSK 1.53
+11:25:55   moved h47 HW_insert_M3 1.92
+11:25:56   moved h48 HW_insert_M3 1.92
+11:25:57   moved h49 HW_M3x12_SHCS 1.63
+11:26:03   moved h50 HW_nut_M3 1.63
+11:26:05   moved h51 HW_M3x12_SHCS 1.63
+11:26:13   moved h52 HW_nut_M3 1.63
+11:26:17   moved h53 HW_M3x12_SHCS 1.63
+11:26:19   moved h54 HW_nut_M3 1.63
+11:28:50 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 17.12  box 60.0 -44.8 77.2 134.0 42.0 90.7  links 42  139s
+11:29:28 OK   BOSCH_chassis_mass_point  bodies 1  cm3 0.01  box -2.4 1.9 41.4 -0.4 3.9 43.4  links 0  38s
+11:29:32 MASS parts\BOSCH_bottom_plate.SLDPRT set TrueTrueTrue saved True reads 150.0 g  CoG car axes 8.9 -2.4 25.7
+11:29:35 MASS parts\BOSCH_upper_deck.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 45.1 -1.6 57.1
+11:29:39 MASS parts\BOSCH_bumper_holder.SLDPRT set TrueTrueTrue saved True reads 45.0 g  CoG car axes 173.1 0.1 35.7
+11:29:41 MASS parts\BOSCH_rear_shock_tower.SLDPRT set TrueTrueTrue saved True reads 5.0 g  CoG car axes -122.9 0.9 71.5
+11:30:09 MASS bought\Jetson_Nano_B01.SLDPRT set TrueTrueTrue saved True reads 200.0 g  CoG car axes 9.1 44.4 26.4
+11:30:12 MASS bought\EL_bosch_power_board.SLDPRT set TrueTrueTrue saved True reads 50.0 g  CoG car axes -7.5 -4.4 3.7
+11:30:24 MASS bought\Nucleo_F401RE.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 0.9 0.0 2.0
+11:30:26 MASS bought\BNO085_Adafruit_4754.SLDPRT set TrueTrueTrue saved True reads 3.0 g  CoG car axes 1.1 12.6 11.4
+11:30:29 MASS bought\D435i_A.SLDPRT set TrueTrueTrue saved True reads 72.0 g  CoG car axes -12.5 0.0 0.0
+11:30:30 MASS bought\EL_URM37.SLDPRT set TrueTrueTrue saved True reads 25.0 g  CoG car axes -3.9 0.0 -0.6
+11:30:32 MASS parts\BOSCH_chassis_mass_point.SLDPRT set TrueTrueTrue saved True reads 1228.0 g  CoG car axes -1.4 2.9 42.4
+11:30:41 layout 169 components, 49 different parts
+11:33:25 inserted 169 of 169
+11:39:39   mate? h60 HW_nut_M3 #1 face not found (target)
+11:44:12 ASM SA_TB_mounts saved True comps 169 mates ok 494 bad 1 moved 0 811s
+11:46:30 MATES SA_TB_mounts ok 494 broken 0
+11:47:09 COMPONENTS 169  not fully held: 1 HW_nut_M3-10=2
+11:47:09 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+11:47:42 INTERFERENCES 39
+11:50:44 STL 23
+11:56:20 OK   RR27-TB-01_main_deck  bodies 1  cm3 64.02  box -115.0 -66.0 58.7 58.0 66.0 78.0  links 43  192s
+11:57:38 OK   RR27-TB-11_camera_carriage  bodies 1  cm3 19.01  box -14.2 -14.2 -20.0 17.8 14.2 20.0  links 17  79s
+11:58:46 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 11.54  box 0.0 -27.0 -22.0 29.0 27.0 23.0  links 0  67s
+11:59:19    wedge dim D1@Wedge@Part59.Part = 30.000
+11:59:19    wedge dim D19@Wedge@Part59.Part = 15.000
+11:59:19    wedge dim D1@Wedge sketch@Part59.Part = 2.000
+11:59:19    wedge dim D2@Wedge sketch@Part59.Part = 9.053
+11:59:19    wedge dim D3@Wedge sketch@Part59.Part = 20.000
+11:59:19    wedge dim D4@Wedge sketch@Part59.Part = 20.000
+11:59:34    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+11:59:36    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+11:59:38    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+11:59:40    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+11:59:42    TB-14-20 cm3 10.702 box 0.00 -15.00 -20.00 16.56 15.00 20.00
+11:59:47 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  60s
+12:01:03 OK   RR27-TB-03_jetson_tray  bodies 1  cm3 14.45  box -109.0 -55.0 78.0 -13.0 55.0 87.0  links 20  77s
+12:03:13 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 16.77  box 60.0 -44.8 77.2 134.0 42.0 90.7  links 42  129s
+12:03:15 layout 169 components, 49 different parts
+12:05:38 inserted 169 of 169
+12:15:09 ASM SA_TB_mounts saved True comps 169 mates ok 495 bad 0 moved 0 714s
+12:16:53 MATES SA_TB_mounts ok 495 broken 0
+12:17:30 COMPONENTS 169  not fully held: 0 
+12:17:30 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+12:18:05 INTERFERENCES 29
+12:20:17 STL 23
+12:26:00 TOP saved True mates 9/9
+12:26:08 view dir of +X on sheet 10.0 0.0
+12:26:15   dim A to B = 0.00
+12:26:19   dim slot 1 edge to A = 0.00
+12:26:22   dim A to slot 2 edge = 0.00
+12:26:26   dim slot 4 edge to B = 0.00
+12:26:30   dim B to slot 5 edge = 0.00
+12:26:34   dim plate edge to B = 0.00
+12:26:38   dim plate edge to A = 0.00
+12:26:38   dim hole A = 0.00
+12:26:38   dim hole B = 0.00
+12:26:52 DRAW drill True True
+12:26:57 SHEET RR27-TB-01 scale 0.5
+12:31:50 view dir of +X on sheet 10.0 0.0
+12:31:57   dim A to B = 0.00
+12:32:00   dim slot 1 edge to A = 0.00
+12:32:04   dim A to slot 2 edge = 0.00
+12:32:08   dim slot 4 edge to B = 0.00
+12:32:12   dim B to slot 5 edge = 0.00
+12:32:16   dim plate edge to B = 0.00
+12:32:20   dim plate edge to A = 0.00
+12:32:20   dim hole A = 0.00
+12:32:21   dim hole B = 0.00
+12:32:26 DRAW drill True True
+12:32:33 SHEET RR27-TB-01 scale 0.5
+12:32:37 SHEET RR27-TB-02a scale 2
+12:32:40 SHEET RR27-TB-02b scale 2
+12:32:44 SHEET RR27-TB-03 scale 1
+12:32:48 SHEET RR27-TB-04 scale 1
+12:32:52 SHEET RR27-TB-05 scale 1
+12:32:55 SHEET RR27-TB-05s scale 2
+12:32:59 SHEET RR27-TB-06 scale 2
+12:33:04 SHEET RR27-TB-07 scale 1
+12:33:07 SHEET RR27-TB-08 scale 2
+12:33:11 SHEET RR27-TB-09 scale 1
+12:33:15 SHEET RR27-TB-10a scale 1
+12:33:20 SHEET RR27-TB-10b scale 1
+12:33:25 SHEET RR27-TB-10c scale 0.5
+12:33:29 SHEET RR27-TB-11 scale 2
+12:33:33 SHEET RR27-TB-12 scale 2
+12:33:38 SHEET RR27-TB-13 scale 2
+12:33:43 SHEET RR27-TB-14 scale 2
+12:33:48 SHEET RR27-TB-J1 scale 1
+12:34:11 DRAW sheets True True
+12:37:01 MATES SA_TB_mounts ok 495 broken 0
+12:37:09 SHOTS mounts
+12:40:58 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+12:41:08 SHOTS car
+12:44:45 PACK True files 0 errors 0
+12:45:21 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.454 saved True 
+12:45:48 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.450 saved True 
+12:46:01 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.454 saved True 
+12:46:49 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.429 saved True 
+12:47:20 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.429 saved True 
+12:47:40 LABEL RR27-TB-01_main_deck cm3 64.016 > 63.986 saved True 
+12:47:55 LABEL RR27-TB-04_power_board_tray cm3 12.339 > 12.327 saved True 
+12:48:10 LABEL RR27-TB-05_nucleo_tray cm3 16.768 > 16.770 saved True 
+12:48:23 LABEL RR27-TB-09_rear_saddle cm3 26.946 > 26.942 saved True 
+12:48:27 PROP RR27-TB-02a_right_leg_rear True
+12:48:29 PROP RR27-TB-02b_right_leg_front True
+12:48:32 PROP RR27-TB-09_rear_saddle True
+12:49:33 STL 23
+12:55:18 MATES SA_TB_mounts ok 495 broken 0
+12:55:55 COMPONENTS 169  not fully held: 0 
+12:55:55 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+12:56:35 INTERFERENCES 29
+12:56:50 view dir of +X on sheet 10.0 0.0
+12:56:59   dim A to B = 0.00
+12:57:04   dim slot 1 edge to A = 0.00
+12:57:08   dim A to slot 2 edge = 0.00
+12:57:12   dim slot 4 edge to B = 0.00
+12:57:16   dim B to slot 5 edge = 0.00
+12:57:23   dim plate edge to B = 0.00
+12:57:27   dim plate edge to A = 0.00
+12:57:28   dim hole A = 0.00
+12:57:28   dim hole B = 0.00
+12:57:37 DRAW drill True True
+12:57:45 SHEET RR27-TB-01 scale 0.5
+12:57:47 SHEET RR27-TB-02a scale 2
+12:57:50 SHEET RR27-TB-02b scale 2
+12:57:54 SHEET RR27-TB-03 scale 1
+12:57:57 SHEET RR27-TB-04 scale 1
+12:58:00 SHEET RR27-TB-05 scale 1
+12:58:04 SHEET RR27-TB-05s scale 2
+12:58:07 SHEET RR27-TB-06 scale 2
+12:58:11 SHEET RR27-TB-07 scale 1
+12:58:14 SHEET RR27-TB-08 scale 2
+12:58:18 SHEET RR27-TB-09 scale 1
+12:58:22 SHEET RR27-TB-10a scale 1
+12:58:26 SHEET RR27-TB-10b scale 1
+12:58:30 SHEET RR27-TB-10c scale 0.5
+12:58:34 SHEET RR27-TB-11 scale 2
+12:58:38 SHEET RR27-TB-12 scale 2
+12:58:42 SHEET RR27-TB-13 scale 2
+12:58:46 SHEET RR27-TB-14 scale 2
+12:58:51 SHEET RR27-TB-J1 scale 1
+12:59:15 DRAW sheets True True
+13:02:37 MATES SA_TB_mounts ok 495 broken 0
+13:02:46 SHOTS mounts
+13:07:07 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+13:07:19 SHOTS car
+13:11:38 PACK True files 0 errors 0

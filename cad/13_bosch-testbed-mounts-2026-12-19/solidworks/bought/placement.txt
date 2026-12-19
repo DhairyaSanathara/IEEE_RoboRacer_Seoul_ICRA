@@ -1,0 +1,5 @@
+jetson Jetson_Nano_B01 jet 87 -18 29 -104 -29 87 0 0 1 1 0 0 0 1 0
+nucleo Nucleo_F401RE nuc 90.74 72.87 13.76 97.0 0.44 90.74 0 -1 0 1 0 0 0 0 1
+powerboard EL_bosch_power_board pbt 87 38.5 -19.5 26.0 0 87 0 -1 0 1 0 0 0 0 1
+urm37 EL_URM37 nose 44.74 170 0.5 188.4 0.5 62.74 -1 0 0 0 -1 0 0 0 1
+bno085 BNO085_Adafruit_4754 imu 65.74 -9.58 -8.58 -12.12 -11.12 65.74 0 0 1 1 0 0 0 1 0
