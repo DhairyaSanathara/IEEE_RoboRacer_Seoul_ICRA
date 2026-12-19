@@ -1,0 +1,3 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using SolidWorks.Interop.sldworks; using SolidWorks.Interop.swconst;
+class Build{ [STAThread] static void Main(string[] a){ G.Connect(); Directory.CreateDirectory(G.Root+"parts"); Directory.CreateDirectory(G.Root+"pngs"); var all=Reg.All(); var want=a.Length==0||a[0]=="all"?all.Keys.ToArray():a;
+ foreach(var n in want){ string f=G.Root+@"parts\"+n+".SLDPRT"; if((a.Length==0||a[0]=="all")&&File.Exists(f)) continue; try{ all[n](); }catch(Exception e){ G.Log("EXC  "+n+" "+e.Message+" "+e.StackTrace.Split('\n')[0]); try{ G.sw.CommandInProgress=false; var d=(IModelDoc2)G.sw.ActiveDoc; if(d!=null) G.sw.CloseDoc(d.GetTitle()); }catch{} } } } }

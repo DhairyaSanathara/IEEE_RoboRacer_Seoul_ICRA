@@ -1,0 +1,1 @@
+/c/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe -nologo -platform:x64 -nowarn:0168,0219,0414,0108 -r:SolidWorks.Interop.sldworks.dll -r:SolidWorks.Interop.swconst.dll -r:System.Data.dll -r:System.Xml.dll -out:$1.exe Lib.cs TbLib.cs Reg.cs Parts_*.cs $2
