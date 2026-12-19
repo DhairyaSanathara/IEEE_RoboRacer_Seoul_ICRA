@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 19 Dec 2026
+
+### Motor and ESC datasheets for both cars
+Official maker files for the Bosch car motor (Hobbywing QuicRun Fusion SE 1800 Kv), the RR27 motor (Traxxas Velineon 3500 Kv, 3351R) and the RR27 ESC (Flipsky FSESC 6.7 PRO), with a side-by-side spec table. Flag: Flipsky's own manual says the FSESC 6.7 PRO needs 14 V minimum (4S), but its product page says 8 V. Confirm with Flipsky before running it on our 3S packs. Traxxas publishes no current rating or shaft size for the Velineon, so measure the shaft.
+Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.md` + `datasheet/` folders under RRP-031, RRP-047, RRP-128 · Drive [Datasheets - motor and ESC, both cars (19 Dec 2026)](https://drive.google.com/drive/folders/150HcOQROiq6XqKa1ygonVu3Uw4bXALuQ) (16 MB Hobbywing original is repo only)
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
