@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 19 Dec 2026
 
+### Bosch test car mounts rebuilt natively in SolidWorks (CURRENT print files)
+All RR27-TB mounts rebuilt on Sd's laptop as native SolidWorks 2027 parts (feature trees, dimensions file), assembled on the Bosch car: 495 mates, 0 broken, no clash with kept Bosch parts, height 191 mm, ~2.3 kg, CoG z ~66 mm (estimated masses). The rebuild found and fixed faults in the cloud files (closed nut pockets TB-07/09/11, blocked clamp holes, TB-07 screws over nothing, TB-05 Nucleo pin clash, TB-03 Jetson clearance, TB-11/12/14 camera screws). Print only the SolidWorks STLs; TB-11/12/14 fit only each other. Corrected screw list in CHECKS.md. To measure before printing: plate slots/edge, power board holes, Nucleo pin length, Jetson model/ports, rear tower thickness, URM37 size.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (PR #22) · Drive [SolidWorks native build (19 Dec 2026) - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (assemblies and 141 MB Pack and Go are repo/laptop only)
+
 ### Bosch test car: open mount kit RR27-TB (2 cameras, ultrasonic, low CoG)
 New screw-on PETG mounts for the BFMC/Bosch car (no body): open 20 mm grid deck with the Jetson low and central, UPS removed, power board centred, IMU at the CoM, front + rear D435i on 20x20 posts with swap-in pitch wedges, URM37 at the nose, drill jig. Clash-checked against the team CAD. CoG 64 mm, 52.6 % front, rollover 1.18 g (mounts alone drop CoG 5 mm; second camera adds it back). Only 2 new holes, bottom plate right edge (x -34.3 and +31.7, 4.5 mm in); nothing drilled in the spine.
 Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, drilling PDF, README) · Drive [Bosch test-bed open mounts RR27-TB (19 Dec 2026)](https://drive.google.com/drive/folders/1CYel0hH3LE6hkMB7KXTdI7hAcKBMTph0) (56 MB full reference STL is repo only)
