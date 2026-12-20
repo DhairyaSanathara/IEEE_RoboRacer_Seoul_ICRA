@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 20 Dec 2026
+
+### Bosch test car: full SolidWorks car on Sd's Desktop + assembly guide
+Desktop folder "IEEE ROBORACER" (Pack and Go, 370 MB, opens with no missing parts or broken mates): every part, all 136 screws/nuts/inserts/washers/sleeves mated, exploded view with collapse animation in build order, 12-page assembly guide PDF, HOW_TO_ASSEMBLE.md. TB-07 nose fixed (a bar blocked the URM37 sensors; old prints: cut the 5 mm top bar between the screw posts). Print pack rev2 replaces the earlier zips.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (commit 21a7995, PR #22) · Drive [SolidWorks native build - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (full SolidWorks folder is laptop/repo only, too big for Drive upload)
+
 ## 19 Dec 2026
 
 ### Bosch test car mounts rebuilt natively in SolidWorks (CURRENT print files)
