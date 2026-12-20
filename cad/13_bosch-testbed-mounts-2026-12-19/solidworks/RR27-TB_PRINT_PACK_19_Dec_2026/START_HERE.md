@@ -3,6 +3,8 @@
 All the files here come from the native SolidWorks assembly (`RR27-TB_Bosch_testbed.SLDASM`). Every part was checked in the assembly on the Bosch car: no clashes, 495 mates with none broken, height 191 mm. Do not use the older cloud STL zips; they are marked SUPERSEDED.
 PETG for everything, no supports. Settings for each part are in `PRINT_SETTINGS.md`.
 
+**20 Dec 2026: TB-07 changed.** The ultrasonic sensor could not slide into the older one, a bar across the top front was in the way. Print the TB-07 in this pack, or cut that bar out of an older print.
+
 ## 1. Print now (they do not depend on a measurement): about 15 h
 
 | Part | Qty | What it is |

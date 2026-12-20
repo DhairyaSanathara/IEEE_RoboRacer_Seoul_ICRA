@@ -1,0 +1,50 @@
+1|BOSCH_bottom_plate|Bosch car bottom plate with the 2 new holes A and B|1
+2|BOSCH_upper_deck|Bosch car upper deck: spine and front arrow plate, stock, no new holes|1
+3|BOSCH_rear_shock_tower|Bosch car rear shock tower, stock|1
+4|BOSCH_bumper_holder|Bosch car bumper holder, stock|1
+5|BOSCH_standoff_M3x20|Kept BFMC standoff 20 mm|2
+6|RR27-TB-01_main_deck|Main deck, open 20 mm grid|1
+7|RR27-TB-02a_right_leg_rear|Right leg rear, plate to deck, 46.3 mm|1
+8|RR27-TB-02b_right_leg_front|Right leg front, plate to deck, 46.3 mm|1
+9|RR27-TB-03_jetson_tray|Jetson tray, 86 x 58 holes (Orin Nano dev kit or Nano B01)|1
+10|RR27-TB-04_power_board_tray|Bosch power board tray, 3x M2, board turned 90 deg|1
+11|RR27-TB-13_module_plate|Small-module plate (receiver, kill relay, voltage sensor)|1
+12|RR27-TB-05_nucleo_tray|STM32 Nucleo-F401RE tray over the steering|1
+13|RR27-TB-05s_nucleo_spacer|Spacer 20 mm, front support of the Nucleo tray|1
+14|RR27-TB-06_imu_mount|IMU BNO085 rigid mount on the spine|1
+15|RR27-TB-07_nose_module|Nose module: front camera post socket and URM37 cradle|1
+16|RR27-TB-08_urm37_cap|URM37 retaining cap|1
+17|RR27-TB-09_rear_saddle|Rear camera post saddle on the rear shock tower|1
+18|RR27-TB-10a_post_140|Camera post 20 x 20 tube, 140 mm|1
+19|RR27-TB-10b_post_100|Camera post 20 x 20 tube, 100 mm|1
+20|RR27-TB-11_camera_carriage|Camera carriage, slides on the 20 x 20 post|2
+21|RR27-TB-14_pitch_wedge|Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg|1
+22|RR27-TB-12_d435i_cradle|D435i cradle|2
+23|D435i_A|Intel RealSense D435i camera|2
+24|HW_insert_M3|M3 heat-set insert 4.0 x 5.7|12
+25|HW_M3x10_SHCS|M3 x 10 socket cap ISO 4762|4
+26|HW_M3x16_SHCS|M3 x 16 socket cap ISO 4762|2
+27|HW_M3x6_SHCS|M3 x 6 socket cap ISO 4762|12
+28|HW_nut_M3|M3 hex nut|24
+29|HW_sleeve_32x5x4|Metal sleeve 3.2 x 5 x 4|4
+30|HW_M3x8_SHCS|M3 x 8 socket cap ISO 4762|8
+31|HW_quarter20_tripod|1/4-20 x 1/4 in camera screw|2
+32|RR27-TB-14_pitch_wedge|Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg|1
+33|HW_M3x12_SHCS|M3 x 12 socket cap ISO 4762|14
+34|Jetson_Nano_B01|NVIDIA Jetson|1
+35|Nucleo_F401RE|STM32 Nucleo-F401RE|1
+36|EL_bosch_power_board|Bosch BFMC power board, 80 x 57 x 30|1
+37|EL_URM37|DFRobot URM37 V5 ultrasonic sensor|1
+38|BNO085_Adafruit_4754|IMU BNO085 board|1
+39|HW_M3x30_SHCS|M3 x 30 socket cap ISO 4762|3
+40|HW_M3x25_SHCS|M3 x 25 socket cap ISO 4762|2
+41|HW_nyloc_M3|M3 nyloc nut|7
+42|HW_M3x8_CSK|M3 x 8 countersunk ISO 10642, origin at the head top|4
+43|HW_insert_M25|M2.5 heat-set insert, 3.4 hole, 4 long|13
+44|HW_M25x6_SHCS|M2.5 x 6 socket cap|11
+45|HW_insert_M2|M2 heat-set insert, 3.2 hole, 4 long|3
+46|HW_M2x6_SHCS|M2 x 6 socket cap|3
+47|HW_M3x30_CSK|M3 x 30 countersunk ISO 10642, origin at the head top|2
+48|HW_washer_M3|M3 washer|2
+49|HW_M25x8_SHCS|M2.5 x 8 socket cap|2
+50|HW_M3x20_SHCS|M3 x 20 socket cap ISO 4762|2

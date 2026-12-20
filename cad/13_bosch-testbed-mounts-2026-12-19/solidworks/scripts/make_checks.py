@@ -4,9 +4,9 @@ H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');rd=lambda f:open
 cmp=json.load(open(H+'/reference/compare.json'));pt=json.load(open(H+'/reference/ptcheck.json'));clash=json.load(open(H+'/reference/car_clash.json'));chk=rd('run_check.txt')
 comp=[l.split('|') for l in rd('reference/components.csv').strip().splitlines()];inter=[l.split('|') for l in rd('reference/interference.csv').strip().splitlines()]
 names={'01':'Main deck','02a':'Right leg rear','02b':'Right leg front','03':'Jetson tray','04':'Power board tray','05':'Nucleo tray','05s':'Nucleo spacer','06':'IMU mount','07':'Nose module','08':'URM37 cap','09':'Rear saddle','10a':'Post 140 mm','10b':'Post 100 mm','10c':'Post 220 mm (spare)','11':'Camera carriage','12':'D435i cradle','13':'Small-module plate','J1':'Drill jig'}
-why={'01':'same, plus two 1 mm reliefs for the saddle nuts','03':'board posts 2.5 mm further back','05':'posts 10.5 mm instead of 4, thinner, M2.5 inserts','07':'2 gussets and 2 screw holes moved, nut pockets opened','09':'2 gussets moved, nut pockets opened','11':'insert holes 21 mm apart instead of 16, nut pockets opened','12':'slots, 2 channels, taller plate. The cloud bbox is also measured with the cradle tilted, and its print file lies 10 degrees off the bed, so the point check does not compare like with like','14':'screw holes 21 mm apart instead of 16, number drawn with a different font'}
+why={'01':'same, plus two 1 mm reliefs for the saddle nuts','03':'board posts 2.5 mm further back','05':'posts 10.5 mm instead of 4, thinner, M2.5 inserts','07':'2 gussets and 2 screw holes moved, nut pockets opened, front window open at the top so the URM37 goes in','09':'2 gussets moved, nut pockets opened','11':'insert holes 21 mm apart instead of 16, nut pockets opened','12':'slots, 2 channels, taller plate. The cloud bbox is also measured with the cradle tilted, and its print file lies 10 degrees off the bed, so the point check does not compare like with like','14':'screw holes 21 mm apart instead of 16, number drawn with a different font'}
 o=[];A=o.append
-A('# RR27-TB Bosch test-bed mounts in SolidWorks: checks (19 Dec 2026)\n')
+A('# RR27-TB Bosch test-bed mounts in SolidWorks: checks (20 Dec 2026)\n')
 A('Everything here was read back from the SolidWorks files. Compared against cloud rev 2 (`../parts.json`, `../PRINT_NOW_...`) and the team CAD of the Bosch car.\n')
 m=re.search(r'MATES SA_TB_mounts ok (\d+) broken (\d+)',chk);c=re.search(r'COMPONENTS (\d+)  not fully held: (\d+)',chk);e=re.search(r'ENVELOPE native parts x (\S+) to (\S+)  y (\S+) to (\S+)  z (\S+) to (\S+)',chk);top=re.search(r'TOP saved True mates (\S+)',rd('run_top.txt'))
 A('## Summary\n\n| Check | Result |\n|---|---|')
@@ -31,6 +31,7 @@ A('''## Faults in the cloud design, corrected here
 | TB-07, 09, 11 | Clamp nut pockets were closed inside the wall, no nut could go in | Pockets open into the 20 mm bore. Drop the nuts in before the post |
 | TB-07, 09 | A gusset covered the lower clamp screw holes | Gussets moved to the front edge of the wall |
 | TB-07 | The 2 outer screw holes had no material under them once the old body posts are off | Moved over the 2.9 mm holes in the bumper holder, at x 156.1, y -22.0 and +23.0 |
+| TB-07 | A bar across the top of the front frame blocked the URM37: the board and its 2 round sensors could not go in. Found 20 Dec while making the assembly guide | Front window open at the top, the cap TB-08 closes it |
 | TB-05 | Posts 4 mm high, but the Nucleo pin rows reach 8.4 mm below the board and hit the tray and a screw head | Posts 10.5 mm high |
 | TB-05 | An M3 screw head hits the Arduino header on the Nucleo | M2.5 screws and inserts |
 | TB-03 | The Jetson edge touches the power board, or overlaps the rear saddle by 0.7 mm if turned round | Posts 2.5 mm further back, ports face right: 2.8 mm to the saddle, 2.5 mm to the power board |

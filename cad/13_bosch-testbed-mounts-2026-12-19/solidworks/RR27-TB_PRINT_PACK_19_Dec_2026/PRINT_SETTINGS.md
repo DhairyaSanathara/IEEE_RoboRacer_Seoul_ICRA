@@ -1,5 +1,6 @@
 # PRINT SETTINGS: RR27-TB Bosch test-bed mounts, exported from SolidWorks (19 Dec 2026)
 
+> **HOLD (19 Dec 2026, 10:30 IST):** do NOT print TB-07, TB-09, TB-11 or TB-12 from these files (rev 1 or rev 2), and do not buy screws from section 8 yet. The SolidWorks rebuild found: clamp-nut pockets closed inside the wall (TB-07/09/11), gussets over the lower clamp holes (TB-07/09), TB-07 outer screws with nothing to screw into, and TB-12 holes that miss the carriage at 10 deg and more. Corrected parts, print files and screw list come from the native SolidWorks build in `solidworks/`. The other parts are fine to print.
 
 Material **PETG** for every part. The STLs are already turned to the print orientation, so drop them on the bed as they come.
 
@@ -11,6 +12,7 @@ Material **PETG** for every part. The STLs are already turned to the print orien
 - TB-07, TB-09, TB-11: the clamp nut pockets were closed inside the wall, so no nut could go in. They now open into the 20 mm bore. Drop the nuts in before the post.
 - TB-07, TB-09: two gussets blocked the lower clamp screws. They moved to the corner of the wall.
 - TB-07: the two outer screw holes had nothing under them once the old body posts are off. They now sit over the two 2.9 mm holes in the bumper holder.
+- **TB-07, new on 20 Dec:** the front window is open at the top, so the ultrasonic sensor can slide in. With a TB-07 printed from an older file, cut out the 5 mm bar across the top front, between the two screw posts.
 - TB-11, TB-12, TB-14: the camera shelf blocked the two lower screws. The screws are now 21 mm apart, with channels in the shelf for the screwdriver. The holes in TB-12 are short slots for the 10 to 20 degree wedges, and its back plate is 5 mm taller.
 - TB-01, TB-03, TB-04, TB-05, TB-09: the engraved names run along the car, with FRONT > pointing forward where there is room.
 

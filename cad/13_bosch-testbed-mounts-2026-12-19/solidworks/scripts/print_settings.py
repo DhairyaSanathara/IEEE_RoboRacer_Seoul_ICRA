@@ -13,6 +13,7 @@ r('**Rev 2 (19 Dec):** TB-04 and TB-05 fixed (board posts now tied to the frame)
   '- TB-07, TB-09, TB-11: the clamp nut pockets were closed inside the wall, so no nut could go in. They now open into the 20 mm bore. Drop the nuts in before the post.\n'
   '- TB-07, TB-09: two gussets blocked the lower clamp screws. They moved to the corner of the wall.\n'
   '- TB-07: the two outer screw holes had nothing under them once the old body posts are off. They now sit over the two 2.9 mm holes in the bumper holder.\n'
+  '- **TB-07, new on 20 Dec:** the front window is open at the top, so the ultrasonic sensor can slide in. With a TB-07 printed from an older file, cut out the 5 mm bar across the top front, between the two screw posts.\n'
   '- TB-11, TB-12, TB-14: the camera shelf blocked the two lower screws. The screws are now 21 mm apart, with channels in the shelf for the screwdriver. The holes in TB-12 are short slots for the 10 to 20 degree wedges, and its back plate is 5 mm taller.\n'
   '- TB-01, TB-03, TB-04, TB-05, TB-09: the engraved names run along the car, with FRONT > pointing forward where there is room.')
 r('Uses the two BFMC 20 mm standoffs', 'Uses the two BFMC 20 mm standoffs'); r('the nose uses their 2 holes.', 'the nose covers that area. Put the M3 nuts in the clamp pockets from inside the bore.')

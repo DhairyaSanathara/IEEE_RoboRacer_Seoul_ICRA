@@ -1,4 +1,4 @@
-# RR27-TB Bosch test-bed mounts in SolidWorks: checks (19 Dec 2026)
+# RR27-TB Bosch test-bed mounts in SolidWorks: checks (20 Dec 2026)
 
 Everything here was read back from the SolidWorks files. Compared against cloud rev 2 (`../parts.json`, `../PRINT_NOW_...`) and the team CAD of the Bosch car.
 
@@ -6,7 +6,7 @@ Everything here was read back from the SolidWorks files. Compared against cloud 
 
 | Check | Result |
 |---|---|
-| Volume within 1 % and size within 0.3 mm of the cloud design | 20 of 23 shapes. The other 3 (TB-03, TB-05, TB-12) were changed on purpose |
+| Volume within 1 % and size within 0.3 mm of the cloud design | 19 of 23 shapes. The other 4 (TB-03, TB-05, TB-07, TB-12) were changed on purpose |
 | Each part is one solid piece | yes, all |
 | Mates | 495 good, 0 broken in the mounts assembly; 9/9 in the car assembly |
 | Parts that can still move | 0 of 169 |
@@ -19,7 +19,7 @@ Everything here was read back from the SolidWorks files. Compared against cloud 
 
 | Part | Volume cm3 (cloud) | Difference | Largest size difference | Material in mine only / cloud only, cm3 | Status |
 |---|---|---|---|---|---|
-| TB-01 Main deck | 63.99 (64.08) | -0.15 % | 0.00 mm | 0.088 / 0.066 | OK, changed: same, plus two 1 mm reliefs for the saddle nuts |
+| TB-01 Main deck | 63.99 (64.08) | -0.15 % | 0.00 mm | 0.088 / 0.088 | OK, changed: same, plus two 1 mm reliefs for the saddle nuts |
 | TB-02a Right leg rear | 3.97 (3.97) | +0.02 % | 0.00 mm | 0.012 / 0.027 | OK |
 | TB-02b Right leg front | 3.97 (3.97) | +0.02 % | 0.00 mm | 0.015 / 0.02 | OK |
 | TB-03 Jetson tray | 14.43 (14.46) | -0.21 % | 2.50 mm | 1.679 / 1.531 | DIFFERS on purpose: board posts 2.5 mm further back |
@@ -27,7 +27,7 @@ Everything here was read back from the SolidWorks files. Compared against cloud 
 | TB-05 Nucleo tray | 16.77 (16.28) | +3.01 % | 6.50 mm | 0.733 / 0.23 | DIFFERS on purpose: posts 10.5 mm instead of 4, thinner, M2.5 inserts |
 | TB-05s Nucleo spacer | 0.82 (0.82) | +0.45 % | 0.00 mm | 0.001 / 0.002 | OK |
 | TB-06 IMU mount | 2.27 (2.25) | +0.75 % | 0.00 mm | 0.022 / 0.005 | OK |
-| TB-07 Nose module | 38.49 (38.49) | -0.01 % | 0.00 mm | 1.758 / 1.288 | OK, changed: 2 gussets and 2 screw holes moved, nut pockets opened |
+| TB-07 Nose module | 37.69 (38.49) | -2.08 % | 0.00 mm | 1.75 / 2.055 | DIFFERS on purpose: 2 gussets and 2 screw holes moved, nut pockets opened, front window open at the top so the URM37 goes in |
 | TB-08 URM37 cap | 1.44 (1.44) | -0.12 % | 0.00 mm | 0.0 / 0.0 | OK |
 | TB-09 Rear saddle | 26.94 (26.94) | +0.01 % | 0.00 mm | 1.855 / 1.758 | OK, changed: 2 gussets moved, nut pockets opened |
 | TB-10a Post 140 mm | 23.51 (23.51) | -0.01 % | 0.00 mm | 0.0 / 0.0 | OK |
@@ -52,6 +52,7 @@ The "mine only / cloud only" column compares 20,000 random points per part. It i
 | TB-07, 09, 11 | Clamp nut pockets were closed inside the wall, no nut could go in | Pockets open into the 20 mm bore. Drop the nuts in before the post |
 | TB-07, 09 | A gusset covered the lower clamp screw holes | Gussets moved to the front edge of the wall |
 | TB-07 | The 2 outer screw holes had no material under them once the old body posts are off | Moved over the 2.9 mm holes in the bumper holder, at x 156.1, y -22.0 and +23.0 |
+| TB-07 | A bar across the top of the front frame blocked the URM37: the board and its 2 round sensors could not go in. Found 20 Dec while making the assembly guide | Front window open at the top, the cap TB-08 closes it |
 | TB-05 | Posts 4 mm high, but the Nucleo pin rows reach 8.4 mm below the board and hit the tray and a screw head | Posts 10.5 mm high |
 | TB-05 | An M3 screw head hits the Arduino header on the Nucleo | M2.5 screws and inserts |
 | TB-03 | The Jetson edge touches the power board, or overlaps the rear saddle by 0.7 mm if turned round | Posts 2.5 mm further back, ports face right: 2.8 mm to the saddle, 2.5 mm to the power board |
@@ -98,9 +99,9 @@ Wedge screws per camera, lower 2 / upper 2: 0 deg x10/x10, 5 deg x10/x12, 10 deg
 
 | | Mass g | x | y | z mm |
 |---|---|---|---|---|
-| SolidWorks model, prints solid | 2446 | 6.9 | 1.3 | 66.1 |
-| Prints at their real infill | 2337 | 6.7 | 1.4 | 64.7 |
-| Plus receiver, relay and USB cables, minus screws counted twice | 2298 | 7.1 | 1.7 | 65.6 |
+| SolidWorks model, prints solid | 2445 | 6.8 | 1.3 | 66.1 |
+| Prints at their real infill | 2336 | 6.6 | 1.4 | 64.7 |
+| Plus receiver, relay and USB cables, minus screws counted twice | 2298 | 7.0 | 1.7 | 65.6 |
 | Cloud estimate, rev 2 | 2259 | 6.2 | 1.8 | 64.0 |
 
 The Bosch chassis, plates and electronics use the estimated masses of the cloud table, so this is an estimate too. Weigh the car and correct the numbers in `reference/masses.txt`.

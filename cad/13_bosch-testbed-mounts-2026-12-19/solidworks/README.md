@@ -11,8 +11,11 @@ Open `RR27-TB_Bosch_testbed.SLDASM` for the whole car, or `SA_TB_mounts.SLDASM` 
 | STLs to print, turned the right way, with settings | `PRINT_NOW/` |
 | Drill drawing for the 2 new holes (print at 1:1) and one sheet per part | `drawings/` |
 | Pictures | `renders/` |
+| How to put it together: exploded view, parts table, one page per step | `drawings/RR27-TB_ASSEMBLY_GUIDE.pdf`, `HOW_TO_ASSEMBLE.md` |
 | Check results, faults fixed, screw list, what to measure first | `CHECKS.md` |
 | Everything in one zip | `RR27-TB_Bosch_testbed_PackAndGo.zip` |
+
+See it come apart: ConfigurationManager, Default, double-click **Exploded View1**; right-click, Animate collapse shows the build order. `SA_TB_mounts` also has one display state per build step.
 
 Change a size: edit `RR27-TB_dimensions.txt`, then open and rebuild. Keep the folders together, the assembly looks for its parts there. If you move things, use the zip.
 
