@@ -1,0 +1,49 @@
+part,name,qty,size_x,size_y,size_z,volume_cm3,centre_x,centre_y,centre_z,notes
+P01,Chassis: bottom plate,1,299.9,135.0,35.0,72.53,13.0,0.4,42.2,"Team design ""Chassis""; 2 mm plate 299.9 x 135, strap slots"
+P02,"Electronics tower (""Final Mount"")",1,143.2,108.6,83.0,77.56,-7.4,-6.9,100.2,Carries the Jetson deck above the chassis
+P03,sponge_holder: front bracket + body posts,1,38.7,83.4,81.9,10.21,154.8,0.3,68.5,"Team design ""sponge_holder""; front posts = case_holder_front"
+P04,Sponge: front nose plate,1,60.9,126.4,18.0,84.87,170.6,-1.2,35.7,"Team design ""Sponge"""
+P05,Outboard side tray,1,86.0,63.0,39.5,31.15,42.5,-69.5,43.5,"Right side, beside the chassis"
+P06,Battery hold-down brace,1,157.6,47.0,25.0,14.79,5.9,34.6,44.7,"Over the battery, left side"
+P07,Battery pack (block model),1,133.0,40.0,17.0,90.39,9.2,32.4,35.2,133 x 40 x 17 block
+P08,Bent-plate shelf,1,83.0,66.6,21.8,18.64,-21.8,-14.3,88.2,Under the Jetson deck
+P09,BLDC motor,1,93.5,41.6,45.3,92.89,-39.6,-29.8,47.6,"Team ""BLDC motor"" design"
+P10,Steering servo,1,45.0,54.0,20.0,31.45,60.8,-30.0,37.2,"Team ""Servo Motor"" design"
+P11,servo_fixing block,2,24.3,7.0,21.2,2.45,54.5,-53.6,37.3,"Team design ""servo_fixing"", 2 per servo"
+P12,transmission: centre drive shaft,1,204.7,12.1,12.1,1.67,2.9,0.1,42.2,"Team design ""transmission"", 205 mm"
+P13,Spur gear (centre),1,11.0,27.8,27.8,1.76,-89.9,0.1,42.2,"On the centre shaft, driven by the motor pinion"
+P14,Differential ring gear,2,28.0,11.0,28.0,1.99,115.3,-7.3,42.2,Front and rear diff
+P15,Differential case,2,19.0,19.0,19.0,1.5,115.3,3.1,42.2,Front and rear diff
+P16,"Diff outdrive cup, front",4,10.0,20.5,10.0,0.48,115.3,-13.0,42.2,
+P17,"Diff outdrive cup, rear",4,10.0,24.0,10.0,0.4,-115.7,-71.3,34.0,
+P18,"Drive shaft (dogbone), front",2,8.3,51.4,15.7,0.66,-115.6,41.2,37.1,
+P19,"Drive shaft (dogbone), rear",2,6.2,51.7,16.0,0.66,115.4,-40.8,38.1,
+P20,Front C-hub,2,20.0,17.0,29.8,1.69,115.6,-60.2,35.1,
+P21,Front steering knuckle,2,25.9,15.1,21.6,1.25,110.1,63.9,32.1,
+P22,Rear hub carrier,2,15.0,19.5,29.5,1.51,-115.7,-62.0,35.2,
+P23,"Lower suspension arm, front",2,27.5,48.0,17.0,2.82,115.6,36.8,26.5,Left + right
+P24,"Lower suspension arm, rear",2,27.5,48.0,16.8,2.82,-115.7,36.8,26.6,Left + right
+P25,"Upper link (camber link), front",2,4.9,43.5,14.9,0.42,110.1,35.9,49.6,
+P26,"Upper link (camber link), rear",2,4.0,43.6,14.8,0.42,-110.9,35.9,49.7,
+P27,Steering tie rod,2,6.6,44.1,17.6,0.43,99.7,39.7,43.5,
+P28,Steering bellcrank / servo saver,1,18.5,6.0,10.2,0.29,93.3,-20.4,39.9,
+P29,Shock body,4,13.1,21.8,27.2,0.96,-127.7,-26.2,60.9,
+P30,Shock spring,4,13.7,28.7,35.6,0.54,127.9,32.1,50.3,
+P31,Shock shaft with rod end,4,7.1,21.4,31.5,0.29,128.6,40.7,35.5,
+P32,Rear suspension pole connector,1,5.0,100.0,33.0,5.35,-122.9,1.6,67.7,Team design; rear shock tower
+P33,Gear cover Rear end,1,15.0,87.7,21.0,4.21,-85.9,0.4,47.2,"Team design ""Gear cover Rear end"""
+P34,Rear bumper mount,1,10.5,34.8,15.1,1.52,-134.7,0.1,34.3,
+P35,case_holder_back: rear body post,2,10.6,8.0,64.5,1.97,-130.7,-45.4,102.5,"Team design ""case_holder_back_Original"""
+P36,Servo Connector 2 (L-bracket),2,27.0,54.0,35.5,5.96,68.2,31.9,44.5,"Team design ""Servo Connector 2"""
+P37,Tyre,4,63.7,35.0,63.7,35.21,115.8,75.1,32.3,"64 mm OD, 35 mm wide"
+P38,Rim,4,48.4,25.2,48.4,14.82,115.8,75.1,32.3,48 mm OD
+P39,Jetson Orin Nano carrier board,1,100.0,80.7,17.8,15.1,-20.6,3.2,125.9,100 x 80 board
+P40,Jetson module,1,69.6,45.0,5.6,11.93,-18.6,-14.2,129.2,
+P41,Jetson heatsink + fan,1,57.8,39.0,22.9,14.18,-18.6,-17.2,138.0,
+P42,Jetson mounting frame,1,103.0,90.5,6.5,6.44,-20.6,-2.0,118.0,
+P43,Bosch power / interface board,1,70.0,82.5,11.6,57.26,95.1,0.3,83.0,
+P44,UPS board (PCB),1,100.0,79.0,1.6,12.35,-21.8,-8.3,99.9,
+P45,18650 cell,3,65.0,18.0,17.9,0.76,-20.9,7.1,87.6,UPS cells
+P46,Depth camera (Intel RealSense D435 class),1,25.0,89.9,25.0,43.72,55.7,-0.3,124.2,"90 x 25 x 25, looks forward"
+P47,IMU tray,1,31.0,31.0,7.5,3.36,54.0,-1.8,62.5,
+P48,IMU board,1,25.4,22.9,1.7,0.89,53.3,-2.2,66.1,
