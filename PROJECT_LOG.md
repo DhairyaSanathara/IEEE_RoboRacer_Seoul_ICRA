@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 21 Dec 2026
+
+### Fresh start: Slash 4x4 VXL Ultimate only, simulation first
+Restart on Sd's call: the Slash 4x4 VXL Ultimate (68277-4) is the only target car, BFMC is a loose reference, no printing or building for now. Sourced data for every component (Orin Nano Super, STM32 F401RE, VESC vs VXL-3s, UPS, power split, IMU, URM37, 2x D435i), an unbiased LiDAR vs stereo comparison (drop 2D LiDAR, cameras first, 3D LiDAR tested in sim until the 31 Jan gate), the chassis split (keep stock / stock + 6061 parts / new 6061 plate) and a test-then-build HPC sweep plan with gates G0-G4. New finding: the organisers' 3D simulator (f1tenth/roboracer_sim, MuJoCo/MJX) is public. Nothing runs on the HPC until Sd says go.
+Files: repo `planning/2026-12-21-slash-sim-first-plan/` · Drive [RR27 fresh start - Slash 4x4 VXL Ultimate, simulation first (21 Dec 2026)](https://docs.google.com/document/d/100x14yQQtANU6qW83r2oYXEUsty9Mr6WZLY4g_fvUeU/edit) · live doc https://claude.ai/artifact/TrURuSEwUZ7Ed7FxZok7Y9
+
 ## 13 Dec 2026
 
 ### Metal (aluminium) chassis options checked
