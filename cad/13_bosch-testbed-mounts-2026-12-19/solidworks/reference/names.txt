@@ -7,6 +7,7 @@ BOSCH_upper_deck|Bosch spine
 D435i_A|D435i camera
 EL_URM37|URM37
 EL_bosch_power_board|Bosch power board
+HW_M25x12_SHCS|M2.5x12 socket
 HW_M25x6_SHCS|M2.5x6 socket
 HW_M25x8_SHCS|M2.5x8 socket
 HW_M2x6_SHCS|M2x6 socket
@@ -28,7 +29,10 @@ HW_nyloc_M3|M3 nyloc nut
 HW_quarter20_tripod|1/4-20 screw
 HW_sleeve_32x5x4|sleeve
 HW_washer_M3|M3 washer
-Jetson_Nano_B01|Jetson
+JETSON_OrinNano_base|Jetson Orin Nano kit (base)
+JETSON_OrinNano_board|Jetson board
+JETSON_OrinNano_heatsink_fan|Jetson heatsink and fan
+JETSON_OrinNano_ports|Jetson ports
 Nucleo_F401RE|Nucleo
 RR27-TB-01_main_deck|TB-01 main deck
 RR27-TB-02a_right_leg_rear|TB-02a right leg rear
@@ -39,7 +43,6 @@ RR27-TB-05_nucleo_tray|TB-05 nucleo tray
 RR27-TB-05s_nucleo_spacer|TB-05s nucleo spacer
 RR27-TB-06_imu_mount|TB-06 imu mount
 RR27-TB-07_nose_module|TB-07 nose module
-RR27-TB-08_urm37_cap|TB-08 urm37 cap
 RR27-TB-09_rear_saddle|TB-09 rear saddle
 RR27-TB-10a_post_140|TB-10a post 140
 RR27-TB-10b_post_100|TB-10b post 100
@@ -47,3 +50,10 @@ RR27-TB-11_camera_carriage|TB-11 camera carriage
 RR27-TB-12_d435i_cradle|TB-12 d435i cradle
 RR27-TB-13_module_plate|TB-13 module plate
 RR27-TB-14_pitch_wedge|TB-14 pitch wedge
+RR27-TB-15_urm37_holder|TB-15 urm37 holder
+RR27-TB-16_ups_frame|TB-16 ups frame
+RR27-TB-17_jetson_frame|TB-17 jetson frame
+UPS_ModuleC_board|Jetson UPS Power Module C
+UPS_ModuleC_cells|UPS battery cells (3)
+UPS_ModuleC_components|UPS electronics
+UPS_ModuleC_holder|UPS cell holder

@@ -10,8 +10,8 @@ def samp(t,n=4000):
 def save(p,t,name):
     n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);n/=np.maximum(np.linalg.norm(n,axis=1),1e-12)[:,None];r=np.zeros(len(t),[('n','<f4',3),('v','<f4',(3,3)),('a','<u2')]);r['n']=n;r['v']=t
     open(p,'wb').write(name.encode()[:80].ljust(80)+struct.pack('<I',len(t))+r.tobytes())
-G={'01':'deck','02a':'deck','02b':'deck','03':'deck','04':'deck','06':'deck','13':'deck','05':'nucleo','05s':'nucleo','07':'nose','08':'nose','10a':'nose','09':'rear','10b':'rear'}
-BG={'Jetson':'deck','EL_bosch':'deck','BNO':'deck','Nucleo':'nucleo','EL_URM':'nose'}
+G={'01':'deck','02a':'deck','02b':'deck','03':'deck','04':'deck','06':'deck','13':'deck','05':'nucleo','05s':'nucleo','07':'nose','08':'nose','15':'nose','16':'deck','17':'deck','10a':'nose','09':'rear','10b':'rear'}
+BG={'JETSON':'deck','UPS':'deck','EL_bosch':'deck','BNO':'deck','Nucleo':'nucleo','EL_URM':'nose'}
 C=[]
 for l in open(H+'/reference/layout_dump.txt'):
     w=l.split();f=w[1].replace('\\','/').split('/')[-1];a=np.array(w[-12:],float);t3=a[9:]*1000;s=f
@@ -38,12 +38,12 @@ for k in('deck','nucleo','nose','rear','chassis'):
     n={};[n.__setitem__(f,n.get(f,0)+1) for f,q,_ in C if q==k];print(k,n)
 for n,t in A:
     save(f'{D[1]}/{n}.stl',t,n);q=t.reshape(-1,3);print(n,len(t),'tri',q.min(0).round(1),q.max(0).round(1))
-Q=[('J1','drill-jig',1),('01','main-deck',1),('02a','right-leg-rear',1),('02b','right-leg-front',1),('03','Jetson-tray',1),('04','power-board-tray',1),('05','Nucleo-tray',1),('05s','Nucleo-spacer',1),('06','IMU-mount',1),('07','nose-module',1),('08','URM37-cap',1),('09','rear-saddle',1),('10a','front-camera-post-140',1),('10b','rear-camera-post-100',1),('11','camera-carriage',2),('12','camera-cradle',2),('13','small-module-plate',1),('14-10','front-camera-wedge-10deg',1),('14-05','rear-camera-wedge-5deg',1)]
+Q=[('15','URM37-holder-NEW',1),('16','UPS-frame-NEW',1),('17','Jetson-frame-NEW',1),('J1','drill-jig',1),('01','main-deck',1),('02a','right-leg-rear',1),('02b','right-leg-front',1),('03','Jetson-tray',1),('04','power-board-tray',1),('05','Nucleo-tray',1),('05s','Nucleo-spacer',1),('06','IMU-mount',1),('07','nose-module',1),('09','rear-saddle',1),('10a','front-camera-post-140',1),('10b','rear-camera-post-100',1),('11','camera-carriage',2),('12','camera-cradle',2),('13','small-module-plate',1),('14-10','front-camera-wedge-10deg',1),('14-05','rear-camera-wedge-5deg',1)]
 X=[('10c','tall-camera-post-220',1),('14-00','camera-wedge-0deg',1),('14-15','camera-wedge-15deg',1),('14-20','camera-wedge-20deg',1)]
 for L,d in((Q,D[0]),(X,D[0]+'/optional')):
     for p,n,q in L:
         g=glob.glob(f'{H}/PRINT_NOW/RR27-TB-{p}_*.stl');assert len(g)==1,(p,g);o=f'{d}/TB-{p}_{n}_PRINT-{q}.stl';shutil.copy2(g[0],o);t=load(o);z=np.ptp(t.reshape(-1,3),axis=0);assert comps(t)[0]==1 and abs(t[:,:,2].min())<.01;print(f'TB-{p}',q,z.round(1),round(vol(t)/1000*1.27*q,1),'g solid')
-shutil.copy2(H+'/PRINT_NOW/PRINT_SETTINGS.md',D[0]);shutil.copy2(H+'/CHECKS.md',O)
+shutil.copy2(H+'/PRINT_NOW/PRINT_SETTINGS.md',D[0]);shutil.copy2(H+'/CHECKS.md',O);shutil.copy2(H+'/KEEP_CHANGE_PRINT.md',O)
 for f in glob.glob(H+'/renders/*.png'):shutil.copy2(f,D[3])
 shutil.copy2(H+'/drawings/RR27-TB_drill_holes.pdf',O+'/DRILL_2_HOLES_print_at_100_percent.pdf');shutil.copy2(H+'/drawings/RR27-TB_part_sheets.pdf',O+'/PART_SHEETS.pdf')
 with zipfile.ZipFile(H+'/RR27-TB_Bosch_testbed_PackAndGo.zip') as z:

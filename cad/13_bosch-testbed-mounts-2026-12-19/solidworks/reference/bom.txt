@@ -13,7 +13,7 @@
 13|RR27-TB-05s_nucleo_spacer|Spacer 20 mm, front support of the Nucleo tray|1
 14|RR27-TB-06_imu_mount|IMU BNO085 rigid mount on the spine|1
 15|RR27-TB-07_nose_module|Nose module: front camera post socket and URM37 cradle|1
-16|RR27-TB-08_urm37_cap|URM37 retaining cap|1
+16|RR27-TB-15_urm37_holder|URM37 holder for the nose that is already printed|1
 17|RR27-TB-09_rear_saddle|Rear camera post saddle on the rear shock tower|1
 18|RR27-TB-10a_post_140|Camera post 20 x 20 tube, 140 mm|1
 19|RR27-TB-10b_post_100|Camera post 20 x 20 tube, 100 mm|1
@@ -21,7 +21,7 @@
 21|RR27-TB-14_pitch_wedge|Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg|1
 22|RR27-TB-12_d435i_cradle|D435i cradle|2
 23|D435i_A|Intel RealSense D435i camera|2
-24|HW_insert_M3|M3 heat-set insert 4.0 x 5.7|12
+24|HW_insert_M3|M3 heat-set insert 4.0 x 5.7|16
 25|HW_M3x10_SHCS|M3 x 10 socket cap ISO 4762|4
 26|HW_M3x16_SHCS|M3 x 16 socket cap ISO 4762|2
 27|HW_M3x6_SHCS|M3 x 6 socket cap ISO 4762|12
@@ -30,21 +30,31 @@
 30|HW_M3x8_SHCS|M3 x 8 socket cap ISO 4762|8
 31|HW_quarter20_tripod|1/4-20 x 1/4 in camera screw|2
 32|RR27-TB-14_pitch_wedge|Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg|1
-33|HW_M3x12_SHCS|M3 x 12 socket cap ISO 4762|14
-34|Jetson_Nano_B01|NVIDIA Jetson|1
-35|Nucleo_F401RE|STM32 Nucleo-F401RE|1
-36|EL_bosch_power_board|Bosch BFMC power board, 80 x 57 x 30|1
-37|EL_URM37|DFRobot URM37 V5 ultrasonic sensor|1
-38|BNO085_Adafruit_4754|IMU BNO085 board|1
-39|HW_M3x30_SHCS|M3 x 30 socket cap ISO 4762|3
-40|HW_M3x25_SHCS|M3 x 25 socket cap ISO 4762|2
-41|HW_nyloc_M3|M3 nyloc nut|7
-42|HW_M3x8_CSK|M3 x 8 countersunk ISO 10642, origin at the head top|4
-43|HW_insert_M25|M2.5 heat-set insert, 3.4 hole, 4 long|13
-44|HW_M25x6_SHCS|M2.5 x 6 socket cap|11
-45|HW_insert_M2|M2 heat-set insert, 3.2 hole, 4 long|3
-46|HW_M2x6_SHCS|M2 x 6 socket cap|3
-47|HW_M3x30_CSK|M3 x 30 countersunk ISO 10642, origin at the head top|2
-48|HW_washer_M3|M3 washer|2
-49|HW_M25x8_SHCS|M2.5 x 8 socket cap|2
-50|HW_M3x20_SHCS|M3 x 20 socket cap ISO 4762|2
+33|HW_M3x12_SHCS|M3 x 12 socket cap ISO 4762|18
+34|JETSON_OrinNano_base|NVIDIA Jetson Orin Nano developer kit|1
+35|JETSON_OrinNano_board|NVIDIA Jetson Orin Nano developer kit: board. Mesh from the team's BFMC 2026 car, not editable|1
+36|JETSON_OrinNano_ports|NVIDIA Jetson Orin Nano developer kit: ports. Mesh from the team's BFMC 2026 car, not editable|1
+37|JETSON_OrinNano_heatsink_fan|NVIDIA Jetson Orin Nano developer kit: fan. Mesh from the team's BFMC 2026 car, not editable|1
+38|UPS_ModuleC_board|Waveshare UPS Power Module C for the Jetson|1
+39|UPS_ModuleC_cells|Waveshare UPS Power Module C: cells. Mesh from the team's BFMC 2026 car, not editable|1
+40|UPS_ModuleC_holder|Waveshare UPS Power Module C: holder. Mesh from the team's BFMC 2026 car, not editable|1
+41|UPS_ModuleC_components|Waveshare UPS Power Module C: components. Mesh from the team's BFMC 2026 car, not editable|1
+42|Nucleo_F401RE|STM32 Nucleo-F401RE|1
+43|EL_bosch_power_board|Bosch BFMC power board, 80 x 57 x 30|1
+44|EL_URM37|DFRobot URM37 V5 ultrasonic sensor|1
+45|BNO085_Adafruit_4754|IMU BNO085 board|1
+46|HW_M3x30_SHCS|M3 x 30 socket cap ISO 4762|3
+47|HW_M3x25_SHCS|M3 x 25 socket cap ISO 4762|2
+48|HW_nyloc_M3|M3 nyloc nut|7
+49|HW_M3x8_CSK|M3 x 8 countersunk ISO 10642, origin at the head top|4
+50|HW_insert_M25|M2.5 heat-set insert, 3.4 hole, 4 long|17
+51|HW_insert_M2|M2 heat-set insert, 3.2 hole, 4 long|3
+52|HW_M2x6_SHCS|M2 x 6 socket cap|3
+53|HW_M25x6_SHCS|M2.5 x 6 socket cap|11
+54|HW_M3x30_CSK|M3 x 30 countersunk ISO 10642, origin at the head top|2
+55|HW_washer_M3|M3 washer|2
+56|HW_M25x8_SHCS|M2.5 x 8 socket cap|2
+57|HW_M3x20_SHCS|M3 x 20 socket cap ISO 4762|2
+58|RR27-TB-16_ups_frame|Frame that carries the Jetson UPS on the Jetson tray|1
+59|RR27-TB-17_jetson_frame|Frame that carries the Jetson above its UPS|1
+60|HW_M25x12_SHCS|M2.5 x 12 socket cap|4

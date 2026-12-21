@@ -3,7 +3,6 @@ parts\BOSCH_bottom_plate.SLDPRT|150|
 parts\BOSCH_upper_deck.SLDPRT|35|
 parts\BOSCH_bumper_holder.SLDPRT|45|
 parts\BOSCH_rear_shock_tower.SLDPRT|5|
-bought\Jetson_Nano_B01.SLDPRT|200|
 bought\EL_bosch_power_board.SLDPRT|50|
 bought\Nucleo_F401RE.SLDPRT|35|
 bought\BNO085_Adafruit_4754.SLDPRT|3|

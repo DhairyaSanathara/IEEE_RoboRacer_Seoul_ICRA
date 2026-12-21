@@ -6,13 +6,13 @@ Everything here was read back from the SolidWorks files. Compared against cloud 
 
 | Check | Result |
 |---|---|
-| Volume within 1 % and size within 0.3 mm of the cloud design | 19 of 23 shapes. The other 4 (TB-03, TB-05, TB-07, TB-12) were changed on purpose |
+| Volume within 1 % and size within 0.3 mm of the cloud design | 18 of 23 shapes. The other 5 (TB-03, TB-05, TB-07, TB-08, TB-12) were changed on purpose |
 | Each part is one solid piece | yes, all |
-| Mates | 495 good, 0 broken in the mounts assembly; 9/9 in the car assembly |
-| Parts that can still move | 0 of 169 |
+| Mates | 570 good, 0 broken in the mounts assembly; 9/9 in the car assembly |
+| Parts that can still move | 0 of 194 |
 | Overlaps between parts | 29, all threads, inserts or touching faces (list below) |
 | Mounts against the Bosch parts that stay | no clash. TB-05s touches the arrow plate it stands on |
-| Screws, nuts and inserts against the Bosch car | no clash (136 tested with `scripts/hwcheck.py`). Closest: the left IMU nut, 0.2 mm from the battery case. Fit that nut before the battery |
+| Screws, nuts and inserts against the Bosch car | no clash (152 tested with `scripts/hwcheck.py`). Closest: the left IMU nut, 0.2 mm from the battery case. Fit that nut before the battery |
 | Height | 191.2 mm above the ground (limit 400) with the cameras at 150 mm |
 
 ## Each part
@@ -27,8 +27,8 @@ Everything here was read back from the SolidWorks files. Compared against cloud 
 | TB-05 Nucleo tray | 16.77 (16.28) | +3.01 % | 6.50 mm | 0.733 / 0.23 | DIFFERS on purpose: posts 10.5 mm instead of 4, thinner, M2.5 inserts |
 | TB-05s Nucleo spacer | 0.82 (0.82) | +0.45 % | 0.00 mm | 0.001 / 0.002 | OK |
 | TB-06 IMU mount | 2.27 (2.25) | +0.75 % | 0.00 mm | 0.022 / 0.005 | OK |
-| TB-07 Nose module | 37.69 (38.49) | -2.08 % | 0.00 mm | 1.75 / 2.055 | DIFFERS on purpose: 2 gussets and 2 screw holes moved, nut pockets opened, front window open at the top so the URM37 goes in |
-| TB-08 URM37 cap | 1.44 (1.44) | -0.12 % | 0.00 mm | 0.0 / 0.0 | OK |
+| TB-07 Nose module | 38.92 (38.49) | +1.13 % | 0.00 mm | 3.524 / 2.575 | DIFFERS on purpose: 2 gussets and 2 screw holes moved, nut pockets opened, URM37 frame open at the front |
+| TB-08 URM37 cap (not used) | 2.36 (1.44) | +64.06 % | 4.70 mm | 0.935 / 0.012 | OK |
 | TB-09 Rear saddle | 26.94 (26.94) | +0.01 % | 0.00 mm | 1.855 / 1.758 | OK, changed: 2 gussets moved, nut pockets opened |
 | TB-10a Post 140 mm | 23.51 (23.51) | -0.01 % | 0.00 mm | 0.0 / 0.0 | OK |
 | TB-10b Post 100 mm | 16.79 (16.79) | +0.02 % | 0.00 mm | 0.0 / 0.0 | OK |
@@ -53,6 +53,8 @@ The "mine only / cloud only" column compares 20,000 random points per part. It i
 | TB-07, 09 | A gusset covered the lower clamp screw holes | Gussets moved to the front edge of the wall |
 | TB-07 | The 2 outer screw holes had no material under them once the old body posts are off | Moved over the 2.9 mm holes in the bumper holder, at x 156.1, y -22.0 and +23.0 |
 | TB-07 | A bar across the top of the front frame blocked the URM37: the board and its 2 round sensors could not go in. Found 20 Dec while making the assembly guide | Front window open at the top, the cap TB-08 closes it |
+| TB-07, 08 | The frame was still too narrow. The round sensors of the real URM37 are 34.4 mm apart and need about 51.2 mm, the opening is 47 mm. Found 20 Dec after it did not go in on the car | The printed nose stays. The new holder TB-15 goes on the 2 inserts where the cap TB-08 went and carries the sensor above the frame. Sensor sizes are measured from the maker's board picture, not from the real board |
+| Whole kit | The Jetson UPS of the BFMC 2026 car (UPS Power Module C with 3 cells) was left out, and the Jetson was a Nano B01 model. The team car has an Orin Nano developer kit | Both are now the real ones from the team's `Final+Assembly.stl`. New frames TB-16 and TB-17 carry them on the printed tray TB-03 |
 | TB-05 | Posts 4 mm high, but the Nucleo pin rows reach 8.4 mm below the board and hit the tray and a screw head | Posts 10.5 mm high |
 | TB-05 | An M3 screw head hits the Arduino header on the Nucleo | M2.5 screws and inserts |
 | TB-03 | The Jetson edge touches the power board, or overlaps the rear saddle by 0.7 mm if turned round | Posts 2.5 mm further back, ports face right: 2.8 mm to the saddle, 2.5 mm to the power board |
@@ -71,21 +73,22 @@ Counted from the assembly (cameras at 10 and 5 degrees, one module plate). This 
 
 | Item | Qty | Where |
 |---|---|---|
-| M3 heat-set insert 4.0 x 5.7 | 12 | legs 4, carriages 8 |
-| M2.5 heat-set insert | 13 | Jetson 4, IMU 4, Nucleo 3, URM37 cap 2 |
+| M3 heat-set insert 4.0 x 5.7 | 16 | legs 4, carriages 8, UPS frame 4 |
+| M2.5 heat-set insert | 17 | Jetson tray 4, Jetson frame 4, IMU 4, Nucleo 3, nose 2 |
 | M2 heat-set insert | 3 | power board |
 | M3x30 socket cap | 3 | deck to the tapped bulkhead 2, Nucleo spacer 1 |
 | M3x30 countersunk | 2 | nose, replaces the 2 BFMC screws |
 | M3x25 socket cap | 2 | deck front keel. M3x30 ends 1 mm from the driveshaft |
 | M3x20 socket cap | 2 | rear saddle, head at the back |
-| M3x12 socket cap | 14 | thumb screws 10, nose into the bumper holder 2, wedges 2 |
+| M3x12 socket cap | 18 | thumb screws 10, nose into the bumper holder 2, wedges 2, UPS 4 |
 | M3x16 socket cap | 2 | front wedge, upper |
 | M3x10 socket cap | 4 | wedges, lower |
 | M3x8 socket cap | 8 | leg tops 2, Nucleo standoffs 2, camera backs 4 |
 | M3x6 socket cap | 12 | post clamps 8, carriage clamps 4 |
 | M3x8 countersunk | 4 | legs 2, IMU mount 2. Longer ones hit the motor |
-| M2.5x6 | 11 | Jetson 4, IMU 4, Nucleo 3 |
-| M2.5x8 | 2 | URM37 cap |
+| M2.5x6 | 11 | UPS frame 4, IMU 4, Nucleo 3 |
+| M2.5x12 | 4 | Jetson |
+| M2.5x8 | 2 | URM37 holder |
 | M2x6 | 3 | power board |
 | M3 hex nut | 24 | deck traps 10, clamps 12, IMU mount 2 |
 | M3 nyloc nut | 7 | deck 2, Nucleo 1, nose 2, saddle 2 |
@@ -99,12 +102,12 @@ Wedge screws per camera, lower 2 / upper 2: 0 deg x10/x10, 5 deg x10/x12, 10 deg
 
 | | Mass g | x | y | z mm |
 |---|---|---|---|---|
-| SolidWorks model, prints solid | 2445 | 6.8 | 1.3 | 66.1 |
-| Prints at their real infill | 2336 | 6.6 | 1.4 | 64.7 |
-| Plus receiver, relay and USB cables, minus screws counted twice | 2298 | 7.0 | 1.7 | 65.6 |
-| Cloud estimate, rev 2 | 2259 | 6.2 | 1.8 | 64.0 |
+| SolidWorks model, prints solid | 2747 | 0.2 | 0.5 | 73.8 |
+| Prints at their real infill | 2623 | -0.1 | 0.6 | 72.8 |
+| Plus receiver, relay and USB cables, minus screws counted twice | 2576 | 0.2 | 0.9 | 73.7 |
+| Cloud estimate, rev 2, without the UPS | 2259 | 6.2 | 1.8 | 64.0 |
 
-The Bosch chassis, plates and electronics use the estimated masses of the cloud table, so this is an estimate too. Weigh the car and correct the numbers in `reference/masses.txt`.
+The Bosch chassis, plates and electronics use the estimated masses of the cloud table, so this is an estimate too. The Jetson (176 g), the UPS board (115 g) and its 3 cells (144 g) are added by hand, because SolidWorks gives a surface mesh no mass. The mass shown inside SolidWorks is therefore 435 g too low. Weigh the car and correct the numbers in `reference/masses.txt`.
 
 ## Overlaps found by SolidWorks
 
@@ -143,7 +146,7 @@ The Bosch chassis, plates and electronics use the estimated masses of the cloud 
 ## What is native and what is not
 
 - Native, with sketches and features: all TB mounts, the drill jig, the Bosch bottom plate, upper deck, bumper holder and rear shock tower, and all screws.
-- Imported solids: Jetson, Nucleo, D435i, BNO085. The Jetson is a Nano B01 model. The power board and URM37 are simple stand-ins.
+- Imported solids: Nucleo, D435i, BNO085. The Jetson Orin Nano kit and its UPS are surface meshes cut from the team's own car file, so their shape and place are the team's, but SolidWorks cannot test a mesh for overlaps. Their gaps were measured with `scripts/upsclash.py`: 1.3 mm to the rear camera slider is the smallest. The power board and URM37 are simple stand-ins.
 - Wheels, suspension, motor, servo and battery are one reference mesh. SolidWorks cannot test a mesh for overlaps, so the mounts were tested against it with `scripts/compare.py`. Screws were tested the same way with `scripts/hwcheck.py`. The electronics were checked by their outer box and are clear.
 - Holes are ordinary cuts tied to the dimension file, not Hole Wizard holes.
 - Change a size: edit `RR27-TB_dimensions.txt`, open the part, rebuild. TB-12, TB-14 and some positions are sketch dimensions inside the part.
@@ -153,7 +156,7 @@ The Bosch chassis, plates and electronics use the estimated masses of the cloud 
 1. Bottom plate: slot positions and the edge distance at the 2 new holes.
 2. Power board: the 3 hole positions.
 3. Nucleo: length of the pins under the board (modelled 8.4 mm).
-4. Jetson: which way the ports face on the Orin Nano kit, and its hole to edge distances.
+4. Jetson UPS: the 4 outer holes, 93 mm apart along the car, 51.25 mm across at one end and 44 mm at the other. Switch it off first.
 5. Rear shock tower thickness (modelled 5 mm).
-6. URM37 board size (modelled 51 x 22 mm).
+6. URM37: board 51 x 22 mm, round sensors 16.8 mm wide and 34.4 mm apart, 51.2 mm over both. The 4 holes 46 x 17 mm. Measure yours before printing TB-15.
 

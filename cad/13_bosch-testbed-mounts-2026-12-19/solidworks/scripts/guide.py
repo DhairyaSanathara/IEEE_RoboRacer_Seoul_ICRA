@@ -1,7 +1,7 @@
 """One source for the assembly guide: writes reference/guide.txt (for the drawing) and HOW_TO_ASSEMBLE.md, with the screws per step counted from the assembly."""
 import os,re,collections
 H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-N={'HW_insert_M3':'M3 heat-set insert','HW_insert_M25':'M2.5 heat-set insert','HW_insert_M2':'M2 heat-set insert','HW_M25x6_SHCS':'M2.5x6 socket screw','HW_M25x8_SHCS':'M2.5x8 socket screw','HW_M2x6_SHCS':'M2x6 socket screw','HW_nut_M3':'M3 nut','HW_nyloc_M3':'M3 nyloc nut','HW_washer_M3':'M3 washer','HW_quarter20_tripod':'1/4-20 x 1/4 in screw','HW_sleeve_32x5x4':'sleeve 3.2 x 5 x 4','Jetson_Nano_B01':'Jetson','EL_bosch_power_board':'Bosch power board','Nucleo_F401RE':'Nucleo','D435i_A':'D435i camera','EL_URM37':'URM37','BNO085_Adafruit_4754':'BNO085 IMU board'}
+N={'HW_insert_M3':'M3 heat-set insert','HW_insert_M25':'M2.5 heat-set insert','HW_insert_M2':'M2 heat-set insert','HW_M25x6_SHCS':'M2.5x6 socket screw','HW_M25x8_SHCS':'M2.5x8 socket screw','HW_M2x6_SHCS':'M2x6 socket screw','HW_nut_M3':'M3 nut','HW_nyloc_M3':'M3 nyloc nut','HW_washer_M3':'M3 washer','HW_quarter20_tripod':'1/4-20 x 1/4 in screw','HW_sleeve_32x5x4':'sleeve 3.2 x 5 x 4','JETSON_OrinNano_base':'Jetson Orin Nano kit (base)','JETSON_OrinNano_board':'Jetson board','JETSON_OrinNano_ports':'Jetson ports','JETSON_OrinNano_heatsink_fan':'Jetson heatsink and fan','UPS_ModuleC_board':'Jetson UPS Power Module C','UPS_ModuleC_cells':'UPS battery cells (3)','UPS_ModuleC_holder':'UPS cell holder','UPS_ModuleC_components':'UPS electronics','HW_M25x12_SHCS':'M2.5x12 socket screw','EL_bosch_power_board':'Bosch power board','Nucleo_F401RE':'Nucleo','D435i_A':'D435i camera','EL_URM37':'URM37','BNO085_Adafruit_4754':'BNO085 IMU board'}
 def nm(f):
     if f in N:return N[f]
     m=re.match(r'HW_M3x(\d+)_(\w+)',f)
@@ -11,8 +11,8 @@ S=[(1,'Legs on the bottom plate',['Drill the 2 new holes first, with the jig TB-
 (2,'IMU on the spine',['Do this before the battery goes in: the left nut has only 0.2 mm of room beside the battery.','Bolt TB-06 to the spine: 2 M3x8 countersunk from above, M3 nuts under the spine. No longer screws, they hit the motor.','Put the IMU board on top with 4 M2.5x6. The arrow points to the front.']),
 (3,'Deck',['Turn the deck over. Press 10 M3 nuts into the hexagon pockets underneath: 8 for the trays, 2 for the small plate. Do it now, you cannot reach them later. A small drop of glue on the edge keeps them in.','Set TB-01 on the legs and on the spine. FRONT points forward.','Rear: 2 M3x30 into the threaded holes of the motor bulkhead. Front: 2 M3x25 with nyloc nuts under the spine.','Right side: 1 M3x8 into each leg. Put in all 6 screws loosely first, then tighten them.']),
 (4,'Nucleo over the steering',['Keep the 2 Bosch 20 mm standoffs on the arrow plate. Put the spacer TB-05s on the free third hole.','Fix TB-05 with 2 M3x8 into the standoffs, and 1 M3x30 through the spacer with a nyloc nut below.','Put the Nucleo on top with 3 M2.5x6. Do not use M3 here, the head hits the pin header.']),
-(5,'Jetson, power board and small plate',['Screw the boards to their trays on the table: Jetson 4 M2.5x6, power board 3 M2x6.','Jetson ports face right, the side with the legs.','Put the trays on the deck: 4 M3x12 each, into the nuts in the deck.','Small plate TB-13 on the left beside the Jetson: 2 M3x12. Receiver and relay go here with zip ties.']),
-(6,'Nose and ultrasonic sensor',['Take the 2 front body posts and the 2 bumper screws out first.','Set TB-07 on the bumper holder. 2 M3x30 countersunk go down through everything, with a washer and nyloc nut under the plate.','2 M3x12 go into the small holes of the bumper holder.','Slide the URM37 board down into the side grooves from above, round sensors to the front. Close it with TB-08 and 2 M2.5x8.']),
+(5,'Jetson, UPS, power board and small plate',['On the table: screw the UPS frame TB-16 on the Jetson tray TB-03 with 4 M2.5x6. Posts up, the post that stands a little inside goes to the rear right.','Switch the UPS OFF. Set it on the 4 posts, cells down, switch and sockets to the right. Use its 4 outer holes, the ones that held it under the old tower.','Set the Jetson frame TB-17 on top, 4 M3x12 down through the UPS board into TB-16. The long slot in the frame goes over the spring contacts of the UPS.','Jetson on top, ports to the right. Its black plastic base has 4 screw posts: open them to 2.7 mm, then 4 M2.5x12 go down through board and base into TB-17.','Plug the power cable from the UPS to the Jetson in the same way as on the car today.','Power board on TB-04 with 3 M2x6.','Put the trays on the deck: 4 M3x12 each, into the nuts in the deck.','Small plate TB-13 on the left beside the Jetson: 2 M3x12. Receiver and relay go here with zip ties.']),
+(6,'Nose and ultrasonic sensor',['Take the 2 front body posts and the 2 bumper screws out first.','Set TB-07 on the bumper holder. 2 M3x30 countersunk go down through everything, with a washer and nyloc nut under the plate.','2 M3x12 go into the small holes of the bumper holder.','Leave the cap TB-08 off. Screw the holder TB-15 on the same 2 inserts with 2 M2.5x8.','Push the URM37 on the 4 pegs from the front, its 9 pins at the top and pointing back. 2 thin cable ties around the board and the bar. Plug in the wires from behind.']),
 (7,'Rear saddle',['Take the 2 rear body posts off first.','Push TB-09 down onto the rear shock tower.','2 M3x20 from behind, nyloc nuts in front.']),
 (8,'Camera posts',['First drop 4 M3 nuts into the pockets inside each socket. They cannot go in later.','Long post TB-10a goes in front, short post TB-10b at the rear.','Clamp each post with 4 M3x6 from the sides. Tighten only until the post does not move.']),
 (9,'Cameras',['Drop 2 M3 nuts into the pockets inside each carriage TB-11, then slide it onto the post. Middle of the carriage at 150 mm above the ground.','Bolt wedge and cradle to the carriage BEFORE the camera. Front: 10 deg wedge, lower 2 M3x10, upper 2 M3x16. Rear: 5 deg wedge, lower 2 M3x10, upper 2 M3x12.','Set the camera in the cradle: 1/4-20 screw from below, and 2 M3x8 with sleeves from behind.','Set the height, then tighten the 2 M3x6 on the carriage.'])]
@@ -36,17 +36,17 @@ The same steps with part numbers are in `drawings/RR27-TB_ASSEMBLY_GUIDE.pdf`. A
 
 ![All parts pulled apart](renders/exploded_01_iso.png)
 
-**See it move in SolidWorks:** open `SA_TB_mounts.SLDASM`, go to the ConfigurationManager tab, open Default, right-click the exploded view and choose Animate collapse. The parts come together in the order of this guide. `RR27-TB_Bosch_testbed.SLDASM` is the whole car.
+**See it move in SolidWorks:** open `BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM`, go to the ConfigurationManager tab, open Default, right-click the exploded view and choose Animate collapse. The parts come together in the order of this guide.
 
 ## Before you start
 
-1. Measure the list at the end of `CHECKS.md` on the real car. Print only after that.
-2. Take these off the Bosch car: the tower, the Jetson standoffs, the UPS with its battery holder, the old camera holder, the 2 front and 2 rear body posts, the old IMU tray, the power board mount on the side, and the Nucleo plate.
+1. Print only TB-15, TB-16 and TB-17. Keep all parts you have printed, TB-08 is the only one you do not need.
+2. Take these off the Bosch car: the printed tower with the old camera arm (take the Jetson and its UPS off it first, both go back on), the 2 front and 2 rear body posts, the old IMU tray, the power board mount on the side, and the Nucleo plate.
 3. Keep the 2 standoffs, 20 mm, on the front arrow plate. Keep all screws.
 4. Take the battery out.
-5. Press in the 28 heat-set inserts with a soldering iron at 230 to 240 C, straight, and let them cool:
-   - 12x M3: 2 in each leg, 4 in each carriage TB-11
-   - 13x M2.5: 4 in TB-03, 4 in TB-06, 3 in TB-05, 2 in TB-07
+5. Press in the 36 heat-set inserts with a soldering iron at 230 to 240 C, straight, and let them cool:
+   - 16x M3: 2 in each leg, 4 in each carriage TB-11, 4 in TB-16
+   - 17x M2.5: 4 in TB-03, 4 in TB-17, 4 in TB-06, 3 in TB-05, 2 in TB-07
    - 3x M2: TB-04
 
 '''+'\n'.join(M)+'''

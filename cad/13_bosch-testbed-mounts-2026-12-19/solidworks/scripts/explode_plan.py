@@ -7,8 +7,10 @@ P={}                                   # key -> (stage,(dx,dy,dz))
 def put(s,d,*k):
     for q in k:
         assert q in C and q not in P,q;P[q]=(s,d)
-h=lambda *n:['h%d'%i for i in n]
-R=lambda a,b,s=1:['h%d'%i for i in range(a,b+1,s)]
+k4=lambda i:i-4 if i>76 else i      # the 4 old Jetson screws are gone, so later numbers moved down by 4
+h=lambda *n:['h%d'%k4(i) for i in n]
+R=lambda a,b,s=1:['h%d'%k4(i) for i in range(a,b+1,s)]
+n=lambda a,b,s=1:['h%d'%i for i in range(a,b+1,s)]
 # 1 legs on the bottom plate
 put(1,(0,0,-45),*h(42,46));put(1,(0,0,15),*h(43,47));put(1,(0,0,35),'lega','legb');put(1,(0,0,55),*h(44,48))
 # 2 IMU on the spine
@@ -16,12 +18,13 @@ put(2,(0,0,-25),*h(94,96));put(2,(0,0,25),'imu');put(2,(0,0,40),*h(93,95));put(2
 # 3 deck
 put(3,(0,0,100),'deck');put(3,(0,0,125),*h(35,36,37,39,41,45));put(3,(0,0,-30),*h(38,40));put(3,(0,0,82),*R(50,68,2))
 # 4 Nucleo
-put(4,(0,0,12),'spc');put(4,(0,0,45),'nuc');put(4,(0,0,75),*h(89,90,91));put(4,(0,0,-30),'h92');put(4,(0,0,57),*h(83,85,87));put(4,(0,0,100),'nucleo');put(4,(0,0,125),*h(84,86,88))
+put(4,(0,0,12),'spc');put(4,(0,0,45),'nuc');put(4,(0,0,75),*h(89,90,91));put(4,(0,0,-30),*h(92));put(4,(0,0,57),*h(83,85,87));put(4,(0,0,100),'nucleo');put(4,(0,0,125),*h(84,86,88))
 # 5 trays on the deck
-put(5,(0,0,150),'jet','pbt','mod');put(5,(0,0,175),*R(49,67,2));put(5,(0,0,163),*R(69,75,2),*R(77,81,2));put(5,(0,0,195),'jetson','powerboard');put(5,(0,0,225),*R(70,76,2),*R(78,82,2))
+put(5,(0,0,150),'jet','pbt','mod');put(5,(0,0,175),*R(49,67,2));put(5,(0,0,163),*n(69,72),*R(77,81,2));put(5,(0,0,195),'powerboard');put(5,(0,0,225),*R(78,82,2))
+put(5,(0,0,185),'upf');put(5,(0,0,197),*n(145,151,2));put(5,(0,0,210),*n(133,142,3));put(5,(0,0,235),'ubrd','ucell','uhold','ucomp');put(5,(0,0,262),'jpf');put(5,(0,0,274),*n(134,143,3));put(5,(0,0,290),*n(146,152,2));put(5,(0,0,320),'jbase','jboard','jports','jheat');put(5,(0,0,345),*n(135,144,3))
 # 6 nose and ultrasonic
 put(6,(0,0,35),'nose');put(6,(0,0,62),*h(105,108,111,112));put(6,(0,0,-20),*h(106,109));put(6,(0,0,-38),*h(107,110))
-put(6,(0,0,68),'urm37');put(6,(0,0,48),*h(129,131));put(6,(0,0,95),'cap');put(6,(0,0,110),*h(130,132))
+put(6,(45,0,62),'urm37');put(6,(0,0,48),*h(129,131));put(6,(0,0,62),'cap');put(6,(0,0,82),*h(130,132))
 # 7 rear saddle
 put(7,(0,0,45),'sad');put(7,(-35,0,0),*h(133,135));put(7,(25,0,0),*h(134,136))
 # 8 posts: nuts into the sockets first, then the post, then the clamp screws
@@ -31,8 +34,8 @@ for k in h(115,119):put(8,(0,25,35),k)
 for k in h(121,125):put(8,(0,-25,45),k)
 for k in h(123,127):put(8,(0,25,45),k)
 # 9 cameras
-for s,p,n in((1,'front',0),(-1,'rear',17)):
-    i=lambda *q:['h%d'%(v+n) for v in q];z=185
+for s,p,n0 in((1,'front',0),(-1,'rear',17)):
+    i=lambda *q:['h%d'%(v+n0) for v in q];z=185
     put(9,(0,0,z),'carriage'+p);put(9,(-22*s,0,z),*i(9,11));put(9,(0,0,z-38),*i(10,12));put(9,(12*s,0,z),*i(1,3,5,7));put(9,(28*s,0,z),'wedge'+p);put(9,(50*s,0,z),'cradle'+p);put(9,(75*s,0,z),*i(2,4,6,8))
     put(9,(38*s,0,z),*i(13,15));put(9,(30*s,0,z),*i(14,16));put(9,(100*s,0,z),'D435i'+p);put(9,(50*s,0,z-25),*i(17))
 left=[k for k in C if k not in P];assert all(C[k][0].startswith('BOSCH') for k in left),left

@@ -28,6 +28,13 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 21 Dec 2026
+
+### Bosch test car: Jetson UPS and real Orin Nano put back, whole car in one SolidWorks assembly
+The 19-20 Dec kit had left out the BFMC 2026 Jetson UPS (Waveshare UPS Power Module C, 3 cells) and used a Jetson Nano B01 instead of the team's Orin Nano dev kit. Both are now taken from the team file `Final+Assembly.stl`. The prints Sd already made are kept. Only 3 small new parts are needed: TB-15 URM37 holder on the printed nose (the real URM37 is too wide for the nose window), TB-16 UPS frame and TB-17 Jetson frame on the printed Jetson tray. Cap TB-08 is not used.
+`BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM`: 248 parts on one level, no sub-assemblies, 570 mates good, none loose, nothing missing against the car assembly. Opens from Sd's Desktop folder `IEEE ROBORACER/1_SOLIDWORKS_NEW`.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (`KEEP_CHANGE_PRINT.md`, PR #22) · Drive [PRINT_THESE_3 zip](https://drive.google.com/file/d/1Vni460N6tScEJdwdLiZZzccd2L6TKxW5/view) and [KEEP, CHANGE, PRINT](https://docs.google.com/document/d/10IwmLwkBjLMwe1nEo8viYiMcLKx6A1s6AckU2banf0Q/edit) (SolidWorks files are repo/laptop only, too big for Drive upload)
+
 ## 20 Dec 2026
 
 ### Bosch test car: full SolidWorks car on Sd's Desktop + assembly guide

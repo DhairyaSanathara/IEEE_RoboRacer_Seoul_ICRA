@@ -4,17 +4,17 @@ The same steps with part numbers are in `drawings/RR27-TB_ASSEMBLY_GUIDE.pdf`. A
 
 ![All parts pulled apart](renders/exploded_01_iso.png)
 
-**See it move in SolidWorks:** open `SA_TB_mounts.SLDASM`, go to the ConfigurationManager tab, open Default, right-click the exploded view and choose Animate collapse. The parts come together in the order of this guide. `RR27-TB_Bosch_testbed.SLDASM` is the whole car.
+**See it move in SolidWorks:** open `BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM`, go to the ConfigurationManager tab, open Default, right-click the exploded view and choose Animate collapse. The parts come together in the order of this guide.
 
 ## Before you start
 
-1. Measure the list at the end of `CHECKS.md` on the real car. Print only after that.
-2. Take these off the Bosch car: the tower, the Jetson standoffs, the UPS with its battery holder, the old camera holder, the 2 front and 2 rear body posts, the old IMU tray, the power board mount on the side, and the Nucleo plate.
+1. Print only TB-15, TB-16 and TB-17. Keep all parts you have printed, TB-08 is the only one you do not need.
+2. Take these off the Bosch car: the printed tower with the old camera arm (take the Jetson and its UPS off it first, both go back on), the 2 front and 2 rear body posts, the old IMU tray, the power board mount on the side, and the Nucleo plate.
 3. Keep the 2 standoffs, 20 mm, on the front arrow plate. Keep all screws.
 4. Take the battery out.
-5. Press in the 28 heat-set inserts with a soldering iron at 230 to 240 C, straight, and let them cool:
-   - 12x M3: 2 in each leg, 4 in each carriage TB-11
-   - 13x M2.5: 4 in TB-03, 4 in TB-06, 3 in TB-05, 2 in TB-07
+5. Press in the 36 heat-set inserts with a soldering iron at 230 to 240 C, straight, and let them cool:
+   - 16x M3: 2 in each leg, 4 in each carriage TB-11, 4 in TB-16
+   - 17x M2.5: 4 in TB-03, 4 in TB-17, 4 in TB-06, 3 in TB-05, 2 in TB-07
    - 3x M2: TB-04
 
 ## Step 1: Legs on the bottom plate
@@ -74,20 +74,24 @@ The same steps with part numbers are in `drawings/RR27-TB_ASSEMBLY_GUIDE.pdf`. A
 2. Fix TB-05 with 2 M3x8 into the standoffs, and 1 M3x30 through the spacer with a nyloc nut below.
 3. Put the Nucleo on top with 3 M2.5x6. Do not use M3 here, the head hits the pin header.
 
-## Step 5: Jetson, power board and small plate
+## Step 5: Jetson, UPS, power board and small plate
 
 ![Step 5](renders/step_5.png)
 
 | | |
 |---|---|
-| Parts | Bosch power board, Jetson, TB-03 jetson tray, TB-04 power board tray, TB-13 module plate |
-| Screws and nuts | 4x M2.5x6 socket screw, 3x M2x6 socket screw, 10x M3x12 socket screw |
-| Inserts, already pressed in | 3x M2 heat-set insert, 4x M2.5 heat-set insert |
+| Parts | Bosch power board, Jetson Orin Nano kit (base), Jetson board, Jetson heatsink and fan, Jetson ports, TB-03 jetson tray, TB-04 power board tray, TB-13 module plate, TB-16 ups frame, TB-17 jetson frame, Jetson UPS Power Module C, UPS battery cells (3), UPS electronics, UPS cell holder |
+| Screws and nuts | 4x M2.5x12 socket screw, 4x M2.5x6 socket screw, 3x M2x6 socket screw, 14x M3x12 socket screw |
+| Inserts, already pressed in | 3x M2 heat-set insert, 8x M2.5 heat-set insert, 4x M3 heat-set insert |
 
-1. Screw the boards to their trays on the table: Jetson 4 M2.5x6, power board 3 M2x6.
-2. Jetson ports face right, the side with the legs.
-3. Put the trays on the deck: 4 M3x12 each, into the nuts in the deck.
-4. Small plate TB-13 on the left beside the Jetson: 2 M3x12. Receiver and relay go here with zip ties.
+1. On the table: screw the UPS frame TB-16 on the Jetson tray TB-03 with 4 M2.5x6. Posts up, the post that stands a little inside goes to the rear right.
+2. Switch the UPS OFF. Set it on the 4 posts, cells down, switch and sockets to the right. Use its 4 outer holes, the ones that held it under the old tower.
+3. Set the Jetson frame TB-17 on top, 4 M3x12 down through the UPS board into TB-16. The long slot in the frame goes over the spring contacts of the UPS.
+4. Jetson on top, ports to the right. Its black plastic base has 4 screw posts: open them to 2.7 mm, then 4 M2.5x12 go down through board and base into TB-17.
+5. Plug the power cable from the UPS to the Jetson in the same way as on the car today.
+6. Power board on TB-04 with 3 M2x6.
+7. Put the trays on the deck: 4 M3x12 each, into the nuts in the deck.
+8. Small plate TB-13 on the left beside the Jetson: 2 M3x12. Receiver and relay go here with zip ties.
 
 ## Step 6: Nose and ultrasonic sensor
 
@@ -95,14 +99,15 @@ The same steps with part numbers are in `drawings/RR27-TB_ASSEMBLY_GUIDE.pdf`. A
 
 | | |
 |---|---|
-| Parts | URM37, TB-07 nose module, TB-08 urm37 cap |
+| Parts | URM37, TB-07 nose module, TB-15 urm37 holder |
 | Screws and nuts | 2x M2.5x8 socket screw, 2x M3x12 socket screw, 2x M3x30 countersunk screw, 2x M3 nyloc nut, 2x M3 washer |
 | Inserts, already pressed in | 2x M2.5 heat-set insert |
 
 1. Take the 2 front body posts and the 2 bumper screws out first.
 2. Set TB-07 on the bumper holder. 2 M3x30 countersunk go down through everything, with a washer and nyloc nut under the plate.
 3. 2 M3x12 go into the small holes of the bumper holder.
-4. Slide the URM37 board down into the side grooves from above, round sensors to the front. Close it with TB-08 and 2 M2.5x8.
+4. Leave the cap TB-08 off. Screw the holder TB-15 on the same 2 inserts with 2 M2.5x8.
+5. Push the URM37 on the 4 pegs from the front, its 9 pins at the top and pointing back. 2 thin cable ties around the board and the bar. Plug in the wires from behind.
 
 ## Step 7: Rear saddle
 

@@ -1,7 +1,5 @@
 # PRINT SETTINGS: RR27-TB Bosch test-bed mounts, exported from SolidWorks (19 Dec 2026)
 
-> **HOLD (19 Dec 2026, 10:30 IST):** do NOT print TB-07, TB-09, TB-11 or TB-12 from these files (rev 1 or rev 2), and do not buy screws from section 8 yet. The SolidWorks rebuild found: clamp-nut pockets closed inside the wall (TB-07/09/11), gussets over the lower clamp holes (TB-07/09), TB-07 outer screws with nothing to screw into, and TB-12 holes that miss the carriage at 10 deg and more. Corrected parts, print files and screw list come from the native SolidWorks build in `solidworks/`. The other parts are fine to print.
-
 Material **PETG** for every part. The STLs are already turned to the print orientation, so drop them on the bed as they come.
 
 **Print these files, not older copies.** TB-01, TB-03, TB-05, TB-07, TB-09, TB-11, TB-12 and all TB-14 wedges differ from the cloud rev 2 files on purpose. **TB-11, TB-12 and TB-14 only fit each other: never mix old and new ones.**
@@ -12,7 +10,7 @@ Material **PETG** for every part. The STLs are already turned to the print orien
 - TB-07, TB-09, TB-11: the clamp nut pockets were closed inside the wall, so no nut could go in. They now open into the 20 mm bore. Drop the nuts in before the post.
 - TB-07, TB-09: two gussets blocked the lower clamp screws. They moved to the corner of the wall.
 - TB-07: the two outer screw holes had nothing under them once the old body posts are off. They now sit over the two 2.9 mm holes in the bumper holder.
-- **TB-07, new on 20 Dec:** the front window is open at the top, so the ultrasonic sensor can slide in. With a TB-07 printed from an older file, cut out the 5 mm bar across the top front, between the two screw posts.
+- **If you have already printed the kit (19 Dec), print only TB-15, TB-16 and TB-17.** TB-15 holds the URM37 on the nose TB-07 you have, TB-08 is not used. TB-16 and TB-17 carry the Jetson UPS and the Jetson on the tray TB-03 you have. Print them in PETG, 4 walls, no supports: TB-15 with the foot on the bed at 100 %, TB-16 and TB-17 with the flat side on the bed at 40 %.
 - TB-11, TB-12, TB-14: the camera shelf blocked the two lower screws. The screws are now 21 mm apart, with channels in the shelf for the screwdriver. The holes in TB-12 are short slots for the 10 to 20 degree wedges, and its back plate is 5 mm taller.
 - TB-01, TB-03, TB-04, TB-05, TB-09: the engraved names run along the car, with FRONT > pointing forward where there is room.
 
@@ -32,7 +30,6 @@ Strength: layer lines run across the load on every part that carries a bending l
 | `RR27-TB-05s_Spacer-20-mm-for-the-Nucleo-tray_PETG_x1.stl` | 1 | 100% | 4 | no | ~8 min | Or use a bought M3 x 20 mm standoff like the two BFMC ones. |
 | `RR27-TB-06_IMU-BNO085-rigid-mount-on-the-spine-at-the-car-s_PETG_x1.stl` | 1 | 100% | 6 | no | ~20 min | Board +X = engraved arrow = car forward. Rigid (team decision 13 Dec). 6-axis mode, magnetometer off (motor is 20 mm away). |
 | `RR27-TB-07_Nose-module-front-camera-mast-socket-URM37-cradl_PETG_x1.stl` | 1 | 40% | 5 | no | ~2.2 h | Base flat on the bed. Remove the two front body posts (case_holder_front) first: the nose covers that area. Put the M3 nuts in the clamp pockets from inside the bore. |
-| `RR27-TB-08_URM37-retaining-cap_PETG_x1.stl` | 1 | 100% | 4 | no | ~10 min | Print flat side down. |
 | `RR27-TB-09_Rear-mast-saddle-on-the-rear-shock-tower_PETG_x1.stl` | 1 | 50% | 5 | no (lies on its side; the 20 mm socket bore bridges) | ~2 h | Print lying on its side (as in the STL). Remove the two rear body posts (case_holder_back) first. Saddle sits on the tower top, cheeks either side of it. Nuts go in from inside the bore. |
 | `RR27-TB-10a_Camera-post-20x20-tube-140-mm_PETG_x1.stl` | 1 | 100% (it is all wall) | 6 | no | ~1 h | Print standing. Above 185 mm camera centre use a 20x20x1.5 aluminium tube (printed post drops below ~90 Hz, near the 62 Hz driveshaft line). |
 | `RR27-TB-10b_Camera-post-20x20-tube-100-mm_PETG_x1.stl` | 1 | 100% (it is all wall) | 6 | no | ~45 min | Print standing. |
@@ -45,6 +42,9 @@ Strength: layer lines run across the load on every part that carries a bending l
 | `RR27-TB-14-15_Pitch-wedge-15-deg_PETG_x2.stl` | 2 | 100% | 4 | no | ~10 min | Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back. |
 | `RR27-TB-14-20_Pitch-wedge-20-deg_PETG_x2.stl` | 2 | 100% | 4 | no | ~10 min | Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back. |
 | `RR27-TB-13_Small-module-plate_PETG_x2.stl` | 2 | 30% | 3 | no | ~20 min | Sits on the deck strip beside the Jetson, left side (grid nodes x -70 and -50, y +50). The second is a spare: on the right side it would stand in front of the Jetson ports. |
+| `RR27-TB-15_URM37-holder_PETG_x1.stl` | 1 | 100% | 4 | no | short, 7 cm3 | NEW. Print as it comes. The 4 small pegs go through the holes of the URM37. |
+| `RR27-TB-16_UPS-frame_PETG_x1.stl` | 1 | 100% | 4 | no | short, 19 cm3 | NEW. Frame on the bed, posts up. 4 M3 inserts in the post tops. |
+| `RR27-TB-17_Jetson-frame-above-the-UPS_PETG_x1.stl` | 1 | 100% | 4 | no | short, 16 cm3 | NEW. Print as it comes. 4 M2.5 inserts in the bosses. |
 | `RR27-TB-J1_Drill-jig-for-the-2-leg-holes_PETG_x1.stl` | 1 | 40% | 4 | no | ~1.5 h | Print top plate on the bed. Battery, battery holder and limiters out. Tongues drop into battery-strap slots 1+2 (rear hole) or 4+5 (front hole). |
 
 Total about 390 cm³ at full density (about 350 g PETG with these infills), about 23 h for the whole kit including all wedges.
