@@ -1,0 +1,137 @@
+{
+ "tolerance_mm": 0.3,
+ "method": "car surface sampled (300k pts) and tested inside each kit solid; kit surface sampled for the gap",
+ "parts": {
+  "PP_battery_2S_hardcase_5000": {
+   "b23 car (CAD)": {
+    "points_near": 5952,
+    "points_inside": 0,
+    "max_depth_mm": 0.16
+   },
+   "min_gap_to_car_mm": 0.01,
+   "clash": false
+  },
+  "PP_bfmc_power_board": {
+   "min_gap_to_car_mm": 49.52,
+   "clash": false
+  },
+  "PP_camera_module3_wide": {
+   "min_gap_to_car_mm": 133.16,
+   "clash": false
+  },
+  "PP_imu_board": {
+   "min_gap_to_car_mm": 4.0,
+   "clash": false
+  },
+  "PP_nucleo_f401re": {
+   "min_gap_to_car_mm": 17.2,
+   "clash": false
+  },
+  "PP_raspberry_pi5_active_cooler": {
+   "min_gap_to_car_mm": 56.0,
+   "clash": false
+  },
+  "PP_standoff_M3_47mm_1": {
+   "b23 car (CAD)": {
+    "points_near": 153,
+    "points_inside": 15,
+    "max_depth_mm": 1.73
+   },
+   "min_gap_to_car_mm": 0.02,
+   "intended_overlap": "the standoff replaces the existing upper-deck screw; the overlap is that screw head",
+   "clash": false
+  },
+  "PP_standoff_M3_47mm_2": {
+   "b23 car (CAD)": {
+    "points_near": 174,
+    "points_inside": 22,
+    "max_depth_mm": 1.99
+   },
+   "min_gap_to_car_mm": 0.01,
+   "intended_overlap": "the standoff replaces the existing upper-deck screw; the overlap is that screw head",
+   "clash": false
+  },
+  "PP_standoff_M3_47mm_3": {
+   "b23 car (CAD)": {
+    "points_near": 219,
+    "points_inside": 25,
+    "max_depth_mm": 2.0
+   },
+   "motor keep-out (not in b23 CAD)": {
+    "points_near": 69,
+    "points_inside": 0,
+    "max_depth_mm": -0.8
+   },
+   "min_gap_to_car_mm": 0.02,
+   "intended_overlap": "the standoff replaces the existing upper-deck screw; the overlap is that screw head",
+   "clash": false
+  },
+  "PP_standoff_M3_47mm_4": {
+   "b23 car (CAD)": {
+    "points_near": 174,
+    "points_inside": 30,
+    "max_depth_mm": 2.0
+   },
+   "min_gap_to_car_mm": 0.03,
+   "intended_overlap": "the standoff replaces the existing upper-deck screw; the overlap is that screw head",
+   "clash": false
+  },
+  "RR-BF-01_main-deck": {
+   "min_gap_to_car_mm": 5.07,
+   "clash": false
+  },
+  "RR-BF-02_front-tower-bracket": {
+   "b23 car (CAD)": {
+    "points_near": 2208,
+    "points_inside": 0,
+    "max_depth_mm": 0.0
+   },
+   "min_gap_to_car_mm": 0.01,
+   "clash": false
+  },
+  "RR-BF-03L_rear-tower-tab": {
+   "b23 car (CAD)": {
+    "points_near": 279,
+    "points_inside": 0,
+    "max_depth_mm": 0.0
+   },
+   "min_gap_to_car_mm": 0.01,
+   "clash": false
+  },
+  "RR-BF-03R_rear-tower-tab": {
+   "b23 car (CAD)": {
+    "points_near": 257,
+    "points_inside": 0,
+    "max_depth_mm": 0.0
+   },
+   "min_gap_to_car_mm": 0.01,
+   "clash": false
+  },
+  "RR-BF-04_nucleo-tray": {
+   "min_gap_to_car_mm": 9.3,
+   "clash": false
+  },
+  "RR-BF-05_imu-pad": {
+   "b23 car (CAD)": {
+    "points_near": 768,
+    "points_inside": 0,
+    "max_depth_mm": 0.0
+   },
+   "min_gap_to_car_mm": 0.01,
+   "clash": false
+  },
+  "RR-BF-06_camera-mast": {
+   "min_gap_to_car_mm": 19.4,
+   "clash": false
+  },
+  "RR-BF-07_camera-head": {
+   "min_gap_to_car_mm": 123.56,
+   "clash": false
+  },
+  "RR-BF-08_battery-strap-bridge": {
+   "min_gap_to_car_mm": 3.0,
+   "clash": false
+  }
+ },
+ "kit_vs_kit": []
+}
