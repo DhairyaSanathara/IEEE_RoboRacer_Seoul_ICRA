@@ -1,0 +1,141 @@
+<h1>2. Dissection of the BFMC 2026 firmware and its Jetson interface</h1>
+<p>Repository: <code>BoschFutureMobilityChallenge2026-Embedded</code> (release v1.0.0-bfmc-2026, docs dated 8 June 2026). Paths below are relative to that repository unless they start with <code>brain/</code>. Line numbers refer to the copy read on 12–13 December 2026.</p>
+<figure><img src="../build/fig/f1_asis.png"><figcaption>Figure 2.1. As-built architecture: one FreeRTOS application task runs a sequential loop; ISRs only set flags or fill a ring buffer; actuation happens at the end of each loop pass.</figcaption></figure>
+
+<h2>2.1 Build, clocks and boot</h2>
+<table>
+<tr><th style="width:24%">Aspect</th><th style="width:44%">What the code does</th><th>Assessment</th></tr>
+<tr><td>Build system</td><td>CubeMX-generated GNU Make (<code>Makefile</code>), <code>-mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard</code>, <code>-Og</code>, links the prebuilt <code>libmicroros.a</code> from <code>micro_ros_stm32cubemx_utils</code>.</td><td>Reproducible and simple. Missing: pinned micro-ROS library version/commit, CI build, size report. <code>-Og</code> is fine for debugging; keep it until timing is measured.</td></tr>
+<tr><td>Clock</td><td>HSI 16 MHz → PLL M=8, N=84, P=2 → 84 MHz, voltage scale 2, 2 flash wait states (<code>main.c:170-210</code>).</td><td>Works, but HSI is ±1 % at 25 °C and −4/+4 % over −10…85 °C [S6]. That error feeds UART baud, PWM pulse widths (±15 µs at 1500 µs) and timestamps between clock syncs. The Nucleo already supplies an 8 MHz HSE from the ST-LINK MCO: change PLLM to 4. <span class="lab R">RECOMMENDED</span></td></tr>
+<tr><td>Boot order</td><td>BNO085 init and report enable → custom transport → custom allocator → <b>ping agent forever</b> (<code>freertos.c:152-154</code>) → sync clock → create node, publisher, subscriber, executor (<code>169-207</code>, any failure → <code>NVIC_SystemReset</code>) → start TIM2 PWM at 1500 µs (<code>209-214</code>) → 2 s IMU zeroing (<code>266</code>) → loop.</td><td>The order is deliberate and documented (“golden baseline”). The consequence is that <b>without a running agent the STM32 never starts PWM</b>, so there is no manual or RC driving without the Jetson, and the car cannot be made safe by the STM32 alone. For ICRA the STM32 must boot to a safe, actuated state first and treat the Jetson link as optional.</td></tr>
+</table>
+
+<h2>2.2 Tasks, interrupts and timing</h2>
+<table>
+<tr><th style="width:20%">Context</th><th style="width:16%">Priority</th><th style="width:30%">Work</th><th>Notes</th></tr>
+<tr><td><code>microROSTask</code></td><td>osPriorityNormal (24), 12 KiB stack (<code>freertos.c:45-50</code>)</td><td>Everything: executor spin, clock re-sync, IMU read, IMU publish, LED, deadman, PWM (<code>271-437</code>)</td><td>The only application task (design decision 10).</td></tr>
+<tr><td>Timer task / Idle</td><td>2 / 0</td><td>Kernel only</td><td>No software timers used.</td></tr>
+<tr><td>EXTI4 ISR (PB4)</td><td>NVIC 5</td><td>Sets <code>bno085_int_flag</code> (<code>stm32f4xx_it.c:266-292</code>)</td><td>Correct: no I²C in the ISR.</td></tr>
+<tr><td>USART2 RX ISR</td><td>NVIC 5</td><td>One byte per interrupt into a 2 KiB ring; error callback clears ORE/NE/FE/PE and re-arms (<code>it_transport.c:109-138</code>)</td><td>The error callback fixes a real lock-up. One IRQ per byte is acceptable at this inbound load; DMA + idle-line would be cleaner.</td></tr>
+<tr><td>TIM1 ISR</td><td>HAL tick</td><td>HAL time base</td><td>Standard CubeMX pattern with FreeRTOS.</td></tr>
+</table>
+<p><b>Timing.</b> Steady state the loop runs at about 1 kHz (<code>osDelay(1)</code> at <code>436</code>). Its own docs estimate ~7–8 ms when an IMU packet is read and published, and a worst case of ~220 ms when an I²C read times out (two 100 ms timeouts in <code>bno085.c:14-29</code>) (<code>docs/architecture/task_graph.md</code>). The IMU auto-recovery path re-runs <code>BNO085_Init</code> inside the loop (<code>freertos.c:315-326</code>), which contains a 100 ms delay plus up to five reads with 100 ms timeouts and 50 ms back-offs, so a single recovery can stall the loop for roughly 0.85 s. <span class="lab I">INFERRED</span> During that stall the deadman is not evaluated and TIM2 keeps the last pulse.</p>
+<p><b>Priority inversion</b> in the classic sense cannot happen with one task. The equivalent problem here is <b>head-of-line blocking</b>: the safety function waits behind sensor and communication I/O. That is the single most important structural change to make (Section 8, P0-7).</p>
+<p><b>Small inaccuracies in comments</b> worth fixing so the docs stay trustworthy: the clock re-sync “every ~10 s” is every 1000 loop passes, which is ~1–1.2 s at the real loop rate (<code>freertos.c:280-284</code>); the LED comment says 10 Hz (<code>405</code>) while <code>main.c:136</code> expects a 2 Hz heartbeat; the transport comment mentions a “5 ms spin loop delay” that no longer exists (<code>it_transport.c:66-68</code>).</p>
+
+<h2>2.3 The micro-ROS link (both ends)</h2>
+<table>
+<tr><th style="width:22%">Item</th><th style="width:40%">Implementation</th><th>Assessment</th></tr>
+<tr><td>Physical</td><td>USART2 PA2/PA3 at 460 800 baud through the ST-LINK V2-1 virtual COM port; Jetson sees <code>/dev/ttyACM0</code> (<code>usart.c:75</code>, <code>hardware/system_connections.md</code>).</td><td>Zero extra hardware; also allows reflashing from the Jetson over SWD. 460 800 baud gives ~46 kB/s, ample for 100 Hz IMU + 50 Hz commands.</td></tr>
+<tr><td>Transport</td><td>Custom XRCE transport: blocking TX with 100 ms timeout (<code>it_transport.c:70-80</code>), non-blocking ring read (<code>86-104</code>), drop-on-full (<code>109-117</code>).</td><td>Good fixes, clearly explained. Blocking TX is fine for ~2 ms frames but must not sit in the safety task.</td></tr>
+<tr><td>Entities</td><td>Node <code>odyssix_imu_node</code>, domain 42 (<code>173</code>); publisher <code>/microros/imu_raw</code> (<code>sensor_msgs/Imu</code>, default = reliable QoS); subscriber <code>/control/command</code> (<code>bfmc_msgs/ControlCommand</code>: float32 steering_angle, throttle, brake).</td><td>Minimal and clear. No status/telemetry topic, no mode, no sequence number, no heartbeat back to the Jetson, no fault codes.</td></tr>
+<tr><td>Time sync</td><td><code>rmw_uros_sync_session</code> at boot and every 1000 loops; stamps from <code>rmw_uros_epoch_nanos()</code>; local clock is the FreeRTOS tick (<code>microros_time.c:29-57</code>) → 1 ms resolution.</td><td>Adequate for BFMC speeds. For VIO/EKF fusion on a racing car see Section 5.4.</td></tr>
+<tr><td>Link loss</td><td>No reconnection logic after boot: if the agent dies or the cable is unplugged, callbacks stop, the deadman returns PWM to neutral after 500 ms, and the firmware keeps publishing into a dead session until it is reset. <span class="lab I">INFERRED</span></td><td>The stop is good; the recovery is not. Add the standard micro-ROS ping state machine (WAITING_AGENT → CONNECTED → DISCONNECTED → destroy and re-create entities).</td></tr>
+<tr><td>Jetson agent</td><td>Docker <code>drivers</code> service, <code>privileged</code>, <code>network_mode: host</code>, starts the RealSense node in the background, waits for <code>/dev/ttyACM0</code>, then runs <code>micro_ros_agent serial -b 460800</code> with remaps <code>imu_raw → imu_raw_hardware</code> (<code>brain/docker/docker-compose.yml:13-30</code>); agent built from source on ARM64 (<code>Dockerfile.drivers</code>).</td><td>Works, but camera and agent share one container and one shell; the agent dying ends the container, and there is no <code>restart:</code> policy. <code>/dev/ttyACM0</code> can change name after re-enumeration. Split into two services with <code>restart: unless-stopped</code> and a udev symlink by serial number (e.g. <code>/dev/stm32</code>).</td></tr>
+<tr><td>Jetson safety</td><td><code>safety_supervisor</code> republishes <code>/control/command</code> at 50 Hz, zeroes on stale input (0.2 s), not-ready or e-stop, clamps throttle to [−reverse_max, 0.35] and brake to [0, 0.5] (<code>brain/safety/src/safety_supervisor_node.cpp:79-130</code>, <code>race_day.launch.py:196-205</code>); a watchdog raises e-stop if <code>/planning/trajectory</code> is silent for 0.5 s (<code>watchdog_node.cpp:48</code>).</td><td>A sound layer-1 design. Gaps: steering is not clamped by the supervisor; <code>teleop_to_control_node</code> publishes straight to <code>/control/command</code> and bypasses it (<code>teleop_to_control_node.cpp:3, 46</code>), so two publishers can coexist on the topic the firmware obeys.</td></tr>
+</table>
+
+<h2>2.4 Actuation, mapping and limits</h2>
+<p>TIM2 runs at 1 MHz with a 20 000-count period: 50 Hz, 1 µs resolution (<code>tim.c:45-47</code>); PA0 = servo, PA1 = ESC (<code>tim.c:118</code>). Steering: <code>pwm = 1500 − angle_rad × 1000</code>, clamped 1000–2000 µs (<code>freertos.c:66-72</code>), so ±0.5 rad maps to the full servo range. Throttle and brake (<code>420-432</code>):</p>
+<div class="eq">throttle &gt; 0: PWM = 1443 − 443·throttle (≥ 1000 µs) &nbsp;&nbsp;|&nbsp;&nbsp; brake &gt; 0: PWM = 1527 + 473·brake (≤ 2000 µs) &nbsp;&nbsp;|&nbsp;&nbsp; else 1500 µs</div>
+<ul>
+<li><b>Good:</b> the asymmetric endpoints encode the QuicRun’s measured dead band (1444–1526 µs), so small commands actually move the car; neutral is forced at boot and on deadman. <span class="lab C">CONFIRMED</span></li>
+<li><b>Brake is reverse.</b> On the QuicRun, 2000 µs is full reverse, not maximum brake; only the Jetson supervisor’s 0.5 cap stops a full-reverse command, as the repo itself notes (<code>docs/design_decisions/07_quicrun_esc.md</code>). A VESC removes this ambiguity (separate brake-current command).</li>
+<li><b>No firmware-side envelope.</b> The firmware trusts the Jetson for throttle limits, slew rate and steering range. ±0.5 rad is wider than the steering lock of most 1/10 cars (the controller uses 0.37 rad), so a bad command can drive the servo into its end stops. Non-finite floats are not checked; on Cortex-M4 a NaN converts to 0, which happens to give 1500 µs, but this is undefined behaviour in C and should be explicit.</li>
+<li><b>Forward is a shorter pulse</b> (1443 → 1000 µs). Document the sign convention once, in the interface contract (Report 2), because it flips when the ESC changes.</li>
+</ul>
+
+<h2>2.5 Deadman, faults and watchdog</h2>
+<table>
+<tr><th style="width:26%">Mechanism</th><th style="width:36%">Code</th><th>Assessment</th></tr>
+<tr><td>Command deadman</td><td>If no command for 500 ms (or none yet), both channels go to 1500 µs (<code>freertos.c:411-416</code>); command time is <code>rmw_uros_epoch_nanos()</code> in the callback (<code>450</code>).</td><td>Correct idea. 500 ms is 2.5 m at 5 m/s; the Jetson already republishes at 50 Hz, so 100 ms is safe. Use the local monotonic tick: the epoch value can step at every re-sync.</td></tr>
+<tr><td>CPU faults</td><td>HardFault, MemManage, BusFault, UsageFault → <code>NVIC_SystemReset()</code> (<code>stm32f4xx_it.c:98-150</code>).</td><td>Excellent reasoning in the comment: a trap would hold the last PWM; a reset returns to neutral.</td></tr>
+<tr><td>HAL errors / asserts</td><td><code>Error_Handler</code>: <code>__disable_irq(); while(1)</code> (<code>main.c:241-250</code>); <code>configASSERT</code>: disable interrupts and spin (<code>FreeRTOSConfig.h:154</code>).</td><td><b>Hangs with the last PWM still output</b>, exactly the case the fault handlers were written to avoid. The repo lists this as a known gap (<code>SECURITY.md</code>). Fix: set CCRs to neutral (or stop TIM2 so the VESC times out), then reset.</td></tr>
+<tr><td>Independent watchdog</td><td>Coded (2 s) but not started (<code>main.c:59-95, 135-140</code>); refresh is never called.</td><td>Enable with a 100–250 ms window and refresh only when every task has checked in (task-supervised watchdog).</td></tr>
+<tr><td>Reset cause</td><td>Not read at boot.</td><td>Read RCC_CSR flags (IWDG, software, brown-out, pin) and report them in the status message; it is the cheapest debugging aid there is.</td></tr>
+<tr><td>NMI</td><td>Spins (decision 13).</td><td>Acceptable; rare.</td></tr>
+</table>
+
+<h2>2.6 BNO085 driver and IMU publication</h2>
+<p>The driver is polled SHTP over I²C at 400 kHz (<code>i2c.c:41</code>, <code>bno085.c:9-53</code>) with an interrupt-gated read that handles the “INTN stays low” race by also sampling the pin (<code>freertos.c:308-311</code>). The SH-2 parser walks batched reports with length and bounds checks (<code>bno085.c:115-253</code>) and rejects quaternions whose norm is off by more than 10 %. Rotation Vector, accelerometer and gyroscope are enabled at 10 ms (<code>freertos.c:117-121</code>). At boot a 2 s window averages accel X/Y and gyro bias and stores the inverse of the resting quaternion (<code>bno085.c:339-437</code>); every publish multiplies by that inverse, renormalises and subtracts the offsets (<code>freertos.c:341-403</code>). This is careful work. Five things need changing for an off-road car:</p>
+<ol>
+<li><b>Magnetometer fusion near a 100 A motor.</b> Rotation Vector (0x05) uses the magnetometer; the code comment already widens yaw covariance for it. Use the Game Rotation Vector (0x08, already parsed) as Report 3 recommended. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Boot-time zeroing assumes the car starts level.</b> On a 3D track the car may be parked on a slope; subtracting the X/Y accelerometer mean then removes a real gravity component, and the quaternion baseline hides real pitch and roll. Publish raw calibrated values in the vehicle frame and leave bias estimation to the EKF (Report 4). Keep the mounting rotation as a fixed, calibrated extrinsic (canon decision 8).</li>
+<li><b>Timestamps are taken at publish time, not sample time</b>, with 1 ms resolution, and the SH-2 timebase reports (0xFA/0xFB) are skipped (<code>bno085.c:234-237</code>). See Section 5.4.</li>
+<li><b>Accel, gyro and quaternion can come from different batches</b>: <code>data_valid</code> is set if any report parsed (<code>250-252</code>), so a message may combine a new gyro sample with an older quaternion. Publish per-report or track a per-field sequence.</li>
+<li><b>Recovery without hardware reset.</b> nRESET is not wired (<code>hardware/system_connections.md</code>) and recovery re-inits in the safety loop. Wire nRESET to a GPIO and move recovery into a sensor task.</li>
+</ol>
+
+<h2>2.7 Memory, testability and documentation</h2>
+<p>RAM is the binding constraint: two 32 000-byte heaps (FreeRTOS heap_4 and a forked heap for micro-ROS) and the transport comment states 97 % RAM use (<code>it_transport.c:27-28</code>, <code>FreeRTOSConfig.h:71</code>). <span class="lab C">CONFIRMED</span> There are no unit tests, no host build, no HIL scripts and no CI; the only verification described is bench observation (LED, scope, <code>ros2 topic hz</code>). The documentation set is the opposite: thorough, cross-referenced and candid about gaps, and it marks unproven claims as “NOT PROVEN FROM CODE”. Keep that discipline. One factual error to correct: trade-off 01 says the F401 family supports bxCAN; the STM32F401 has no CAN controller [S6].</p>
+
+<h2>2.8 Scorecard</h2>
+<table>
+<tr><th style="width:26%">Criterion</th><th style="width:12%">Today</th><th>Comment</th></tr>
+<tr><td>Readability, structure, docs</td><td>Strong</td><td>One of the best-documented student firmwares we have seen; design decisions and FMEA exist.</td></tr>
+<tr><td>Robustness of drivers and transport</td><td>Good</td><td>Real field bugs fixed (INTN race, UART overrun, batched reports, NaN guard on quaternion).</td></tr>
+<tr><td>Real-time determinism</td><td>Weak</td><td>Single task, blocking I/O ahead of actuation; WCET ~220 ms, ~0.85 s during IMU recovery.</td></tr>
+<tr><td>Safety independence</td><td>Weak</td><td>No RC input, no boot-to-safe without Jetson, IWDG off, hang paths hold PWM.</td></tr>
+<tr><td>Observability</td><td>Weak</td><td>No status/telemetry topic, no fault codes, no reset cause, no loop-time statistics.</td></tr>
+<tr><td>Testability</td><td>Weak</td><td>Logic not separated from HAL; no host tests, no CI, no HIL.</td></tr>
+<tr><td>Fit for ICRA hardware</td><td>Partial</td><td>Needs VESC, encoder, RC, powerboard ADC, more timers and UARTs used; the F401 has the peripherals, RAM is tight.</td></tr>
+</table>
+
+<h1>3. Who controls what: authority matrix, buses and mode logic</h1>
+<h2>3.1 Authority principle</h2>
+<p>Each limit is enforced at the lowest layer that can physically enforce it, and each layer can only make the car <i>safer</i> than the layer above asks. Torque is limited in the VESC; steering range and slew, speed envelope, deadman and mode in the STM32; trajectory, speed profile and software stop on the Jetson; drive power by the hardware e-stop. <span class="lab R">RECOMMENDED</span></p>
+<figure><img src="../build/fig/f2_bus.png"><figcaption>Figure 3.1. Target signal and bus diagram (Config A and B). Stage 1 uses the PPM line; stage 2 the UART line. The RC switch is driven by its own receiver channel; no computer sits in that path.</figcaption></figure>
+<h2>3.2 Authority and responsibility matrix</h2>
+<table>
+<tr><th style="width:13%">Device</th><th style="width:20%">Decides / commands</th><th style="width:18%">Takes commands from</th><th style="width:20%">Safety function</th><th style="width:14%">Interface, rate</th><th>On its own failure</th></tr>
+<tr><td>Jetson Orin Nano Super</td><td>Path, speed profile, steering angle, speed or current request; software stop</td><td>Sensors; operator via laptop</td><td>Layer 1: supervisor zeroes on stale/not-ready/e-stop; geofence</td><td>USB-serial to STM32, 50–100 Hz cmd</td><td>STM32 deadman → brake within 100 ms</td></tr>
+<tr><td>STM32 F401RE</td><td>Mode; final steering PWM; final VESC command; limits</td><td>Jetson (AUTO), RC (MANUAL, override, kill)</td><td>Layer 2: deadman, RC kill, RC loss, override, limits, IWDG</td><td>iBUS in; PWM/UART out; 1 kHz safety loop</td><td>IWDG reset (≤250 ms); VESC timeout brakes; layer 3 still available</td></tr>
+<tr><td>VESC 6 MkVI</td><td>Phase currents (torque), braking, LVC</td><td>STM32 only (PPM or UART); USB for config/telemetry</td><td>Motor/battery current limits; temperature derating; command timeout → brake current</td><td>PPM 50 Hz or UART 115 200, 50–100 Hz</td><td>Own protections; layer 3 removes power</td></tr>
+<tr><td>Steering servo</td><td>Nothing (actuator)</td><td>STM32 PWM</td><td>Powered from compute side so steering stays alive during a drive cut</td><td>PWM 50 Hz (higher if digital servo allows, <span class="lab V">VERIFY</span>)</td><td>Holds last angle while pulses continue; free when pulses stop</td></tr>
+<tr><td>FS-iA6B receiver</td><td>Operator intent</td><td>FS-i6X</td><td>Kill switch channel; failsafe values on signal loss</td><td>iBUS to STM32; PWM CH6 to RC switch</td><td>Signal loss → failsafe frame / no pulses → STM32 ESTOP and switch OFF</td></tr>
+<tr><td>RC e-stop switch</td><td>Drive power on/off</td><td>Receiver CH6 only</td><td>Layer 3, independent of both computers</td><td>PWM 50 Hz in; power out</td><td>Must fail open (no pulse = OFF)</td></tr>
+<tr><td>Powerboard</td><td>Compute-side rails</td><td>Manual switch</td><td>UVLO 7.0 V; eFused AUX; current/voltage monitor</td><td>Analogue V and I to STM32 ADC</td><td>Compute loss → STM32 power from AUX also lost → VESC timeout brakes; receiver must be powered by the same rail as the switch logic (<span class="lab V">VERIFY</span> design)</td></tr>
+<tr><td>BNO085</td><td>Nothing</td><td>STM32</td><td>Vehicle-frame tilt for rollover/ramp guard (STM32 may cap speed above a tilt limit)</td><td>I²C 400 kHz + INT, 100–400 Hz</td><td>Stale flag → AUTO allowed, rollover guard disabled, Jetson told</td></tr>
+<tr><td>D435i (+ IMU)</td><td>Nothing</td><td>Jetson</td><td>Perception; VIO</td><td>USB 3, 30–90 fps; IMU 200–400 Hz</td><td>Jetson degrades / stops (Report 4)</td></tr>
+<tr><td>Encoders</td><td>Nothing</td><td>STM32 timers</td><td>Speed limit check independent of VIO; standstill detection</td><td>Timer input capture</td><td>Disagreement with VESC eRPM → fault flag</td></tr>
+</table>
+
+<h2>3.3 Interfaces, rates and latency</h2>
+<table>
+<tr><th style="width:24%">Link</th><th style="width:26%">Physical / protocol</th><th style="width:20%">Rate</th><th>Latency (estimate)</th></tr>
+<tr><td>Jetson ↔ STM32</td><td>USB CDC (ST-LINK VCP) ↔ USART2 460 800; micro-ROS XRCE (serial framing with CRC-16)</td><td>cmd 50–100 Hz, status 50 Hz, IMU 100–200 Hz</td><td>2–5 ms one way <span class="lab V">VERIFY</span></td></tr>
+<tr><td>Receiver → STM32</td><td>iBUS, 115 200 8N1, 32-byte frames</td><td>~7 ms frames</td><td>&lt;15 ms radio (manual) + 7 ms</td></tr>
+<tr><td>STM32 → VESC (stage 1)</td><td>PPM 1000–2000 µs on PA1</td><td>50 Hz (VESC accepts higher)</td><td>≤20 ms frame</td></tr>
+<tr><td>STM32 ↔ VESC (stage 2)</td><td>USART1 PA9/PA10, VESC packet protocol (start byte, length, payload, CRC-16)</td><td>50–100 Hz commands + COMM_GET_VALUES at 50 Hz</td><td>~1 ms per packet</td></tr>
+<tr><td>STM32 → servo</td><td>TIM PWM, 3.3 V (servo must accept 3.3 V logic, <span class="lab V">VERIFY</span>)</td><td>50 Hz</td><td>≤20 ms + servo slew</td></tr>
+<tr><td>Receiver CH6 → RC switch</td><td>PWM</td><td>50 Hz</td><td>switch dependent, target &lt;50 ms</td></tr>
+<tr><td>BNO085 → STM32</td><td>I²C 400 kHz + INTN (option: SPI)</td><td>100–400 Hz</td><td>~1 ms read</td></tr>
+<tr><td>Encoder → STM32</td><td>Hall open-collector → timer input capture</td><td>event driven</td><td>µs timestamp</td></tr>
+<tr><td>Powerboard → STM32</td><td>Analogue V (7–16 V scaled) and I (26.4 mV/A)</td><td>1 kHz sampled, 50 Hz reported</td><td>—</td></tr>
+</table>
+<figure><img src="../build/fig/f7_latency.png"><figcaption>Figure 3.2. Planning latency budget. The steering path is dominated by the 50 Hz frame and the servo’s own speed, not by software; RC kill is well inside the 100 ms kill-chain target from the TEAMDISCUSSION review.</figcaption></figure>
+
+<h2>3.4 Mode logic</h2>
+<figure><img src="../build/fig/f3_modes.png"><figcaption>Figure 3.3. STM32 mode manager. Switch names (SWA, SWC, SWD) are FS-i6X switches assigned to iBUS channels 5–8; final assignment goes in the interface contract.</figcaption></figure>
+<table>
+<tr><th style="width:14%">Mode</th><th style="width:30%">Outputs</th><th>Entry / exit rules</th></tr>
+<tr><td>BOOT</td><td>Steering centre, VESC neutral (PPM 1500 µs or zero current)</td><td>Self-test: clocks, IMU present, VESC answers (stage 2), receiver frames valid, battery voltages sane. Exit to SAFE; never to a moving mode.</td></tr>
+<tr><td>SAFE</td><td>Brake current (e.g. 5–10 A) or neutral; steering follows RC</td><td>Arm only with SWA = ARM <i>and</i> throttle stick centred (no surprise launch).</td></tr>
+<tr><td>MANUAL</td><td>RC sticks → limited steering and current/duty</td><td>Works with no Jetson. Used for mapping laps and recovery.</td></tr>
+<tr><td>AUTO</td><td>Jetson commands within STM32 limits</td><td>Needs SWC = AUTO, Jetson heartbeat fresh, IMU and VESC healthy. Any stick movement beyond 15 % → MANUAL (override).</td></tr>
+<tr><td>ESTOP</td><td>Brake, then neutral at standstill; status flag</td><td>From any moving mode on: kill switch, RC failsafe/frame loss &gt;100 ms, deadman, Jetson e-stop request. Latched; re-arm by releasing kill and cycling SWA.</td></tr>
+<tr><td>FAULT</td><td>As ESTOP; fault code published</td><td>IWDG/brown-out reset seen at boot, IMU or VESC fault, encoder–eRPM disagreement. Cleared by operator.</td></tr>
+</table>
+<p>Human-in-the-loop note for racing: Report 1 and the rules forbid using the kill switch as a driving aid, so the override exists for testing and recovery, not for racing. In competition AUTO runs with sticks untouched and only the kill channel is live.</p>
+
+<h2>3.5 Jetson → STM32 → VESC, or Jetson → VESC directly?</h2>
+<table>
+<tr><th style="width:22%">Criterion</th><th style="width:39%">A. Jetson → STM32 → VESC (recommended)</th><th>B. Jetson → VESC over USB (F1TENTH <code>vesc_driver</code>)</th></tr>
+<tr><td>Safety independence</td><td>STM32 owns mode, RC and deadman; works when the Jetson freezes.</td><td>Jetson is the only commander; RC override needs a separate mux; the VESC timeout is the only backstop.</td></tr>
+<tr><td>Software effort</td><td>VESC UART driver on the STM32 (~4 days) or zero with PPM stage 1.</td><td>Proven ROS 2 driver (BSD-3, Humble branch) used by most RoboRacer teams [S11]; ackermann_to_vesc converts commands.</td></tr>
+<tr><td>Telemetry</td><td>Relayed by STM32 (UART) or read in parallel over USB.</td><td>Native: <code>sensors/core</code> with eRPM, currents, voltage, temperatures.</td></tr>
+<tr><td>Steering</td><td>STM32 PWM.</td><td>VESC servo output.</td></tr>
+<tr><td>Latency</td><td>One extra hop, ~1–3 ms.</td><td>Direct.</td></tr>
+<tr><td>Matches team assets</td><td>Reuses Samarth’s firmware, ControlCommand path and supervisor.</td><td>Discards the STM32 control path; STM32 becomes sensors only.</td></tr>
+</table>
+<div class="box"><div class="t">Decision</div>Use A. The 3D race adds rollovers, airborne wheels and restarts on slopes; a car whose only stop path is the Jetson is the wrong trade for a few milliseconds. Take two things from B: keep the VESC USB cable connected to the Jetson for configuration and read-only telemetry in stage 1 (<code>vesc_driver</code> publishes state without being asked to drive), and keep the <code>vesc_msgs</code> names so Report 4 software can switch sources later. <b>Fallback</b> if the STM32 path is late: VESC in PPM input mode with control type “current”, driven by the existing BFMC PWM output. The VESC current limit and timeout then still apply. <span class="lab R">RECOMMENDED</span></div>

@@ -30,7 +30,7 @@ After any change to `rr3d/plan.py` or `rr3d/tracks.py` delete `results/cache/` (
 | `rr3d/plan.py` | Lane choice around features, minimum-curvature line in the chosen corridor, 3D speed plan (grip, slope, crest lift-off, cross slope, jumps with take-off and landing check) |
 | `rr3d/stack.py` | Race stack: terrain-matching pose correction, pure pursuit with cross-track term, slope feed-forward, friction budget, grip adaptation, opponent tracker with blind-spot memory, overtake / follow / yield / emergency brake |
 | `rr3d/ml.py` | Learned driver: camera elevation patch + own motion -> steering, speed. No map, no localisation. numpy inference |
-| `rr3d/tracks.py` | `rr3d_hall` (indoor, walls, ramps, turf: modelled on the organisers' `iv26` hall), `rr3d_pump` (outdoor pump track, open grass), `rr3d_wild` (mixed surfaces), `gen3d_<seed>` random tracks |
+| `rr3d/tracks.py` | `rr3d_hall` (indoor, walls, ramps, turf: modelled on the organisers' `iv26` hall), `rr3d_pump` (outdoor pump track, open grass), `rr3d_wild` (mixed surfaces), `rr3d_gp` (F1-style 3D training circuit, see `rr3d/gp.py`), `gen3d_<seed>` random tracks |
 | `tools/evaluate3d.py` | Single runs and the test suite (time trial, stress matrix, 4-car races) with release gates |
 | `tools/train_bc3d.py` | Imitation learning (behaviour cloning + DAgger) on random tracks |
 | `tools/render3d.py` | Shaded top-down pictures and videos |
@@ -38,6 +38,14 @@ After any change to `rr3d/plan.py` or `rr3d/tracks.py` delete `results/cache/` (
 Cars: `offroad10` (1/10: wheelbase 0.325 m, track 0.255 m, wheel radius 0.055 m, forward stereo camera 110 deg)
 and `max5` (1/5 RoboRacer-Max: wheelbase 0.48 m, track 0.44 m, wheel radius 0.10 m, 360 deg 3D LiDAR).
 Geometry is from the organisers' USD files. Mass, tyre and motor values are our estimates.
+
+## RoboRacer GP training circuit (16 Dec 2026)
+
+`rr3d/gp.py` builds `rr3d_gp`, a 129.6 m F1-style circuit with the organisers' ramp sizes. Export it for Gazebo,
+planners and AutoDRIVE with `tools/export_gp_track.py --out ../sim2d-and-ros2/ros2_ws/src/roboracer_tracks3d`
+and draw previews with `tools/render_gp_preview.py`. Design, how-to and test results:
+`../sim2d-and-ros2/ros2_ws/src/roboracer_tracks3d/README.md`. Terrain gained a `kerb` feature (bevelled F1-style
+rumble strip).
 
 ## Results
 

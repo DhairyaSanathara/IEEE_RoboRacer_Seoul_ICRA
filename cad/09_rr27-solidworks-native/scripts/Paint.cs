@@ -1,0 +1,2 @@
+using System; using SolidWorks.Interop.sldworks;
+class Paint{ [STAThread] static void Main(string[] a){ G.Connect(); foreach(var n in a){ int e=0,w=0; var m=(IModelDoc2)G.sw.OpenDoc6(G.Root+"parts\\"+n+".SLDPRT",1,1,"",ref e,ref w); G.sw.ActivateDoc3(m.GetTitle(),false,0,ref e); m.MaterialPropertyValues=new double[]{0.10,0.10,0.11,0.4,0.9,0.4,0.3,0,0}; bool ok=m.Save3(1,ref e,ref w); G.Log("paint "+n+" "+ok); G.sw.CloseDoc(m.GetTitle()); } } }

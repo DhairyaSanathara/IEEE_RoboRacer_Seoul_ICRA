@@ -1,0 +1,132 @@
+{
+ "kinematics": {
+  "front": {
+   "roll_centre_static_mm": 20.6,
+   "camber_at_bump_deg": -4.1,
+   "camber_at_droop_deg": 0.6,
+   "camber_gain_deg_per_10mm": -0.602,
+   "half_track_change_bump_mm": -2.3,
+   "shock_static_mm": 112.6,
+   "shock_at_bump_mm": 93.4,
+   "shock_at_droop_mm": 127.3,
+   "shock_stroke_needed_mm": 33.9,
+   "motion_ratio": 0.54,
+   "cvd_len_static": 66.0,
+   "cvd_plunge_mm": 5.7,
+   "cvd_angle_bump_deg": 28.9,
+   "cvd_angle_droop_deg": -23.1,
+   "rc_at_bump": 1.1,
+   "rc_at_droop": 44.4
+  },
+  "rear": {
+   "roll_centre_static_mm": 30.2,
+   "camber_at_bump_deg": -3.58,
+   "camber_at_droop_deg": 1.4,
+   "camber_gain_deg_per_10mm": -0.706,
+   "half_track_change_bump_mm": -0.1,
+   "shock_static_mm": 112.6,
+   "shock_at_bump_mm": 93.1,
+   "shock_at_droop_mm": 127.0,
+   "shock_stroke_needed_mm": 33.9,
+   "motion_ratio": 0.54,
+   "cvd_len_static": 66.0,
+   "cvd_plunge_mm": 10.0,
+   "cvd_angle_bump_deg": 28.4,
+   "cvd_angle_droop_deg": -23.2,
+   "rc_at_bump": 6.1,
+   "rc_at_droop": 56.5
+  }
+ },
+ "rules": {
+  "length": [
+   607.5,
+   true
+  ],
+  "width": [
+   297.0,
+   true
+  ],
+  "height": [
+   344.0,
+   true
+  ],
+  "signature_box": [
+   "120x120 mm, z 98-300",
+   true
+  ],
+  "front_foam_mm": [
+   55,
+   true
+  ]
+ },
+ "envelope": [
+  -312.5,
+  295,
+  -148.5,
+  148.5,
+  0.0,
+  344.0
+ ],
+ "geometry": {
+  "approach_deg": 29.5,
+  "departure_deg": 33.2,
+  "breakover_deg": 27.7,
+  "lowest_point_mm": 22
+ },
+ "aabb_overlaps": [
+  [
+   "P05FL",
+   "P07FL",
+   [
+    24.0,
+    12,
+    10.0
+   ]
+  ],
+  [
+   "P07FL",
+   "P08L",
+   [
+    2.0,
+    7.0,
+    8.0
+   ]
+  ],
+  [
+   "P05FR",
+   "P07FR",
+   [
+    24.0,
+    12,
+    10.0
+   ]
+  ],
+  [
+   "P07FR",
+   "P08R",
+   [
+    2.0,
+    7.0,
+    8.0
+   ]
+  ],
+  [
+   "P05RL",
+   "P07RL",
+   [
+    24.0,
+    12,
+    10.0
+   ]
+  ],
+  [
+   "P05RR",
+   "P07RR",
+   [
+    24.0,
+    12,
+    10.0
+   ]
+  ]
+ ]
+}

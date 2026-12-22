@@ -1,0 +1,450 @@
+[
+ {
+  "name": "RRP-060_Jetson_Nano_B01",
+  "rrp": "RRP-060",
+  "mass_g": 140,
+  "bbox": [
+   -28.0,
+   5.7,
+   110.0,
+   72.0,
+   86.3,
+   140.0
+  ],
+  "note": "on 4 x M2.5 x 8 standoffs; CP08 needs the 86 x 58 Nano hole pattern"
+ },
+ {
+  "name": "RRP-095_standoff_Jetson_-21_17",
+  "rrp": "RRP-095",
+  "mass_g": 1,
+  "bbox": [
+   -23.5,
+   14.5,
+   102.0,
+   -18.5,
+   19.5,
+   110.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-095_standoff_Jetson_-21_75",
+  "rrp": "RRP-095",
+  "mass_g": 1,
+  "bbox": [
+   -23.5,
+   72.5,
+   102.0,
+   -18.5,
+   77.5,
+   110.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-095_standoff_Jetson_65_17",
+  "rrp": "RRP-095",
+  "mass_g": 1,
+  "bbox": [
+   62.5,
+   14.5,
+   102.0,
+   67.5,
+   19.5,
+   110.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-095_standoff_Jetson_65_75",
+  "rrp": "RRP-095",
+  "mass_g": 1,
+  "bbox": [
+   62.5,
+   72.5,
+   102.0,
+   67.5,
+   77.5,
+   110.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-061_Jetson_fan_40x40x20",
+  "rrp": "RRP-061",
+  "mass_g": 15,
+  "bbox": [
+   2.0,
+   26.0,
+   139.9,
+   42.0,
+   66.0,
+   160.1
+  ],
+  "note": "on the heatsink (VERIFY: B01 heatsink takes a 40 x 40 fan)"
+ },
+ {
+  "name": "RRP-062_RealSense_D435i_L",
+  "rrp": "RRP-062",
+  "mass_g": 72,
+  "bbox": [
+   100.4,
+   14.9,
+   198.4,
+   125.7,
+   105.1,
+   223.6
+  ],
+  "note": "on the mast front face; CP09 needs D435i holes (2 x M3 on the back, 45 mm apart) instead of the OV9281 34 x 34"
+ },
+ {
+  "name": "RRP-062_RealSense_D435i_R",
+  "rrp": "RRP-062",
+  "mass_g": 72,
+  "bbox": [
+   100.4,
+   -105.1,
+   198.4,
+   125.7,
+   -14.9,
+   223.6
+  ],
+  "note": "on the mast front face; CP09 needs D435i holes (2 x M3 on the back, 45 mm apart) instead of the OV9281 34 x 34"
+ },
+ {
+  "name": "RRP-063_BNO085_Adafruit_4754",
+  "rrp": "RRP-063",
+  "mass_g": 3,
+  "bbox": [
+   -8.7,
+   -45.4,
+   41.0,
+   16.7,
+   -22.6,
+   45.5
+  ],
+  "note": "cradle pocket was 16.4 x 17.4 for the BMI088: widen to 25.4 x 22.9 (VERIFY which board is owned)"
+ },
+ {
+  "name": "RRP-049_Drive_pack_3S_5200",
+  "rrp": "RRP-049",
+  "mass_g": 370,
+  "bbox": [
+   -104.5,
+   22.5,
+   29.0,
+   33.5,
+   68.5,
+   66.0
+  ],
+  "note": "37 mm tall (VERIFY) vs about 26 mm for the stock pack: check CP06 strap height"
+ },
+ {
+  "name": "RRP-050_Compute_pack_3S_2500",
+  "rrp": "RRP-050",
+  "mass_g": 190,
+  "bbox": [
+   15.5,
+   -83.0,
+   29.0,
+   120.5,
+   -49.0,
+   53.0
+  ],
+  "note": "strap to CP01 through the old VESC zip-tie slots"
+ },
+ {
+  "name": "RRP-047_FSESC_6.7_PRO_alu_case",
+  "rrp": "RRP-047",
+  "mass_g": 380,
+  "bbox": [
+   -145.0,
+   -46.0,
+   95.0,
+   -45.0,
+   46.0,
+   117.5
+  ],
+  "note": "case 100 x 92 x 22.5 (Flipsky page, VERIFY); fits inside the 114 x 114 box interior"
+ },
+ {
+  "name": "NEW_shelf_in_signature_box_PROVISIONAL",
+  "rrp": "-",
+  "mass_g": 35,
+  "bbox": [
+   -145.0,
+   -50.0,
+   123.5,
+   -45.0,
+   50.0,
+   126.5
+  ],
+  "note": "NEW part to design: PETG shelf on 4 corner clips, 6 mm above the VESC case"
+ },
+ {
+  "name": "RRP-068_FlySky_FS-iA10B_receiver",
+  "rrp": "RRP-068",
+  "mass_g": 19.3,
+  "bbox": [
+   -142.5,
+   8.0,
+   126.5,
+   -91.5,
+   42.0,
+   141.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-052_UBEC_5V_7A",
+  "rrp": "RRP-052",
+  "mass_g": 20,
+  "bbox": [
+   -90.5,
+   15.5,
+   126.5,
+   -45.5,
+   40.5,
+   136.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-053_RC_relay_10A",
+  "rrp": "RRP-053",
+  "mass_g": 15,
+  "bbox": [
+   -135.0,
+   -36.0,
+   126.5,
+   -95.0,
+   -14.0,
+   144.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-057_Voltage_sensor_25V",
+  "rrp": "RRP-057",
+  "mass_g": 3,
+  "bbox": [
+   -85.0,
+   -12.0,
+   126.5,
+   -55.0,
+   2.0,
+   139.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-054_Fuse_holder_1",
+  "rrp": "RRP-054",
+  "mass_g": 4,
+  "bbox": [
+   -85.0,
+   -34.0,
+   126.5,
+   -61.0,
+   -26.0,
+   146.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-054_Fuse_holder_2",
+  "rrp": "RRP-054",
+  "mass_g": 4,
+  "bbox": [
+   -85.0,
+   -46.0,
+   126.5,
+   -61.0,
+   -38.0,
+   146.5
+  ],
+  "note": "on the box shelf"
+ },
+ {
+  "name": "RRP-051_Bosch_power_board_PLACEHOLDER",
+  "rrp": "RRP-051",
+  "mass_g": 50,
+  "bbox": [
+   -135.0,
+   -30.0,
+   178.5,
+   -55.0,
+   30.0,
+   193.5
+  ],
+  "note": "outline UNKNOWN: placeholder 80 x 60 x 15 until measured (maybe in the BFMC Inventor export)"
+ },
+ {
+  "name": "RRP-067_URM37_rear",
+  "rrp": "RRP-067",
+  "mass_g": 25,
+  "bbox": [
+   -169.2,
+   -11.0,
+   174.5,
+   -155.5,
+   11.0,
+   225.5
+  ],
+  "note": "on the box rear face, facing back (bracket = RRP-080, to design)"
+ },
+ {
+  "name": "RRP-069_Status_LED_4x4",
+  "rrp": "RRP-069",
+  "mass_g": 3,
+  "bbox": [
+   -111.0,
+   -16.0,
+   308.0,
+   -79.0,
+   16.0,
+   311.0
+  ],
+  "note": "on the box top, seen from every side"
+ },
+ {
+  "name": "RRP-079_Magnet_collar_S1_PROVISIONAL",
+  "rrp": "RRP-079",
+  "mass_g": 3,
+  "bbox": [
+   43.9,
+   -10.6,
+   37.4,
+   52.1,
+   10.6,
+   58.6
+  ],
+  "note": "NEW part: PETG split collar 21 OD; bore 12.1 until the shaft OD is measured"
+ },
+ {
+  "name": "RRP-066_Magnet_S1_0",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   45.0,
+   8.4,
+   45.0,
+   51.0,
+   10.4,
+   51.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-066_Magnet_S1_1",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   45.0,
+   -3.0,
+   56.4,
+   51.0,
+   3.0,
+   58.4
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-066_Magnet_S1_2",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   45.0,
+   -10.4,
+   45.0,
+   51.0,
+   -8.4,
+   51.0
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-066_Magnet_S1_3",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   45.0,
+   -3.0,
+   37.6,
+   51.0,
+   3.0,
+   39.6
+  ],
+  "note": ""
+ },
+ {
+  "name": "RRP-065_SS451A_S1",
+  "rrp": "RRP-065",
+  "mass_g": 0.3,
+  "bbox": [
+   45.6,
+   -15.4,
+   43.1,
+   50.4,
+   -11.6,
+   52.9
+  ],
+  "note": "on CP14 bracket; air gap 3.4 mm to the magnets"
+ },
+ {
+  "name": "RRP-066_Magnet_S2_0",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   -115.2,
+   4.1,
+   52.0,
+   -113.2,
+   10.1,
+   58.1
+  ],
+  "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+ },
+ {
+  "name": "RRP-066_Magnet_S2_1",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   -115.2,
+   -10.1,
+   52.0,
+   -113.2,
+   -4.1,
+   58.1
+  ],
+  "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+ },
+ {
+  "name": "RRP-066_Magnet_S2_2",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   -115.2,
+   -10.1,
+   37.9,
+   -113.2,
+   -4.1,
+   44.0
+  ],
+  "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+ },
+ {
+  "name": "RRP-066_Magnet_S2_3",
+  "rrp": "RRP-066",
+  "mass_g": 0.42,
+  "bbox": [
+   -115.2,
+   4.1,
+   37.9,
+   -113.2,
+   10.1,
+   44.0
+  ],
+  "note": "glued to the spur/centre-diff face (or Traxxas 6538 magnet holder)"
+ }
+]

@@ -1,0 +1,1144 @@
+10:09:50 OK   RR27-TB-05s_nucleo_spacer  bodies 1  cm3 0.82  box 125.6 4.1 57.2 133.6 12.1 77.2  links 3  56s
+10:11:04 OK   RR27-TB-02a_right_leg_rear  bodies 1  cm3 3.97  box -41.8 -67.5 26.7 -26.8 -55.0 73.0  links 20  73s
+10:11:40    wedge dim D1@Wedge@Part3.Part = 30.000
+10:11:40    wedge dim D19@Wedge@Part3.Part = 15.000
+10:11:40    wedge dim D1@Wedge sketch@Part3.Part = 2.000
+10:11:40    wedge dim D2@Wedge sketch@Part3.Part = 9.053
+10:11:40    wedge dim D3@Wedge sketch@Part3.Part = 20.000
+10:11:40    wedge dim D4@Wedge sketch@Part3.Part = 20.000
+10:12:03    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+10:12:06    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+10:12:08    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:12:10    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+10:12:11    TB-14-20 cm3 6.369 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:12:17 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  72s
+10:13:23    wedge dim D1@Wedge@Part4.Part = 30.000
+10:13:23    wedge dim D19@Wedge@Part4.Part = 15.000
+10:13:23    wedge dim D1@Wedge sketch@Part4.Part = 2.000
+10:13:23    wedge dim D2@Wedge sketch@Part4.Part = 9.053
+10:13:23    wedge dim D3@Wedge sketch@Part4.Part = 20.000
+10:13:23    wedge dim D4@Wedge sketch@Part4.Part = 20.000
+10:14:08    TB-14-00 cm3 6.375 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:09    TB-14-05 cm3 6.375 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:10    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:11    TB-14-15 cm3 6.373 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:13    TB-14-20 cm3 6.369 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:14:18 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  95s
+10:17:28 OK   RR27-TB-01_main_deck  bodies 1  cm3 64.22  box -115.0 -66.0 58.7 58.0 66.0 78.0  links 41  190s
+10:20:04 OK   RR27-TB-07_nose_module  bodies 1  cm3 38.49  box 137.8 -43.0 44.7 192.0 44.0 79.7  links 29  154s
+10:22:01 OK   RR27-TB-09_rear_saddle  bodies 1  cm3 26.95  box -139.2 -52.2 74.2 -110.8 55.8 119.2  links 25  114s
+10:23:31 OK   RR27-TB-11_camera_carriage  bodies 1  cm3 19.01  box -14.2 -14.2 -20.0 17.8 14.2 20.0  links 19  89s
+10:24:22    wedge dim D1@Wedge@Part9.Part = 30.000
+10:24:22    wedge dim D19@Wedge@Part9.Part = 15.000
+10:24:22    wedge dim D1@Wedge sketch@Part9.Part = 2.000
+10:24:22    wedge dim D2@Wedge sketch@Part9.Part = 9.053
+10:24:22    wedge dim D3@Wedge sketch@Part9.Part = 20.000
+10:24:22    wedge dim D4@Wedge sketch@Part9.Part = 20.000
+10:24:41    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+10:24:44    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+10:24:46    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+10:24:48    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+10:24:50    TB-14-20 cm3 10.702 box 0.00 -15.00 -20.00 16.56 15.00 20.00
+10:24:55 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  79s
+10:27:15 OK   RR27-TB-07_nose_module  bodies 1  cm3 38.49  box 137.8 -43.0 44.7 192.0 44.0 79.7  links 29  140s
+10:28:45 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 11.42  box 0.0 -27.0 -20.0 29.0 27.0 20.0  links 0  90s
+10:30:40 OK   RR27-TB-04_power_board_tray  bodies 1  cm3 10.85  box -3.5 -55.0 78.0 55.5 55.0 87.0  links 24  115s
+10:32:30 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 14.50  box 60.0 -42.1 77.2 134.0 42.0 84.2  links 27  110s
+10:34:05 OK   RR27-TB-03_jetson_tray  bodies 1  cm3 14.45  box -106.5 -55.0 78.0 -10.5 55.0 87.0  links 20  94s
+10:35:33 OK   RR27-TB-02b_right_leg_front  bodies 1  cm3 3.97  box 24.2 -67.5 26.7 39.2 -55.0 73.0  links 20  88s
+10:36:56 OK   RR27-TB-06_imu_mount  bodies 1  cm3 2.27  box -12.6 -13.7 58.7 13.7 14.3 65.7  links 12  83s
+10:37:58 OK   RR27-TB-08_urm37_cap  bodies 1  cm3 1.44  box 184.0 -29.0 76.7 192.0 30.0 80.7  links 7  61s
+10:38:58 OK   RR27-TB-10a_post_140  bodies 1  cm3 23.51  box 142.0 -9.5 49.7 162.0 10.5 189.7  links 4  60s
+10:39:59 OK   RR27-TB-10b_post_100  bodies 1  cm3 16.79  box -135.0 -9.5 91.2 -115.0 10.5 191.2  links 4  61s
+10:41:04 OK   RR27-TB-13_module_plate  bodies 1  cm3 2.50  box -81.0 41.0 78.0 -39.0 63.0 81.0  links 7  65s
+10:42:05 OK   BOSCH_upper_deck  bodies 2  cm3 8.17  box -78.4 -36.0 55.2 133.1 32.6 58.7  links 4  60s
+10:43:34 OK   BOSCH_bottom_plate  bodies 1  cm3 49.98  box -136.9 -67.0 24.7 163.0 68.0 26.7  links 10  89s
+10:44:35 OK   BOSCH_rear_shock_tower  bodies 1  cm3 5.37  box -125.4 -48.2 51.2 -120.4 51.8 84.3  links 2  60s
+10:45:44 OK   BOSCH_bumper_holder  bodies 1  cm3 84.85  box 140.2 -64.3 26.7 201.1 62.1 44.7  links 2  68s
+10:46:48 OK   BOSCH_standoff_M3x20  bodies 1  cm3 0.22  box -2.5 -2.5 0.0 2.5 2.5 20.0  links 0  64s
+10:47:49 OK   HW_M3x6_SHCS  bodies 1  cm3 0.11  box -2.8 -2.8 -6.0 2.8 2.8 3.0  links 0  61s
+10:48:49 OK   HW_M3x8_SHCS  bodies 1  cm3 0.12  box -2.8 -2.8 -8.0 2.8 2.8 3.0  links 0  59s
+10:49:47 OK   HW_M3x10_SHCS  bodies 1  cm3 0.13  box -2.8 -2.8 -10.0 2.8 2.8 3.0  links 0  58s
+10:50:47 OK   HW_M3x12_SHCS  bodies 1  cm3 0.15  box -2.8 -2.8 -12.0 2.8 2.8 3.0  links 0  60s
+10:51:49 OK   HW_M3x16_SHCS  bodies 1  cm3 0.18  box -2.8 -2.8 -16.0 2.8 2.8 3.0  links 0  61s
+10:52:50 OK   HW_M3x20_SHCS  bodies 1  cm3 0.20  box -2.8 -2.8 -20.0 2.8 2.8 3.0  links 0  61s
+10:54:01 OK   HW_M3x25_SHCS  bodies 1  cm3 0.24  box -2.8 -2.8 -25.0 2.8 2.8 3.0  links 0  71s
+10:56:20 OK   RR27-TB-04_power_board_tray  bodies 1  cm3 12.34  box -3.5 -55.0 78.0 55.5 55.0 87.0  links 34  136s
+10:58:39 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 16.24  box 60.0 -44.8 77.2 134.0 42.0 84.2  links 42  139s
+10:58:48 PROBE BNO085_Adafruit_4754.SLDPRT car-axes box 0.00 0.00 0.00 4.53 25.40 22.86 bodies 55
+10:58:51 PROBE D435i_A.SLDPRT car-axes box -25.05 -44.90 -12.50 0.00 45.00 12.50 bodies 2
+10:58:54 PROBE EL_bosch_power_board.SLDPRT car-axes box -40.00 -28.50 0.00 40.00 28.50 30.00 bodies 1
+10:58:56 PROBE EL_URM37.SLDPRT car-axes box -14.00 -25.50 -11.00 9.00 25.50 11.00 bodies 1
+11:00:19 PROBE Jetson_Nano_B01.SLDPRT car-axes box -2.23 -4.00 -19.03 28.28 96.00 62.00 bodies 893
+11:01:00 PROBE Nucleo_F401RE.SLDPRT car-axes box -42.70 -35.00 -8.42 41.25 35.00 12.28 bodies 518
+11:10:15 REF saved True 554s
+11:12:02 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 12.27  box 0.0 -27.0 -22.0 29.0 27.0 22.0  links 0  105s
+11:12:09 MASS parts\BOSCH_bottom_plate.SLDPRT set TrueTrueTrue saved True reads 150.0 g  CoG car axes 8.9 -2.4 25.7
+11:12:11 MASS parts\BOSCH_upper_deck.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 45.1 -1.6 57.1
+11:12:14 MASS parts\BOSCH_bumper_holder.SLDPRT set TrueTrueTrue saved True reads 45.0 g  CoG car axes 173.1 0.1 35.7
+11:12:16 MASS parts\BOSCH_rear_shock_tower.SLDPRT set TrueTrueTrue saved True reads 5.0 g  CoG car axes -122.9 0.9 71.5
+11:12:23 OK   HW_M3x30_SHCS  bodies 1  cm3 0.28  box -2.8 -2.8 -30.0 2.8 2.8 3.0  links 0  16s
+11:12:37 OK   HW_M3x8_CSK  bodies 1  cm3 0.07  box -3.0 -3.0 -8.0 3.0 3.0 0.0  links 0  13s
+11:12:58 MASS bought\Jetson_Nano_B01.SLDPRT set TrueTrueTrue saved True reads 200.0 g  CoG car axes 9.1 44.4 26.4
+11:13:03 MASS bought\EL_bosch_power_board.SLDPRT set TrueTrueTrue saved True reads 50.0 g  CoG car axes -7.5 -4.4 3.7
+11:13:15 MASS bought\Nucleo_F401RE.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 0.9 0.0 2.0
+11:13:18 MASS bought\BNO085_Adafruit_4754.SLDPRT set TrueTrueTrue saved True reads 3.0 g  CoG car axes 1.1 12.6 11.4
+11:13:21 MASS bought\D435i_A.SLDPRT set TrueTrueTrue saved True reads 72.0 g  CoG car axes 0.0 0.0 0.0
+11:13:25 OK   HW_M3x30_CSK  bodies 1  cm3 0.22  box -3.0 -3.0 -30.0 3.0 3.0 0.0  links 0  48s
+11:13:27 MASS bought\EL_URM37.SLDPRT set TrueTrueTrue saved True reads 25.0 g  CoG car axes -3.9 0.0 -0.6
+11:13:33 OK   HW_M25x6_SHCS  bodies 1  cm3 0.06  box -2.3 -2.3 -6.0 2.3 2.3 2.5  links 0  8s
+11:13:39 EXC reference\BOSCH_kept_parts_reference.SLDPRT|1228|-1.38 2.92 42.37 Object reference not set to an instance of an object.
+11:13:45 OK   HW_M25x8_SHCS  bodies 1  cm3 0.07  box -2.3 -2.3 -8.0 2.3 2.3 2.5  links 0  12s
+11:13:51 OK   HW_M2x6_SHCS  bodies 1  cm3 0.04  box -1.9 -1.9 -6.0 1.9 1.9 2.0  links 0  6s
+11:13:57 OK   HW_quarter20_tripod  bodies 1  cm3 0.47  box -5.5 -5.5 -6.4 5.5 5.5 3.0  links 0  5s
+11:14:02 OK   HW_insert_M3  bodies 1  cm3 0.03  box -2.0 -2.0 0.0 2.0 2.0 5.7  links 0  4s
+11:14:07 OK   HW_insert_M25  bodies 1  cm3 0.02  box -1.7 -1.7 0.0 1.7 1.7 4.0  links 0  5s
+11:14:12 OK   HW_insert_M2  bodies 1  cm3 0.02  box -1.6 -1.6 0.0 1.6 1.6 4.0  links 0  4s
+11:14:17 OK   HW_washer_M3  bodies 1  cm3 0.02  box -3.5 -3.5 0.0 3.5 3.5 0.5  links 0  4s
+11:14:22 OK   HW_sleeve_32x5x4  bodies 1  cm3 0.05  box -2.5 -2.5 0.0 2.5 2.5 4.0  links 0  4s
+11:14:27 OK   HW_nut_M3  bodies 1  cm3 0.05  box -2.8 -3.2 0.0 2.8 3.2 2.4  links 0  5s
+11:14:32 OK   HW_nyloc_M3  bodies 1  cm3 0.08  box -2.8 -3.2 0.0 2.8 3.2 4.0  links 0  5s
+11:15:22 OK   RR27-TB-10c_post_220  bodies 1  cm3 36.94  box -10.0 -10.0 0.0 10.0 10.0 220.0  links 6  49s
+11:16:21 OK   RR27-TB-J1_drill_jig  bodies 1  cm3 39.13  box -50.3 -67.5 24.9 -18.3 50.0 85.0  links 10  59s
+11:17:07 layout 169 components, 49 different parts
+11:19:38 inserted 169 of 169
+11:23:34   moved h1 HW_insert_M3 1.99
+11:23:35   mate? h2 HW_M3x10_SHCS #2 distance side
+11:23:35   moved h2 HW_M3x10_SHCS 1.99
+11:23:36   moved h3 HW_insert_M3 1.99
+11:23:37   mate? h4 HW_M3x16_SHCS #2 distance side
+11:23:37   moved h4 HW_M3x16_SHCS 1.99
+11:23:38   moved h5 HW_insert_M3 1.99
+11:23:39   mate? h6 HW_M3x10_SHCS #2 distance side
+11:23:39   moved h6 HW_M3x10_SHCS 1.99
+11:23:40   moved h7 HW_insert_M3 1.99
+11:23:41   mate? h8 HW_M3x16_SHCS #2 distance side
+11:23:41   moved h8 HW_M3x16_SHCS 1.99
+11:23:42   mate? h9 HW_M3x6_SHCS #2 distance side
+11:23:42   moved h9 HW_M3x6_SHCS 1.69
+11:23:43   moved h10 HW_nut_M3 1.69
+11:23:44   mate? h11 HW_M3x6_SHCS #2 distance side
+11:23:44   moved h11 HW_M3x6_SHCS 1.69
+11:23:45   moved h12 HW_nut_M3 1.69
+11:23:46   moved h13 HW_sleeve_32x5x4 2.55
+11:23:47   moved h14 HW_M3x8_SHCS 2.55
+11:23:48   moved h15 HW_sleeve_32x5x4 2.55
+11:23:49   moved h16 HW_M3x8_SHCS 2.55
+11:23:50   moved h17 HW_quarter20_tripod 3.39
+11:23:56   moved h18 HW_insert_M3 1.96
+11:23:57   mate? h19 HW_M3x10_SHCS #2 distance side
+11:23:58   moved h19 HW_M3x10_SHCS 1.96
+11:23:58   moved h20 HW_insert_M3 1.96
+11:24:00   mate? h21 HW_M3x12_SHCS #2 distance side
+11:24:00   moved h21 HW_M3x12_SHCS 1.96
+11:24:04   moved h22 HW_insert_M3 1.96
+11:24:05   mate? h23 HW_M3x10_SHCS #2 distance side
+11:24:05   moved h23 HW_M3x10_SHCS 1.96
+11:24:06   moved h24 HW_insert_M3 1.96
+11:24:08   mate? h25 HW_M3x12_SHCS #2 distance side
+11:24:08   moved h25 HW_M3x12_SHCS 1.96
+11:24:09   mate? h26 HW_M3x6_SHCS #2 distance side
+11:24:09   moved h26 HW_M3x6_SHCS 1.67
+11:24:10   moved h27 HW_nut_M3 1.67
+11:24:12   mate? h28 HW_M3x6_SHCS #2 distance side
+11:24:12   moved h28 HW_M3x6_SHCS 1.67
+11:24:13   moved h29 HW_nut_M3 1.67
+11:24:15   moved h30 HW_sleeve_32x5x4 2.50
+11:24:16   moved h31 HW_M3x8_SHCS 2.50
+11:24:17   moved h32 HW_sleeve_32x5x4 2.50
+11:24:18   moved h33 HW_M3x8_SHCS 2.50
+11:24:19   moved h34 HW_quarter20_tripod 3.23
+11:24:25   mate? nucleo ..\bought\Nucleo_F401RE #3 face not found (target)
+11:25:22   moved h35 HW_M3x30_SHCS 1.63
+11:25:25   moved h36 HW_M3x30_SHCS 1.63
+11:25:27   moved h37 HW_M3x25_SHCS 1.63
+11:25:33   moved h38 HW_nyloc_M3 1.65
+11:25:35   moved h39 HW_M3x25_SHCS 1.63
+11:25:37   moved h40 HW_nyloc_M3 1.65
+11:25:39   moved h41 HW_M3x8_SHCS 1.63
+11:25:48   moved h42 HW_M3x8_CSK 1.53
+11:25:49   moved h43 HW_insert_M3 1.92
+11:25:50   moved h44 HW_insert_M3 1.92
+11:25:52   moved h45 HW_M3x8_SHCS 1.63
+11:25:54   moved h46 HW_M3x8_CSK 1.53
+11:25:55   moved h47 HW_insert_M3 1.92
+11:25:56   moved h48 HW_insert_M3 1.92
+11:25:57   moved h49 HW_M3x12_SHCS 1.63
+11:26:03   moved h50 HW_nut_M3 1.63
+11:26:05   moved h51 HW_M3x12_SHCS 1.63
+11:26:13   moved h52 HW_nut_M3 1.63
+11:26:17   moved h53 HW_M3x12_SHCS 1.63
+11:26:19   moved h54 HW_nut_M3 1.63
+11:28:50 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 17.12  box 60.0 -44.8 77.2 134.0 42.0 90.7  links 42  139s
+11:29:28 OK   BOSCH_chassis_mass_point  bodies 1  cm3 0.01  box -2.4 1.9 41.4 -0.4 3.9 43.4  links 0  38s
+11:29:32 MASS parts\BOSCH_bottom_plate.SLDPRT set TrueTrueTrue saved True reads 150.0 g  CoG car axes 8.9 -2.4 25.7
+11:29:35 MASS parts\BOSCH_upper_deck.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 45.1 -1.6 57.1
+11:29:39 MASS parts\BOSCH_bumper_holder.SLDPRT set TrueTrueTrue saved True reads 45.0 g  CoG car axes 173.1 0.1 35.7
+11:29:41 MASS parts\BOSCH_rear_shock_tower.SLDPRT set TrueTrueTrue saved True reads 5.0 g  CoG car axes -122.9 0.9 71.5
+11:30:09 MASS bought\Jetson_Nano_B01.SLDPRT set TrueTrueTrue saved True reads 200.0 g  CoG car axes 9.1 44.4 26.4
+11:30:12 MASS bought\EL_bosch_power_board.SLDPRT set TrueTrueTrue saved True reads 50.0 g  CoG car axes -7.5 -4.4 3.7
+11:30:24 MASS bought\Nucleo_F401RE.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 0.9 0.0 2.0
+11:30:26 MASS bought\BNO085_Adafruit_4754.SLDPRT set TrueTrueTrue saved True reads 3.0 g  CoG car axes 1.1 12.6 11.4
+11:30:29 MASS bought\D435i_A.SLDPRT set TrueTrueTrue saved True reads 72.0 g  CoG car axes -12.5 0.0 0.0
+11:30:30 MASS bought\EL_URM37.SLDPRT set TrueTrueTrue saved True reads 25.0 g  CoG car axes -3.9 0.0 -0.6
+11:30:32 MASS parts\BOSCH_chassis_mass_point.SLDPRT set TrueTrueTrue saved True reads 1228.0 g  CoG car axes -1.4 2.9 42.4
+11:30:41 layout 169 components, 49 different parts
+11:33:25 inserted 169 of 169
+11:39:39   mate? h60 HW_nut_M3 #1 face not found (target)
+11:44:12 ASM SA_TB_mounts saved True comps 169 mates ok 494 bad 1 moved 0 811s
+11:46:30 MATES SA_TB_mounts ok 494 broken 0
+11:47:09 COMPONENTS 169  not fully held: 1 HW_nut_M3-10=2
+11:47:09 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+11:47:42 INTERFERENCES 39
+11:50:44 STL 23
+11:56:20 OK   RR27-TB-01_main_deck  bodies 1  cm3 64.02  box -115.0 -66.0 58.7 58.0 66.0 78.0  links 43  192s
+11:57:38 OK   RR27-TB-11_camera_carriage  bodies 1  cm3 19.01  box -14.2 -14.2 -20.0 17.8 14.2 20.0  links 17  79s
+11:58:46 OK   RR27-TB-12_d435i_cradle  bodies 1  cm3 11.54  box 0.0 -27.0 -22.0 29.0 27.0 23.0  links 0  67s
+11:59:19    wedge dim D1@Wedge@Part59.Part = 30.000
+11:59:19    wedge dim D19@Wedge@Part59.Part = 15.000
+11:59:19    wedge dim D1@Wedge sketch@Part59.Part = 2.000
+11:59:19    wedge dim D2@Wedge sketch@Part59.Part = 9.053
+11:59:19    wedge dim D3@Wedge sketch@Part59.Part = 20.000
+11:59:19    wedge dim D4@Wedge sketch@Part59.Part = 20.000
+11:59:34    TB-14-00 cm3 2.303 box 0.00 -15.00 -20.00 2.00 15.00 20.00
+11:59:36    TB-14-05 cm3 4.324 box 0.00 -15.00 -20.00 5.50 15.00 20.00
+11:59:38    TB-14-10 cm3 6.372 box 0.00 -15.00 -20.00 9.05 15.00 20.00
+11:59:40    TB-14-15 cm3 8.488 box 0.00 -15.00 -20.00 12.72 15.00 20.00
+11:59:42    TB-14-20 cm3 10.702 box 0.00 -15.00 -20.00 16.56 15.00 20.00
+11:59:47 OK   RR27-TB-14_pitch_wedge  bodies 1  cm3 6.37  box 0.0 -15.0 -20.0 9.1 15.0 20.0  links 0  60s
+12:01:03 OK   RR27-TB-03_jetson_tray  bodies 1  cm3 14.45  box -109.0 -55.0 78.0 -13.0 55.0 87.0  links 20  77s
+12:03:13 OK   RR27-TB-05_nucleo_tray  bodies 1  cm3 16.77  box 60.0 -44.8 77.2 134.0 42.0 90.7  links 42  129s
+12:03:15 layout 169 components, 49 different parts
+12:05:38 inserted 169 of 169
+12:15:09 ASM SA_TB_mounts saved True comps 169 mates ok 495 bad 0 moved 0 714s
+12:16:53 MATES SA_TB_mounts ok 495 broken 0
+12:17:30 COMPONENTS 169  not fully held: 0 
+12:17:30 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+12:18:05 INTERFERENCES 29
+12:20:17 STL 23
+12:26:00 TOP saved True mates 9/9
+12:26:08 view dir of +X on sheet 10.0 0.0
+12:26:15   dim A to B = 0.00
+12:26:19   dim slot 1 edge to A = 0.00
+12:26:22   dim A to slot 2 edge = 0.00
+12:26:26   dim slot 4 edge to B = 0.00
+12:26:30   dim B to slot 5 edge = 0.00
+12:26:34   dim plate edge to B = 0.00
+12:26:38   dim plate edge to A = 0.00
+12:26:38   dim hole A = 0.00
+12:26:38   dim hole B = 0.00
+12:26:52 DRAW drill True True
+12:26:57 SHEET RR27-TB-01 scale 0.5
+12:31:50 view dir of +X on sheet 10.0 0.0
+12:31:57   dim A to B = 0.00
+12:32:00   dim slot 1 edge to A = 0.00
+12:32:04   dim A to slot 2 edge = 0.00
+12:32:08   dim slot 4 edge to B = 0.00
+12:32:12   dim B to slot 5 edge = 0.00
+12:32:16   dim plate edge to B = 0.00
+12:32:20   dim plate edge to A = 0.00
+12:32:20   dim hole A = 0.00
+12:32:21   dim hole B = 0.00
+12:32:26 DRAW drill True True
+12:32:33 SHEET RR27-TB-01 scale 0.5
+12:32:37 SHEET RR27-TB-02a scale 2
+12:32:40 SHEET RR27-TB-02b scale 2
+12:32:44 SHEET RR27-TB-03 scale 1
+12:32:48 SHEET RR27-TB-04 scale 1
+12:32:52 SHEET RR27-TB-05 scale 1
+12:32:55 SHEET RR27-TB-05s scale 2
+12:32:59 SHEET RR27-TB-06 scale 2
+12:33:04 SHEET RR27-TB-07 scale 1
+12:33:07 SHEET RR27-TB-08 scale 2
+12:33:11 SHEET RR27-TB-09 scale 1
+12:33:15 SHEET RR27-TB-10a scale 1
+12:33:20 SHEET RR27-TB-10b scale 1
+12:33:25 SHEET RR27-TB-10c scale 0.5
+12:33:29 SHEET RR27-TB-11 scale 2
+12:33:33 SHEET RR27-TB-12 scale 2
+12:33:38 SHEET RR27-TB-13 scale 2
+12:33:43 SHEET RR27-TB-14 scale 2
+12:33:48 SHEET RR27-TB-J1 scale 1
+12:34:11 DRAW sheets True True
+12:37:01 MATES SA_TB_mounts ok 495 broken 0
+12:37:09 SHOTS mounts
+12:40:58 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+12:41:08 SHOTS car
+12:44:45 PACK True files 0 errors 0
+12:45:21 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.454 saved True 
+12:45:48 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.450 saved True 
+12:46:01 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.454 saved True 
+12:46:49 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.429 saved True 
+12:47:20 LABEL RR27-TB-03_jetson_tray cm3 14.454 > 14.429 saved True 
+12:47:40 LABEL RR27-TB-01_main_deck cm3 64.016 > 63.986 saved True 
+12:47:55 LABEL RR27-TB-04_power_board_tray cm3 12.339 > 12.327 saved True 
+12:48:10 LABEL RR27-TB-05_nucleo_tray cm3 16.768 > 16.770 saved True 
+12:48:23 LABEL RR27-TB-09_rear_saddle cm3 26.946 > 26.942 saved True 
+12:48:27 PROP RR27-TB-02a_right_leg_rear True
+12:48:29 PROP RR27-TB-02b_right_leg_front True
+12:48:32 PROP RR27-TB-09_rear_saddle True
+12:49:33 STL 23
+12:55:18 MATES SA_TB_mounts ok 495 broken 0
+12:55:55 COMPONENTS 169  not fully held: 0 
+12:55:55 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+12:56:35 INTERFERENCES 29
+12:56:50 view dir of +X on sheet 10.0 0.0
+12:56:59   dim A to B = 0.00
+12:57:04   dim slot 1 edge to A = 0.00
+12:57:08   dim A to slot 2 edge = 0.00
+12:57:12   dim slot 4 edge to B = 0.00
+12:57:16   dim B to slot 5 edge = 0.00
+12:57:23   dim plate edge to B = 0.00
+12:57:27   dim plate edge to A = 0.00
+12:57:28   dim hole A = 0.00
+12:57:28   dim hole B = 0.00
+12:57:37 DRAW drill True True
+12:57:45 SHEET RR27-TB-01 scale 0.5
+12:57:47 SHEET RR27-TB-02a scale 2
+12:57:50 SHEET RR27-TB-02b scale 2
+12:57:54 SHEET RR27-TB-03 scale 1
+12:57:57 SHEET RR27-TB-04 scale 1
+12:58:00 SHEET RR27-TB-05 scale 1
+12:58:04 SHEET RR27-TB-05s scale 2
+12:58:07 SHEET RR27-TB-06 scale 2
+12:58:11 SHEET RR27-TB-07 scale 1
+12:58:14 SHEET RR27-TB-08 scale 2
+12:58:18 SHEET RR27-TB-09 scale 1
+12:58:22 SHEET RR27-TB-10a scale 1
+12:58:26 SHEET RR27-TB-10b scale 1
+12:58:30 SHEET RR27-TB-10c scale 0.5
+12:58:34 SHEET RR27-TB-11 scale 2
+12:58:38 SHEET RR27-TB-12 scale 2
+12:58:42 SHEET RR27-TB-13 scale 2
+12:58:46 SHEET RR27-TB-14 scale 2
+12:58:51 SHEET RR27-TB-J1 scale 1
+12:59:15 DRAW sheets True True
+13:02:37 MATES SA_TB_mounts ok 495 broken 0
+13:02:46 SHOTS mounts
+13:07:07 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+13:07:19 SHOTS car
+13:11:38 PACK True files 0 errors 0
+03:28:23 config Default exploded views 0
+03:28:27 create True
+03:28:33   D435i_A-1 moved 477.8 0.0 185.0 wanted 0 0 185
+03:28:33   RR27-TB-10b_post_100-1 moved 9071.1 0.0 0.0 wanted 0 0 0
+03:28:33   RR27-TB-11_camera_carriage-1 moved 2122.5 0.0 185.0 wanted 0 0 185
+03:28:33   RR27-TB-10a_post_140-1 moved 1491.9 0.0 0.0 wanted 0 0 0
+03:28:33   RR27-TB-12_d435i_cradle-1 moved 767.9 0.0 185.0 wanted 0 0 185
+03:28:33   HW_M3x10_SHCS-2 moved 949.9 0.0 185.0 wanted 0 0 185
+03:28:33   RR27-TB-08_urm37_cap-1 moved 172.5 0.0 0.0 wanted 0 0 0
+03:28:36 EXPLODE steps 3 failed 0 shown True parts at the wrong place 167 of 169  9 s
+03:30:43 config Default exploded views 0
+03:30:48 create True
+03:30:48 steps left before mine 0
+03:31:01 EXPLODE steps 3 failed 0 shown True parts at the wrong place 0 of 169  12 s
+03:33:05 config Default exploded views 0
+03:33:09 create True
+03:33:10 steps left before mine 0
+03:35:20 EXPLODE steps 63 failed 0 shown True parts at the wrong place 0 of 169  130 s
+03:35:27 saved True 0
+03:37:59 config Default exploded views 0
+03:38:03 create True
+03:38:06 steps left before mine 0
+03:48:36 TB-07 cm3 38.488 > 37.689 bodies 1 errors 
+03:48:37 saved True
+03:50:48 config Default exploded views 0
+03:50:52 create True
+03:50:52 steps left before mine 0
+03:53:05 EXPLODE steps 63 failed 0 shown True parts at the wrong place 0 of 169  133 s
+03:53:12 saved True 0
+03:55:49 mesh off 2
+03:55:56 config Default exploded views 0
+03:56:01 create True
+03:56:01 steps left before mine 0
+03:58:24 EXPLODE steps 63 failed 0 shown True parts at the wrong place 0 of 172  143 s
+03:59:01 mesh on 2
+03:59:17 saved True 0
+04:01:14 explode True
+04:02:11 step 1 shows 9
+04:04:24 explode True
+04:04:35 step 1 shows 9
+04:04:36 step 2 shows 15
+04:04:38 step 3 shows 22
+04:04:41 step 4 shows 16
+04:04:43 step 5 shows 30
+04:04:45 step 6 shows 16
+04:04:47 step 7 shows 6
+04:04:49 step 8a shows 10
+04:04:51 step 8b shows 10
+04:04:53 step 9a shows 22
+04:04:55 step 9b shows 22
+04:05:07 saved True
+04:11:13 bom Bill of Materials1 rows 51 cols 4
+04:11:13   ITEM NO. | PART NUMBER | DESCRIPTION | QTY.
+04:11:13   1 | BOSCH_bottom_plate | Bosch car bottom plate with the 2 new holes A and B | 1
+04:11:13   2 | BOSCH_upper_deck | Bosch car upper deck: spine and front arrow plate, stock, no new holes | 1
+04:11:13   3 | BOSCH_rear_shock_tower | Bosch car rear shock tower, stock | 1
+04:11:13   4 | BOSCH_bumper_holder | Bosch car bumper holder, stock | 1
+04:11:13   5 | BOSCH_standoff_M3x20 | Kept BFMC standoff 20 mm | 2
+04:11:13   6 | RR27-TB-01_main_deck | Main deck, open 20 mm grid | 1
+04:11:13   7 | RR27-TB-02a_right_leg_rear | Right leg rear, plate to deck, 46.3 mm | 1
+04:11:13   8 | RR27-TB-02b_right_leg_front | Right leg front, plate to deck, 46.3 mm | 1
+04:11:13   9 | RR27-TB-03_jetson_tray | Jetson tray, 86 x 58 holes (Orin Nano dev kit or Nano B01) | 1
+04:11:13   10 | RR27-TB-04_power_board_tray | Bosch power board tray, 3x M2, board turned 90 deg | 1
+04:11:13   11 | RR27-TB-13_module_plate | Small-module plate (receiver, kill relay, voltage sensor) | 1
+04:11:13   12 | RR27-TB-05_nucleo_tray | STM32 Nucleo-F401RE tray over the steering | 1
+04:11:13   13 | RR27-TB-05s_nucleo_spacer | Spacer 20 mm, front support of the Nucleo tray | 1
+04:11:13   14 | RR27-TB-06_imu_mount | IMU BNO085 rigid mount on the spine | 1
+04:11:13   15 | RR27-TB-07_nose_module | Nose module: front camera post socket and URM37 cradle | 1
+04:11:13   16 | RR27-TB-08_urm37_cap | URM37 retaining cap | 1
+04:11:13   17 | RR27-TB-09_rear_saddle | Rear camera post saddle on the rear shock tower | 1
+04:11:13   18 | RR27-TB-10a_post_140 | Camera post 20 x 20 tube, 140 mm | 1
+04:11:13   19 | RR27-TB-10b_post_100 | Camera post 20 x 20 tube, 100 mm | 1
+04:11:13   20 | RR27-TB-11_camera_carriage | Camera carriage, slides on the 20 x 20 post | 2
+04:11:13   21 | RR27-TB-14_pitch_wedge | Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg | 1
+04:11:45   22 | RR27-TB-12_d435i_cradle | D435i cradle | 2
+04:11:45   23 | D435i_A | Generic Part | 2
+04:11:45   24 | HW_insert_M3 | M3 heat-set insert 4.0 x 5.7 | 12
+04:11:45   25 | HW_M3x10_SHCS | M3 x 10 socket cap ISO 4762 | 4
+04:11:45   26 | HW_M3x16_SHCS | M3 x 16 socket cap ISO 4762 | 2
+04:11:45   27 | HW_M3x6_SHCS | M3 x 6 socket cap ISO 4762 | 12
+04:11:45   28 | HW_nut_M3 | M3 hex nut | 24
+04:11:45   29 | HW_sleeve_32x5x4 | Metal sleeve 3.2 x 5 x 4 | 4
+04:11:45   30 | HW_M3x8_SHCS | M3 x 8 socket cap ISO 4762 | 8
+04:11:45   31 | HW_quarter20_tripod | 1/4-20 x 1/4 in camera screw | 2
+04:11:45   32 | RR27-TB-14_pitch_wedge | Pitch wedge, configurations 0 / 5 / 10 / 15 / 20 deg | 1
+04:11:45   33 | HW_M3x12_SHCS | M3 x 12 socket cap ISO 4762 | 14
+04:11:45   34 | Jetson_Nano_B01 |  | 1
+04:11:45   35 | Nucleo_F401RE |  | 1
+04:11:45   36 | EL_bosch_power_board | Bosch BFMC power board, 80 x 57 x 30 | 1
+04:11:45   37 | EL_URM37 | DFRobot URM37 V5 ultrasonic sensor | 1
+04:11:45   38 | BNO085_Adafruit_4754 |  | 1
+04:11:45   39 | HW_M3x30_SHCS | M3 x 30 socket cap ISO 4762 | 3
+04:11:45   40 | HW_M3x25_SHCS | M3 x 25 socket cap ISO 4762 | 2
+04:11:45   41 | HW_nyloc_M3 | M3 nyloc nut | 7
+04:11:45   42 | HW_M3x8_CSK | M3 x 8 countersunk ISO 10642, origin at the head top | 4
+04:11:45   43 | HW_insert_M25 | M2.5 heat-set insert, 3.4 hole, 4 long | 13
+04:11:45   44 | HW_M25x6_SHCS | M2.5 x 6 socket cap | 11
+04:11:45   45 | HW_insert_M2 | M2 heat-set insert, 3.2 hole, 4 long | 3
+04:11:45   46 | HW_M2x6_SHCS | M2 x 6 socket cap | 3
+04:11:45   47 | HW_M3x30_CSK | M3 x 30 countersunk ISO 10642, origin at the head top | 2
+04:11:45   48 | HW_washer_M3 | M3 washer | 2
+04:11:45   49 | HW_M25x8_SHCS | M2.5 x 8 socket cap | 2
+04:11:45   50 | HW_M3x20_SHCS | M3 x 20 socket cap ISO 4762 | 2
+04:11:51 balloons Drawing View1 47
+04:13:05 balloons Drawing View3 0
+04:13:06 SHEET Step 1
+04:14:12 balloons Drawing View4 0
+04:14:13 SHEET Step 2
+04:15:37 balloons Drawing View5 0
+04:15:37 SHEET Step 3
+04:17:02 balloons Drawing View6 1
+04:17:03 SHEET Step 4
+04:18:55 balloons Drawing View7 0
+04:18:56 SHEET Step 5
+04:20:29 balloons Drawing View8 0
+04:20:29 SHEET Step 6
+04:21:39 balloons Drawing View9 0
+04:21:39 SHEET Step 7
+04:24:20 explode True
+04:24:31 step 1 shows 9
+04:24:34 step 2 shows 15
+04:24:36 step 3 shows 22
+04:24:40 step 4 shows 16
+04:24:46 step 5 shows 30
+04:24:49 step 6 shows 16
+04:24:52 step 7 shows 6
+04:24:54 step 8a shows 10
+04:24:57 step 8b shows 10
+04:25:00 step 9a shows 22
+04:25:03 step 9b shows 22
+04:25:17 saved True
+04:28:10 explode True
+04:28:21 step 1 shows 9
+04:28:28 step 2 shows 15
+04:28:34 step 3 shows 22
+04:28:40 step 4 shows 16
+04:28:46 step 5 shows 30
+04:28:51 step 6 shows 16
+04:28:57 step 7 shows 6
+04:29:03 step 8a shows 10
+04:29:09 step 8b shows 10
+04:29:15 step 9a shows 22
+04:29:21 step 9b shows 22
+04:29:22 back to Display State-1, visible 169 of 169
+04:29:34 saved True
+04:35:43 bom Bill of Materials1 rows 51 cols 4
+04:35:50 balloons Drawing View1 47
+04:36:06 labels 1 5
+04:36:06 SHEET Step 1
+04:36:59 labels 2 7
+04:37:00 SHEET Step 2
+04:37:25 labels 3 9
+04:37:25 SHEET Step 3
+04:37:49 labels 4 10
+04:37:49 SHEET Step 4
+04:38:26 labels 5 11
+04:38:27 SHEET Step 5
+04:38:49 labels 6 10
+04:38:49 SHEET Step 6
+04:39:03 labels 7 4
+04:39:04 SHEET Step 7
+04:39:20 labels 8a 4
+04:39:36 labels 8b 4
+04:39:37 SHEET Step 8
+04:40:05 labels 9a 13
+04:40:33 labels 9b 13
+04:40:33 SHEET Step 9
+04:41:25 GUIDE saved True True
+04:44:25 collapsed 171.7 > 76.7
+04:44:26 D435i_A saved True
+04:44:40 Jetson_Nano_B01 saved True
+04:44:45 Nucleo_F401RE saved True
+04:44:46 BNO085_Adafruit_4754 saved True
+04:44:53 SA_TB_mounts saved True 0
+04:47:06 collapsed 171.7 > 76.7
+04:47:17 RR27-TB_Bosch_testbed saved True 0
+04:49:18 cap z 76.7
+04:53:36 balloons Drawing View1 45
+04:53:36 bom rows 51 first BOSCH_bottom_plate = 1
+04:54:25 labels 1 5
+04:54:25 SHEET Step 1
+04:54:45 labels 2 7
+04:54:45 SHEET Step 2
+04:55:10 labels 3 9
+04:55:10 SHEET Step 3
+04:55:34 labels 4 10
+04:55:35 SHEET Step 4
+04:56:13 labels 5 11
+04:56:14 SHEET Step 5
+04:56:35 labels 6 10
+04:56:36 SHEET Step 6
+04:56:49 labels 7 4
+04:56:49 SHEET Step 7
+04:57:05 labels 8a 4
+04:57:20 labels 8b 4
+04:57:21 SHEET Step 8
+04:57:48 labels 9a 13
+04:58:14 labels 9b 13
+04:58:15 SHEET Step 9
+04:59:20 GUIDE saved True True
+05:02:09 select True delete True
+05:02:43 labels 9a 13
+05:02:43 SHEET Step 9 front
+05:03:10 labels 9b 13
+05:03:11 SHEET Step 9 rear
+05:03:19 sheets Overview,Parts,Step 1,Step 2,Step 3,Step 4,Step 5,Step 6,Step 7,Step 8,Step 9 front,Step 9 rear
+05:04:19 GUIDE saved True True
+05:06:37 state Step 9 Front camera
+05:06:39 now Step 9 Front camera
+05:07:29 GUIDE saved True True
+05:08:32 STL 23
+05:12:15 MATES SA_TB_mounts ok 495 broken 0
+05:14:57 COMPONENTS 169  not fully held: 0 
+05:14:57 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+05:15:57 INTERFERENCES 29
+05:19:33 MATES SA_TB_mounts ok 495 broken 0
+05:19:42 SHOTS mounts
+05:23:06 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+05:23:16 SHOTS car
+05:23:24 SHEET RR27-TB-01 scale 0.5
+05:23:27 SHEET RR27-TB-02a scale 2
+05:23:30 SHEET RR27-TB-02b scale 2
+05:23:34 SHEET RR27-TB-03 scale 1
+05:23:38 SHEET RR27-TB-04 scale 1
+05:23:41 SHEET RR27-TB-05 scale 1
+05:23:45 SHEET RR27-TB-05s scale 2
+05:23:48 SHEET RR27-TB-06 scale 2
+05:23:52 SHEET RR27-TB-07 scale 1
+05:23:56 SHEET RR27-TB-08 scale 2
+05:24:00 SHEET RR27-TB-09 scale 1
+05:24:04 SHEET RR27-TB-10a scale 1
+05:24:08 SHEET RR27-TB-10b scale 1
+05:24:12 SHEET RR27-TB-10c scale 0.5
+05:24:16 SHEET RR27-TB-11 scale 2
+05:24:21 SHEET RR27-TB-12 scale 2
+05:24:25 SHEET RR27-TB-13 scale 2
+05:24:30 SHEET RR27-TB-14 scale 2
+05:24:34 SHEET RR27-TB-J1 scale 1
+05:24:55 DRAW sheets True True
+05:27:08 cover True
+05:29:04 GUIDE saved True True
+05:32:42 PACK True files 0 errors 0
+05:32:44 copied RR27-TB-10c_post_220.SLDPRT
+05:32:44 copied RR27-TB-J1_drill_jig.SLDPRT
+05:32:44 copied RR27-TB_ASSEMBLY_GUIDE.SLDDRW
+05:32:45 copied RR27-TB_drill_holes.SLDDRW
+05:32:45 copied RR27-TB_part_sheets.SLDDRW
+05:32:45 copied RR27-TB_dimensions.txt
+05:32:45 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to SA_TB_mounts.SLDASM True
+05:32:45 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bottom_plate.SLDPRT False
+05:32:45 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_upper_deck.SLDPRT False
+05:32:45 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_rear_shock_tower.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bumper_holder.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_standoff_M3x20.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-01_main_deck.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-13_module_plate.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-06_imu_mount.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-07_nose_module.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-08_urm37_cap.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10a_post_140.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10b_post_100.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to D435i_A.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M3.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x10_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x16_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x6_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nut_M3.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_sleeve_32x5x4.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_quarter20_tripod.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x12_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to Jetson_Nano_B01.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to Nucleo_F401RE.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_bosch_power_board.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_URM37.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BNO085_Adafruit_4754.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x25_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nyloc_M3.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_CSK.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M25.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x6_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M2.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M2x6_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_CSK.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_washer_M3.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x8_SHCS.SLDPRT False
+05:32:46 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x20_SHCS.SLDPRT False
+05:32:46 point RR27-TB_drill_holes.SLDDRW to BOSCH_bottom_plate.SLDPRT True
+05:32:46 point RR27-TB_part_sheets.SLDDRW to RR27-TB-01_main_deck.SLDPRT True
+05:32:46 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT True
+05:32:46 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-06_imu_mount.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-07_nose_module.SLDPRT True
+05:32:47 point RR27-TB_part_sheets.SLDDRW to RR27-TB-08_urm37_cap.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10a_post_140.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10b_post_100.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10c_post_220.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-13_module_plate.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT True
+05:32:48 point RR27-TB_part_sheets.SLDDRW to RR27-TB-J1_drill_jig.SLDPRT True
+05:34:03 size file linked in 2 parts
+05:34:04 REFERENCES 171 outside or missing 0
+05:36:19 DRAWING RR27-TB_ASSEMBLY_GUIDE.SLDDRW opens True sheets 12 errors 0
+05:36:25 DRAWING RR27-TB_drill_holes.SLDDRW opens True sheets 1 errors 0
+05:36:34 DRAWING RR27-TB_part_sheets.SLDDRW opens True sheets 19 errors 0
+05:44:43 explode names Exploded View1
+05:44:43 states Display State-1 | Step 1 Legs | Step 2 IMU | Step 3 Deck | Step 4 Nucleo | Step 5 Jetson and power board | Step 6 Nose and URM37 | Step 7 Rear saddle | Step 8 Front post | Step 8 Rear post | Step 9 Front camera | Step 9 Rear camera
+14:53:04 copy saved True 0
+14:54:54 active state Display State-1 of 12, config Default
+14:56:04 new mates 6/6
+14:56:04 hidden in 11 step states BOSCH_kept_parts_reference-1
+14:56:05 hidden in 11 step states BOSCH_chassis_mass_point-1
+14:57:30 saved True 0
+14:59:33 FLAT components 171 on top level 171 sub-assemblies 0 screws etc 136 mates ok 501 broken 0
+14:59:33 parts that can move 0 
+14:59:33 exploded view Exploded View1 steps 63 equations 65
+14:59:38 explode shows True
+15:01:54 COMPARE with the old car: old 171 new 171 missing or moved 0 extra 0
+15:01:54 mass 2440.0 / 2440.0 g, centre 1.01 65.85 7.16 / 1.01 65.85 7.16
+15:01:56 FLAT DONE
+16:41:04 EL_URM37 bodies 1 cm3 7.834 box -25.60 -11.00 -14.00 25.60 11.00 10.10 errors 
+16:41:06 saved True
+16:41:13 RR27-TB-07_nose_module bodies 1 cm3 38.925 box -43.00 44.74 137.80 44.00 79.74 192.00 errors 
+16:41:15 saved True
+16:41:41 RR27-TB-08_urm37_cap bodies 1 cm3 2.363 box -33.00 72.04 184.00 34.00 80.74 192.00 errors 
+16:41:42 saved True
+16:41:42 URM FIX DONE
+16:49:06 MATES SA_TB_mounts ok 495 broken 0
+16:49:39 COMPONENTS 169  not fully held: 0 
+16:49:39 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+16:50:12 INTERFERENCES 29
+16:53:35 STL 23
+16:59:24 MATES SA_TB_mounts ok 495 broken 0
+16:59:33 SHOTS mounts
+17:03:30 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+17:03:41 SHOTS car
+17:07:06 PACK True files 0 errors 0
+17:07:11 copied RR27-TB-10c_post_220.SLDPRT
+17:07:11 copied RR27-TB-J1_drill_jig.SLDPRT
+17:07:11 copied RR27-TB_ASSEMBLY_GUIDE.SLDDRW
+17:07:11 copied RR27-TB_drill_holes.SLDDRW
+17:07:11 copied RR27-TB_part_sheets.SLDDRW
+17:07:11 copied RR27-TB_dimensions.txt
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to SA_TB_mounts.SLDASM True
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bottom_plate.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_upper_deck.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_rear_shock_tower.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bumper_holder.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_standoff_M3x20.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-01_main_deck.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-13_module_plate.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-06_imu_mount.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-07_nose_module.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-08_urm37_cap.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10a_post_140.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10b_post_100.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to D435i_A.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M3.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x10_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x16_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x6_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nut_M3.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_sleeve_32x5x4.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_quarter20_tripod.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x12_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to Jetson_Nano_B01.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to Nucleo_F401RE.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_bosch_power_board.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_URM37.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BNO085_Adafruit_4754.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x25_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nyloc_M3.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_CSK.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M25.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x6_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M2.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M2x6_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_CSK.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_washer_M3.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x8_SHCS.SLDPRT False
+17:07:12 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x20_SHCS.SLDPRT False
+17:07:13 point RR27-TB_drill_holes.SLDDRW to BOSCH_bottom_plate.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-01_main_deck.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-06_imu_mount.SLDPRT True
+17:07:13 point RR27-TB_part_sheets.SLDDRW to RR27-TB-07_nose_module.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-08_urm37_cap.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10a_post_140.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10b_post_100.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10c_post_220.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-13_module_plate.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT True
+17:07:14 point RR27-TB_part_sheets.SLDDRW to RR27-TB-J1_drill_jig.SLDPRT True
+17:08:26 size file linked in 2 parts
+17:08:27 REFERENCES 171 outside or missing 0
+17:10:28 DRAWING RR27-TB_ASSEMBLY_GUIDE.SLDDRW opens True sheets 12 errors 0
+17:10:34 DRAWING RR27-TB_drill_holes.SLDDRW opens True sheets 1 errors 0
+17:10:41 DRAWING RR27-TB_part_sheets.SLDDRW opens True sheets 19 errors 0
+17:12:38 copy saved True 0
+17:14:33 active state Display State-1 of 12, config Default
+17:15:26 added 54 fixed 54
+17:18:18 explode steps 63 + 14 failed 0
+17:22:58 REAL UPS_ModuleC_board bodies 1 box -33.25 0.00 -53.00 45.75 1.60 47.00 saved True 3s
+17:23:01 REAL UPS_ModuleC_holder bodies 1 box -33.05 -21.80 -44.50 33.55 0.00 38.50 saved True 2s
+17:23:04 REAL UPS_ModuleC_cells bodies 3 box -30.15 -20.50 -36.43 30.65 -2.43 30.42 saved True 2s
+17:23:07 REAL JETSON_OrinNano_base bodies 1 box -43.00 0.00 -54.50 47.50 6.50 48.50 saved True 2s
+17:23:13 REAL JETSON_OrinNano_heatsink_fan bodies 254 box -32.51 10.54 -31.30 12.20 34.77 33.07 saved True 5s
+17:23:17 REAL JETSON_OrinNano_ports bodies 14 box 26.03 4.10 -50.02 47.88 23.39 45.65 saved True 3s
+17:23:24 REAL UPS_ModuleC_components bodies 274 box -29.65 -20.02 -51.52 51.28 11.10 42.50 saved True 7s
+17:23:45 REAL JETSON_OrinNano_board bodies 795 box -41.60 0.09 -53.10 47.74 29.22 47.00 saved True 21s
+17:23:46 REAL DONE
+17:26:22 OK   RR27-TB-15_urm37_holder  bodies 1  cm3 7.03  box 170.0 -29.0 77.7 192.0 30.0 106.7  links 7  69s
+17:26:30 OK   HW_M25x12_SHCS  bodies 1  cm3 0.09  box -2.3 -2.3 -12.0 2.3 2.3 2.5  links 0  7s
+17:26:38 OK   HW_standoff_M25x20  bodies 1  cm3 0.37  box -2.5 -2.9 -6.0 2.5 2.9 20.0  links 0  7s
+17:26:45 OK   HW_standoff_M25x12  bodies 1  cm3 0.23  box -2.5 -2.9 -6.0 2.5 2.9 12.0  links 0  7s
+17:26:52 OK   HW_washer_M25  bodies 1  cm3 0.01  box -3.0 -3.0 0.0 3.0 3.0 0.5  links 0  5s
+17:27:18 layout 192 components, 60 different parts
+17:30:01 inserted 192 of 192
+17:36:49 layout 192 components, 60 different parts
+17:39:56 inserted 192 of 192
+17:47:55 OK   RR27-TB-16_ups_frame  bodies 1  cm3 18.84  box -109.0 -34.0 87.0 -7.0 34.0 113.8  links 0  47s
+17:48:45 OK   RR27-TB-17_jetson_frame  bodies 1  cm3 16.32  box -109.0 -34.0 115.4 -7.0 34.0 125.4  links 0  49s
+17:50:45 STL 25
+17:50:59 layout 194 components, 59 different parts
+17:52:49 inserted 194 of 194
+18:02:42   mate? jpf RR27-TB-17_jetson_frame #2 face not found (part)
+18:05:06 ASM SA_TB_mounts saved True comps 194 mates ok 569 bad 1 moved 0 847s
+18:05:52 RR27-TB-17_jetson_frame bodies 1 cm3 16.323 > 16.284 errors 
+18:05:52 saved True
+18:08:07 jpf distance mate: ok off 0.000
+18:09:59 mates ok 570 broken 0 free parts 0 moved 0
+18:10:06 saved True
+18:10:39 MASS parts\BOSCH_bottom_plate.SLDPRT set TrueTrueTrue saved True reads 150.0 g  CoG car axes 8.9 -2.4 25.7
+18:10:39 MASS parts\BOSCH_upper_deck.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 45.1 -1.6 57.1
+18:10:40 MASS parts\BOSCH_bumper_holder.SLDPRT set TrueTrueTrue saved True reads 45.0 g  CoG car axes 173.1 0.1 35.7
+18:10:40 MASS parts\BOSCH_rear_shock_tower.SLDPRT set TrueTrueTrue saved True reads 5.0 g  CoG car axes -122.9 0.9 71.5
+18:10:40 EXC bought\JETSON_OrinNano_base.SLDPRT|30|0 -2 3 Object reference not set to an instance of an object.
+18:10:40 EXC bought\JETSON_OrinNano_board.SLDPRT|60|0 0 9 Object reference not set to an instance of an object.
+18:10:40 EXC bought\JETSON_OrinNano_ports.SLDPRT|26|0 37 12 Object reference not set to an instance of an object.
+18:10:40 EXC bought\JETSON_OrinNano_heatsink_fan.SLDPRT|60|1 -10 22 Object reference not set to an instance of an object.
+18:10:40 EXC bought\UPS_ModuleC_board.SLDPRT|80|-3 6 0.8 Object reference not set to an instance of an object.
+18:10:40 EXC bought\UPS_ModuleC_components.SLDPRT|20|0 36 -4 Object reference not set to an instance of an object.
+18:10:40 EXC bought\UPS_ModuleC_holder.SLDPRT|15|-3 0.3 -10 Object reference not set to an instance of an object.
+18:10:40 EXC bought\UPS_ModuleC_cells.SLDPRT|144|-3 0.3 -11.5 Object reference not set to an instance of an object.
+18:10:40 MASS bought\EL_bosch_power_board.SLDPRT set TrueTrueTrue saved True reads 50.0 g  CoG car axes -7.5 -4.4 3.7
+18:10:48 MASS bought\Nucleo_F401RE.SLDPRT set TrueTrueTrue saved True reads 35.0 g  CoG car axes 0.9 0.0 2.0
+18:10:49 MASS bought\BNO085_Adafruit_4754.SLDPRT set TrueTrueTrue saved True reads 3.0 g  CoG car axes 1.1 12.6 11.4
+18:10:50 MASS bought\D435i_A.SLDPRT set TrueTrueTrue saved True reads 72.0 g  CoG car axes -12.5 0.0 0.0
+18:10:50 MASS bought\EL_URM37.SLDPRT set TrueTrueTrue saved True reads 25.0 g  CoG car axes -4.8 0.0 0.2
+18:10:53 MASS parts\BOSCH_chassis_mass_point.SLDPRT set TrueTrueTrue saved True reads 1228.0 g  CoG car axes -1.4 2.9 42.4
+18:10:59 config Default exploded views 0
+18:11:02 create True
+18:11:03 steps left before mine 0
+18:16:52 EXPLODE steps 71 failed 0 shown True parts at the wrong place 0 of 194  349 s
+18:17:03 saved True 0
+18:19:31 RR27-TB-17_jetson_frame bodies 1 cm3 16.284 > 16.252 errors 
+18:19:32 saved True
+18:20:17 EXC stl The remote procedure call failed. (Exception from HRESULT: 0x800706BE)    at SolidWorks.Interop.sldworks.ISldWorks.OpenDoc6(String FileName, Int32 Type, Int32 Options, String Configuration, Int32& Errors, Int32& Warnings)
+18:33:18 STL 25
+18:37:12 explode True
+18:37:29 step 1 shows 9
+18:37:38 step 2 shows 15
+18:37:44 step 3 shows 22
+18:37:52 step 4 shows 16
+18:38:01 step 5 shows 55
+18:38:16 step 6 shows 16
+18:38:24 step 7 shows 6
+18:38:32 step 8a shows 10
+18:38:40 step 8b shows 10
+18:38:48 step 9a shows 22
+18:38:57 step 9b shows 22
+18:38:57 back to Display State-1, visible 194 of 194
+18:39:07 collapsed 139.7 > 77.7
+18:39:14 saved True
+18:47:57 collapse check: up 139.7 down 77.7
+18:47:58 D435i_A saved True
+18:47:58 JETSON_OrinNano_base saved True
+18:47:58 UPS_ModuleC_board saved True
+18:48:03 Nucleo_F401RE saved True
+18:48:03 BNO085_Adafruit_4754 saved True
+18:48:08 SA_TB_mounts saved True 0
+18:51:45 explode True
+18:52:04 step 1 shows 9
+18:52:11 step 2 shows 15
+18:52:18 step 3 shows 22
+18:52:25 step 4 shows 16
+18:52:34 step 5 shows 55
+18:52:41 step 6 shows 16
+18:52:49 step 7 shows 6
+18:52:56 step 8a shows 10
+18:53:03 step 8b shows 10
+18:53:10 step 9a shows 22
+18:53:17 step 9b shows 22
+18:53:17 back to Display State-1, visible 194 of 194
+18:53:28 collapsed 139.7 > 77.7
+18:53:34 saved True
+18:59:51 TOP saved True mates 9/9
+19:03:53 PACK True files 0 errors 0
+19:03:54 copied RR27-TB-01_main_deck.SLDPRT
+19:03:54 copied RR27-TB-02a_right_leg_rear.SLDPRT
+19:03:54 copied RR27-TB-02b_right_leg_front.SLDPRT
+19:03:54 copied RR27-TB-03_jetson_tray.SLDPRT
+19:03:55 copied RR27-TB-04_power_board_tray.SLDPRT
+19:03:55 copied RR27-TB-05s_nucleo_spacer.SLDPRT
+19:03:55 copied RR27-TB-05_nucleo_tray.SLDPRT
+19:03:55 copied RR27-TB-06_imu_mount.SLDPRT
+19:03:55 copied RR27-TB-07_nose_module.SLDPRT
+19:03:55 copied RR27-TB-09_rear_saddle.SLDPRT
+19:03:55 copied RR27-TB-10a_post_140.SLDPRT
+19:03:55 copied RR27-TB-10b_post_100.SLDPRT
+19:03:55 copied RR27-TB-10c_post_220.SLDPRT
+19:03:55 copied RR27-TB-11_camera_carriage.SLDPRT
+19:03:55 copied RR27-TB-12_d435i_cradle.SLDPRT
+19:03:55 copied RR27-TB-13_module_plate.SLDPRT
+19:03:55 copied RR27-TB-14_pitch_wedge.SLDPRT
+19:03:55 copied RR27-TB-15_urm37_holder.SLDPRT
+19:03:55 copied RR27-TB-16_ups_frame.SLDPRT
+19:03:55 copied RR27-TB-17_jetson_frame.SLDPRT
+19:03:55 copied RR27-TB-J1_drill_jig.SLDPRT
+19:03:55 copied RR27-TB_dimensions.txt
+19:05:15 size file linked in 21 parts
+19:05:16 REFERENCES 0 outside or missing 0
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\BOSCH_bottom_plate.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\BOSCH_upper_deck.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\BOSCH_rear_shock_tower.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\BOSCH_bumper_holder.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\BOSCH_standoff_M3x20.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-01_main_deck.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-02a_right_leg_rear.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-02b_right_leg_front.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-03_jetson_tray.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-04_power_board_tray.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-13_module_plate.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-05_nucleo_tray.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-05s_nucleo_spacer.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-06_imu_mount.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-07_nose_module.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-15_urm37_holder.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-09_rear_saddle.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-10a_post_140.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-10b_post_100.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-11_camera_carriage.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-14_pitch_wedge.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-12_d435i_cradle.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\D435i_A.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_insert_M3.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x10_SHCS.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x16_SHCS.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x6_SHCS.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_nut_M3.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_sleeve_32x5x4.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x8_SHCS.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_quarter20_tripod.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x12_SHCS.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\JETSON_OrinNano_base.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\JETSON_OrinNano_board.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\JETSON_OrinNano_ports.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\JETSON_OrinNano_heatsink_fan.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\UPS_ModuleC_board.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\UPS_ModuleC_cells.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\UPS_ModuleC_holder.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\UPS_ModuleC_components.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\Nucleo_F401RE.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\EL_bosch_power_board.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\EL_URM37.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\bought\BNO085_Adafruit_4754.SLDPRT
+19:09:13 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x30_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x25_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_nyloc_M3.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x8_CSK.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_insert_M25.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_insert_M2.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M2x6_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M25x6_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x30_CSK.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_washer_M3.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M25x8_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M3x20_SHCS.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-16_ups_frame.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\RR27-TB-17_jetson_frame.SLDPRT
+19:09:14 not replaced RR27-TB_Bosch_testbed.SLDASM > <home>\Downloads\RoboRacer\01_CAD_working\RR27-TB_Bosch_testbed_SolidWorks\parts\HW_M25x12_SHCS.SLDPRT
+19:09:33 PACK files 63 pointed 62 failed 59
+19:09:33 copied RR27-TB-10c_post_220.SLDPRT
+19:09:33 copied RR27-TB-J1_drill_jig.SLDPRT
+19:09:33 copied RR27-TB_dimensions.txt
+19:11:34 size file linked in 27 parts
+19:11:35 REFERENCES 121 outside or missing 0
+22:28:53 copy saved True 0
+22:30:33 active state Display State-1 of 12, config Default
+22:32:38 added 54 fixed 8
+22:36:29 explode steps 71 + 14 failed 0
+22:38:32 saved True 0
+22:41:30 FLAT components 248 on top level 248 sub-assemblies 0 screws etc 152 mates ok 570 broken 0
+22:41:32 parts that can move 46 BOSCH_battery-1, BOSCH_centre_shaft_bearings_and_gear_rear-1, BOSCH_battery_bracket_front-1, BOSCH_battery_bracket_rear-1, BOSCH_centre_driveshaft-1, BOSCH_centre_shaft_bearings_and_gear_front-1, BOSCH_battery_top_plate-1, BOSCH_differential_rear-1
+22:41:34 state Step 9 Rear camera shows 22 of 248
+22:41:36 state Step 9 Front camera shows 22 of 248
+22:41:36 state Step 8 Rear post shows 10 of 248
+22:41:36 state Step 8 Front post shows 10 of 248
+22:41:36 state Step 7 Rear saddle shows 46 of 248
+22:41:37 state Step 6 Nose and URM37 shows 16 of 248
+22:41:37 state Step 5 Jetson UPS power board shows 55 of 248
+22:41:38 state Step 4 Nucleo shows 16 of 248
+22:41:38 state Step 3 Deck shows 22 of 248
+22:41:39 state Step 2 IMU shows 15 of 248
+22:41:40 state Step 1 Legs shows 9 of 248
+22:41:41 state Display State-1 shows 248 of 248
+22:41:42 exploded view Exploded View1 steps 85 equations 65
+22:42:17 explode shows True
+22:45:13 one-piece Bosch mesh in the old car 1, here 53 parts, all at the origin True
+22:45:13 COMPARE with the old car: old 248 new 248 missing or moved 0 extra 0
+22:45:13 mass 2306.9 / 2306.9 g, centre 1.29 64.74 11.86 / 1.29 64.74 11.86
+22:45:17 FLAT DONE
+22:51:17 loose 46 now fixed 46
+22:51:55 hidden in step states 40
+22:53:21 saved True 0
+22:55:18 FLAT components 248 on top level 248 sub-assemblies 0 screws etc 152 mates ok 570 broken 0
+22:55:18 parts that can move 0 
+22:55:19 state Step 9 Rear camera shows 22 of 248
+22:55:19 state Step 9 Front camera shows 22 of 248
+22:55:19 state Step 8 Rear post shows 10 of 248
+22:55:19 state Step 8 Front post shows 10 of 248
+22:55:19 state Step 7 Rear saddle shows 6 of 248
+22:55:19 state Step 6 Nose and URM37 shows 16 of 248
+22:55:19 state Step 5 Jetson UPS power board shows 55 of 248
+22:55:19 state Step 4 Nucleo shows 16 of 248
+22:55:20 state Step 3 Deck shows 22 of 248
+22:55:20 state Step 2 IMU shows 15 of 248
+22:55:20 state Step 1 Legs shows 9 of 248
+22:55:20 state Display State-1 shows 248 of 248
+22:55:20 exploded view Exploded View1 steps 85 equations 65
+22:55:42 explode shows True
+22:57:41 one-piece Bosch mesh in the old car 1, here 53 parts, all at the origin True
+22:57:41 COMPARE with the old car: old 248 new 248 missing or moved 0 extra 0
+22:57:41 mass 2306.9 / 2306.9 g, centre 1.29 64.74 11.86 / 1.29 64.74 11.86
+22:57:42 FLAT DONE
+13:34:42 MATES SA_TB_mounts ok 570 broken 0
+13:36:01 COMPONENTS 194  not fully held: 0 
+13:36:01 ENVELOPE native parts x -176.2 to 205.5  y -67.5 to 68.0  z 19.7 to 191.2
+13:37:06 INTERFERENCES 29
+13:40:07 MATES SA_TB_mounts ok 570 broken 0
+13:40:12 SHOTS mounts
+13:44:25 MATES RR27-TB_Bosch_testbed ok 9 broken 0
+13:44:32 SHOTS car
+13:46:46 cap z 77.7
+13:52:27 balloons Drawing View1 43
+13:53:11 bom rows 61 first BOSCH_bottom_plate = 1
+13:53:27 labels 1 5
+13:53:27 SHEET Step 1
+13:53:49 labels 2 7
+13:53:49 SHEET Step 2
+13:54:18 labels 3 9
+13:54:19 SHEET Step 3
+13:54:46 labels 4 10
+13:54:47 SHEET Step 4
+13:56:03 labels 5 22
+13:56:05 SHEET Step 5
+13:56:28 labels 6 10
+13:56:28 SHEET Step 6
+13:56:42 labels 7 4
+13:56:42 SHEET Step 7
+13:56:58 labels 8a 4
+13:57:15 labels 8b 4
+13:57:16 SHEET Step 8
+13:57:46 labels 9a 13
+13:57:47 SHEET Step 9 front
+13:58:18 labels 9b 13
+13:58:19 SHEET Step 9 rear
+13:59:13 GUIDE saved True True
+13:59:25 SHEET RR27-TB-01 scale 0.5
+13:59:29 SHEET RR27-TB-02a scale 2
+13:59:32 SHEET RR27-TB-02b scale 2
+13:59:36 SHEET RR27-TB-03 scale 1
+13:59:40 SHEET RR27-TB-04 scale 1
+13:59:45 SHEET RR27-TB-05 scale 1
+13:59:49 SHEET RR27-TB-05s scale 2
+13:59:53 SHEET RR27-TB-06 scale 2
+13:59:59 SHEET RR27-TB-07 scale 1
+14:00:04 SHEET RR27-TB-09 scale 1
+14:00:08 SHEET RR27-TB-10a scale 1
+14:00:13 SHEET RR27-TB-10b scale 1
+14:00:18 SHEET RR27-TB-10c scale 0.5
+14:00:24 SHEET RR27-TB-11 scale 2
+14:00:29 SHEET RR27-TB-12 scale 2
+14:00:34 SHEET RR27-TB-13 scale 2
+14:00:39 SHEET RR27-TB-14 scale 2
+14:00:44 SHEET RR27-TB-15 scale 2
+14:00:49 SHEET RR27-TB-16 scale 1
+14:00:55 SHEET RR27-TB-17 scale 1
+14:01:00 SHEET RR27-TB-J1 scale 1
+14:01:29 DRAW sheets True True
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to SA_TB_mounts.SLDASM True
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bottom_plate.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_upper_deck.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_rear_shock_tower.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_bumper_holder.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BOSCH_standoff_M3x20.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-01_main_deck.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-13_module_plate.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-06_imu_mount.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-07_nose_module.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-15_urm37_holder.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10a_post_140.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-10b_post_100.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to D435i_A.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M3.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x10_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x16_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x6_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nut_M3.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_sleeve_32x5x4.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_quarter20_tripod.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x12_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to JETSON_OrinNano_base.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to JETSON_OrinNano_board.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to JETSON_OrinNano_ports.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to JETSON_OrinNano_heatsink_fan.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to UPS_ModuleC_board.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to UPS_ModuleC_cells.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to UPS_ModuleC_holder.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to UPS_ModuleC_components.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to Nucleo_F401RE.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_bosch_power_board.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to EL_URM37.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to BNO085_Adafruit_4754.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x25_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_nyloc_M3.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x8_CSK.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M25.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_insert_M2.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M2x6_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x6_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x30_CSK.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_washer_M3.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x8_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M3x20_SHCS.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-16_ups_frame.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to RR27-TB-17_jetson_frame.SLDPRT False
+14:01:39 point RR27-TB_ASSEMBLY_GUIDE.SLDDRW to HW_M25x12_SHCS.SLDPRT False
+14:01:39 point RR27-TB_drill_holes.SLDDRW to BOSCH_bottom_plate.SLDPRT True
+14:01:39 point RR27-TB_part_sheets.SLDDRW to RR27-TB-01_main_deck.SLDPRT True
+14:01:39 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02a_right_leg_rear.SLDPRT True
+14:01:39 point RR27-TB_part_sheets.SLDDRW to RR27-TB-02b_right_leg_front.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-03_jetson_tray.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-04_power_board_tray.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05_nucleo_tray.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-05s_nucleo_spacer.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-06_imu_mount.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-07_nose_module.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-09_rear_saddle.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10a_post_140.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10b_post_100.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-10c_post_220.SLDPRT True
+14:01:40 point RR27-TB_part_sheets.SLDDRW to RR27-TB-11_camera_carriage.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-12_d435i_cradle.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-13_module_plate.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-14_pitch_wedge.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-15_urm37_holder.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-16_ups_frame.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-17_jetson_frame.SLDPRT True
+14:01:41 point RR27-TB_part_sheets.SLDDRW to RR27-TB-J1_drill_jig.SLDPRT True
+14:01:43 REFERENCES 257 outside or missing 234
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\BOSCH_bottom_plate.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\BOSCH_upper_deck.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\BOSCH_rear_shock_tower.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\BOSCH_bumper_holder.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\BOSCH_standoff_M3x20.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\RR27-TB-01_main_deck.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\RR27-TB-02a_right_leg_rear.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\RR27-TB-02b_right_leg_front.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\RR27-TB-03_jetson_tray.SLDPRT
+14:01:43   BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM > C:\Windows\TEMP\claude\s\941851546672\scratchpad\sw_full\RR27-TB-04_power_board_tray.SLDPRT
+14:03:06 DRAWING RR27-TB_ASSEMBLY_GUIDE.SLDDRW opens True sheets 12 errors 0
+14:03:12 DRAWING RR27-TB_drill_holes.SLDDRW opens True sheets 1 errors 0
+14:03:21 DRAWING RR27-TB_part_sheets.SLDDRW opens True sheets 21 errors 0

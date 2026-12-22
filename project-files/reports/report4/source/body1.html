@@ -1,0 +1,80 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 4</div>
+<div class="title">Autonomy Software Dossier<br>The Jetson Stack</div>
+<div class="rule"></div>
+<div class="sub">Dissecting the BFMC Brain, the upgrades a 3D off-road race needs, and a CNN vs classical vision study</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy), Report 2 (Team Operating System) and Report 3 (Vehicle Development Dossier, with the TEAMDISCUSSION decisions)<br>
+Prepared from a line-by-line reading of the BFMC 2026 Brain repository (26 packages, ~14,800 lines of C++/CUDA), the Embedded interface, the team’s own <code>software/</code> simulators, the PR 1 paper survey, the PR 2 lab-track plan and current primary sources<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+Samarth’s BFMC Brain is the right skeleton and the wrong body for Seoul. Its architecture (ROS 2 Humble, C++ composable nodes, lifecycle management, a command arbiter between planner and wheels, a firmware deadman) is better engineered than most student stacks and should be forked, not rewritten. But almost everything it perceives and plans was built for a slow, flat, lane-marked city: painted-lane geometry in pixels, flat-ground free space, an IMU-only planar EKF that reports zero speed, a fixed mission graph, and a controller that steers by NMPC but sets throttle open-loop. The ICRA car is ten times faster on 3D terrain with no lane markings, so the work is: fix the interfaces first, close the speed loop with wheel and VESC data, localise with stereo-inertial VIO, perceive geometry from depth before reaching for CNNs, and plan a raceline from a mapping lap. Prove each step on the lab track against the gates V0–V6.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 4 is the software companion to Report 3. Report 3 decided what the car is; this report decides what runs on its Jetson. It has three jobs, in the order Samarth asked for them: (1) dissect the BFMC 2026 Brain he wrote, honestly, file by file, and say what carries over; (2) explain how the new hardware and the 3D race change the software; (3) settle the perception question (CNN or classical vision) with a study plan the team can run on its own lab track, then turn everything into a prioritised backlog tied to the programme gates.</p>
+<p>Lanes: the STM32 firmware, the who-controls-what split, VESC torque compliance and the kill chain are Report 5. The lab track as a test instrument is Report 6. Test cards, statistics and regression gates are Report 7. This report only touches the Embedded repository at its interface (<code>ControlCommand</code>, rates, deadman). Citations of the form <code>path/file.cpp:120–140</code> point into Samarth’s Brain repository (release <code>v1.0.0-bfmc-2026</code>, commit <code>36f43d3</code>) unless another repository is named.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Read directly in the code, a datasheet, an official source or a team file, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>A planning estimate, a benchmark from different hardware, or a code reading that Samarth should confirm before we act on it.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and the code or a primary source, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics, rates or indirect evidence; not measured.</td></tr></table>
+<p class="small">A note on tone. Samarth asked for his code to be taken apart. Where this report says something is wrong it means “wrong for the code as released, as we read it”; several items may have been handled in a binary or a Python prototype that is not in the public release. Those are marked VERIFY and collected as questions in Section 11.</p>
+
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary: ten recommendations, decisions, top risks</td></tr>
+<tr><td class="n">1</td><td>The BFMC Brain as built: architecture, nodes, topics, every subsystem</td></tr>
+<tr><td class="n">2</td><td>Quality review and the findings that matter</td></tr>
+<tr><td class="n">3</td><td>Keep, change, drop: the package-by-package verdict</td></tr>
+<tr><td class="n">4</td><td>What the new hardware and the 3D race change (sensors, dynamics, compute, JetPack/ROS, Isaac ROS)</td></tr>
+<tr><td class="n">5</td><td>Perception study: CNN vs classical computer vision, with an experiment plan</td></tr>
+<tr><td class="n">6</td><td>State estimation and localisation in 3D</td></tr>
+<tr><td class="n">7</td><td>Planning and control: raceline, speed, NMPC, head-to-head, latency</td></tr>
+<tr><td class="n">8</td><td>Racing intelligence and supervision</td></tr>
+<tr><td class="n">9</td><td>The team’s own simulators and code, and the target architecture</td></tr>
+<tr><td class="n">10</td><td>Code upgrade backlog (P0/P1/P2), engineering practice, roadmap per gate</td></tr>
+<tr><td class="n">11</td><td>Decisions, risks, conflicts and questions for Samarth</td></tr>
+<tr><td class="n">A</td><td>Appendix: sources and what was read</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The ICRA 2027 race is the first RoboRacer 3D race: the same 1/10 class, a stereo depth camera and IMU instead of a 2D LiDAR, and an explicit emphasis on visual-inertial odometry and 3D SLAM. <span class="lab C">CONFIRMED</span> (organiser /3d teaser, 10 Dec 2026). The team already owns a working camera-first autonomy stack: Samarth’s BFMC 2026 Brain, which ran the team’s car on an Orin Nano with a D435i, the same compute and camera family as Car2. That is a real head start. The question is what to keep.</p>
+<p>Reading every package gives a clear answer. The <b>platform layer</b> (ROS 2 Humble, CycloneDDS, composable perception container with intra-process transport, nav2 lifecycle manager, CUDA-accelerated image path, TensorRT detector wrapper, ByteTrack tracker, safety supervisor, health telemetry, firmware deadman) is sound and transfers. The <b>task layer</b> (lane geometry, sign FSM, GraphML mission, V2X, flat-ground free space, planar IMU-only EKF, open-loop speed) is BFMC-specific and must be replaced. Between the two sit eight concrete defects that should be fixed before the code drives the Slash (Section 2.2): most importantly a units mismatch between lane geometry (image pixels) and the local planner (metres), two publishers fighting over <code>/safety/emergency_stop</code>, colour boxes projected through an unaligned depth image, and messages with no timestamps or frames.</p>
+<div class="box"><div class="t">The ten recommendations of this report</div>
+<ol style="margin-bottom:0">
+<li><b>Fork the Brain as the base of the team <code>autonomy</code> repository</b> (Report 2 layout). Keep its architecture and safety pattern; move the BFMC city packages to a legacy folder. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Freeze JetPack 6.2.x + Ubuntu 22.04 + ROS 2 Humble + Isaac ROS 3.2 through ICRA</b> (canon decision 11). JetPack 7.2 with Jazzy and Isaac ROS 4.6 now supports Orin, and Humble reaches end of life in May 2027, but the organisers’ off-road simulator is Humble and a mid-season OS migration is pure risk. <span class="lab R">RECOMMENDED</span></li>
+<li><b>P0 interface fixes before the first Slash lap</b>: stamped, framed messages; metres in <code>base_link</code> everywhere; one owner per safety topic; aligned depth and extrinsics from TF; a safe stop that brakes. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Close the speed loop.</b> Hall encoder plus VESC eRPM into the estimator and the controller; delete the open-loop speed estimate (<code>trajectory_controller_node.cpp:230–231</code>). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Localise with cuVSLAM stereo-inertial on the D435i IR pair</b>, fused with wheel speed and the BNO085 in a 3D <code>robot_localization</code> EKF with slip and airborne gating; mapping lap first, localisation-only race laps. OpenVINS and ORB-SLAM3 as offline baselines. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Perception is geometry-first, CNN where it wins.</b> Depth gives the 2.5D terrain grid, walls and obstacles; a YOLO-n detector for opponents; a light segmentation net for boundary and surface only if experiments E1–E4 show it beats the classical baseline. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Plan a raceline from the mapping lap</b> with a 3D speed profile (friction circle, slope, crest lift-off, landing) and online velocity replanning driven by a grip map (Samarth’s Scenario E, formalised in Figure 4). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Drive with MAP/pure pursuit first, earn the NMPC.</b> Samarth’s NMPC is a good start but only steers; NMPC v2 (constraints in the QP, measured speed, 50 Hz) replaces pure pursuit only if it wins the A/B test after V4. <span class="lab R">RECOMMENDED</span></li>
+<li><b>A race supervisor with a DEGRADED mode</b>: when VIO confidence drops the car keeps going at reduced speed on odometry and a depth corridor instead of stopping. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Engineering discipline from week one</b>: CI with <code>colcon test</code>, always-on rosbag2 (MCAP), YAML parameters per vehicle, replay tests in sim time, an event-driven chain with a measured photon-to-PWM budget of about 50 ms. <span class="lab R">RECOMMENDED</span></li>
+</ol></div>
+
+<h3>Decisions requested from the team</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:34%">Decision</th><th style="width:40%">Recommendation</th><th>By gate</th></tr>
+<tr><td>D1</td><td>Base of the race software</td><td>Fork BFMC Brain; legacy-folder the city packages</td><td>V0 (20 Dec)</td></tr>
+<tr><td>D2</td><td>OS / ROS distribution</td><td>JetPack 6.2.x, Humble, Isaac ROS 3.2; no migration before ICRA</td><td>V0</td></tr>
+<tr><td>D3</td><td>Message contract v2 (headers, units, frames)</td><td>Adopt Section 10 list; version the <code>*_msgs</code> package</td><td>V1 (15 Jan)</td></tr>
+<tr><td>D4</td><td>Primary localisation</td><td>cuVSLAM stereo-inertial + robot_localization EKF</td><td>V3 (20 Feb)</td></tr>
+<tr><td>D5</td><td>Perception split CNN/classical</td><td>Decide from E1–E4 results with the pass criteria in Section 5.5</td><td>V4 (10 Mar)</td></tr>
+<tr><td>D6</td><td>Race controller</td><td>MAP/pure pursuit until NMPC v2 wins A/B by ≥3% median lap with no loss in clean-lap rate</td><td>V4, V6</td></tr>
+<tr><td>D7</td><td>Second camera</td><td>Only after V4, and only for a measured coverage gap (opponent behind/beside)</td><td>V4</td></tr>
+</table>
+
+<h3>Top risks</h3>
+<table>
+<tr><th style="width:30%">Risk</th><th style="width:12%">Likelihood / impact</th><th>Mitigation in this report</th></tr>
+<tr><td>VIO loses track on dark, textureless, reflective or fast sections, or after landings</td><td>High / High</td><td>Stereo-inertial with IR pair, emitter strategy test, wheel + IMU dead reckoning, DEGRADED mode (Sections 6, 8)</td></tr>
+<tr><td>Software not driving the stock Slash by V1b (31 Jan)</td><td>Medium / High</td><td>P0 backlog limited to 12 items; MAP/pure pursuit baseline; Car1 laps by V1</td></tr>
+<tr><td>Latency at 5+ m/s: the BFMC timer chain is ~150 ms (0.75 m of travel)</td><td>High / Medium</td><td>Event-driven chain, stamps, measured budget ≤60 ms (Section 7.6)</td></tr>
+<tr><td>GPU/CPU/thermal saturation on the 8 GB Orin Nano Super</td><td>Medium / High</td><td>Compute budget (Figure 2), 25 W mode, headless OS, gated CNNs</td></tr>
+<tr><td>Small team spread over hardware and software</td><td>High / High</td><td>Backlog with owner roles and effort; CNN work only after the classical path drives</td></tr>
+</table>

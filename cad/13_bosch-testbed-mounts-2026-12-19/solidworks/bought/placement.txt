@@ -1,0 +1,12 @@
+jbase JETSON_OrinNano_base jpf 125.4 -18 29 -61 0 125.4 -1 0 0 0 -1 0 0 0 1
+jboard JETSON_OrinNano_board jpf 125.4 -18 29 -61 0 125.4 -1 0 0 0 -1 0 0 0 1
+jports JETSON_OrinNano_ports jpf 125.4 -18 29 -61 0 125.4 -1 0 0 0 -1 0 0 0 1
+jheat JETSON_OrinNano_heatsink_fan jpf 125.4 -18 29 -61 0 125.4 -1 0 0 0 -1 0 0 0 1
+ubrd UPS_ModuleC_board upf 113.8 -11.5 22.25 -61 0 113.8 -1 0 0 0 -1 0 0 0 1
+ucell UPS_ModuleC_cells upf 113.8 -11.5 22.25 -61 0 113.8 -1 0 0 0 -1 0 0 0 1
+uhold UPS_ModuleC_holder upf 113.8 -11.5 22.25 -61 0 113.8 -1 0 0 0 -1 0 0 0 1
+ucomp UPS_ModuleC_components upf 113.8 -11.5 22.25 -61 0 113.8 -1 0 0 0 -1 0 0 0 1
+nucleo Nucleo_F401RE nuc 90.74 72.87 13.76 97.0 0.44 90.74 0 -1 0 1 0 0 0 0 1
+powerboard EL_bosch_power_board pbt 87 38.5 -19.5 26.0 0 87 0 -1 0 1 0 0 0 0 1
+urm37 EL_URM37 cap 80.74 172 0.5 183.6 0.5 94.5 -1 0 0 0 -1 0 0 0 1
+bno085 BNO085_Adafruit_4754 imu 65.74 -9.58 -8.58 -12.12 -11.12 65.74 0 0 1 1 0 0 0 1 0

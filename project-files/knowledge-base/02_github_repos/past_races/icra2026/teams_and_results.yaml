@@ -1,0 +1,554 @@
+- id: 3
+  name: SAR
+
+- id: 5
+  name: HiPeRT Modena
+  lap_time: 22.2
+  consecutive_laps: 6
+  points: 22
+  cup: Master
+  position: 13
+  details:
+    Affiliation: UNIMORE
+    Team name: HiPeRT Modena
+    Weblink (optional):
+    Country: Italy
+    e-mail:
+    members:
+    - Alessandro Appio
+    - Federico Gavioli
+    - Luca Tagliatini
+    - Simone Bondi
+    hidden_members: 0
+
+- id: 7
+  name: Quick-Witted
+  lap_time: null
+  consecutive_laps: 0
+  points: 0.1
+  cup: Classic
+  position: 14
+  details:
+    Affiliation:
+    Team name: Quick-Witted
+    Weblink (optional):
+    Country: Netherlands
+    e-mail:
+    members:
+    - Karun Ashok Kumar
+    hidden_members: 0
+
+- id: 9
+  name: DeepSpeed
+  lap_time: 19.28
+  consecutive_laps: 12
+  points: 38
+  cup: Classic
+  position: 9
+  details:
+    Affiliation: Nanyang Technological University
+    Team name: DeepSpeed
+    Weblink (optional):
+    Country: Singapore
+    e-mail:
+    members:
+    hidden_members: 5
+
+- id: 10
+  name: ForzaETH
+  lap_time: 17.01
+  consecutive_laps: 14
+  points: 51.1
+  cup: Master
+  position: 9
+  details:
+    Affiliation: ETH Zürich
+    Team name: ForzaETH
+    Weblink (optional): <https://www.forzaeth.ch/>
+    Country: Switzerland
+    e-mail:
+    members:
+    hidden_members: 8
+
+- id: 11
+  name: WVU Mountaineers
+
+- id: 12
+  name: VAUL 2
+  lap_time: 18.69
+  consecutive_laps: 12
+  points: 43
+  cup: Classic
+  position: 1
+  details:
+    Affiliation: Université Laval
+    Team name:
+    Weblink (optional):
+    Country: Canada
+    e-mail:
+    members:
+    hidden_members: 5
+
+- id: 14
+  name: Ingenuity Labs Racing
+  lap_time: 19.717
+  consecutive_laps: 5
+  points: 20
+  cup: Classic
+  position: 13
+  details:
+    Affiliation: Queen's University - Ingenuity Labs
+    Team name:
+    Weblink (optional): <https://ingenuitylabs.queensu.ca/research/student-activities/ingenuity-labs-racing>
+    Country: Canada
+    e-mail:
+    members:
+    hidden_members: 7
+
+- id: 17
+  name: tron racing
+  lap_time: 21.92
+  consecutive_laps: 4
+  points: 14
+  cup: Classic
+  position: 3
+  details:
+    Affiliation: RobotX Workshops
+    Team name:
+    Weblink (optional): <https://robotxworkshops.tech/>
+    Country: Germany
+    e-mail:
+    members:
+    - Andrew Johnson
+    hidden_members: 0
+
+- id: 19
+  name: Quicksilver
+  lap_time: 24.811
+  consecutive_laps: 6
+  points: 16
+  cup: Classic
+  position: 5
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - N.N.
+    - N.N.
+    - Marko Krejovic
+    - Lara Stevanovic
+    - Aatu Voutilainen
+    - Chaeran Yoo
+    hidden_members: 0
+
+- id: 20
+  name: Brake Check Buddies
+  lap_time: 20.76
+  consecutive_laps: 6
+  points: 21.1
+  cup: Classic
+  position: 2
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - N.N.
+    - N.N.
+    - N.N.
+    - N.N.
+    - Anton Kuznetsov
+    - Simon Boenigk
+    hidden_members: 0
+
+- id: 21
+  name: SummerArcBoys
+  lap_time: 19.7
+  consecutive_laps: 4
+  points: 19
+  cup: Classic
+  position: 11
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - N.N.
+    - Bugra Gulbeyaz
+    - N.N.
+    - N.N.
+    - N.N.
+    hidden_members: 0
+
+- id: 22
+  name: 404_DriverNotFound
+  lap_time: 18.868
+  consecutive_laps: 9
+  points: 36
+  cup: Master
+  position: 10
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - Alexander Wieser
+    - N.N.
+    - Elias Eckermann
+    - N.N.
+    - Yanislav Velikov
+    - N.N.
+    hidden_members: 0
+
+- id: 23
+  name: ARC RIDERS
+  lap_time: 22.639
+  consecutive_laps: 10
+  points: 25
+  cup: Master
+  position: 12
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - Marcel Menzel
+    - N.N.
+    - Matthias Fritz Schmiegel
+    - N.N.
+    - Tim Lippert
+    - N.N.
+    hidden_members: 0
+
+- id: 24
+  name: Min Verstappen
+  lap_time: 19.43
+  consecutive_laps: 11
+  points: 33
+  cup: Master
+  position: 8
+  details:
+    Affiliation: TU Wien
+    Team name:
+    Weblink (optional):
+    Country: Austria
+    e-mail:
+    members:
+    - N.N.
+    - Matthias Wöckinger
+    - Benjamin Mandl
+    - N.N.
+    - Robin Dheilly
+    - Daniel Pappalardo
+    hidden_members: 0
+
+- id: 25
+  name: flyby
+  lap_time: 18.85
+  consecutive_laps: 3
+  points: 23
+  cup: Master
+  position: 6
+  details:
+    Affiliation: 	robo4you/ TU Wien/ Flyby Racing GesbR
+    Team name: flyby
+    Weblink (optional): <https://robo4you.at/> and <https://flyby-racing.dev/>
+    Country: Austria
+    e-mail:
+    members:
+    - Joel Klimont
+    - Jakob Buchsteiner
+    - Moritz Taferner
+    - Jakob Kampichler
+    - Sebastian Manger
+    - Maria Malshakova
+    hidden_members: 0
+
+- id: 26
+  name: NOVA
+
+- id: 27
+  name: LAMARRacing
+  lap_time: 14.59
+  consecutive_laps: 14
+  points: 54
+  cup: Master
+  position: 4
+  details:
+    Affiliation: University of Bonn
+    Team name:
+    Weblink (optional):
+    Country: Germany
+    e-mail:
+    members:
+    hidden_members: 6
+
+- id: 29
+  name: RCV-FORMULA
+  lap_time: 23.38
+  consecutive_laps: 5
+  points: 14.1
+  cup: Classic
+  position: 12
+  details:
+    Affiliation: Inha-University
+    Team name:
+    Weblink (optional):
+    Country: South Korea
+    e-mail:
+    members:
+    - Bomena Kim
+    - Yebin Lee
+    hidden_members: 0
+
+- id: 31
+  name: UBM-Atlas
+  lap_time: 18.52
+  consecutive_laps: 12
+  points: 44
+  cup: Master
+  position: 2
+  details:
+    Affiliation: University of Bologna
+    Team name:
+    Weblink (optional):
+    Country: Italy
+    e-mail:
+    members:
+    hidden_members: 2
+
+- id: 32
+  name: UBM-Tom
+  lap_time: 17.78
+  consecutive_laps: 13
+  points: 48
+  cup: Master
+  position: 3
+  details:
+    Affiliation: University of Bologna
+    Team name:
+    Weblink (optional):
+    Country: Italy
+    e-mail:
+    members:
+    hidden_members: 2
+
+- id: 33
+  name: ASU F1TENTH
+
+- id: 34
+  name: RAM
+
+- id: 35
+  name: Sagol
+  lap_time: 38.33
+  consecutive_laps: 6
+  points: 12
+  cup: Classic
+  position: 7
+  details:
+    Affiliation:
+    Team name:
+    Weblink (optional):
+    Country: South Korea
+    e-mail:
+    members:
+    - JoonCheol Park
+    - Jiyul Park
+    hidden_members: 0
+
+- id: 37
+  name: Same Mess Again
+  lap_time: null
+  consecutive_laps: 0
+  points: 0
+  details:
+    Affiliation:
+    Team name:
+    Weblink (optional):
+    Country: India
+    e-mail:
+    members:
+    - Anand George
+    - Manu Madhu Pillai
+    hidden_members: 0
+
+- id: 38
+  name: VAUL 1
+  lap_time: 19.239
+  consecutive_laps: 11
+  points: 36.1
+  cup: Master
+  position: 7
+  details:
+    Affiliation: Université Laval
+    Team name:
+    Weblink (optional): <https://vaul.fsg.ulaval.ca/>
+    Country: Canada
+    e-mail:
+    members:
+    hidden_members: 5
+
+- id: 41
+  name: JKU-ITS
+  lap_time: 24.972
+  consecutive_laps: 7
+  points: 20.1
+  cup: Classic
+  position: 10
+  details:
+    Affiliation: Department Intelligent Transport Systems, JKU
+    Team name:
+    Weblink (optional): <https://www.jku.at/en/intelligent-transport-systems/>
+    Country: Austria
+    e-mail:
+    members:
+    - Aida Rostamza
+    - Joshua Cherian Varughese
+    - Gaspar Alejandro Garcia Gutierrez
+    hidden_members: 0
+
+- id: 42
+  name: Arcus
+  lap_time: 21.76
+  consecutive_laps: 3
+  points: 12
+  cup: Classic
+  position: 8
+  details:
+    Affiliation: Université de Sherbrooke
+    Team name:
+    Weblink (optional): <https://www.linkedin.com/company/arcus-robotique-udes/>
+    Country: Canada
+    e-mail:
+    members:
+    hidden_members: 6
+
+- id: 43
+  name: Scuderia Segfault
+  lap_time: 19.308
+  consecutive_laps: 11
+  points: 34
+  cup: Master
+  position: 11
+  details:
+    Affiliation: TU Wien
+    Team name: Scuderia Segfault
+    Weblink (optional): <https://scuderia-segfault.at/>
+    Country: Austria
+    members:
+    - N.N.
+    - Agnes Poks
+    - N.N.
+    - Yelyzaveta Nikolaieva
+    - N.N.
+    - Piet Kaul
+
+- id: 46
+  name: UPenn Autonomous Racing
+  lap_time: 16.179
+  consecutive_laps: 14
+  points: 52
+  cup: Master
+  position: 5
+  details:
+    Affiliation: University of Pennsylvania
+    Team name:
+    Weblink (optional):
+    Country: United States
+    e-mail:
+    members:
+    hidden_members: 2
+
+- id: 47
+  name: Celeritas
+  lap_time: 19.031
+  consecutive_laps: 3
+  points: 21
+  cup: Master
+  position: 14
+  details:
+    Affiliation: German International University in Berlin
+    Team name:
+    Weblink (optional):
+    Country: Germany
+    e-mail:
+    members:
+    - Fam Shihata
+    - George Halim
+    - Mohammed Abdelazim
+    - Karim Shousha
+    - Nada Mahmoud
+    hidden_members: 0
+
+- id: 48
+  name: E-yantra
+
+- id: 53
+  name: PhoenixRacing
+  lap_time: 32.060
+  consecutive_laps: 6
+  points: 14.2
+  cup: Classic
+  position: 4
+  details:
+    Affiliation: TU Dortmund University
+    Team name:
+    Weblink (optional):
+    Country: Germany
+    e-mail:
+    members:
+    hidden_members: 6
+
+- id: 54
+  name: UNICORN_Racing
+  lap_time: 15.94
+  consecutive_laps: 13
+  points: 51
+  cup: Master
+  position: 1
+  details:
+    Affiliation: Ulsan National Institute of Science and Technology
+    Team name:
+    Weblink (optional):
+    Country: South Korea
+    e-mail:
+    members:
+    hidden_members: 4
+
+- id: 57
+  name: NPU-TianRacer
+  lap_time: 35.282
+  consecutive_laps: 5
+  points: 10
+  cup: Classic
+  position: 6
+  details:
+    Affiliation: Northwestern Polytechnical University
+    Team name:
+    Weblink (optional):
+    Country: China
+    e-mail:
+    members:
+    - Kaixiao Ye
+    - Binhong Liu
+    - Linge Shi
+    - Xuanqi Xiang
+    - Xing Cheng
+    - Linghan Du
+    - Qingyu Wang
+    - Li’ao Deng
+    - Tong Zhang
+    - Tao Yang
+    hidden_members: 0

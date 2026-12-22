@@ -1,0 +1,97 @@
+Source: https://www.hobbywing.com/en/products/quicrunfusionse
+Captured 19 Dec 2026 (spec table, verbatim)
+
+Product Name
+Product Number
+Type
+Scale
+Brushed/Brushless
+Sensored/Sensorless
+Waterproof
+Specifications
+Cont./Peak Current
+Input Voltage
+BEC Output
+Motor KV
+Diameter/length of Motor
+Shaft diameter / exposed shaft length
+Motor Poles
+Wires & Connectors
+Input Wires
+Input Connectors
+ESC Programing via
+SET Button on ESC
+LED Program Box
+LCD G2 Program Box
+LCD PRO
+OTA Programmer
+Program Port
+Firmware
+Firmware Upgrade
+Size & Weight
+Size
+Weight
+Applications
+Vehicles
+Product Name
+QuicRun Fusion SE
+Product Number
+1200KV-30404318;1800KV-30404317
+Type
+Scale
+Brushed/Brushless
+Sensored/Sensorless
+Waterproof
+1/10
+th
+BL
+SD
+Waterproof
+Specifications
+Cont./Peak Current
+Input Voltage
+BEC Output
+Motor KV
+Diameter/length of Motor
+Shaft diameter / exposed shaft length
+Motor Poles
+40A/120A
+2-3S Lipo/6-9 Cell NiMH
+6V/7.4V@4A、6A peak
+Note:  7.4V voltage can be output only when using 3S Lipo
+1200KV & 1800KV
+36mm / 58.1mm
+3.175mm / 16.5mm
+4
+Wires & Connectors
+Input Wires
+Input Connectors
+Red-14AWG-200mm*1 / Black-14AWG-200mm*1
+XT60
+ESC Programing via
+SET Button on ESC
+LED Program Box
+LCD G2 Program Box
+LCD PRO
+OTA Programmer
+Program Port
+Not Supported
+Supported
+Not Supported
+Not Supported
+Not Supported
+Separate Program Port(switch position)
+Firmware
+Firmware Upgrade
+Not Supported
+Size & Weight
+Size
+Weight
+36X58.1mm
+201g (including wires&connectors)
+Applications
+Vehicles
+1/10
+th
+ rock crawler
+Support

@@ -34,7 +34,7 @@ SURFACES = dict(carpet=0.90, asphalt=0.80, turf=0.60, gravel=0.50, grass=0.42, w
 
 @dataclass
 class Feature:
-    kind: str                 # flat_top | wave | jump | curb | hill | bank | rough | surface
+    kind: str                 # flat_top | wave | jump | curb | kerb | hill | bank | rough | surface
     s0: float                 # start along the track (m)
     length: float             # extent along the track (m)
     height: float = 0.0       # m (bank: radians of tilt; rough: rms m)
@@ -91,6 +91,11 @@ class Terrain:
                 h += np.where(ins, f.height * np.sin(np.pi * u * f.n) ** 2 * side, 0.0)
             elif f.kind == "hill":              # long smooth roller, positive or negative
                 h += np.where(ins, f.height * 0.5 * (1 - np.cos(2 * np.pi * u * f.n)) * side, 0.0)
+            elif f.kind == "kerb":              # F1-style rumble kerb: ridges every 0.2 m inside a lateral band
+                ridge = 0.5 + 0.5 * np.sin(np.pi * ((S - f.s0) % Lt) / 0.2) ** 2
+                bevel = _smoothstep((D - f.d_lo) / 0.2) * _smoothstep((f.d_hi - D) / 0.2)   # sloped kerb edges
+                env = _smoothstep(u / 0.1) * _smoothstep((1 - u) / 0.1)
+                h += np.where(ins, f.height * ridge * bevel * env, 0.0)
             elif f.kind == "curb":
                 h += np.where(ins, f.height * np.sin(np.pi * u) * side, 0.0)
             elif f.kind == "jump":              # long take-off ramp, gap, short landing ramp

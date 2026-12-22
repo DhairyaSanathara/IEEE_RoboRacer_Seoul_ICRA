@@ -1,0 +1,6 @@
+// lists screw holes (cylindrical faces) and body boxes of an imported part, car axes of the part
+using System; using System.Linq; using SolidWorks.Interop.sldworks;
+class Probe{ [STAThread] static void Main(string[] a){ G.Connect(); int e=0,w=0; double lo=double.Parse(a[1]),hi=double.Parse(a[2]); var d=(IModelDoc2)G.sw.OpenDoc6(G.Root+@"bought\"+a[0]+".SLDPRT",1,1,"",ref e,ref w); int n=0;
+ foreach(IBody2 b in ((object[])((IPartDoc)d).GetBodies2(0,false)).Cast<IBody2>().OrderByDescending(q=>{var x=(double[])q.GetBodyBox(); return (x[3]-x[0])*(x[4]-x[1])+(x[5]-x[2])*(x[4]-x[1])+(x[3]-x[0])*(x[5]-x[2]);}).Take(a.Length>3?int.Parse(a[3]):6)){ var x=(double[])b.GetBodyBox(); Console.WriteLine("body "+(n++)+" "+b.Name+" x "+F(x[2])+".."+F(x[5])+" y "+F(x[0])+".."+F(x[3])+" z "+F(x[1])+".."+F(x[4]));
+  foreach(IFace2 f in (object[])b.GetFaces()){ var s=(ISurface)f.GetSurface(); if(!s.IsCylinder()) continue; var c=(double[])s.CylinderParams; double r=c[6]*1000; if(r<lo||r>hi) continue; Console.WriteLine("   r "+r.ToString("F2")+" at x "+F(c[2])+" y "+F(c[0])+" z "+F(c[1])+" axis "+c[5].ToString("F0")+" "+c[3].ToString("F0")+" "+c[4].ToString("F0")); } } G.sw.CloseDoc(d.GetTitle()); }
+ static string F(double v){ return (v*1000).ToString("F2"); } }

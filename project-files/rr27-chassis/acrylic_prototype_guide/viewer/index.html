@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RR27 prototype 3D viewer</title>
+<meta name="claude:search" content="Interactive 3D model of an RC race car prototype with laser-cut acrylic plates. Rotate and zoom the car, play the assembly step by step, pull the layers apart with an explode slider, and tap any part to see its name. Looks like a CAD viewer with a build-instructions sidebar.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#5b6670,#9aa6b1);--line:light-dark(#dfe4e8,#2a3138);--acc:#ffd84a;--blue:#2f8fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#view{position:relative;background:linear-gradient(#e8eef4,#ffffff);height:100vh}
+:root[data-theme=dark] #view{background:linear-gradient(#1b2229,#0d1115)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #view{background:linear-gradient(#1b2229,#0d1115)}}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#5b6670}
+#info{position:absolute;left:16px;bottom:16px;max-width:min(460px,calc(100% - 32px));background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:none;box-shadow:0 4px 16px #0002}
+#info b{display:block;font-size:16px}#info span{color:var(--mut);font-size:13px}
+aside{border-left:1px solid var(--line);padding:18px;overflow-y:auto;height:100vh}
+h1{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
+p.s{color:var(--mut);margin:0 0 14px;font-size:13px}
+h2{font-size:13px;margin:16px 0 6px;color:var(--mut);font-weight:700}
+.steps{display:grid;gap:6px}
+.steps button{text-align:left;font:inherit;padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button.on{background:var(--acc);color:#101418;border-color:var(--acc);font-weight:700}
+.steps button:focus-visible,input:focus-visible,.row button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;height:32px}
+label.t{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{font:inherit;padding:8px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.leg{display:grid;grid-template-columns:16px 1fr;gap:4px 8px;align-items:center;font-size:13px}.leg i{width:14px;height:14px;border-radius:3px;display:block}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:58vh auto;overflow:auto;height:auto}#view{height:58vh}aside{height:auto;border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="view"><div id="load">Loading 3D model…</div><div id="info"><b id="iname"></b><span id="ikind"></span></div></div>
+<aside>
+<h1>RR27 acrylic prototype</h1>
+<p class="s">Drag to rotate, scroll or pinch to zoom, right-drag to pan. Tap a part to see what it is. Front of the car points to the right at start.</p>
+<h2>Build step</h2>
+<div class="steps" id="steps"></div>
+<h2>Pull the layers apart</h2>
+<input type="range" id="exp" min="0" max="100" value="0" aria-label="Explode amount">
+<h2>Show</h2>
+<label class="t"><input type="checkbox" id="slash" checked> Traxxas Slash parts (wheels, diffs, shocks)</label>
+<label class="t"><input type="checkbox" id="hl" checked> Highlight the parts added in this step</label>
+<div class="row"><button id="vIso">3D view</button><button id="vSide">Side</button><button id="vTop">Top</button><button id="vFront">Front</button></div>
+<h2>Colours</h2>
+<div class="leg"><i style="background:#8ccdf7"></i>Laser-cut acrylic (our DXF)<i style="background:#fa8c26"></i>3D printed<i style="background:#dbb34d"></i>Standoffs<i style="background:#6a6f75"></i>Traxxas Slash parts<i style="background:#1f6b3a"></i>Electronics</div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const STEPS=['Full car','1. Slash drivetrain on CP01','2. Motor, servo, IMU, VESC, standoffs','3. Battery + strap CP06','4. Top deck CP02','5. Electronics deck CP08 + boards','6. Camera mast + cameras','7. Signature box','8. Bumper plate + foam'];
+const KIND={acrylic:'Laser-cut acrylic',print:'3D print',post:'Corner post',slash:'Traxxas Slash part (bought)',elec:'Electronics / hardware',hw:'Standoff (bought)'};
+const view=document.getElementById('view'),load=document.getElementById('load');
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));view.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,5,20000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(400,900,600);scene.add(dl);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.target.set(0,140,0);
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);
+let parts=[],step=0,exp=0;
+function size(){const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);
+const views={vIso:[750,520,700],vSide:[0,170,1250],vTop:[0,1300,1],vFront:[1250,200,0]};
+function setView(id){const v=views[id];cam.position.set(v[0],v[1],v[2]);ctl.target.set(20,130,0);ctl.update()}
+// car frame x fwd, y left, z up -> after root rotation: x right, z up becomes y, y left becomes -z
+setView('vIso');
+function apply(){const sh=document.getElementById('slash').checked,hl=document.getElementById('hl').checked;
+ for(const p of parts){const st=p.m.s;let vis=step===0||st<=step;if(p.m.kd==='slash'&&!sh)vis=false;p.o.visible=vis;
+  const e=p.m.e;p.o.position.set(p.x0+e[0]*exp,p.y0+e[1]*exp,p.z0+e[2]*exp);
+  const fade=hl&&step>0&&st<step;p.mat.opacity=fade?Math.min(p.op,0.25):p.op;p.mat.transparent=fade||p.op<1;p.mat.depthWrite=!(fade||p.op<1)}}
+const sb=document.getElementById('steps');sb.innerHTML=STEPS.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}">${s}</button>`).join('');
+sb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;step=+b.dataset.i;for(const x of sb.children)x.classList.toggle('on',x===b);apply()});
+document.getElementById('exp').addEventListener('input',e=>{exp=e.target.value/100;apply()});
+for(const id of ['slash','hl'])document.getElementById(id).addEventListener('change',apply);
+for(const id in views)document.getElementById(id).addEventListener('click',()=>setView(id));
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(),info=document.getElementById('info');let sel=null,down=null;
+ren.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ren.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=ren.domElement.getBoundingClientRect();
+ mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
+ const hit=ray.intersectObjects(parts.filter(p=>p.o.visible).map(p=>p.o),false)[0];
+ if(sel){sel.mat.emissive.setHex(0);sel=null}
+ if(!hit){info.style.display='none';return}
+ sel=parts.find(p=>p.o===hit.object);sel.mat.emissive.setHex(0x553300);
+ document.getElementById('iname').textContent=sel.m.k+': '+sel.m.nm;document.getElementById('ikind').textContent=KIND[sel.m.kd]+' · build step '+sel.m.s;info.style.display='block'});
+Promise.all([fetch('meta.json').then(r=>r.json()),fetch('model_glb_base64.txt').then(r=>r.text()).then(t=>new Promise((res,rej)=>{load.textContent='Building 3D model…';const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);new THREE.GLTFLoader().parse(u.buffer,'',res,rej)}))]).then(([meta,g])=>{
+ const by={};meta.forEach(m=>by[m.n]=m);
+ g.scene.traverse(o=>{if(!o.isMesh)return;const m=by[o.name]||by[o.parent&&o.parent.name];if(!m)return;
+  o.material=o.material.clone();const p={o,m,mat:o.material,op:o.material.opacity,x0:o.position.x,y0:o.position.y,z0:o.position.z};parts.push(p)});
+ root.add(g.scene);load.remove();apply()}).catch(e=>{load.textContent='The 3D model did not load: '+e})
+function loop(){requestAnimationFrame(loop);ctl.update();ren.render(scene,cam)}size();loop();
+}
+</script></body></html>

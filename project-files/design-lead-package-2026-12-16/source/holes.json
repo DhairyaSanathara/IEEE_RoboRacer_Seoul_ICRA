@@ -1,0 +1,1344 @@
+{
+ "CP01": {
+  "name": "Bottom plate (main chassis)",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 3.0 mm (alt: 6061-T6 4 mm)",
+   "process": "CNC routed (2D), countersinks",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "Edges sanded/sealed with CA",
+   "note": "Replaces the moulded Slash tub 6822"
+  },
+  "holes": [
+   [
+    122,
+    32,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    122,
+    -32,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    108,
+    40,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    108,
+    -40,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    -122,
+    32,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    -122,
+    -32,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    -108,
+    40,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    -108,
+    -40,
+    4.3,
+    "csk",
+    "M4 FCS up into bulkhead/skid"
+   ],
+   [
+    100,
+    20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    100,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -124,
+    20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -124,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -20,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -116,
+    56,
+    3.2,
+    "csk",
+    "M3 FCS into battery post"
+   ],
+   [
+    44,
+    56,
+    3.2,
+    "csk",
+    "M3 FCS into battery post"
+   ],
+   [
+    44,
+    35,
+    3.2,
+    "csk",
+    "M3 FCS into servo block"
+   ],
+   [
+    96,
+    35,
+    3.2,
+    "csk",
+    "M3 FCS into servo block"
+   ],
+   [
+    -93,
+    0,
+    3.2,
+    "csk",
+    "M3 FCS into motor mount foot"
+   ],
+   [
+    -85,
+    8,
+    3.2,
+    "csk",
+    "M3 FCS into motor mount foot"
+   ],
+   [
+    -11.0,
+    -34.0,
+    3.2,
+    "csk",
+    "M3 FCS into IMU base CP12 (tapped)"
+   ],
+   [
+    19.0,
+    -34.0,
+    3.2,
+    "csk",
+    "M3 FCS into IMU base CP12 (tapped)"
+   ],
+   [
+    -11.0,
+    -45.0,
+    3.0,
+    "ream 3 H7",
+    "dowel pin 3 m6 x 8 locating IMU base CP12"
+   ],
+   [
+    19.0,
+    -23.0,
+    3.0,
+    "ream 3 H7",
+    "dowel pin 3 m6 x 8 locating IMU base CP12"
+   ],
+   [
+    41,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into heat-set insert, encoder bracket CP14"
+   ],
+   [
+    55,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into heat-set insert, encoder bracket CP14"
+   ]
+  ]
+ },
+ "CP02": {
+  "name": "Top deck / upper brace (replaces tie bars 6823 F+R)",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 2.5 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "Edges sanded/sealed with CA",
+   "note": "Ends copy the tie-bar holes: VERIFY on the diff housings"
+  },
+  "holes": [
+   [
+    146.0,
+    22,
+    3.2,
+    "thru",
+    "M3x10 BCS into diff housing (was tie bar)"
+   ],
+   [
+    146.0,
+    -22,
+    3.2,
+    "thru",
+    "M3x10 BCS into diff housing (was tie bar)"
+   ],
+   [
+    162.0,
+    26,
+    3.2,
+    "thru",
+    "M3 BCS into diff housing (was tie bar)"
+   ],
+   [
+    162.0,
+    -26,
+    3.2,
+    "thru",
+    "M3 BCS into diff housing (was tie bar)"
+   ],
+   [
+    -146.0,
+    22,
+    3.2,
+    "thru",
+    "M3x10 BCS into diff housing (was tie bar)"
+   ],
+   [
+    -146.0,
+    -22,
+    3.2,
+    "thru",
+    "M3x10 BCS into diff housing (was tie bar)"
+   ],
+   [
+    -162.0,
+    26,
+    3.2,
+    "thru",
+    "M3 BCS into diff housing (was tie bar)"
+   ],
+   [
+    -162.0,
+    -26,
+    3.2,
+    "thru",
+    "M3 BCS into diff housing (was tie bar)"
+   ],
+   [
+    100,
+    20,
+    3.2,
+    "thru",
+    "M3 M-F standoff (to CP08) threads through into the plate standoff"
+   ],
+   [
+    100,
+    -20,
+    3.2,
+    "thru",
+    "M3 M-F standoff (to CP08) threads through into the plate standoff"
+   ],
+   [
+    -124,
+    20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -124,
+    -20,
+    3.2,
+    "csk",
+    "M3 FCS into deck standoff"
+   ],
+   [
+    -20,
+    -20,
+    3.2,
+    "thru",
+    "M3 M-F standoff (to CP08) threads through into the plate standoff"
+   ],
+   [
+    -28,
+    21,
+    3.2,
+    "thru",
+    "M3 male thread of M-F standoff to CP08, nylock nut below"
+   ],
+   [
+    -100,
+    22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock, signature box floor CP11a"
+   ],
+   [
+    -100,
+    -22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock, signature box floor CP11a"
+   ],
+   [
+    -45,
+    22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock, signature box floor CP11a"
+   ],
+   [
+    -45,
+    -22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock, signature box floor CP11a"
+   ]
+  ]
+ },
+ "CP03": {
+  "name": "Motor mount, L bracket (540 motor, slotted for gear mesh)",
+  "mfg": {
+   "material": "Aluminium 6061-T6 (or 7075-T6)",
+   "process": "CNC milled, 2 setups",
+   "qty": 1,
+   "thick": 5,
+   "finish": "Black anodised",
+   "note": "Front bearing seat for the slipper shaft (Traxxas 5119 10x15x4)"
+  },
+  "holes": [
+   [
+    -28.8,
+    60.5,
+    3.2,
+    "slot 6",
+    "M3 motor screw, slot for mesh"
+   ],
+   [
+    -28.8,
+    35.5,
+    3.2,
+    "slot 6",
+    "M3 motor screw, slot for mesh"
+   ],
+   [
+    -28.8,
+    48.0,
+    13,
+    "slot 6",
+    "motor boss clearance"
+   ],
+   [
+    0,
+    48.0,
+    15,
+    "bore H7",
+    "bearing seat 10x15x4, H7 through"
+   ],
+   [
+    -93,
+    0,
+    2.5,
+    "tap M3",
+    "foot, from plate"
+   ],
+   [
+    -85,
+    8,
+    2.5,
+    "tap M3",
+    "foot, from plate"
+   ]
+  ]
+ },
+ "CP05a": {
+  "name": "Servo mount block",
+  "mfg": {
+   "material": "Aluminium 6061-T6",
+   "process": "CNC milled",
+   "qty": 2,
+   "thick": 20,
+   "finish": "Black anodised",
+   "note": "Two identical blocks (order qty 2 of one drawing). Standard servo 20 mm wide, tabs at z 49"
+  },
+  "holes": [
+   [
+    44,
+    35,
+    2.5,
+    "tap M3 x8 deep",
+    "bottom, from plate"
+   ],
+   [
+    46.5,
+    30,
+    2.5,
+    "tap M3 x8 deep",
+    "top, servo tab"
+   ],
+   [
+    46.5,
+    40,
+    2.5,
+    "tap M3 x8 deep",
+    "top, servo tab"
+   ]
+  ]
+ },
+ "CP05b": {
+  "name": "Servo mount block",
+  "mfg": {
+   "material": "Aluminium 6061-T6",
+   "process": "CNC milled",
+   "qty": 0,
+   "thick": 20,
+   "finish": "Black anodised",
+   "note": "Same part as CP05a (qty counted there)"
+  },
+  "holes": [
+   [
+    96,
+    35,
+    2.5,
+    "tap M3 x8 deep",
+    "bottom, from plate"
+   ],
+   [
+    93.5,
+    30,
+    2.5,
+    "tap M3 x8 deep",
+    "top, servo tab"
+   ],
+   [
+    93.5,
+    40,
+    2.5,
+    "tap M3 x8 deep",
+    "top, servo tab"
+   ]
+  ]
+ },
+ "CP06": {
+  "name": "Battery hold-down strap",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 2.0 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 2.0,
+   "finish": "Edges sanded",
+   "note": "Sits on 2 x M3 standoffs 26 mm; 3S 5000 mAh pack 139x47x26 (VERIFY your pack height)"
+  },
+  "holes": [
+   [
+    -116,
+    56,
+    3.2,
+    "thru",
+    "M3 BCS + washer into standoff"
+   ],
+   [
+    44,
+    56,
+    3.2,
+    "thru",
+    "M3 BCS + washer into standoff"
+   ]
+  ]
+ },
+ "CP07a": {
+  "name": "Battery end stop",
+  "mfg": {
+   "material": "PETG (or TPU 95A)",
+   "process": "3D printed, 4 walls, 40 % infill",
+   "qty": 1,
+   "thick": null,
+   "finish": "",
+   "note": "Glued + 2 x M3 through the plate grid is optional"
+  },
+  "holes": []
+ },
+ "CP07b": {
+  "name": "Battery end stop",
+  "mfg": {
+   "material": "PETG (or TPU 95A)",
+   "process": "3D printed, 4 walls, 40 % infill",
+   "qty": 1,
+   "thick": null,
+   "finish": "",
+   "note": "Glued + 2 x M3 through the plate grid is optional"
+  },
+  "holes": []
+ },
+ "CP08": {
+  "name": "Electronics deck (Jetson, STM32, camera HAT, mast)",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 3.0 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "Edges sanded/sealed with CA",
+   "note": "On 6 x M3x10 M-F standoffs on CP02. Front part narrowed for wheel lock + bump (VERIFY)"
+  },
+  "holes": [
+   [
+    -28,
+    21,
+    3.2,
+    "csk_top",
+    "M3 FCS flush (under the Jetson carrier base) into M-F standoff"
+   ],
+   [
+    -20,
+    -20,
+    3.2,
+    "thru",
+    "M3 BCS into M-F standoff from CP02"
+   ],
+   [
+    100,
+    20,
+    3.2,
+    "thru",
+    "M3 BCS into M-F standoff from CP02"
+   ],
+   [
+    100,
+    -20,
+    3.2,
+    "thru",
+    "M3 BCS into M-F standoff from CP02"
+   ],
+   [
+    69.5,
+    74.4,
+    2.7,
+    "thru",
+    "M2.5 screw up into the Waveshare carrier base (92 x 58, maker STEP)"
+   ],
+   [
+    69.5,
+    16.4,
+    2.7,
+    "thru",
+    "M2.5 screw up into the Waveshare carrier base (92 x 58, maker STEP)"
+   ],
+   [
+    -22.5,
+    74.4,
+    2.7,
+    "thru",
+    "M2.5 screw up into the Waveshare carrier base (92 x 58, maker STEP)"
+   ],
+   [
+    -22.5,
+    16.4,
+    2.7,
+    "thru",
+    "M2.5 screw up into the Waveshare carrier base (92 x 58, maker STEP)"
+   ],
+   [
+    -9.2,
+    -36.2,
+    3.2,
+    "thru",
+    "M2.5 x 8 standoff, Nucleo-64 (3 holes from ST drill file)"
+   ],
+   [
+    39.1,
+    -37.4,
+    3.2,
+    "thru",
+    "M2.5 x 8 standoff, Nucleo-64 (3 holes from ST drill file)"
+   ],
+   [
+    23.8,
+    -88.24,
+    3.2,
+    "thru",
+    "M2.5 x 8 standoff, Nucleo-64 (3 holes from ST drill file)"
+   ],
+   [
+    109.5,
+    -29.0,
+    2.7,
+    "thru",
+    "M2.5 x 10 standoff, CamArray HAT"
+   ],
+   [
+    109.5,
+    29.0,
+    2.7,
+    "thru",
+    "M2.5 x 10 standoff, CamArray HAT"
+   ],
+   [
+    158.5,
+    -29.0,
+    2.7,
+    "thru",
+    "M2.5 x 10 standoff, CamArray HAT"
+   ],
+   [
+    158.5,
+    29.0,
+    2.7,
+    "thru",
+    "M2.5 x 10 standoff, CamArray HAT"
+   ],
+   [
+    85.0,
+    -24.0,
+    3.2,
+    "csk",
+    "M3 FCS up into mast foot block CP10"
+   ],
+   [
+    85.0,
+    -16.0,
+    3.2,
+    "csk",
+    "M3 FCS up into mast foot block CP10"
+   ],
+   [
+    85.0,
+    16.0,
+    3.2,
+    "csk",
+    "M3 FCS up into mast foot block CP10"
+   ],
+   [
+    85.0,
+    24.0,
+    3.2,
+    "csk",
+    "M3 FCS up into mast foot block CP10"
+   ]
+  ]
+ },
+ "CP09": {
+  "name": "Stereo camera T-mast (one piece, fixed 120 mm baseline)",
+  "mfg": {
+   "material": "Aluminium 7075-T6 plate, 6 mm",
+   "process": "CNC milled (2D profile + holes)",
+   "qty": 1,
+   "thick": 6.0,
+   "finish": "Black anodised, camera faces flat to 0.05",
+   "note": "One-piece bar: both cameras on one rigid part so the stereo calibration holds"
+  },
+  "holes": [
+   [
+    43.0,
+    194.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    43.0,
+    228.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    77.0,
+    194.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    77.0,
+    228.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    -77.0,
+    194.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    -77.0,
+    228.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    -43.0,
+    194.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    -43.0,
+    228.0,
+    2.2,
+    "thru",
+    "M2 x 3 standoff, OV9281 board (34 x 34, maker STEP)"
+   ],
+   [
+    -20.0,
+    111.0,
+    3.2,
+    "thru",
+    "M3 BCS into foot block CP10"
+   ],
+   [
+    -20.0,
+    123.0,
+    3.2,
+    "thru",
+    "M3 BCS into foot block CP10"
+   ],
+   [
+    20.0,
+    111.0,
+    3.2,
+    "thru",
+    "M3 BCS into foot block CP10"
+   ],
+   [
+    20.0,
+    123.0,
+    3.2,
+    "thru",
+    "M3 BCS into foot block CP10"
+   ]
+  ]
+ },
+ "CP10a": {
+  "name": "Mast foot block",
+  "mfg": {
+   "material": "Aluminium 7075-T6 (or 6061-T6)",
+   "process": "CNC milled, 2 setups",
+   "qty": 2,
+   "thick": 18,
+   "finish": "Black anodised",
+   "note": "2 x tapped M3 bottom (from deck), 2 x tapped M3 front (from mast)"
+  },
+  "holes": [
+   [
+    85.0,
+    -24.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "bottom, from deck"
+   ],
+   [
+    85.0,
+    -16.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "bottom, from deck"
+   ],
+   [
+    -20.0,
+    111.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "front face, from mast"
+   ],
+   [
+    -20.0,
+    123.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "front face, from mast"
+   ]
+  ]
+ },
+ "CP10b": {
+  "name": "Mast foot block",
+  "mfg": {
+   "material": "Aluminium 7075-T6 (or 6061-T6)",
+   "process": "CNC milled, 2 setups",
+   "qty": 0,
+   "thick": 18,
+   "finish": "Black anodised",
+   "note": "Same part as CP10a (qty counted there)"
+  },
+  "holes": [
+   [
+    85.0,
+    16.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "bottom, from deck"
+   ],
+   [
+    85.0,
+    24.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "bottom, from deck"
+   ],
+   [
+    20.0,
+    111.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "front face, from mast"
+   ],
+   [
+    20.0,
+    123.0,
+    2.5,
+    "tap M3 x 8 deep",
+    "front face, from mast"
+   ]
+  ]
+ },
+ "CP11a": {
+  "name": "Signature box floor",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 2.0 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 2.0,
+   "finish": "Edges sanded",
+   "note": "Bolts to CP02 with 4 x M3; inside it carries the power board and e-stop receiver"
+  },
+  "holes": [
+   [
+    -100,
+    22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock into CP02"
+   ],
+   [
+    -100,
+    -22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock into CP02"
+   ],
+   [
+    -45,
+    22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock into CP02"
+   ],
+   [
+    -45,
+    -22,
+    3.2,
+    "thru",
+    "M3 BCS + nylock into CP02"
+   ],
+   [
+    -133,
+    -40,
+    3.2,
+    "thru",
+    "M3 power board / receiver standoff"
+   ],
+   [
+    -83,
+    -40,
+    3.2,
+    "thru",
+    "M3 power board / receiver standoff"
+   ],
+   [
+    -128,
+    22,
+    3.2,
+    "thru",
+    "M3 power board / receiver standoff"
+   ],
+   [
+    -88,
+    22,
+    3.2,
+    "thru",
+    "M3 power board / receiver standoff"
+   ],
+   [
+    -148.0,
+    53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -148.0,
+    -53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -42.0,
+    53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -42.0,
+    -53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -146.0,
+    22,
+    7.0,
+    "thru",
+    "clearance for CP02 tie screw head"
+   ],
+   [
+    -146.0,
+    -22,
+    7.0,
+    "thru",
+    "clearance for CP02 tie screw head"
+   ]
+  ]
+ },
+ "CP11b": {
+  "name": "Signature box top plate + LiDAR mount (reserved)",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 2.0 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 2.0,
+   "finish": "Edges sanded",
+   "note": "Unitree L2 pattern (4 x M3) + cable hole; rear camera bar brackets. Holes VERIFY on the LiDAR you buy"
+  },
+  "holes": [
+   [
+    -122.5,
+    -27.5,
+    3.2,
+    "thru",
+    "M3 LiDAR mount (Unitree L2, VERIFY pattern)"
+   ],
+   [
+    -122.5,
+    27.5,
+    3.2,
+    "thru",
+    "M3 LiDAR mount (Unitree L2, VERIFY pattern)"
+   ],
+   [
+    -67.5,
+    -27.5,
+    3.2,
+    "thru",
+    "M3 LiDAR mount (Unitree L2, VERIFY pattern)"
+   ],
+   [
+    -67.5,
+    27.5,
+    3.2,
+    "thru",
+    "M3 LiDAR mount (Unitree L2, VERIFY pattern)"
+   ],
+   [
+    -148.0,
+    53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -148.0,
+    -53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -42.0,
+    53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -42.0,
+    -53.0,
+    3.2,
+    "thru",
+    "M3 x 6 BCS into corner post (tapped)"
+   ],
+   [
+    -149.0,
+    -30,
+    3.2,
+    "thru",
+    "M3 rear camera bar bracket (reserved)"
+   ],
+   [
+    -149.0,
+    30,
+    3.2,
+    "thru",
+    "M3 rear camera bar bracket (reserved)"
+   ]
+  ]
+ },
+ "CP11c": {
+  "name": "Signature box panel, front",
+  "mfg": {
+   "material": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "process": "Knife / laser cut",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "",
+   "note": "Glued (CA / PU) to the corner angles; replaceable after a crash. White = strong return for opponents' LiDAR"
+  },
+  "holes": [
+   [
+    0.0,
+    108.0,
+    12.0,
+    "thru",
+    "cable pass to the deck (grommet)"
+   ]
+  ]
+ },
+ "CP11d": {
+  "name": "Signature box panel, rear (power button)",
+  "mfg": {
+   "material": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "process": "Knife / laser cut",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "",
+   "note": "Glued (CA / PU) to the corner angles; replaceable after a crash. White = strong return for opponents' LiDAR"
+  },
+  "holes": [
+   [
+    0.0,
+    150.0,
+    16.0,
+    "thru",
+    "power push-button 16 mm"
+   ]
+  ]
+ },
+ "CP11e": {
+  "name": "Signature box panel, left",
+  "mfg": {
+   "material": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "process": "Knife / laser cut",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "",
+   "note": "Glued (CA / PU) to the corner angles; replaceable after a crash. White = strong return for opponents' LiDAR"
+  },
+  "holes": []
+ },
+ "CP11f": {
+  "name": "Signature box panel, right",
+  "mfg": {
+   "material": "PVC foam board 3 mm, matte white (Forex / Sintra): diffuse, LiDAR-visible",
+   "process": "Knife / laser cut",
+   "qty": 1,
+   "thick": 3.0,
+   "finish": "",
+   "note": "Glued (CA / PU) to the corner angles; replaceable after a crash. White = strong return for opponents' LiDAR"
+  },
+  "holes": []
+ },
+ "CP11g1": {
+  "name": "Signature box corner post",
+  "mfg": {
+   "material": "Aluminium square bar 8 x 8 (6061-T6)",
+   "process": "Saw cut to 215 mm, face, tap M3 x 8 both ends",
+   "qty": 4,
+   "thick": null,
+   "finish": "",
+   "note": "Cut 4 from stock bar"
+  },
+  "holes": [
+   [
+    -148.0,
+    53.0,
+    2.5,
+    "tap M3 x 8 deep, both ends",
+    "floor / top plate screws"
+   ]
+  ]
+ },
+ "CP11g2": {
+  "name": "Signature box corner post",
+  "mfg": {
+   "material": "Aluminium square bar 8 x 8 (6061-T6)",
+   "process": "Saw cut to 215 mm, face, tap M3 x 8 both ends",
+   "qty": 0,
+   "thick": null,
+   "finish": "",
+   "note": "Same part as CP11g1"
+  },
+  "holes": [
+   [
+    -148.0,
+    -53.0,
+    2.5,
+    "tap M3 x 8 deep, both ends",
+    "floor / top plate screws"
+   ]
+  ]
+ },
+ "CP11g3": {
+  "name": "Signature box corner post",
+  "mfg": {
+   "material": "Aluminium square bar 8 x 8 (6061-T6)",
+   "process": "Saw cut to 215 mm, face, tap M3 x 8 both ends",
+   "qty": 0,
+   "thick": null,
+   "finish": "",
+   "note": "Same part as CP11g1"
+  },
+  "holes": [
+   [
+    -42.0,
+    53.0,
+    2.5,
+    "tap M3 x 8 deep, both ends",
+    "floor / top plate screws"
+   ]
+  ]
+ },
+ "CP11g4": {
+  "name": "Signature box corner post",
+  "mfg": {
+   "material": "Aluminium square bar 8 x 8 (6061-T6)",
+   "process": "Saw cut to 215 mm, face, tap M3 x 8 both ends",
+   "qty": 0,
+   "thick": null,
+   "finish": "",
+   "note": "Same part as CP11g1"
+  },
+  "holes": [
+   [
+    -42.0,
+    -53.0,
+    2.5,
+    "tap M3 x 8 deep, both ends",
+    "floor / top plate screws"
+   ]
+  ]
+ },
+ "CP12": {
+  "name": "IMU isolator base",
+  "mfg": {
+   "material": "Aluminium 7075-T6",
+   "process": "CNC milled",
+   "qty": 1,
+   "thick": 4,
+   "finish": "Black anodised",
+   "note": "2 dowels + 2 screws to CP01; 4 tapped M3 for the silicone isolators. Within ~30 mm of the CG"
+  },
+  "holes": [
+   [
+    -11.0,
+    -34.0,
+    2.5,
+    "tap M3 thru",
+    "from CP01 (FCS)"
+   ],
+   [
+    19.0,
+    -34.0,
+    2.5,
+    "tap M3 thru",
+    "from CP01 (FCS)"
+   ],
+   [
+    -11.0,
+    -45.0,
+    3.0,
+    "ream 3 H7",
+    "dowel"
+   ],
+   [
+    19.0,
+    -23.0,
+    3.0,
+    "ream 3 H7",
+    "dowel"
+   ],
+   [
+    -6.0,
+    -43.0,
+    2.5,
+    "tap M3 thru",
+    "isolator stud"
+   ],
+   [
+    -6.0,
+    -25.0,
+    2.5,
+    "tap M3 thru",
+    "isolator stud"
+   ],
+   [
+    14.0,
+    -43.0,
+    2.5,
+    "tap M3 thru",
+    "isolator stud"
+   ],
+   [
+    14.0,
+    -25.0,
+    2.5,
+    "tap M3 thru",
+    "isolator stud"
+   ]
+  ]
+ },
+ "CP13": {
+  "name": "IMU cradle (holds the BMI088 board)",
+  "mfg": {
+   "material": "Aluminium 7075-T6",
+   "process": "CNC milled, pocket 16.4 x 17.4 x 2",
+   "qty": 1,
+   "thick": 5,
+   "finish": "Black anodised",
+   "note": "Cradle + IMU mass ~12 g on 4 isolators gives ~100 Hz mount (VERIFY with a tap test)"
+  },
+  "holes": [
+   [
+    -6.0,
+    -43.0,
+    3.3,
+    "thru",
+    "isolator"
+   ],
+   [
+    -6.0,
+    -25.0,
+    3.3,
+    "thru",
+    "isolator"
+   ],
+   [
+    14.0,
+    -43.0,
+    3.3,
+    "thru",
+    "isolator"
+   ],
+   [
+    14.0,
+    -25.0,
+    3.3,
+    "thru",
+    "isolator"
+   ]
+  ]
+ },
+ "CP14": {
+  "name": "Drivetrain encoder sensor bracket",
+  "mfg": {
+   "material": "PA12 / PETG (printed) or 6061",
+   "process": "3D printed, 100 % infill around inserts",
+   "qty": 1,
+   "thick": null,
+   "finish": "",
+   "note": "2 x M3 heat-set inserts in the foot; hall board 2 x M2 on the upright. 1.0-1.5 mm air gap to the ring (VERIFY)"
+  },
+  "holes": [
+   [
+    41,
+    -20,
+    4.0,
+    "heat-set insert M3",
+    "from CP01"
+   ],
+   [
+    55,
+    -20,
+    4.0,
+    "heat-set insert M3",
+    "from CP01"
+   ]
+  ]
+ },
+ "CP15": {
+  "name": "Front bumper plate (soft bumper carrier)",
+  "mfg": {
+   "material": "Carbon fibre plate 3K twill, 3.0 mm",
+   "process": "CNC routed (2D)",
+   "qty": 1,
+   "thick": 3,
+   "finish": "Edges sanded",
+   "note": "Bolts to the Slash front bumper mount; foam glued/strapped on the front. Holes VERIFY on the bumper mount"
+  },
+  "holes": [
+   [
+    -20.0,
+    40.0,
+    3.2,
+    "thru",
+    "M3 into bumper mount"
+   ],
+   [
+    20.0,
+    40.0,
+    3.2,
+    "thru",
+    "M3 into bumper mount"
+   ],
+   [
+    -50.0,
+    40.0,
+    5.0,
+    "thru",
+    "strap slot"
+   ],
+   [
+    50.0,
+    40.0,
+    5.0,
+    "thru",
+    "strap slot"
+   ]
+  ]
+ }
+}

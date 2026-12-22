@@ -1,0 +1,39 @@
+RR27-M-12_power_board_tray|PETG|On its back plate, bosses up, no support|5 perimeters, 50 %|27.8|19.56|BFMC power board tray, board stands on edge on 3 M2 inserts and 4 rests. 2 thumb screws|stl True 3mf False
+RR27-M-13a_voltage_sensor_tray|PETG|Flat|4 perimeters, 60 %|4.9|3.48|voltage_sensor tray|stl True 3mf False
+RR27-M-13b_voltage_sensor_bridge|PETG|On its side, so the layers run along the arch|100 %|1.9|1.32|voltage_sensor bridge|stl True 3mf False
+RR27-M-15_urm37_bracket|PETG|Plate down|4 perimeters, 50 %|7.4|5.24|URM37 bracket on the rear wall of the box, 2 M3 screws|stl True 3mf False
+RR27-M-16_status_led_bezel|PETG|Top face down|4 perimeters, 100 %|3.0|2.12|Status LED bezel on the lid, 2 M3 screws|stl True 3mf False
+RR27-M-17a_hall_bracket|PETG|On its side|5 perimeters, 100 %|1.3|0.89|Hall sensor bracket S1|stl True 3mf False
+RR27-M-17b_magnet_collar_half|PETG|Split face down|100 %|2.9|2.07|Split magnet collar, same part twice, goes on without removing the shaft|stl True 3mf False
+RR27-M-18a_drive_pack_clamp|PETG|On its side, layers along the arch|5 perimeters, 60 %|10.1|7.13|Drive pack clamp. Two thumb screws, then the pack slides out sideways|stl True 3mf False
+RR27-M-18b_battery_end_stop|PETG|On its side|6 perimeters, 100 %|3.8|2.67|End stop behind the drive pack, hooks over the bay wall|stl True 3mf False
+RR27-M-19_compute_pack_clamp|PETG|On its side, layers along the arch|5 perimeters, 60 %|4.8|3.39|Compute pack clamp, 2 thumb screws|stl True 3mf False
+RR27-M-20a_top_pad|TPU 95A|Flat|100 %|0.7|0.72|Soft pad between clamp and pack|stl True 3mf False
+RR27-M-20b_end_pad_drive|TPU 95A|Flat|100 %|3.3|3.35|3 mm end pad, drive pack|stl True 3mf False
+RR27-M-20c_end_pad_compute|TPU 95A|Flat|100 %|1.8|1.79|3 mm end pad, compute pack|stl True 3mf False
+RR27-M-24_bumper_carrier|PETG|Web down, flanges up|6 perimeters, 100 %|49.7|35.04|Bumper foam carrier, C beam with 3 ribs, 4 screws: 2 into the skid plate, 2 at y 60 into the Traxxas bumper|stl True 3mf False
+RR27-M-25a_body_post_front|PETG|On its side|5 perimeters, 60 %|7.3|5.11|Body post body_post_front: straddles the shock tower, magnet on top, no hole in the body|stl True 3mf False
+RR27-M-25b_body_post_rear|PETG|On its side|5 perimeters, 60 %|6.7|4.70|Body post body_post_rear: straddles the shock tower, magnet on top, no hole in the body|stl True 3mf False
+RR27-M-26a_camera_mast_foot|Not printed: aluminium 6061|||26.5|9.80|Mast foot (CP10), 2 thumb screws and 2 dowels: the whole camera pod comes off and goes back to the same place|-
+RR27-M-26b_mast_tube|Bought: carbon square tube 20 x 20 x 2. Fallback 6061 tube 20 x 20 x 1.5|||20.3|11.40|Camera mast, carbon square tube, 80 mm|-
+RR27-M-26c_camera_bar_tube|Bought: carbon square tube 20 x 20 x 2. Fallback 6061 tube 20 x 20 x 1.5|||22.1|12.40|Camera bar, carbon square tube, 88 mm|-
+RR27-M-26d_d435i_clamp|PETG|Flat|6 perimeters, 100 %|14.8|10.45|Front D435i clamp plate, 2 screws into the bar|stl True 3mf False
+RR27-M-26e_mast_clamp_block|Not printed: aluminium 6061|||20.4|7.57|Block that joins the camera bar to the mast, bonded plug plus cross screw|-
+RR27-M-27a_rear_camera_bracket|Not printed: aluminium 6061|||25.7|9.51|Rear D435i bracket, inside the box, 2 screws and 2 dowels: camera and bracket come off as one unit|-
+RR27-M-27b_rear_camera_visor|PETG|Flat face down|4 perimeters, 60 %|19.0|13.39|Visor round the rear camera, runs into the top of the box|stl True 3mf False
+RR27-M-31_deck|Not printed: 3 mm carbon plate, waterjet or CNC|||150.9|84.77|Deck with the common M3 hole grid, 20 mm pitch, origin at mid wheelbase|-
+RR27-M-33_jetson_tray|PETG|Flat as drawn, no support|4 perimeters, 40 %|30.3|21.36|Jetson Nano B01 tray, 2 thumb screws|stl True 3mf False
+RR27-M-34_fan_guard|PETG|Flat|100 %|1.9|1.36|Fan guard, shares the 4 fan screws|stl True 3mf False
+RR27-M-35_nucleo_tray|PETG|Flat as drawn, no support|4 perimeters, 40 %|28.2|19.86|Nucleo F401RE tray, 2 thumb screws|stl True 3mf False
+RR27-M-36_imu_rigid_mount|PETG|Flat, bosses up|6 perimeters, 100 %|5.4|3.77|BNO085 mount, rigid on the camera bar right behind the front D435i, board level with the lens|stl True 3mf False
+RR27-M-37a_fsesc_plate|Not printed: 2 mm aluminium 6061, waterjet or CNC|||54.5|20.17|FSESC plate. The case runs at 60 to 85 C, so no plastic under it. 4 M3 screws into the case|-
+RR27-M-37b_fsesc_corner_guide|PETG|Flat|100 %|0.5|0.35|Corner guide for the FSESC, only locates, carries no load, bonded to the plate|stl True 3mf False
+RR27-M-38_power_shelf|PETG|Upside down, bosses up, no support|5 perimeters, 50 %|50.9|35.88|Shelf over the FSESC, 20 mm insert grid, lifts out as one unit with 2 thumb screws|stl True 3mf False
+RR27-M-39a_receiver_tray|PETG|Flat|4 perimeters, 60 %|13.3|9.37|receiver tray|stl True 3mf False
+RR27-M-39b_receiver_bridge|PETG|On its side, so the layers run along the arch|100 %|2.8|1.97|receiver bridge|stl True 3mf False
+RR27-M-40a_ubec_tray|PETG|Flat|4 perimeters, 60 %|6.3|4.46|ubec tray|stl True 3mf False
+RR27-M-40b_ubec_bridge|PETG|On its side, so the layers run along the arch|100 %|3.6|2.57|ubec bridge|stl True 3mf False
+RR27-M-41a_kill_relay_tray|PETG|Flat|4 perimeters, 60 %|6.5|4.59|kill_relay tray|stl True 3mf False
+RR27-M-41b_kill_relay_bridge|PETG|On its side, so the layers run along the arch|100 %|3.1|2.15|kill_relay bridge|stl True 3mf False
+RR27-M-42a_fuse_tray|PETG|Flat|4 perimeters, 60 %|5.2|3.65|fuse tray|stl True 3mf False
+RR27-M-42b_fuse_bridge|PETG|On its side, so the layers run along the arch|100 %|2.4|1.72|fuse bridge|stl True 3mf False
