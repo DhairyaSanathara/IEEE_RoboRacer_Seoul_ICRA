@@ -224,6 +224,11 @@ Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.m
 ### Drawing datasheet of our previous car (BFMC 2026, team Odysiix)
 20-sheet A3 datasheet drawn straight from the team's own Fusion CAD: cover with key data, general arrangement in 4 views at 1:2 with dimensions (L 348.7, W 193.6, H 149.5, WB 231.4, track 150.3/150.9, tyre 63.8 x 34.4, ground clearance 23.7), iso and exploded views, 4 sections (also as DXF), part call-outs and height stack, a parts list of 48 part types, and a 3-view + iso sheet with sizes for every part. The original Fusion sketches can only be read inside Fusion, so a one-click export script is included.
 Files: repo `cad/01_bfmc-odysiix-original/drawing-datasheet-2026-12-21/` · Drive [BFMC car drawing datasheet (21 Dec 2026)](https://drive.google.com/drive/folders/1Jn_quqvZMKQnkG1fpUoHiieLp9HMlSjH) (PDF in 5 parts, Drive upload limit 7 MB; the single 26 MB PDF is repo only)
+## 21 Dec 2026
+
+### Fresh start: Slash 4x4 VXL Ultimate only, simulation first
+Restart on Sd's call: the Slash 4x4 VXL Ultimate (68277-4) is the only target car, BFMC is a loose reference, no printing or building for now. Sourced data for every component (Orin Nano Super, STM32 F401RE, VESC vs VXL-3s, UPS, power split, IMU, URM37, 2x D435i), an unbiased LiDAR vs stereo comparison (drop 2D LiDAR, cameras first, 3D LiDAR tested in sim until the 31 Jan gate), the chassis split (keep stock / stock + 6061 parts / new 6061 plate) and a test-then-build HPC sweep plan with gates G0-G4. New finding: the organisers' 3D simulator (f1tenth/roboracer_sim, MuJoCo/MJX) is public. Nothing runs on the HPC until Sd says go.
+Files: repo `planning/2026-12-21-slash-sim-first-plan/` · Drive [RR27 fresh start - Slash 4x4 VXL Ultimate, simulation first (21 Dec 2026)](https://docs.google.com/document/d/100x14yQQtANU6qW83r2oYXEUsty9Mr6WZLY4g_fvUeU/edit) · live doc https://claude.ai/artifact/TrURuSEwUZ7Ed7FxZok7Y9
 
 ## 13 Dec 2026
 
