@@ -1,0 +1,984 @@
+{
+ "meta": [
+  {
+   "id": "RR27-TB-01",
+   "name": "Main deck, open 20 mm grid (Jetson, power board, modules)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 64.08,
+   "bbox": [
+    -115.0,
+    -66.0,
+    58.74,
+    58.0,
+    66.0,
+    78.0
+   ],
+   "centroid": [
+    -24.51,
+    -2.34,
+    75.07
+   ],
+   "print_file": "RR27-TB-01_Main-deck-open-20-mm-grid_PETG_x1.stl",
+   "infill": "30% gyroid",
+   "walls": "4",
+   "supports": "no",
+   "time": "~5.5 h",
+   "hardware": "4x M3x30 SHCS (keel, rear 2 into the tapped bulkhead), 2x M3 nyloc (front keel, under the spine), 2x M3x12 SHCS (legs)",
+   "note": "Print top face down (on the bed). Ribs and keel posts point up. Push an M3 nut into every hex trap you will use."
+  },
+  {
+   "id": "RR27-TB-02a",
+   "name": "Right leg rear (plate to deck, 46.3 mm)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 3.97,
+   "bbox": [
+    -41.8,
+    -67.5,
+    26.74,
+    -26.8,
+    -55.0,
+    73.0
+   ],
+   "centroid": [
+    -34.3,
+    -62.28,
+    47.35
+   ],
+   "print_file": "RR27-TB-02a_Right-leg-rear_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "5",
+   "supports": "no",
+   "time": "~25 min",
+   "hardware": "2x M3 heat-set insert; M3x8 countersunk (ISO 10642) from under the plate; M3x12 SHCS from the deck",
+   "note": "Print standing on the foot. Plate hole: drill 3.2 mm with TB-J1, countersink 90 deg to 6.3 mm from below (same as the stock holes)."
+  },
+  {
+   "id": "RR27-TB-02b",
+   "name": "Right leg front (plate to deck, 46.3 mm)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 3.97,
+   "bbox": [
+    24.2,
+    -67.5,
+    26.74,
+    39.2,
+    -55.0,
+    73.0
+   ],
+   "centroid": [
+    31.7,
+    -62.28,
+    47.35
+   ],
+   "print_file": "RR27-TB-02b_Right-leg-front_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "5",
+   "supports": "no",
+   "time": "~25 min",
+   "hardware": "2x M3 heat-set insert; M3x8 countersunk (ISO 10642) from under the plate; M3x12 SHCS from the deck",
+   "note": "Print standing on the foot. Plate hole: drill 3.2 mm with TB-J1, countersink 90 deg to 6.3 mm from below (same as the stock holes)."
+  },
+  {
+   "id": "RR27-TB-03",
+   "name": "Jetson tray (Orin Nano dev kit or Nano B01, 86 x 58 holes)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 14.46,
+   "bbox": [
+    -106.5,
+    -55.0,
+    78.0,
+    -10.5,
+    55.0,
+    87.0
+   ],
+   "centroid": [
+    -59.04,
+    -0.0,
+    79.74
+   ],
+   "print_file": "RR27-TB-03_Jetson-tray_PETG_x1.stl",
+   "infill": "40%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~1 h",
+   "hardware": "4x M2.5 heat-set insert (3.4 hole); 4x M2.5x6; 4x M3x12 SHCS + TB thumb knob (RR27-M-09) into the deck nuts",
+   "note": "Bosses up. The 4 thumb screws sit outside the board, so the Jetson comes off without tools."
+  },
+  {
+   "id": "RR27-TB-04",
+   "name": "BFMC power board tray (3x M2, board turned 90 deg, centred)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 12.34,
+   "bbox": [
+    -3.5,
+    -55.0,
+    78.0,
+    55.5,
+    55.0,
+    87.0
+   ],
+   "centroid": [
+    26.7,
+    -0.87,
+    79.7
+   ],
+   "print_file": "RR27-TB-04_BFMC-power-board-tray_PETG_x1.stl",
+   "infill": "40%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~50 min",
+   "hardware": "3x M2 heat-set insert (3.2 hole); 3x M2x6; 4x M3x12 thumb screws",
+   "note": "Bosses up. Check the 3 board holes against the real board with a caliper before printing (measured from the team CAD)."
+  },
+  {
+   "id": "RR27-TB-05",
+   "name": "STM32 Nucleo-F401RE tray over the steering (BFMC height)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 16.28,
+   "bbox": [
+    60.0,
+    -44.81,
+    77.24,
+    134.0,
+    42.0,
+    84.24
+   ],
+   "centroid": [
+    96.85,
+    0.93,
+    78.82
+   ],
+   "print_file": "RR27-TB-05_STM32-Nucleo-F401RE-tray-over-the-steering_PETG_x1.stl",
+   "infill": "40%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~1.1 h",
+   "hardware": "3x M3 heat-set insert; 3x M3x6; 2x M3x8 into the kept BFMC 20 mm standoffs; 1x M3x30 + nyloc through TB-05s and the arrow plate",
+   "note": "Plate on the bed, bosses up. Uses the two BFMC 20 mm standoffs already on the arrow plate; TB-05s is the third support."
+  },
+  {
+   "id": "RR27-TB-05s",
+   "name": "Spacer 20 mm for the Nucleo tray (front support)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 0.82,
+   "bbox": [
+    125.58,
+    4.06,
+    57.24,
+    133.58,
+    12.06,
+    77.24
+   ],
+   "centroid": [
+    129.58,
+    8.06,
+    67.24
+   ],
+   "print_file": "RR27-TB-05s_Spacer-20-mm-for-the-Nucleo-tray_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~8 min",
+   "hardware": "-",
+   "note": "Or use a bought M3 x 20 mm standoff like the two BFMC ones."
+  },
+  {
+   "id": "RR27-TB-06",
+   "name": "IMU BNO085 rigid mount on the spine at the car's CoM",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 2.25,
+   "bbox": [
+    -12.58,
+    -13.69,
+    58.74,
+    13.74,
+    14.31,
+    65.74
+   ],
+   "centroid": [
+    0.57,
+    0.2,
+    60.68
+   ],
+   "print_file": "RR27-TB-06_IMU-BNO085-rigid-mount-on-the-spine-at-the-car-s_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "6",
+   "supports": "no",
+   "time": "~20 min",
+   "hardware": "4x M2.5 heat-set insert; 4x M2.5x6; 2x M3x12 countersunk (ISO 10642) + nyloc under the spine",
+   "note": "Board +X = engraved arrow = car forward. Rigid (team decision 13 Dec). 6-axis mode, magnetometer off (motor is 20 mm away)."
+  },
+  {
+   "id": "RR27-TB-07",
+   "name": "Nose module: front camera mast socket + URM37 cradle (on the bumper holder)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 38.49,
+   "bbox": [
+    137.8,
+    -43.0,
+    44.74,
+    192.0,
+    44.0,
+    79.74
+   ],
+   "centroid": [
+    162.56,
+    0.51,
+    54.53
+   ],
+   "print_file": "RR27-TB-07_Nose-module-front-camera-mast-socket-URM37-cradl_PETG_x1.stl",
+   "infill": "40%",
+   "walls": "5",
+   "supports": "no",
+   "time": "~2.2 h",
+   "hardware": "2x M3x30 countersunk + nyloc (replace the 2 BFMC screws through bumper holder and plate); 2x M3x25 SHCS + nyloc; 4x M3x12 + M3 nut (post clamp)",
+   "note": "Base flat on the bed. Remove the two front body posts (case_holder_front) first: the nose uses their 2 holes."
+  },
+  {
+   "id": "RR27-TB-08",
+   "name": "URM37 retaining cap",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 1.44,
+   "bbox": [
+    184.0,
+    -29.0,
+    76.74,
+    192.0,
+    30.0,
+    80.74
+   ],
+   "centroid": [
+    187.98,
+    0.5,
+    79.13
+   ],
+   "print_file": "RR27-TB-08_URM37-retaining-cap_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "2x M3 heat-set insert in TB-07; 2x M3x8",
+   "note": "Print flat side down."
+  },
+  {
+   "id": "RR27-TB-09",
+   "name": "Rear mast saddle on the rear shock tower (uses the 2 rear body-post holes)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 26.94,
+   "bbox": [
+    -139.2,
+    -52.24,
+    74.24,
+    -110.8,
+    55.76,
+    119.2
+   ],
+   "centroid": [
+    -124.3,
+    0.96,
+    94.52
+   ],
+   "print_file": "RR27-TB-09_Rear-mast-saddle-on-the-rear-shock-tower_PETG_x1.stl",
+   "infill": "50%",
+   "walls": "5",
+   "supports": "no (lies on its side; the 20 mm socket bore bridges)",
+   "time": "~2 h",
+   "hardware": "2x M3x16 SHCS + nyloc through the tower; 4x M3x12 + nut (post clamp)",
+   "note": "Print lying on its side (as in the STL). Remove the two rear body posts (case_holder_back) first. Saddle sits on the tower top, cheeks either side of it."
+  },
+  {
+   "id": "RR27-TB-10a",
+   "name": "Camera post 20x20 tube, 140 mm (front: camera centre 100-170 mm)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 23.51,
+   "bbox": [
+    142.0,
+    -9.5,
+    49.74,
+    162.0,
+    10.5,
+    189.74
+   ],
+   "centroid": [
+    152.0,
+    0.49,
+    119.74
+   ],
+   "print_file": "RR27-TB-10a_Camera-post-20x20-tube-140-mm_PETG_x1.stl",
+   "infill": "100% (it is all wall)",
+   "walls": "6",
+   "supports": "no",
+   "time": "~1 h",
+   "hardware": "-",
+   "note": "Print standing. Above 185 mm camera centre use a 20x20x1.5 aluminium tube (printed post drops below ~90 Hz, near the 62 Hz driveshaft line)."
+  },
+  {
+   "id": "RR27-TB-10b",
+   "name": "Camera post 20x20 tube, 100 mm (rear: camera centre 140-170 mm)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 16.79,
+   "bbox": [
+    -135.0,
+    -9.5,
+    91.2,
+    -115.0,
+    10.5,
+    191.2
+   ],
+   "centroid": [
+    -125.0,
+    0.49,
+    141.2
+   ],
+   "print_file": "RR27-TB-10b_Camera-post-20x20-tube-100-mm_PETG_x1.stl",
+   "infill": "100% (it is all wall)",
+   "walls": "6",
+   "supports": "no",
+   "time": "~45 min",
+   "hardware": "-",
+   "note": "Print standing."
+  },
+  {
+   "id": "RR27-TB-10c",
+   "name": "Camera post 20x20 tube, 220 mm (tall test heights)",
+   "mat": "PETG",
+   "qty": 0,
+   "volume_cm3": 36.94,
+   "bbox": [
+    -10.0,
+    -10.0,
+    0.0,
+    10.0,
+    10.0,
+    220.0
+   ],
+   "centroid": [
+    -0.0,
+    -0.01,
+    110.0
+   ],
+   "print_file": "RR27-TB-10c_Camera-post-20x20-tube-220-mm_PETG_x1.stl",
+   "infill": "100%",
+   "walls": "6",
+   "supports": "no",
+   "time": "~1.6 h",
+   "hardware": "-",
+   "note": "Optional. For heights above 185 mm prefer the aluminium tube."
+  },
+  {
+   "id": "RR27-TB-11",
+   "name": "Camera carriage (slides on the 20x20 post, any height)",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 19.01,
+   "bbox": [
+    137.8,
+    -13.7,
+    130.0,
+    169.75,
+    14.7,
+    170.0
+   ],
+   "centroid": [
+    155.26,
+    0.5,
+    150.0
+   ],
+   "print_file": "RR27-TB-11_Camera-carriage_PETG_x2.stl",
+   "infill": "60%",
+   "walls": "5",
+   "supports": "no",
+   "time": "~50 min",
+   "hardware": "4x M3 heat-set insert (front face); 2x M3x12 + nut (post clamp)",
+   "note": "Print standing (sleeve axis vertical). 2 needed: front and rear."
+  },
+  {
+   "id": "RR27-TB-12",
+   "name": "D435i cradle (camera on a shelf, 2 back screws)",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 11.53,
+   "bbox": [
+    171.8,
+    -26.5,
+    129.61,
+    201.67,
+    27.5,
+    169.7
+   ],
+   "centroid": [
+    180.73,
+    0.5,
+    144.88
+   ],
+   "print_file": "RR27-TB-12_D435i-cradle_PETG_x2.stl",
+   "infill": "60%",
+   "walls": "5",
+   "supports": "no",
+   "time": "~40 min",
+   "hardware": "1x 1/4-20 x 1/4 in screw, 2x M3x8 + 2 metal sleeves 3.2x5x4 (camera back), 4x M3 (length = 12 + wedge) into the carriage",
+   "note": "Print on its back plate. The 4 carriage screws sit above and below the camera, so the pitch can be changed with the camera on."
+  },
+  {
+   "id": "RR27-TB-14-00",
+   "name": "Pitch wedge 0 deg",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 2.31,
+   "bbox": [
+    17.75,
+    -15.0,
+    -20.0,
+    19.75,
+    15.0,
+    20.0
+   ],
+   "centroid": [
+    18.75,
+    0.0,
+    -0.0
+   ],
+   "print_file": "RR27-TB-14-00_Pitch-wedge-0-deg_PETG_x2.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "-",
+   "note": "Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back."
+  },
+  {
+   "id": "RR27-TB-14-05",
+   "name": "Pitch wedge 5 deg",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 4.33,
+   "bbox": [
+    17.75,
+    -15.0,
+    -20.0,
+    23.25,
+    15.0,
+    20.0
+   ],
+   "centroid": [
+    19.76,
+    -0.0,
+    3.0
+   ],
+   "print_file": "RR27-TB-14-05_Pitch-wedge-5-deg_PETG_x2.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "-",
+   "note": "Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back."
+  },
+  {
+   "id": "RR27-TB-14-10",
+   "name": "Pitch wedge 10 deg",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 6.38,
+   "bbox": [
+    169.75,
+    -14.5,
+    130.0,
+    178.8,
+    15.5,
+    170.0
+   ],
+   "centroid": [
+    172.88,
+    0.5,
+    154.1
+   ],
+   "print_file": "RR27-TB-14-10_Pitch-wedge-10-deg_PETG_x2.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "-",
+   "note": "Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back."
+  },
+  {
+   "id": "RR27-TB-14-15",
+   "name": "Pitch wedge 15 deg",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 8.49,
+   "bbox": [
+    17.75,
+    -15.0,
+    -20.0,
+    30.47,
+    15.0,
+    20.0
+   ],
+   "centroid": [
+    22.06,
+    -0.0,
+    4.68
+   ],
+   "print_file": "RR27-TB-14-15_Pitch-wedge-15-deg_PETG_x2.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "-",
+   "note": "Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back."
+  },
+  {
+   "id": "RR27-TB-14-20",
+   "name": "Pitch wedge 20 deg",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 10.71,
+   "bbox": [
+    17.75,
+    -15.0,
+    -20.0,
+    34.31,
+    15.0,
+    20.0
+   ],
+   "centroid": [
+    23.31,
+    -0.0,
+    5.04
+   ],
+   "print_file": "RR27-TB-14-20_Pitch-wedge-20-deg_PETG_x2.stl",
+   "infill": "100%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~10 min",
+   "hardware": "-",
+   "note": "Sets camera pitch exactly (repeatable extrinsics for data sets). Number engraved on the back."
+  },
+  {
+   "id": "RR27-TB-13",
+   "name": "Small-module plate (RC receiver, kill relay, voltage sensor)",
+   "mat": "PETG",
+   "qty": 2,
+   "volume_cm3": 2.5,
+   "bbox": [
+    -81.0,
+    41.0,
+    78.0,
+    -39.0,
+    63.0,
+    81.0
+   ],
+   "centroid": [
+    -60.0,
+    52.04,
+    79.5
+   ],
+   "print_file": "RR27-TB-13_Small-module-plate_PETG_x2.stl",
+   "infill": "30%",
+   "walls": "3",
+   "supports": "no",
+   "time": "~20 min",
+   "hardware": "2x M3x12 thumb screws each; velcro or zip ties",
+   "note": "Sits on the deck strip beside the Jetson, left side (grid nodes x -70 and -50, y +50). Print 2: the second fits the right strip at the same nodes if the Jetson ports face left."
+  },
+  {
+   "id": "RR27-TB-J1",
+   "name": "Drill jig for the 2 leg holes (use it at slots 1-2, then 4-5)",
+   "mat": "PETG",
+   "qty": 1,
+   "volume_cm3": 39.13,
+   "bbox": [
+    -50.3,
+    -67.5,
+    24.94,
+    -18.3,
+    50.0,
+    85.0
+   ],
+   "centroid": [
+    -34.3,
+    6.3,
+    66.88
+   ],
+   "print_file": "RR27-TB-J1_Drill-jig-for-the-2-leg-holes_PETG_x1.stl",
+   "infill": "40%",
+   "walls": "4",
+   "supports": "no",
+   "time": "~1.5 h",
+   "hardware": "3.2 mm drill, 6.3 mm 90 deg countersink",
+   "note": "Print top plate on the bed. Battery, battery holder and limiters out. Tongues drop into battery-strap slots 1+2 (rear hole) or 4+5 (front hole)."
+  },
+  {
+   "id": "RR27-TB-11_rear",
+   "name": "(rear copy)",
+   "mat": "PETG",
+   "qty": 0,
+   "volume_cm3": 19.01,
+   "bbox": [
+    -142.75,
+    -13.7,
+    130.0,
+    -110.8,
+    14.7,
+    170.0
+   ],
+   "centroid": [
+    -128.26,
+    0.5,
+    150.0
+   ],
+   "print_file": null
+  },
+  {
+   "id": "RR27-TB-12_rear",
+   "name": "(rear copy)",
+   "mat": "PETG",
+   "qty": 0,
+   "volume_cm3": 11.53,
+   "bbox": [
+    -174.3,
+    -26.5,
+    129.72,
+    -144.75,
+    27.5,
+    169.93
+   ],
+   "centroid": [
+    -152.38,
+    0.5,
+    145.38
+   ],
+   "print_file": null
+  },
+  {
+   "id": "RR27-TB-14-05_rear",
+   "name": "(rear copy)",
+   "mat": "PETG",
+   "qty": 0,
+   "volume_cm3": 4.33,
+   "bbox": [
+    -148.25,
+    -14.5,
+    130.0,
+    -142.74,
+    15.5,
+    170.0
+   ],
+   "centroid": [
+    -144.76,
+    0.5,
+    153.0
+   ],
+   "print_file": null
+  }
+ ],
+ "layout": {
+  "DECK_Z0": 73.0,
+  "DECK_TOP": 78.0,
+  "JET_HOLES": [
+   [
+    -101.5,
+    -29.0
+   ],
+   [
+    -101.5,
+    29.0
+   ],
+   [
+    -15.5,
+    -29.0
+   ],
+   [
+    -15.5,
+    29.0
+   ]
+  ],
+  "PB_HOLES": [
+   [
+    38.5,
+    -19.5
+   ],
+   [
+    15.5,
+    -19.5
+   ],
+   [
+    25.7,
+    35.8
+   ]
+  ],
+  "NUC_HOLES": [
+   [
+    72.87,
+    13.759999999999998
+   ],
+   [
+    105.89,
+    -38.31
+   ],
+   [
+    121.13,
+    12.489999999999995
+   ]
+  ],
+  "IMU_C": [
+   0.58,
+   0.31
+  ],
+  "LEGS": [
+   [
+    -34.3,
+    -62.5
+   ],
+   [
+    31.7,
+    -62.5
+   ]
+  ],
+  "FRONT_POST": [
+   152.0,
+   0.5
+  ],
+  "REAR_POST": [
+   -125.0,
+   0.5
+  ],
+  "CAM_FRONT": {
+   "h": 150.0,
+   "pitch": 10
+  },
+  "CAM_REAR": {
+   "h": 150.0,
+   "pitch": 5
+  },
+  "FRONT_SOCK_FLOOR": 49.74,
+  "REAR_SOCK_FLOOR": 91.2,
+  "DECK_NODES": [
+   [
+    -110,
+    -50
+   ],
+   [
+    -110,
+    -30
+   ],
+   [
+    -110,
+    -10
+   ],
+   [
+    -110,
+    10
+   ],
+   [
+    -110,
+    30
+   ],
+   [
+    -110,
+    50
+   ],
+   [
+    -90,
+    -50
+   ],
+   [
+    -90,
+    -30
+   ],
+   [
+    -90,
+    -10
+   ],
+   [
+    -90,
+    10
+   ],
+   [
+    -90,
+    30
+   ],
+   [
+    -90,
+    50
+   ],
+   [
+    -70,
+    -50
+   ],
+   [
+    -70,
+    -30
+   ],
+   [
+    -70,
+    30
+   ],
+   [
+    -70,
+    50
+   ],
+   [
+    -50,
+    -50
+   ],
+   [
+    -50,
+    -30
+   ],
+   [
+    -50,
+    -10
+   ],
+   [
+    -50,
+    10
+   ],
+   [
+    -50,
+    30
+   ],
+   [
+    -50,
+    50
+   ],
+   [
+    -30,
+    -50
+   ],
+   [
+    -30,
+    -30
+   ],
+   [
+    -30,
+    -10
+   ],
+   [
+    -30,
+    10
+   ],
+   [
+    -30,
+    30
+   ],
+   [
+    -30,
+    50
+   ],
+   [
+    -10,
+    -50
+   ],
+   [
+    -10,
+    -30
+   ],
+   [
+    -10,
+    -10
+   ],
+   [
+    -10,
+    10
+   ],
+   [
+    -10,
+    30
+   ],
+   [
+    -10,
+    50
+   ],
+   [
+    10,
+    -50
+   ],
+   [
+    10,
+    -30
+   ],
+   [
+    10,
+    -10
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    30
+   ],
+   [
+    10,
+    50
+   ],
+   [
+    30,
+    -50
+   ],
+   [
+    30,
+    -30
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    30,
+    50
+   ],
+   [
+    50,
+    -50
+   ],
+   [
+    50,
+    -30
+   ],
+   [
+    50,
+    -10
+   ],
+   [
+    50,
+    10
+   ],
+   [
+    50,
+    30
+   ],
+   [
+    50,
+    50
+   ]
+  ],
+  "JET_BOSS": 6.0,
+  "PB_BOSS": 6.0,
+  "NUC_X0": 62.0,
+  "NUC_Y0": -40.81,
+  "PB_X0": -5.5,
+  "PB_Y0": -43.0,
+  "JET_C": [
+   -58.5,
+   0.0
+  ],
+  "CR_BACK_X": 19.75,
+  "PIV_X": 17.75
+ }
+}

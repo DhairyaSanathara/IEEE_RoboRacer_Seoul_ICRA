@@ -1,0 +1,7 @@
+image: rr_technical_map.png
+resolution: 0.05
+origin: [-5.9481, -4.1169, 0.0]
+negate: 0
+occupied_thresh: 0.45
+free_thresh: 0.196
+mode: trinary

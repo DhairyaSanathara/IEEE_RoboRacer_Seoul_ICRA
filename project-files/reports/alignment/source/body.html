@@ -1,0 +1,92 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORTS 1–7</div>
+<div class="title">Alignment Review<br>of the Report Series</div>
+<div class="rule"></div>
+<div class="sub">Where Reports 1 to 7 agree, what was fixed before mentor proofreading, and what is still open</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Covers Report 1 (Competition Strategy), Report 2 (Team Operating System), Report 3 Rev 1.1 (Vehicle Development), Report 4 (Autonomy Software), Report 5 (Embedded Control and Integration), Report 6 (Lab Track Development) and Report 7 (Hard Testing and Validation)<br>
+Checked against the team's final decisions in the Research 3 TEAMDISCUSSION tab and the RoboRacer General Rules 3.2026-draft<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Verdict</div>
+Reports 3 to 7 now tell one story. They share one set of decisions, numbers and gate dates, and the cross-report clashes found in this pass have been fixed. Reports 1 and 2 were written before the 3D-race teaser and before the mentor's review, so they still carry an older hardware baseline: LiDAR, the QuicRun ESC, a 2S drive pack and a 4 February registration. Do not rewrite them. Attach the errata page in Section 3 and treat Reports 3 to 7 as the current word wherever the two disagree. Fourteen open items in Section 4 need a decision from the team or from Samarth.</div></div>
+</div>
+
+<h1>1. How the check was done</h1>
+<p>The check went through four steps.</p>
+<ul>
+<li><b>One fact sheet.</b> A single canon sheet holding the final decisions, rule facts, purchase list and gates was written first. All five new or revised reports were written from it.</li>
+<li><b>Reports 1 to 3 v1.0.</b> These were proofread line by line against that sheet, against the mentor's review and against the rules text itself (not memory). The result is a register of 115 findings: 22 High, 53 Medium and 40 Low. It is delivered alongside this review as <i>align_R1-R3.md</i>.</li>
+<li><b>Report 3 Rev 1.1.</b> This revision closes every Report 3 item in that register. Its "Revision 1.1: what changed and why" table lists each change.</li>
+<li><b>Reports 3 to 7 against each other.</b> These were then cross-checked for the numbers most likely to drift: size band, torque and current limits, deadman timing, ROS distribution, speeds, latency budget, sensors and gate dates. Clashes were fixed in the source and the PDFs rebuilt.</li>
+</ul>
+<p>Severity scale: <b>High</b> means a wrong fact or decision that could mislead procurement, registration or safety. <b>Medium</b> means an inconsistent number, date, name or term. <b>Low</b> means wording only.</p>
+
+<h1>2. What all seven reports should now say</h1>
+<table>
+<tr><th style="width:24%">Topic</th><th>Current position (Reports 3–7)</th><th style="width:16%">Owner report</th></tr>
+<tr><td>Size band</td><td>296 mm ±10% = <b>266.4–325.6 mm</b> wide and 568 mm ±10% = <b>511.2–624.8 mm</b> long; height ≤400 mm; ≤5 kg. Keep 3–5 mm of inspection margin. "326 mm" is 0.4 mm over the limit.</td><td>R3 §2</td></tr>
+<tr><td>Car1</td><td>Reely Deathwatcher EVO, used as the software and electronics mule until 1 Feb. Not a race car.</td><td>R3</td></tr>
+<tr><td>Car2</td><td>Custom 6061-T6 plate and CF deck on Slash 4x4 VXL running gear. Phases: 1 stock baseline (Config A), 2 custom structure (Config B), 3 A/B comparison, 4 optimise. One car first; second car decided at V4.</td><td>R3 §7–8</td></tr>
+<tr><td>Drive</td><td>Velineon 3500 (65 A / 100 A). VESC 6 MkVI (80 A continuous / 120 A burst), ordered after the organisers answer on torque. The current limit is the torque proof: 90 A is a provisional peak, with thermals to be validated. 3S drive pack, separate 2S compute pack.</td><td>R3, R5 §4</td></tr>
+<tr><td>Sensing</td><td>Front D435i; a second camera only after validation (decided at V4). Camera and IMU rigid on one structure, with the D435i IMU used for VIO. BNO085 on a calibrated mount, not isolated. Centre-shaft hall encoder, with the rear-wheel encoder option kept. No LiDAR on the car.</td><td>R3, R4, R5</td></tr>
+<tr><td>Software base</td><td>JetPack 6.2.x, Ubuntu 22.04, ROS 2 Humble, Isaac ROS 3.2, frozen through ICRA. The organisers' 3D simulator is also Humble. Start from a fork of the BFMC Brain.</td><td>R4</td></tr>
+<tr><td>Control authority</td><td>The Jetson decides where to go. The STM32 decides whether the car may move: it is the only device that commands the VESC and servo, and it runs the mode manager and a 100 ms deadman. The VESC current limit is the torque cap. A hardware RC e-stop cuts drive power with no computer in the path.</td><td>R5 §3, §6</td></tr>
+<tr><td>Kill-chain targets</td><td>RC override ≤50 ms; Jetson software stop ≤100 ms; heartbeat or link loss → braking within 150 ms; hardware cut ≤100 ms. 10 out of 10 trials in every case.</td><td>R5 sets, R7 tests</td></tr>
+<tr><td>Lab track</td><td>Layout B3 (12 × 8 m room) plus six validation modules. Minimum track by V1b about ₹71k; full track about ₹1.4–1.6 lakh. Lab speed caps 5 m/s on the loop and 4 m/s in the bays.</td><td>R6</td></tr>
+<tr><td>Evidence</td><td>Every custom feature must earn its place on the mentor's metric table. Config A data must be logged before the stock tub comes off. 7 out of 10 vs 10 out of 10 is not a statistically significant result.</td><td>R7</td></tr>
+<tr><td>Gates</td><td>V0 20 Dec purchase · V1 15 Jan baselines · V1b 31 Jan stock Slash autonomous · V2 5 Feb design freeze · V3 20 Feb rolling Config B · V4 10 Mar A/B decision · V5 15 Mar registration · V6 30 Apr race ready. The old "chassis lock 1 Mar" is replaced by V2 and V4. 18 Apr is the official registration close, not a shipping date.</td><td>R3 §9, R7 §10</td></tr>
+<tr><td>Spend now</td><td>PO-01 to PO-07 (one car): ₹1.03–1.27 lakh.</td><td>R3 §10</td></tr>
+</table>
+
+<h1>3. Errata to attach to Reports 1 and 2</h1>
+<p>These are the High items from the register in Reports 1 and 2, plus the cross-report clashes. Each line can be pasted into an errata page at the front of the report concerned.</p>
+<table>
+<tr><th style="width:9%">ID</th><th style="width:30%">Report says</th><th>Now read as</th></tr>
+<tr><td>R1-01/02, X-01</td><td>R1 §4.1, §5, §5.1: 3D LiDAR (Unitree L2 class) as the main sensor, with a camera optional; ₹45–60k in the BOM</td><td>Stereo depth camera (D435i) plus IMU; LiDAR reserved only. Remove the LiDAR line from the BOM. The organisers' 3D teaser itself swaps LiDAR for stereo plus IMU.</td></tr>
+<tr><td>R1-07, X-02</td><td>R1 §5.1: a compliant stock ESC is acceptable; VESC recommended, not mandated</td><td>VESC by team decision, because only a configurable current limit can prove the torque rule (R3 §5.6, R5 §4).</td></tr>
+<tr><td>R2-01/02, X-02</td><td>R2 §8.1: baseline QuicRun Fusion SE 1800 KV + 2S, "torque compliance confirmed"; risk R02</td><td>The QuicRun stays on Car1 only and cannot prove compliance (120 A peak ≈ 0.64 N·m). Race baseline: Velineon 3500 + VESC 6 MkVI + 3S drive + 2S compute. Re-scope R02 to "VESC limit accepted as torque proof; Kt convention".</td></tr>
+<tr><td>R2-10, X-03</td><td>R2 §11: registration "submitted or ready" 4 Feb; R1 §6.3: submit by 18 Apr</td><td>One internal date: V5 on 15 Mar, after the V4 race-configuration decision. The hardware list must match the car. 4 Feb is when registration opens; 18 Apr is when it closes.</td></tr>
+<tr><td>C-04</td><td>R2 §8.2 and §15.2 ask about "vision-only"; the purchase plan asked only about torque</td><td>The V0 organiser e-mail covers both torque and sensor eligibility: active IR, camera IMU, BNO085, encoders, VESC telemetry and URM37. This is now in R3 §11.4.</td></tr>
+<tr><td>R2 §8.1</td><td>Dual D435i baseline</td><td>One front D435i until V4; second camera only after validation (R3, R4).</td></tr>
+<tr><td>R1/R2 dates</td><td>Milestones keyed to an earlier plan</td><td>Use the V0–V6 gates in Section 2. Report 2's review dates (25 Dec, 15 Jan, 30 Jan) are kept and line up with V1 and V1b.</td></tr>
+</table>
+<div class="box"><div class="t">Medium and Low items</div>The register lists 53 Medium and 40 Low items in Reports 1 to 3. The Report 3 ones are closed in Rev 1.1. The Report 1 and 2 ones are mostly terminology and dates, such as Car1/Car2 naming, role names and older cost figures. Fix them when those reports are next revised; none of them blocks proofreading.</div>
+
+<h1>4. Open items for the team and Samarth</h1>
+<table>
+<tr><th style="width:5%">#</th><th style="width:30%">Item</th><th>Where it shows</th><th style="width:26%">Proposed resolution</th></tr>
+<tr><td>1</td><td>Torque convention (8.3/KV vs 9.549/KV) and how torque is evidenced at inspection</td><td>R3 §5.6, R5 §4, R7 §4.5. R5 infers that the rule's 8.3/KV matches VESC's FOC current convention <span class="lab I">INFERRED</span>. 90 A gives 0.213 or 0.246 N·m, legal either way.</td><td>Ask the organisers (V0 e-mail). Run the R5 scale-and-arm bench test before V1b.</td></tr>
+<tr><td>2</td><td>VESC 6 MkVI burst current: 120 A (Trampa, mentor) vs 150 A (third-party tables, knowledge base)</td><td>R3, R5 keep 120 A <span class="lab X">CONFLICT</span></td><td>Read the label and datasheet on delivery. The design does not depend on it.</td></tr>
+<tr><td>3</td><td>Sensor eligibility under "vision-only"</td><td>R2, R3 §11.4, R4, R5</td><td>Organiser answer before encoders and URM37 are relied on in the race stack.</td></tr>
+<tr><td>4</td><td>URM37 ultrasonics: keep or drop?</td><td>R2 and R3 keep them as owned parts; R4–R7 do not use them.</td><td>Samarth to decide. Proposal: drop from the race car unless the organisers allow them and R4's opponent detection needs a near-field backup.</td></tr>
+<tr><td>5</td><td>Rollover figures use overall width (296/326 mm) as track width</td><td>R3 §8, R7 §6.2. Real track is narrower by about one tyre width, so 1.48→1.91 g is an upper bound.</td><td>Recompute with the measured track at Phase 1 (V1).</td></tr>
+<tr><td>6</td><td>One Slash for both A and B</td><td>R3 warning box, R7 §2.2</td><td>Log all Config A runs between V1b and teardown. Do not start teardown until the plate parts are in hand.</td></tr>
+<tr><td>7</td><td>Second car registration and config switching</td><td>R3 §11.4 Q2</td><td>Organiser answer; the V4 decision depends on it.</td></tr>
+<tr><td>8</td><td>JetPack 7.2 (Jazzy) now runs on Orin; we freeze JetPack 6.2 (Humble)</td><td>R4 §2 <span class="lab R">RECOMMENDED</span></td><td>Keep the freeze. Revisit only if the organisers move their simulator to Jazzy.</td></tr>
+<tr><td>9</td><td>Team simulators do not match the car</td><td>R4, R6, R7: sim3d models a ZED X with a 0.325 m wheelbase; sim2d is LiDAR-based on Jazzy.</td><td>R4 backlog: D435i camera model and measured Slash parameters in sim3d by V1b. Keep sim2d only for planner regression.</td></tr>
+<tr><td>10</td><td>BFMC code facts Samarth should confirm</td><td>R4: open-loop throttle, three steering limits (0.32 / 0.37 / 0.436 rad), duplicate e-stop publishers, pixel-vs-metre lane output. R5: watchdog disabled, single task with I²C stalls of up to about 220 ms, 97 % RAM.</td><td>Samarth to confirm or correct before the upgrade backlog is scheduled.</td></tr>
+<tr><td>11</td><td>F401RE: keep or upgrade</td><td>R5 §8: keep through V1b, decide at V2 on measured RAM and latency; buy one F446RE spare.</td><td>Agree the measurement rule.</td></tr>
+<tr><td>12</td><td>Lab room</td><td>R6: no room size is on record; layout B3 needs 12 × 8 m. This is the top risk.</td><td>Book a room this week.</td></tr>
+<tr><td>13</td><td>Motion-capture marker</td><td>R6: ICRA 2026 used a 70 × 85 × 21 mm marker on each car.</td><td>Reserve space on the deck; ask the organisers.</td></tr>
+<tr><td>14</td><td>Roster: Report 2 lists a core member "Sam"</td><td>R2 p1, p12</td><td>Confirm whether this is Samarth (mentor) or another member.</td></tr>
+</table>
+
+<h1>5. Fixes made during this pass (Reports 3–7)</h1>
+<table>
+<tr><th style="width:26%">Clash</th><th>Before</th><th>After</th></tr>
+<tr><td>Width limit</td><td>R3 and R7 used 266–326 mm, a 326 mm design case and a 326 mm inspection gauge</td><td>266.4–325.6 mm everywhere; the 325 mm case gives 1.91 g; the gauge is 325.6 × 624.8 × 400 mm.</td></tr>
+<tr><td>STM32 deadman</td><td>R3 said 100–250 ms; R7 used a 150 ms timeout with a ≤200 ms pass; R5 fixed 100 ms</td><td>100 ms deadman (R5) and braking within 150 ms (R5, R7).</td></tr>
+<tr><td>Organiser simulator ROS version</td><td>R3 said the organiser gym is Jazzy; R4 found the 3D simulator README says Humble</td><td>R3 now matches R4.</td></tr>
+<tr><td>Organiser questions</td><td>R3 had no vision-only sensor question and a rounded size band</td><td>Both added to R3 §11.4.</td></tr>
+<tr><td>Report 3 v1.0 errors</td><td>VESC 150 A, IMU isolation, 4WD "required", two-car budget and gates</td><td>Closed in Rev 1.1 (see its revision table).</td></tr>
+</table>
+
+<h1>6. Suggested proofreading order for Samarth</h1>
+<ol>
+<li><b>Report 3 Rev 1.1:</b> the revision table first, then Sections 7–10. Did we apply the review faithfully?</li>
+<li><b>Report 5:</b> the firmware dissection (Section 2) and the authority matrix (Section 3). It is his code and the safety design.</li>
+<li><b>Report 4:</b> the Brain dissection, the code-upgrade backlog and the CNN vs classical decision.</li>
+<li><b>Report 7:</b> the gate evidence matrix (Section 10) and the A/B statistics (Section 2).</li>
+<li><b>Report 6:</b> layout and modules. Mostly a team build task.</li>
+<li><b>This review:</b> Section 4 decisions, then the errata page for Reports 1 and 2.</li>
+</ol>
