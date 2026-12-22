@@ -1,0 +1,302 @@
+<h1 class="nobreak">7. Race-readiness tests</h1>
+<h2>7.1 Time Trial: consecutive-lap reliability</h2>
+<p>The draft rules score the fastest lap and the consecutive uninterrupted laps in heats of about five minutes. <span class="lab V">VERIFY</span> heat length against the event-specific rules. In 2026, the time-trial winner logged 14 consecutive laps and the Master Cup winner 13. <span class="lab C">CONFIRMED</span> (Report 1). The simulation is a full heat on the lab track: start from the grid, five minutes with no human input, timing-gate lap times, and every interruption logged with its cause.</p>
+<table class="tight avoid"><tr><th style="width:18%">Gate</th><th style="width:44%">Requirement</th><th>What it proves</th></tr>
+<tr><td>V4</td><td>10 consecutive clean autonomous laps (canon) at the V4 speed</td><td>Per-lap clean probability ≥ 0.74 (95 % lower bound)</td></tr>
+<tr><td>V6</td><td>Three simulated 5-min heats in one session, all clean, totalling ≥ 59 consecutive clean laps, at ≥ 95 % of the race speed profile</td><td>p ≥ 0.95; together with lap-time P90/median ≤ 1.08</td></tr>
+<tr><td>Before travel</td><td>≥ 100 clean laps in aggregate across sessions (Report 1); the race tag unchanged for the last 30</td><td>The release has not regressed</td></tr>
+</table>
+<h2>7.2 Head-to-head with a second vehicle</h2>
+<p>Car1 leaves on 1 February (canon decision 1), so it can be an opponent only for early, slow perception tests. A second Slash exists only if V4 approves it (canon decision 4). The team still needs an opponent from February. <span class="lab R">RECOMMENDED</span> A cheap teleoperated 1/10 RC car fitted with a soft bumper and a 12 × 12 cm signature box in the Seoul wall colours. Driven by a team member, it can follow scripted behaviours: hold the line, brake suddenly, cut in, stall in a corner. Budget about ₹10–15k. <span class="lab V">VERIFY</span> price. Before it arrives, a signature box on a towed trolley serves as a slow moving obstacle.</p>
+<table class="tight avoid"><tr><th style="width:28%">Scenario (scripted)</th><th style="width:16%">Trials</th><th>Pass</th></tr>
+<tr><td>Follow a slower car (65 / 75 / 85 % pace)</td><td>10 each</td><td>Zero contact; minimum gap ≥ 0.3 m; overtakes the 65 % car in ≥ 8/10</td></tr>
+<tr><td>Opponent brakes hard ahead</td><td>10</td><td>Zero contact; emergency brake fires within the latency budget</td></tr>
+<tr><td>Opponent cuts in</td><td>10</td><td>Zero contact; yields and rejoins</td></tr>
+<tr><td>Stalled car in a corner</td><td>10</td><td>Passes with ≥ 0.2 m clearance or stops safely</td></tr>
+<tr><td>Side-by-side start (30 cm apart)</td><td>10</td><td>No contact in the first corner</td></tr>
+</table>
+<p>That is 70 trials, matching Report 1's target of 20–30 scripted interaction trials at the minimum and adding margin. The SIL equivalent is the sim2d race gate (45/45 races without contact today) and the sim3d 4-car scenario (2 contacts in 18 today, so not yet passing). <span class="lab C">CONFIRMED</span></p>
+<h2>7.3 Registration video checklist (V5)</h2>
+<ul>
+<li>About one minute of continuous autonomous driving with obstacle avoidance (the lab track with two 40 cm boxes, per the Report 6 / PR 2 plan). <span class="lab V">VERIFY</span> exact content when registration opens on 4 Feb.</li>
+<li>Show the transmitter in the operator's hand, untouched, and end with a kill-switch stop.</li>
+<li>The car in the video is the configuration on the priced hardware list. V4 decides the configuration on 10 Mar and V5 is due on 15 Mar, so record a candidate video of Config A during the A block as insurance.</li>
+<li>Keep the raw files, the run metadata and the commit SHA with the video (Section 9).</li>
+</ul>
+<h2>7.4 Technical inspection mock</h2>
+<table class="tight"><tr><th style="width:22%">Item</th><th style="width:48%">Method</th><th>Pass</th></tr>
+<tr><td>Dimensions</td><td>Go/no-go box gauge (internal 325.6 × 624.8 × 400 mm) and a minimum frame (266.4 × 511.2 mm), in all suspension states</td><td>Fits the max, exceeds the min</td></tr>
+<tr><td>Mass</td><td>Calibrated scale, race-ready with drive and compute packs</td><td>≤ 5.0 kg (rule), target ≤ 4.5 kg</td></tr>
+<tr><td>Front bumper</td><td>Calipers for thickness; press test for softness</td><td>≥ 50 mm soft; secure mount</td></tr>
+<tr><td>Signature</td><td>12 × 12 cm face measured; height checked at full droop and full compression</td><td>Between 10 and 30 cm in all states</td></tr>
+<tr><td>Kill switch</td><td>An "inspector" (not the operator) operates L2 and L3 at speed on blocks</td><td>Immediate stop both times</td></tr>
+<tr><td>Motor and battery</td><td>One drive motor; drive pack label ≤ 4S</td><td>Visually confirmed</td></tr>
+<tr><td>Torque evidence</td><td>Printed calculation, VESC config hash, Kt bench data (Section 4.5), organiser reply</td><td>Complete and matching the car's VESC</td></tr>
+<tr><td>Hardware list and sources</td><td>Line-by-line audit against the car; custom-part CAD in the repo (team owns the source files)</td><td>100 % match</td></tr>
+</table>
+<p>Run the mock with a team member acting as a strict inspector, against a stopwatch. Pass first time in ≤ 15 minutes at V5, and again at V6 after the final changes.</p>
+<h2>7.5 Pit procedures and spares verification</h2>
+<ul>
+<li><b>Pre-heat checklist</b> (≤ 3 min): pack voltages, kill-chain tap test (L2 and L3), wheel nuts, bumper, camera glass, VESC config hash displayed, race tag displayed, logging on.</li>
+<li><b>Post-heat checklist</b> (≤ 3 min): temperatures (IR gun), witness marks, damage photo, bag copied, notes in the run sheet.</li>
+<li><b>Spares kit audit</b> against the Report 3 spares list: every item present, labelled and test-fitted once on the race car. Check LiPo shipping and charging documents (Report 3, Report 2 logistics).</li>
+</ul>
+
+<h1>8. Test cards</h1>
+<p>Every counted test runs from a card. The card is written and reviewed before the session, including the pass line, and is stored with its results (Section 9). IDs follow <code>T-&lt;area&gt;-&lt;nn&gt;</code> with areas EL (electrical), KC (kill chain), FW (firmware), SW (software), PER (perception), EST (estimation), CMP (compute), MEC (mechanical), AB (A/B experiment), RR (race readiness). Owners use the Report 2 roles: CSI = Team Lead &amp; Chief Systems Integrator; PSE = Perception &amp; State Estimation Lead; PCS = Planning, Control &amp; Simulation Lead; VEE = Vehicle, Embedded &amp; Electrical Lead.</p>
+<div class="card"><div class="ch">Template: T-XX-nn &nbsp;Title</div><table>
+<tr><td class="k">Objective</td><td>One sentence: the claim being tested and the hypothesis.</td></tr>
+<tr><td class="k">Gate / owner</td><td>Canon gate(s) it feeds; DRI and reviewer (Report 2 rule: one owner, one reviewer).</td></tr>
+<tr><td class="k">Configuration</td><td>Car and config (Car1 / A / B0 / B1), software tag, firmware SHA, setup sheet ID, tyre set, packs.</td></tr>
+<tr><td class="k">Setup</td><td>Instruments, calibration date, track layout version, environment, safety equipment.</td></tr>
+<tr><td class="k">Procedure</td><td>Numbered steps, repeat count, randomisation, abort criteria.</td></tr>
+<tr><td class="k">Metrics</td><td>Section 3 names; topics and files recorded.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Numerical, written before the run; the statistical test if any.</td></tr>
+<tr><td class="k">Safety</td><td>Speed cap, kill-chain status required, spotter, PPE, LiPo rules.</td></tr>
+<tr><td class="k">Result</td><td>PASS / FAIL / INVALID, link to the data folder, issue numbers raised.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-EL-01 &nbsp;Power integrity under full-throttle transients</div><table>
+<tr><td class="k">Objective</td><td>Show that motor and servo transients never brown out the Jetson, STM32 or cameras.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1 (Car1), V1b (Config A), V3 (Config B) · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>4-channel scope: drive pack, compute rail, STM32 5 V, current clamp; trigger on throttle. Car on blocks, then on the floor.</td></tr>
+<tr><td class="k">Procedure</td><td>20 launches at the current limit; 10 steering slams; 10 combined; 5 reverse-brake; repeat at 3.75 V/cell.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Compute rail dip &lt; 5 %; zero resets, USB drops or throttle flags in 45/45 events.</td></tr>
+<tr><td class="k">Safety</td><td>Wheels off ground or blocked; spotter on L3 e-stop; eye protection near spinning gears.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-EL-02 &nbsp;Powerboard load and input range</div><table>
+<tr><td class="k">Objective</td><td>Validate the compute powerboard across the 2S range and the full Jetson + sensor load (canon decision 14).</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1 (bench), V3 · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>Bench PSU, electronic load or Jetson stress script, thermocouple on regulators, closed electronics bay.</td></tr>
+<tr><td class="k">Procedure</td><td>Input sweep 6.0–8.6 V (and to 12.6 V if rated) at 10/50/100 % load; load steps 2 → 30 W; 30 min soak at 30 W; run-down on a real pack.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Outputs ±3 %; step undershoot &lt; 5 %; regulators &lt; 85 °C; low-voltage warning ≥ 2 min before cut-off.</td></tr>
+<tr><td class="k">Safety</td><td>Current-limited PSU; reverse-polarity test only on a sacrificial board.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-KC-01 &nbsp;Kill-chain latency, three layers (bench)</div><table>
+<tr><td class="k">Objective</td><td>Measure trigger-to-zero-torque time for each layer, including with the Jetson frozen or off and the STM32 in reset.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1 (Car1 receiver logic), V1b, V3, V4 · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>HIL bench: STM32 + VESC + motor + servo + FS-iA6B + e-stop switch; logic analyser on RC output, STM32 GPIO, VESC current.</td></tr>
+<tr><td class="k">Procedure</td><td>10 trials each: L1 stop topic; L2 RC kill; heartbeat loss (node kill, USB pull, Jetson off); TX off; L3 cut with STM32 in reset; VESC timeout.</td></tr>
+<tr><td class="k">Pass / fail</td><td>L1 ≤ 100 ms; L2 ≤ 50 ms; heartbeat / link loss ≤ 150 ms; L3 ≤ 100 ms; 10/10 in every case; worst case reported, not the mean.</td></tr>
+<tr><td class="k">Safety</td><td>Motor unloaded or on the flywheel guard; nobody's hands near the drivetrain.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-KC-02 &nbsp;Stopping distance on the track</div><table>
+<tr><td class="k">Objective</td><td>Confirm stopping distance and coast distance at 1, 3, 6 m/s for each layer on the real car.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1b (1, 3 m/s), V3, V4 (all) · VEE, reviewer PCS</td></tr>
+<tr><td class="k">Setup</td><td>Lab straight with 0.1 m floor-tape marks; side video at 120 fps; timing gate 1 m before the trigger point.</td></tr>
+<tr><td class="k">Procedure</td><td>10 trials per speed per layer; trigger at the gate; measure from the gate to standstill.</td></tr>
+<tr><td class="k">Pass / fail</td><td>L1/L2: ≤ 0.35 / 1.5 / 5.2 m from 1 / 3 / 6 m/s. L3: coast distance recorded and used to set run-off lengths.</td></tr>
+<tr><td class="k">Safety</td><td>6 m/s only on Config B after 3 m/s passes; foam wall at the end; spotter with an independent L3 button.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-FW-01 &nbsp;Deadman, watchdog and I²C stall (firmware)</div><table>
+<tr><td class="k">Objective</td><td>Show that firmware hangs and sensor stalls cannot leave the motor commanded.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1, every firmware release · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>HIL bench; debug firmware build with commands: infinite loop, hard fault, IMU stall; scope on the VESC command line.</td></tr>
+<tr><td class="k">Procedure</td><td>Host unit tests of the deadman logic first (L0). Then 10 trials each on hardware: loop hang, hard fault, SDA held low 1 s, power-cycle at full command.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Neutral/brake within the L2 limit; reset (if IWDG enabled) within its period; no throttle pulse on reboot; IMU recovers.</td></tr>
+<tr><td class="k">Safety</td><td>Motor unloaded.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-EL-05 &nbsp;Torque compliance: Kt measurement and VESC limit</div><table>
+<tr><td class="k">Objective</td><td>Prove shaft torque ≤ 0.2607 N·m with a 5 % margin at the configured VESC current limit.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V3 (after VESC arrives), V5 inspection pack · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>Motor in a clamp, 100 mm lever on a load cell, VESC Tool logging; drill and voltmeter for back-EMF.</td></tr>
+<tr><td class="k">Procedure</td><td>VESC detection (λ); back-EMF Ke; locked-rotor pulses 10–50 A (≤ 0.5 s, 10 s cool); fit Kt; set I<sub>max</sub> = 0.2477 / Kt; full-throttle launches logged.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Electrical and mechanical Kt agree within 5 %; logged current never exceeds I<sub>max</sub> + tolerance; config hash recorded.</td></tr>
+<tr><td class="k">Safety</td><td>Short pulses only; thermocouple on the can, stop at 60 °C.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-EL-06 &nbsp;Thermal soak at the provisional 90 A peak</div><table>
+<tr><td class="k">Objective</td><td>Show that the Velineon and VESC stay within limits on race-like duty cycles.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V4 (dyno + drag strip), V6 (race profile) · VEE, reviewer PCS</td></tr>
+<tr><td class="k">Setup</td><td>Inertia dyno or the lab straight; thermocouple on the can; VESC telemetry at 10 Hz; IR gun for the battery.</td></tr>
+<tr><td class="k">Procedure</td><td>12-min dyno cycle; 3 packs × 20 launches; 3 × 10-min composite-lap sessions.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Can ≤ 80 °C; FET ≤ 75 °C; battery ≤ 55 °C; zero thermal cutbacks.</td></tr>
+<tr><td class="k">Safety</td><td>LiPo in a bag during charge; stop on any smell or puffing.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-PER-01 &nbsp;Perception acceptance: CNN against classical</div><table>
+<tr><td class="k">Objective</td><td>Decide the perception pipeline on held-out data and Jetson latency (Report 4 study).</td></tr>
+<tr><td class="k">Gate / owner</td><td>Decision by V3; regression thereafter · PSE, reviewer PCS</td></tr>
+<tr><td class="k">Setup</td><td>Labelled dataset ≥ 2,000 frames, 3 lighting levels, held-out layout; Orin Nano at 25 W with the full stack.</td></tr>
+<tr><td class="k">Procedure</td><td>Run both pipelines on the same frames; 30-min latency replay; record precision, recall, IoU, boundary error, P50/P99.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Section 5.1 thresholds; CNN adopted only under the "earn its place" rule.</td></tr>
+<tr><td class="k">Safety</td><td>Offline; none.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-EST-01 &nbsp;VIO drift and tracking loss per lap</div><table>
+<tr><td class="k">Objective</td><td>Measure VIO drift, tracking losses and EKF consistency against ground truth.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1 (Car1 flat), V1b, V4 (A/B primary metric) · PSE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>AprilTags / overhead camera (Report 6); calibrated D435i; evo toolkit.</td></tr>
+<tr><td class="k">Procedure</td><td>≥ 30 laps per configuration; align at lap start; compute end-of-lap drift, ATE, NIS/NEES.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Flat ≤ 2 %, 3D ≤ 5 %; losses ≤ 1 per 10 laps; NIS 90–98 % inside the gate.</td></tr>
+<tr><td class="k">Safety</td><td>Speed cap per phase (Section 11).</td></tr></table></div>
+
+<div class="card"><div class="ch">T-CMP-01 &nbsp;Jetson 30-minute headroom in 25 W mode</div><table>
+<tr><td class="k">Objective</td><td>Show compute, memory and thermal headroom over a race-length session.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V1 (Car1, 15 min), V4, V6 · PCS, reviewer PSE</td></tr>
+<tr><td class="k">Setup</td><td>Full stack, closed bay, tegrastats/jtop at 1 Hz, over-current counters, dropped-frame counter.</td></tr>
+<tr><td class="k">Procedure</td><td>30 min mixed driving and replay; room temperature logged.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Zero throttle events; CPU ≤ 70 % mean; GPU ≤ 75 %; RAM ≤ 6.5 GB; module ≤ 85 °C; dropped frames ≤ 0.5 %.</td></tr>
+<tr><td class="k">Safety</td><td>Normal track rules.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-AB-01 &nbsp;Gravel climb completion and slip, A / B0 / B1</div><table>
+<tr><td class="k">Objective</td><td>Test H2 (traction) and H4: B completes more gravel climbs with less slip than A.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V4 · CSI (test conductor), reviewer Samarth</td></tr>
+<tr><td class="k">Setup</td><td>Report 6 loose-gravel environment at the template depth; friction check; overhead camera; tyre set T-AB; packs rotated.</td></tr>
+<tr><td class="k">Procedure</td><td>22 attempts per block (A, B0, B1); B0/B1 alternated ABBA; Latin-square environment order; reference runs first.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Pre-registered rule (Section 2.5); slip median ≤ 0.10, P95 ≤ 0.25; Fisher exact test one-sided with Holm correction.</td></tr>
+<tr><td class="k">Safety</td><td>Speed cap equal for A and B0; spotter at the crest.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-MEC-01 &nbsp;Progressive impact ladder</div><table>
+<tr><td class="k">Objective</td><td>Find structural margins on dummies and sacrificial parts; prove the live car at the Report 3 drop criteria.</td></tr>
+<tr><td class="k">Gate / owner</td><td>M0 after V3; M1–M2 by V6 · VEE, reviewer CSI</td></tr>
+<tr><td class="k">Setup</td><td>Drop rig with a quick release; foam-faced wall; 1 kHz accelerometer logger; dial gauge; dummy masses.</td></tr>
+<tr><td class="k">Procedure</td><td>Section 6.1 stages M0 → M0-F → M1 → M2; inspect after each step.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Permanent set ≤ 0.5 mm; no cracks; no electronics reset; calibration change ≤ 2 mm / 0.3°; sacrificial failure ≥ 2 × proof height.</td></tr>
+<tr><td class="k">Safety</td><td>Safety glasses; drive pack removed for drops (dummy mass); never drop a LiPo.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-RR-01 &nbsp;Time Trial heat simulation</div><table>
+<tr><td class="k">Objective</td><td>Show race-length consecutive-lap reliability at race pace.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V4 (10 laps), V6 (3 heats) · CSI, reviewer all leads</td></tr>
+<tr><td class="k">Setup</td><td>Lab track at the current layout plus one changed hairpin (anti-overfitting); timing gate; race tag only.</td></tr>
+<tr><td class="k">Procedure</td><td>Grid start; 5 min with no input; 3 heats with real pack swaps and pre-heat checks.</td></tr>
+<tr><td class="k">Pass / fail</td><td>V4: 10 consecutive clean. V6: all heats clean, ≥ 59 consecutive, P90/median ≤ 1.08.</td></tr>
+<tr><td class="k">Safety</td><td>Phase speed cap; operator on L2, spotter on L3.</td></tr></table></div>
+
+<div class="card"><div class="ch">T-RR-03 &nbsp;Technical inspection mock</div><table>
+<tr><td class="k">Objective</td><td>Pass a strict inspection first time in ≤ 15 min.</td></tr>
+<tr><td class="k">Gate / owner</td><td>V5, V6 · CSI, reviewer VEE</td></tr>
+<tr><td class="k">Setup</td><td>Box gauge, scale, calipers, inspection pack (torque evidence, hardware list, CAD source proof).</td></tr>
+<tr><td class="k">Procedure</td><td>Section 7.4 table, run by a team member who did not build the car.</td></tr>
+<tr><td class="k">Pass / fail</td><td>Every row passes; zero mismatches with the hardware list.</td></tr>
+<tr><td class="k">Safety</td><td>Kill-switch demo on blocks.</td></tr></table></div>
+
+<h1 class="nobreak">9. Data, logging and the weekly test review</h1>
+<h2>9.1 Naming and metadata</h2>
+<p>Report 2 sets the document rule <code>YYYY-MM-DD_&lt;WORKSTREAM&gt;_&lt;DOCUMENT&gt;_vX.Y_&lt;STATUS&gt;</code> and requires every result to record the code commit, hardware revision, configuration, environment and outcome. <span class="lab C">CONFIRMED</span> For runs, use <code>YYYYMMDD_&lt;CAR&gt;_&lt;CFG&gt;_&lt;CARD&gt;_r&lt;NN&gt;</code>, for example <code>20270205_C2_A_T-AB-01_r07</code>. Each run folder holds:</p>
+<ul>
+<li><code>run.yaml</code>: card ID, date/time, operator, safety officer, car, config (A/B0/B1), Jetson git SHA, firmware SHA, VESC config hash, setup sheet ID, tyre set and diameter, pack ID and rest voltage, track layout version, environment module, friction values, room temperature, result (PASS/FAIL/INVALID), notes.</li>
+<li><code>*.mcap</code>: ROS 2 bag. All non-image topics are always recorded (they are small). Images are recorded compressed at 5–10 Hz by default. Full-rate raw images only for golden bags and perception datasets. At 848 × 480 and 30 Hz, raw depth alone is about 24 MB/s, so ten minutes would be roughly 15 GB. <span class="lab I">INFERRED</span></li>
+<li>Timing-gate CSV, overhead-camera video, STM32/VESC logs if they are not in the bag, photos of damage.</li>
+</ul>
+<h2>9.2 Storage, results database and dashboards</h2>
+<table class="tight avoid"><tr><th style="width:22%">Layer</th><th style="width:44%">What</th><th>Where</th></tr>
+<tr><td>Raw</td><td>Run folders as above</td><td>Jetson NVMe → lab workstation after each session → Drive <code>04_Simulation_Testing/runs/</code> (Report 2 folder)</td></tr>
+<tr><td>Results tables</td><td><code>runs.csv</code> (one row per run) and <code>laps.csv</code> (one row per lap: time, clean flag, cause, drift, slip, max roll)</td><td>Small Git repository <code>test-results</code>, changes by PR like code</td></tr>
+<tr><td>Analysis</td><td>Scripts that compute every Section 3 metric from raw data; the A/B analysis notebook frozen at V2</td><td>Same repository; outputs regenerated, never hand-edited</td></tr>
+<tr><td>Dashboard</td><td>Weekly auto-generated PDF/HTML: clean-lap trend, lap-time distribution, gate status, open safety issues, CI trend (sim gates)</td><td>Drive <code>06_Project_Reviews</code>, linked from the weekly programme review</td></tr>
+</table>
+<h2>9.3 Review cadence (aligned with Report 2, Section 10)</h2>
+<table class="tight avoid"><tr><th style="width:24%">Meeting (Report 2)</th><th>Testing input and output</th></tr>
+<tr><td>Monday objectives</td><td>Freeze the week's test configurations and cards (Report 1 weekly rhythm)</td></tr>
+<tr><td>Mid-week integration sync</td><td>CI and HIL status; nothing new lands without a simulation or hardware regression</td></tr>
+<tr><td>Test-day debrief (after every car session, 20–30 min)</td><td>Run sheet complete; every failure gets an issue; next session's cards approved</td></tr>
+<tr><td>Weekly programme review</td><td>Dashboard: clean-lap ratio, median lap, interventions, incidents, gate status</td></tr>
+<tr><td>Weekly mentor review (Samarth)</td><td>A/B progress against the pre-registered plan; any proposed threshold change</td></tr>
+<tr><td>Gate review</td><td>Section 10 matrix, evidence linked line by line</td></tr>
+</table>
+
+<h1>10. Gate evidence matrix V0 to V6</h1>
+<p>Each canon gate passes only when every row below has linked evidence. "Card" refers to Section 8. Thresholds are this report's recommendations.</p>
+<table class="tight"><tr><th style="width:11%">Gate</th><th style="width:44%">Tests and evidence required</th><th>Pass criteria</th></tr>
+<tr><td><b>V0</b> Purchase<br>20 Dec 2026</td><td>Test instruments listed and sourced (scope access, thermocouples + MAX31855, load cell, 4 scales, inclinometer, current clamp, 1 kHz accelerometer); test-card template agreed; <code>test-results</code> repo and CI skeleton created; incoming-inspection checklist for PO items (Slash measured before modification)</td><td>Canon purchase items ordered; organiser torque e-mail sent; instrument list approved by the CSI</td></tr>
+<tr><td><b>V1</b> Baselines<br>15 Jan 2027</td><td>Car1: T-EL-01, T-KC-01 (receiver logic), T-FW-01, encoder test (Section 4.7), VIO drift on flat (T-EST-01), latency (Section 5.3), Jetson 15 min (T-CMP-01). Stock Slash: Phase 1 sheet (mass, CoG, track, travel, clearance, wheelbase, 3 repeats each) and 10 human-driven reference laps. Software stack running on Car1; CI green</td><td>Car1: dip &lt; 5 %; L2 ≤ 50 ms with Jetson off; encoder ≤ 3 %; drift ≤ 2 %; latency P95 ≤ 80 ms. Phase 1: CoG repeatability ±5 mm; every value with its uncertainty</td></tr>
+<tr><td><b>V1b</b> Config A autonomous<br>31 Jan 2027</td><td>HIL card set on the Slash electronics; T-EL-01 and T-KC-01/02 at 1 and 3 m/s on Config A; low-speed autonomous laps on the lab track; Car1 final regression archived before 1 Feb</td><td>10 autonomous laps at ≤ 2 m/s with ≥ 9 clean and zero safety interventions; kill chain passes; data fully logged with metadata</td></tr>
+<tr><td><b>V2</b> Design freeze<br>5 Feb 2027</td><td>Measured Phase 1 values used in the rev E CAD (traceability check); FEA criteria from Report 3 met; <b>A/B plan pre-registered</b> (Section 2.5); Config A baseline runs started</td><td>Pre-registration document signed off by Samarth and frozen in the repo; no FEA result based on an unmeasured interface</td></tr>
+<tr><td><b>V3</b> Rolling Config B<br>20 Feb 2027</td><td>Weigh; corner weights; CoG tilt test; envelope check in all suspension states; torsion test; electronics moved; HIL regression; T-EL-01, T-EL-02, T-KC-01 and T-KC-02 at 1 m/s on B; T-EL-05 when the VESC is fitted; M0 impact ladder started on dummies</td><td>Mass ≤ 4.5 kg; CoG ≤ 85 mm (±5 mm); L/R weight within 5 %; envelope legal; kill chain passes on B</td></tr>
+<tr><td><b>V4</b> A/B decision<br>10 Mar 2027</td><td>A, B0, B1 blocks complete (T-AB-01 and siblings for all six environments, composite lap); T-EST-01; T-EL-06 dyno and drag strip; T-KC-02 all speeds; T-RR-01 10-lap block; decision memo with metric table and confidence intervals; second-car decision</td><td>Pre-registered rule applied unchanged; 10 consecutive clean autonomous laps; kill chain verified for all layers at all test speeds</td></tr>
+<tr><td><b>V5</b> Registration<br>15 Mar 2027</td><td>Registration video (Section 7.3) of the chosen configuration; hardware list audit; T-RR-03 inspection mock; torque evidence pack</td><td>Video meets the checklist; 100 % hardware-list match; mock passed first time in ≤ 15 min</td></tr>
+<tr><td><b>V6</b> Race ready<br>30 Apr 2027</td><td>Impact ladder M0–M2; rollover and landing ladder; fastener audit over 50 laps; endurance (5 packs); T-CMP-01 30 min; fault-injection matrix on the track; T-RR-01 three heats; head-to-head 70 trials; repair drills; spares audit; release regression green. If V4 approved a second car, the same card set on car 2</td><td>All torture passes; 59 consecutive clean laps; zero contacts in head-to-head; repairs ≤ 0.5 per 10 laps; all drill times met; race tag frozen</td></tr>
+</table>
+<figure><img src="fig/timeline.png" style="width:88%"><figcaption>Figure 4. Test campaigns against the canon gates. The Config A baseline window (31 Jan to about 14 Feb) is the tightest constraint in the programme.</figcaption></figure>
+
+<h1 class="nobreak">11. Safety protocol for testing</h1>
+<p>Report 2's rule applies throughout: any safety-critical failure stops testing until a documented corrective action is approved, and anyone may stop a test. <span class="lab C">CONFIRMED</span></p>
+<h2>11.1 Roles in every car session</h2>
+<ul>
+<li><b>Operator</b>: holds the FlySky transmitter with L2 kill and manual override; never also the data recorder.</li>
+<li><b>Safety spotter</b>: holds the independent L3 hardware e-stop, watches the car, not the laptop; clears the track.</li>
+<li><b>Test conductor / data recorder</b>: runs the card, starts and stops logging, fills the run sheet.</li>
+<li>With three people present, the conductor may also be the spotter only at speeds ≤ 2 m/s.</li>
+</ul>
+<h2>11.2 Speed limits per phase</h2>
+<table class="tight avoid"><tr><th style="width:30%">Phase</th><th style="width:20%">Speed cap</th><th>Condition to raise it</th></tr>
+<tr><td>Bench / HIL</td><td>Wheels off ground</td><td>—</td></tr>
+<tr><td>Car1 (until 1 Feb)</td><td>≤ 4 m/s (Report 3)</td><td>Never higher; no ramps or gravel</td></tr>
+<tr><td>Config A first laps</td><td>≤ 2 m/s</td><td>Kill chain passes on A at 1 and 3 m/s</td></tr>
+<tr><td>Config A / B experiments</td><td>≤ 4 m/s, equal for A and B0</td><td>10 clean laps at the current cap, then +0.5 m/s</td></tr>
+<tr><td>Config B race development</td><td>≤ 6 m/s in the lab</td><td>T-KC-02 at 6 m/s passed, and run-off ≥ the measured L3 coast distance behind every straight</td></tr>
+<tr><td>Above 6 m/s</td><td>Only in a hall with enough run-off</td><td>Explicit CSI approval per session</td></tr>
+</table>
+<h2>11.3 LiPo handling</h2>
+<ul>
+<li>Charge only in a LiPo bag on a non-flammable surface, attended, with the balance lead connected; never charge a warm or puffed pack.</li>
+<li>Storage at 3.80–3.85 V/cell; transport in bags; a sand bucket and a Class D/ABC extinguisher in the lab.</li>
+<li>Retire any pack that is puffed, has a cell imbalance &gt; 0.05 V at rest, or whose internal resistance has risen by &gt; 50 % from new.</li>
+<li>Remove the drive pack for all drop tests and for any work on the drivetrain; use a dummy mass.</li>
+</ul>
+<h2>11.4 Pre-run safety check (every session)</h2>
+<p>L2 and L3 tap tests on blocks; RC failsafe check (transmitter off → brake); VESC config hash matches; spotter briefed; the track is clear of people and bags; eye protection near spinning drivetrains; first aid kit present. A failed check means no driving.</p>
+
+<h1 class="nobreak">12. Decisions, risks and questions for Samarth</h1>
+<h2>12.1 Decisions for the team</h2>
+<table class="tight"><tr><th style="width:4%">#</th><th style="width:46%">Decision</th><th>Recommended answer</th></tr>
+<tr><td>1</td><td>Adopt the six-level pyramid and the CI jobs in Section 1.4?</td><td>Yes, from 14 Dec; CI skeleton by V0</td></tr>
+<tr><td>2</td><td>A/B design: A → B0 → B1, with an optional A′?</td><td>Yes; decide on A′ after B0 data</td></tr>
+<tr><td>3</td><td>Repeat counts: 22 attempts on three primary environments, 10 on secondary, 30 clean laps per block?</td><td>Yes</td></tr>
+<tr><td>4</td><td>V4 decision rule (Section 2.5) including "race A if B does not earn its place"?</td><td>Yes, frozen at V2</td></tr>
+<tr><td>5</td><td>Kill-chain pass lines and the 100 ms STM32 deadman (Report 5)?</td><td>Yes; Report 5 implements</td></tr>
+<tr><td>6</td><td>Buy three more 3S packs and a parallel charger before 31 Jan?</td><td>Yes (needed for the run budget)</td></tr>
+<tr><td>7</td><td>Buy a teleop sparring car (~₹10–15k)?</td><td>Yes, by V3</td></tr>
+<tr><td>8</td><td>Cut two spare bottom plates and two masts with the first batch for M0-F?</td><td>Yes</td></tr>
+</table>
+<h2>12.2 Risk register (testing)</h2>
+<table class="tight"><tr><th style="width:26%">Risk</th><th style="width:10%">Likelihood</th><th style="width:9%">Impact</th><th>Mitigation</th></tr>
+<tr><td>Sequential A/B confounded by drift</td><td>High</td><td>High</td><td>Frozen tags, reference runs, track checks, A′ (Section 2.2)</td></tr>
+<tr><td>Six-environment track late (Report 6)</td><td>Medium</td><td>High</td><td>Build the three primary environments first; delay A teardown until plates arrive</td></tr>
+<tr><td>VESC arrives late (ordered after organiser reply)</td><td>Medium</td><td>High</td><td>HIL bench brought up with a loan or stock ESC for logic tests; T-EL-05 the day it arrives</td></tr>
+<tr><td>Kt higher than textbook, so 90 A illegal</td><td>Medium</td><td>Medium</td><td>T-EL-05 sets the limit from measurement; gearing compensates</td></tr>
+<tr><td>Jetson throttling (thermal or over-current)</td><td>Medium</td><td>High</td><td>T-CMP-01 early on Car1; duct design; counters logged</td></tr>
+<tr><td>Damage to the only car in torture tests</td><td>Medium</td><td>High</td><td>Dummy masses, sacrificial parts, proof level only on live hardware</td></tr>
+<tr><td>Data overload / unlabelled runs</td><td>High</td><td>Medium</td><td>run.yaml mandatory; images at reduced rate; weekly cleanup</td></tr>
+<tr><td>Overfitting to the lab layout</td><td>Medium</td><td>High</td><td>Weekly layout changes (PR 2 plan); held-out layouts for perception and heats</td></tr>
+<tr><td>sim3d gate failing becomes normal</td><td>High</td><td>Medium</td><td>Open issue with owner; latency and low-grip failures prioritised by Report 4</td></tr>
+</table>
+<h2>12.3 Questions for Samarth</h2>
+<ol>
+<li>Is an A′ re-run (assemblies back into the stock tub, about one day) worth it to measure drift, or do you prefer reference runs alone?</li>
+<li>Do you accept the non-inferiority margins (+2 % lap time, −10 points completion, +0.5 % drift) and the rule that Config A races if B does not clearly earn its place?</li>
+<li>Which three environments do you expect to separate A and B most? This report assumes gravel climb, rock garden and cross-slope.</li>
+<li>The BFMC deadman is 500 ms, set above the Jetson supervisor's ~250 ms window. Are you comfortable tightening it to 100 ms (Report 5) with a faster supervisor, and enabling the IWDG?</li>
+<li>Would you welcome GoogleTest unit tests and host-built firmware tests being added to the code ported from your BFMC repositories?</li>
+<li>Is the planning value of 0.4 s lap-time standard deviation realistic from your BFMC experience?</li>
+<li>Do you agree that structural tests go to failure only on sacrificial parts, never on the race chassis?</li>
+</ol>
+
+<h1>Appendix A. Statistics notes, sources and what was read</h1>
+<h2>A.1 Statistics notes</h2>
+<ul>
+<li><b>Fisher's exact test</b> for 2 × 2 completion tables, one-sided when the hypothesis is directional. Power was computed exactly by summing binomial outcomes (SciPy, this report). <b>Holm–Bonferroni</b> across the five primary metrics.</li>
+<li><b>Confidence intervals for proportions</b>: Wilson in general; Clopper–Pearson for 0 or n successes. With zero failures in n trials, the one-sided 95 % lower bound is 0.05<sup>1/n</sup> (the "rule of three" gives an upper failure bound of about 3/n).</li>
+<li><b>Lap times</b>: Hodges–Lehmann median difference; Mann–Whitney test; block bootstrap by session (10,000 resamples) for confidence intervals; sample size from the two-sample t-test divided by 0.864 (asymptotic relative efficiency of Mann–Whitney).</li>
+<li><b>Non-inferiority</b>: B is non-inferior if the upper 95 % confidence bound of (B − A) is inside the margin.</li>
+</ul>
+<h2>A.2 What was read</h2>
+<ul>
+<li>CANON for Reports 3–7 (single source of truth for facts, decisions and gates).</li>
+<li>TEAMDISCUSSION tab (Samarth's review): §10–16 in full, scenarios A–G, the six-environment validation track and metric table (§11), research hypotheses (§14), phased plan (§15); Dilemma and Car1 links tabs.</li>
+<li>Report 1 (testing plan §5.2, §6, weekly rhythm §7.1); Report 2 (gates §1.2, verification ladder and dashboards §9, meeting cadence §10, Drive structure and naming §5); Report 3 v1.0 (Sections 4, 8.2, 9.1–9.2, 10).</li>
+<li>Team repository: <code>software/README.md</code>, <code>sim3d/README.md</code>, <code>sim3d/results/summary3d.md</code> and <code>evaluate3d.py</code> gate code, <code>sim2d-and-ros2/README.md</code>, <code>results/robustness.md</code>, <code>control_step_timing.json</code>, <code>test_core.py</code>; lab track plan on branch <code>claude/project-thread-wigge4</code> (<code>docs/track/README.md</code>).</li>
+<li>BFMC Brain (topic list extracted from source; repository structure; absence of tests) and BFMC Embedded (engineering constants, design decisions 10, 11, 13, 15, FMEA). Read only; nothing built or executed.</li>
+<li>Report 3 research notes (<code>facts.md</code>) for rule and hardware facts.</li>
+<li><b>Missing data to add:</b> real lap-time standard deviation and pack run time (first Config A session); Jetson carrier and powerboard input range (Report 5); event heat length, inspection procedure and video requirements (organisers); environment module dimensions and ground-truth accuracy (Report 6).</li>
+</ul>
+<h2>A.3 Sources</h2>
+<table class="tight"><tr><th style="width:6%">#</th><th style="width:40%">Source</th><th>URL / location</th></tr>
+<tr><td>S1</td><td>RoboRacer General Rules 3.2026-draft; ICRA 2027 event page</td><td>roboracer.ai (via team knowledge base and Report 3 sources)</td></tr>
+<tr><td>S2</td><td>NVIDIA: JetPack 6.2 brings Super Mode to Jetson Orin Nano and Orin NX</td><td>https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules</td></tr>
+<tr><td>S3</td><td>NVIDIA forum: Orin Nano Super throttled due to over-current in 15W/25W/MAXN_SUPER</td><td>https://forums.developer.nvidia.com/t/jetson-orin-nano-super-throttled-due-to-over-current-even-in-15w-25w-maxn-super/384062</td></tr>
+<tr><td>S4</td><td>VESC current limits explained (motor vs battery current)</td><td>https://electric-skateboard.builders/t/understanding-current-limits-on-vesc-motor-settings/34425 ; https://vesc-project.com</td></tr>
+<tr><td>S5</td><td>ForzaETH Race Stack: scaled head-to-head racing on COTS hardware (testing and scoring context)</td><td>https://arxiv.org/abs/2403.11784 ; https://github.com/ForzaETH/race_stack</td></tr>
+<tr><td>S6</td><td>Power analysis for two proportions (method reference)</td><td>https://stats.oarc.ucla.edu/sas/dae/two-independent-proportions-power-analysis/</td></tr>
+<tr><td>S7</td><td>Team repository simulators and results</td><td>ieee_roboracer_seoul_icra: software/sim3d, software/sim2d-and-ros2</td></tr>
+<tr><td>S8</td><td>Lab track plan (PR 2)</td><td>branch claude/project-thread-wigge4, docs/track/README.md</td></tr>
+<tr><td>S9</td><td>BFMC 2026 Brain and Embedded repositories (Samarth)</td><td>github.com/Samarth030312/BoschFutureMobilityChallenge2026-Brain and -Embedded</td></tr>
+</table>
+

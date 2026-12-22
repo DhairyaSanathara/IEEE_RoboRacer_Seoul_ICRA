@@ -1,0 +1,152 @@
+<h1>7. Modular system: grid, reset, storage, transport, set-up time</h1>
+<h2>7.1 The grid</h2>
+<p>All modules are multiples of one 8 × 4 ft plywood sheet (2.44 × 1.22 m), the size every Indian timber market stocks and cuts. The lane is one sheet wide (1.22 m), so a module drops into any straight of B3 or into a bay lane without trimming. Rules that make modules interchangeable: <span class="lab R">RECOMMENDED</span></p>
+<ul>
+<li>Entry and exit edges are feathered to ≤2 mm (or carry a 1:6 wedge) so any module can follow any other.</li>
+<li>Every module carries anti-slip rubber under its feet and two locating pins that drop into floor markers at surveyed positions, so its pose in the track frame is known without re-measuring.</li>
+<li>Every module has a printed data sheet (Appendix C): ID, revision, mass, settings, reset steps, last μ reading, last angle reading.</li>
+<li>Adjustable parts use discrete settings (pin holes, crib boxes, T-nut grids), not continuous ones. A discrete setting can be written in a file name and reproduced; “about 12°” cannot.</li>
+</ul>
+<h2>7.2 Reset to a repeatable state</h2>
+<table><tr><th style="width:16%">Module</th><th>Reset steps (before each session; after any crash on the module)</th><th style="width:20%">Tolerance</th></tr>
+<tr><td>Walls</td><td>Walk the loop; realign strips to floor tape; check feet ballast.</td><td>±20 mm to tape</td></tr>
+<tr><td>M1, S2</td><td>Vacuum; re-tape edges; sled μ.</td><td>μ ±0.03</td></tr>
+<tr><td>M2</td><td>Rake, screed twice, depth pins at six points.</td><td>±3 mm depth</td></tr>
+<tr><td>M3</td><td>Bolt rocks to layout card; check torque by hand.</td><td>exact (grid)</td></tr>
+<tr><td>M4, M5</td><td>Pin setting; inclinometer at three points; skin μ.</td><td>±0.3°</td></tr>
+<tr><td>M6</td><td>Crib stack by label; four-corner height; bump strips to card.</td><td>±3 mm</td></tr>
+<tr><td>Lighting</td><td>Blinds down, floods at marked positions; lux at five points.</td><td>±15% lux</td></tr></table>
+<h2>7.3 Storage, transport and set-up time</h2>
+<p>An 18 mm BWR sheet weighs roughly 28–32 kg, so a framed deck is a two-person lift (~35–40 kg); 12 mm ramp sections are ~20–25 kg. <span class="lab V">VERIFY</span> Store decks on edge in a timber rack (footprint about 2.6 × 1.0 m for all modules), gravel in 25 kg bags, wall strips flat in a bundle, rocks and bump strips in labelled crates. Everything fits a small tempo (mini-truck) if the track has to move to a hall for Layout C days.</p>
+<table><tr><th>Task (three people)</th><th style="width:18%">Time</th><th>Notes</th></tr>
+<tr><td>Walls for B3 from floor marks</td><td>45 min</td><td>Floor tape and P1–P8 are permanent.</td></tr>
+<tr><td>Insert one module in the loop</td><td>10–15 min</td><td>Gravel tray: +20 min to fill and screed.</td></tr>
+<tr><td>Full validation-bay mode from storage</td><td>~2 h</td><td>Including resets and μ/angle readings.</td></tr>
+<tr><td>Instrumentation up and synchronised</td><td>20 min</td><td>Cameras on fixed mounts; only the extrinsic check repeats.</td></tr>
+<tr><td>Strike everything to storage</td><td>~1.5 h</td><td>Only needed if the room is shared.</td></tr></table>
+
+<h1>8. Instrumentation and ground truth</h1>
+<p>This is the software half of the track. The goal is that every run produces, without extra effort, a trajectory in a known frame, lap and sector times, the conditions (surface μ, angles, light) and a clock that lines all of it up with the car’s own bag. Each subsection gives a low-cost option that is enough for January and a better option for the A/B experiments.</p>
+<figure><img src="fig/instr.png" style="width:96%"><figcaption>Figure 5. Instrumentation and data flow. The surveyed track frame and the lab PC clock are shared by every measurement. AprilTag boards are a lab-only aid: race code must never depend on them.</figcaption></figure>
+<table><tr><th style="width:17%">Function</th><th style="width:33%">Low-cost option</th><th style="width:33%">Better option</th><th>Use by</th></tr>
+<tr><td>I1 Lap and sector timing</td><td>Phone slow-motion at the line (240 fps → ±4 ms); or laser pointer + LDR on an ESP32 (~₹600/gate)</td><td>IR break-beam (DFRobot SEN0503, ₹977 [S8]) or retro-reflective photo-sensors on ESP32s, ESP-NOW to a base ESP32 on the lab PC (≈₹6,300 for three gates)</td><td>V1 / V1b</td></tr>
+<tr><td>I2 Trajectory ground truth</td><td>One USB webcam (C920 ₹7,849, C270 ₹2,195 [S9]) on a 3 m stand over the module under test; AprilTag on the car roof</td><td>Four ceiling-mounted global-shutter USB cameras (OV9281 class, ~₹7,500 each, VERIFY) covering the loop; or borrow a university motion-capture system if one exists</td><td>V1 / V3</td></tr>
+<tr><td>I3 Fiducials for VIO drift</td><td>12 printed AprilTag boards (36h11) at surveyed poses on walls and module sides</td><td>Same, plus tags on every module so module pose is checked by the overhead cameras</td><td>V1</td></tr>
+<tr><td>I4 Reference survey</td><td>Steel tape and a 40 m laser distance meter, trilateration from P1–P8; water-tube level for heights</td><td>Borrowed total station or laser level from the civil department</td><td>V0–V1</td></tr>
+<tr><td>I5 Slope angles</td><td>Phone inclinometer app, calibrated on a level surface</td><td>Digital angle gauge with 0.1° display (₹1,000–2,500 listings, VERIFY)</td><td>V1b</td></tr>
+<tr><td>I6 Surface friction</td><td>Side-pull with a digital luggage scale (PR 2 / ICRA 2026 method)</td><td>Friction sled on four Slash tyres at race mass, pulled at constant speed through a force gauge; tilt-board for static μ</td><td>V1</td></tr>
+<tr><td>I7 Lighting control</td><td>Blackout film on windows; existing tube lights; phone lux app</td><td>Four 50 W LED floods on stands at marked positions; cheap lux meter; glare and shadow props</td><td>V1b / V3</td></tr></table>
+<h2>8.1 Timing gates (I1)</h2>
+<p>Set the beam at 200 mm above the floor so it is broken by the body and the signature box (10–30 cm band), not by wheels or suspension arms; mount emitter and receiver on the wall feet, outside the lane. Each gate ESP32 time-stamps the beam edge with its microsecond timer; the base ESP32 keeps the gates’ offsets by periodic ESP-NOW pings and forwards events over USB serial to a small ROS 2 node (<code>/lab/gate_events</code>) on the lab PC, which converts to PC time. A 1 ms timing error is 5 mm at 5 m/s, well below what a lap-time comparison needs. <span class="lab I">INFERRED</span> Gates G0–G2 in race-loop mode give three sectors per lap; in bay mode a gate at entry and exit gives the module transit time and a pass/fail “completed” flag (ramp completion %).</p>
+<h2>8.2 Overhead tag tracker (I2)</h2>
+<p>A tag on the car roof seen by a calibrated overhead camera gives position and yaw in the track frame. Numbers that decide the hardware: <span class="lab I">INFERRED</span></p>
+<ul>
+<li><b>Coverage.</b> At 3.2 m height a ~70° horizontal lens sees about 4.5 × 2.5 m (16:9). One camera covers one module; four cover most of B3 (Figure 2).</li>
+<li><b>Resolution.</b> 1920 px over 4.5 m is 2.3 mm/px; a 160 mm tag spans about 70 px, enough for centimetre-level position and about 1° yaw if lens distortion is calibrated. Validate against surveyed static poses before trusting it.</li>
+<li><b>Motion blur.</b> Blur = speed × exposure. At 3 m/s a typical indoor webcam exposure of 4–8 ms smears 12–24 mm and a rolling shutter skews the tag. The webcam is therefore good to about 1–2 m/s; above that use global-shutter cameras at ≤1 ms exposure with the LED floods (3 mm blur at 3 m/s).</li>
+<li><b>Software.</b> The <code>apriltag_ros</code> or <code>isaac_ros_apriltag</code>-style detector on the lab PC (not the Jetson), camera intrinsics from a checkerboard, extrinsics from tags laid on P1–P8. Output <code>/lab/gt_pose</code> (PoseStamped, frame <code>track</code>).</li>
+<li><b>Mocap.</b> ICRA 2026 tracked every car with Qualisys motion capture and released the data. [S6] If the university has an OptiTrack/Vicon room, one afternoon of joint recording calibrates our tracker against it.</li>
+</ul>
+<h2>8.3 Fiducials for VIO drift (I3)</h2>
+<p>Two complementary measurements: (1) <b>external</b>: the car’s VIO trajectory against <code>/lab/gt_pose</code>, giving absolute trajectory error (ATE) and relative pose error per metre and per lap (the <code>evo</code> package computes both); (2) <b>self-check</b>: AprilTag boards at surveyed poses on walls and module sides are detected by the car’s own D435i in post-processing, giving a tag-based pose at each sighting without an overhead camera. The tags must never be used by race code; Report 4 should add a CI check that no race launch file subscribes to a tag topic. VIO drift per module is one of Samarth’s metrics (“VIO position drift”, “camera vibration”), [TD §11] so M3, M6 and M2 get tags on their sides.</p>
+<h2>8.4 Surveyed reference points (I4)</h2>
+<p>Drill eight small brass screws or paint permanent crosses: four room corners, two mid-walls, two infield points (Figure 2). Measure all pairwise distances with the laser meter and solve the 2D positions by least squares (redundant distances expose mistakes); heights by water-tube level relative to P1. Expect ±3 mm. <span class="lab I">INFERRED</span> The <code>track</code> frame: origin P1, x along P1→P3, z up. Module locating pins, tag boards, camera extrinsics and the twin all use it.</p>
+<h2>8.5 Slope angles (I5)</h2>
+<p>Read each adjustable module at three points per setting and store the mean in the session sheet; record the mounted angle on the deck with a marker. Check the gauge against a known 0° and 90° every month.</p>
+<h2>8.6 Surface friction (I6)</h2>
+<p>The organisers specified the 2026 floor by side-pull force: ≤20 N for a 3.8 kg Fiesta, μ = F/(m·g) ≈ 0.54. [S6] Use the same definition so lab and race numbers compare. The sled is a plate on four spare Slash tyres loaded to race mass; pull horizontally at walking pace and record peak (static) and steady (kinetic) force; three pulls per surface per session. For static μ cross-check, tilt M4 with the sled on it until it slides: μs = tan θ. Write μ into the run metadata and into the twin’s friction map.</p>
+<h2>8.7 Lighting (I7)</h2>
+<p>The D435i’s stereo depth and the RGB stream both degrade with direct sunlight and glare. [PR 2 §5] Standard conditions: L1 uniform bright (floods, ~500–1000 lux), L2 dim (~50–100 lux, room lights only), L3 glare (one flood aimed low along a straight), L4 hard shadows (flood at low angle through a slatted board across a module). Measure lux at five marked points. Sunlight is not a condition; it is an uncontrolled variable, so blinds stay down.</p>
+
+<h1>9. Data pipeline: naming, time sync, dashboard</h1>
+<h2>9.1 One run = one bag + one sidecar</h2>
+<p>Car bags are rosbag2 in MCAP format (available on Humble through the <code>rosbag2_storage_mcap</code> plugin; the default storage from ROS 2 Iron onwards). <span class="lab C">CONFIRMED</span> [S10] The lab PC records its own bag (gates, ground truth, lighting events) for the same run. File name: <span class="lab R">RECOMMENDED</span></p>
+<div class="eq" style="font-family:'DejaVu Sans Mono';font-size:8.2pt">YYYYMMDD_HHMM_&lt;car&gt;-&lt;cfg&gt;_&lt;layout&gt;-r&lt;rev&gt;_&lt;module&gt;-&lt;setting&gt;_&lt;test&gt;_r&lt;NN&gt;<br>20270224_1430_slash01-cfgA_BAY-r2_M4-15deg-TF_climb_r07.mcap</div>
+<p>The sidecar <code>.yaml</code> (written by a launch script, not by hand) holds: git commit of the stack and firmware version (R5), car ID and configuration (A/B, battery position, tyres, battery ID and start voltage), operator, layout revision and module settings, surface μ readings, lux readings, room temperature, controller gain set, and a free-text note. A run without a sidecar is not counted. This implements Report 2’s rule that every test result records commit, hardware revision, configuration, environment and outcome. [R2 §1]</p>
+<h2>9.2 Time synchronisation</h2>
+<table><tr><th style="width:24%">Link</th><th style="width:38%">Low-cost</th><th>Better</th></tr>
+<tr><td>Jetson ↔ lab PC</td><td>chrony over the dedicated Wi-Fi, lab PC as server (typically a few ms, INFERRED)</td><td>Ethernet tether during bay tests (sub-ms); PTP only if the Orin Nano’s NIC supports hardware time-stamping (VERIFY)</td></tr>
+<tr><td>Overhead cameras</td><td>Host arrival time minus a measured fixed latency</td><td>Hardware-triggered global-shutter cameras from one trigger line</td></tr>
+<tr><td>Timing gates</td><td>Base ESP32 converts to PC time over serial</td><td>Same, with the base also logging a 1 Hz PPS-style pulse into the PC</td></tr>
+<tr><td>End-to-end check</td><td colspan="2">Flash an LED panel visible to the car camera and the overhead cameras at the start and end of each session; the event time in each stream gives the residual offsets. Report 5 owns the car-internal timing (STM32, encoders, IMU).</td></tr></table>
+<h2>9.3 Dashboard and metrics</h2>
+<p>Live: Foxglove or PlotJuggler on the lab PC showing speed, gate splits, ground-truth vs VIO trajectory, motor current and temperature, and a big “armed/stopped” state. After each run a Python script reads both bags and the sidecar and appends one row to a session table: lap and sector times, clean/not clean, ATE/RPE, slip ratio, max roll and pitch, completion flags. Report 7 owns the statistics on top of that table; Report 2’s benchmark dashboard (perception, localisation, race performance, power) is fed from it. [R2 §9.2] Raw bags go to the team archive SSD and the university HPC; the table goes to Drive.</p>
+
+<h1>10. Digital twin of the lab track</h1>
+<p>The same layouts must run in simulation, so that a failure on the real M6 can be replayed and a controller change can be tried on the twin before the car touches the track. The team already has the right tool: <code>software/sim3d</code> (<code>rr3d</code>) builds a height map, slope and curvature maps, a grip map and an edge-distance map from a 2D centreline plus terrain features placed in track coordinates (s along, d across). Feature kinds: <code>flat_top</code>, <code>wave</code>, <code>jump</code>, <code>curb</code>, <code>hill</code>, <code>bank</code>, <code>rough</code>, <code>surface</code>. <span class="lab C">CONFIRMED</span> [repo README, <code>rr3d/terrain.py</code>]</p>
+<h2>10.1 Modules mapped to <code>rr3d</code> features</h2>
+<table><tr><th style="width:18%">Module</th><th style="width:36%"><code>rr3d</code> representation today</th><th>Gap and proposed fix (for R4 / sim owner)</th></tr>
+<tr><td>M1, S2 surfaces</td><td><code>surface</code> with μ from the sled test (new entries <code>labfloor</code>, <code>vinyl</code>, <code>coir</code>)</td><td>None; replace placeholder μ with measured values.</td></tr>
+<tr><td>M2 gravel</td><td><code>surface</code> (gravel μ 0.5) + <code>rough</code> (rms ~6 mm)</td><td>No soil deformation or sinkage; treat as a grip-and-noise model only.</td></tr>
+<tr><td>M3 rocks</td><td><code>rough</code> half-width (rms ~15 mm)</td><td>Add a <code>blocks</code> feature that reads the same layout card (grid positions, heights). The sim has no wheel-by-wheel contact, so it cannot predict strikes: real data only.</td></tr>
+<tr><td>M4 ramp</td><td><code>flat_top</code> or a long <code>hill</code></td><td>Steep, one-way ramp is better as its own test scene than in a lap.</td></tr>
+<tr><td>M5 cross-slope</td><td><code>bank</code> (tilt in radians)</td><td>Works; the current code applies the tilt across the whole s-window, harmless because only drivable cells are used.</td></tr>
+<tr><td>M6 hill/bridge</td><td><code>flat_top</code> with height 0.15–0.43 m</td><td><code>flat_top</code> uses a fixed 30/40/30% up/flat/down split with smooth corners; the module is 40/20/40% with sharp edges. Add a <code>profile</code> feature fed by measured (s, h) points.</td></tr></table>
+<figure><img src="fig/twin.png"><figcaption>Figure 6. Lab twin of Layout B3 built with the team’s own <code>rr3d.Terrain</code> class from the B3 centreline and nine features (M6 at 0.30 m, gravel, turf, 10° cross-slope, half-width rocks, S2 strip). The grip values are placeholders until the sled readings exist. Generated for this report in about 30 lines of Python.</figcaption></figure>
+<h2>10.2 One description, three outputs</h2>
+<p>Each module gets a YAML file (<code>lab_track/modules/M6.yaml</code>: footprint, pose in the track frame, setting, measured heights, μ). A small generator turns the active layout into (1) the printed reset card, (2) <code>rr3d</code> features for <code>software/sim3d</code>, and (3) a height-map mesh (<code>.obj</code>) plus friction rectangles for the organisers’ <code>roboracer_sim</code>, which imports scans with <code>roboracer-add-map</code> and sets friction zones by rectangle. [S5] The organiser Isaac Sim stays the final check where an RTX-class GPU is available. <span class="lab R">RECOMMENDED</span></p>
+<h2>10.3 From measurements to meshes</h2>
+<ul>
+<li><b>Designed geometry</b>: from the module YAML (good to a few mm for ply modules).</li>
+<li><b>As-built check</b>: height grid every 100 mm along and across each module with a straight-edge and the laser meter, or a D435i depth sweep fused with RTAB-Map, or phone photogrammetry; fit and compare with the design; target RMS difference ≤3 mm. <span class="lab V">VERIFY</span></li>
+<li><b>Loose surfaces</b>: gravel is a μ and a roughness, not a mesh.</li>
+</ul>
+<h2>10.4 Sim-to-real comparison plan</h2>
+<p>Report 4 owns the method; the track provides matched pairs. Proposed comparisons: <span class="lab R">RECOMMENDED</span></p>
+<table><tr><th style="width:26%">Quantity</th><th>Real source</th><th>Sim source</th><th style="width:22%">Agreement target</th></tr>
+<tr><td>Lap and sector time on B3</td><td>Gates G0–G2</td><td><code>evaluate3d</code> on the twin</td><td>within 10%</td></tr>
+<tr><td>Speed profile and path</td><td>Overhead tracker</td><td>Sim state</td><td>lateral RMS ≤0.10 m</td></tr>
+<tr><td>Max climbing angle per surface</td><td>M4 sweep</td><td>Same ramp in twin</td><td>within one 2.5° step</td></tr>
+<tr><td>Crest behaviour (lift-off, pitch)</td><td>IMU + overhead</td><td>Sim flights, pitch</td><td>same pass/fail per setting</td></tr>
+<tr><td>Grip-limited cornering</td><td>Skidpad lateral acceleration</td><td>Friction circle with sled μ</td><td>within 15%</td></tr></table>
+<p>The loop: fit μ, tyre stiffness and acceleration limits from M1 and the skidpad, freeze them, then predict M2, M4 and M6 and compare. Parameters fitted on one layout and tested on another (layout revision changes every week outside the freeze) avoid tuning the sim to one track.</p>
+
+<h1>11. Perception data collection for the Report 4 study</h1>
+<p>Report 4 compares a CNN against classical computer vision for track, boundary, surface and obstacle perception. The lab track can produce labelled data under controlled conditions that the internet cannot: our camera, our mounting, our surfaces. This section proposes the collection; Report 4 sets the final classes, sizes and acceptance tests.</p>
+<table><tr><th style="width:22%">Factor</th><th>Levels to record</th></tr>
+<tr><td>Surface</td><td>FL floor, CP carpet, TF turf, CO coir, GR gravel, VN vinyl, ply (ramp faces)</td></tr>
+<tr><td>Boundary</td><td>Striped sunpack, cardboard boxes, open border (tape/turf edge)</td></tr>
+<tr><td>Geometry</td><td>Flat, approaching a ramp, on the ramp, cresting, cross-slope, rocks</td></tr>
+<tr><td>Light</td><td>L1 bright, L2 dim, L3 glare, L4 hard shadows</td></tr>
+<tr><td>Motion</td><td>Static, hand-pushed slow, driven 2–4 m/s (motion blur)</td></tr>
+<tr><td>Other agents</td><td>None, a second car or teleop RC car ahead/beside, people at the edge (to learn to ignore)</td></tr></table>
+<ul>
+<li><b>Classes (proposal):</b> drivable track, boundary/wall, gravel, turf, carpet/other surface, rock/obstacle, ramp face, opponent car, out-of-bounds.</li>
+<li><b>Quantities (proposal):</b> sample one frame per second from bags to avoid near-duplicates; ~1,500 labelled frames for training and ~500 for a held-out test set recorded on a different layout revision and lighting; plus ~20,000 unlabelled frames for self-supervised or pseudo-labelling work. <span class="lab V">VERIFY</span> with R4.</li>
+<li><b>Labelling:</b> CVAT or Label Studio (free). Pre-label automatically: module footprints and wall lines are known in the track frame and the car pose comes from the overhead tracker, so projecting them through the calibrated D435i extrinsics gives a first mask that a person corrects.</li>
+<li><b>Depth ground truth:</b> planar ramp faces and the floor at surveyed heights give free depth-error-versus-range curves for the D435i (Report 2’s “depth error vs ground truth by range” metric). [R2 §9.2]</li>
+<li><b>Splits:</b> never split frames of one run between train and test; split by session and layout revision.</li>
+</ul>
+
+<h1>12. Build plan by gate, bill of materials, space and roles</h1>
+<p>The plan follows the canon gates exactly. The track must always be one step ahead of the car: modules are characterised before the car that needs them arrives.</p>
+<figure><img src="fig/gantt.png"><figcaption>Figure 7. Track build schedule against the canon gates (V0 20 Dec, V1 15 Jan, V1b 31 Jan, V2 5 Feb, V3 20 Feb, V4 10 Mar, V5 15 Mar, V6 30 Apr) and the 20 April organiser orientation on track set-up.</figcaption></figure>
+<table><tr><th style="width:15%">Gate</th><th style="width:40%">Track must provide</th><th>Why</th></tr>
+<tr><td>V0 Purchase<br>20 Dec 2026</td><td>Room confirmed; MVT materials ordered; P1–P8 surveyed; floor μ measured</td><td>Lead times for plywood cuts, cameras, aggregate</td></tr>
+<tr><td>V1 Baselines<br>15 Jan 2027</td><td>B3 walls on the flat floor; S2 flat patches; phone or first gate timing; overhead camera v0 over one straight; tag boards; bag naming and sidecar in use</td><td>Car1 (10 mm clearance, on-road) runs the stack on flat ground only; no 3D modules for Car1</td></tr>
+<tr><td>V1b Config A autonomous<br>31 Jan 2027</td><td>M1 strip and skidpad; M6 at 0.15 m; ESP32 gates G0–G2; blackout and floods; friction sled; tilt table optional</td><td>Low-speed autonomous laps of the stock Slash on the lab track (canon V1b); Phase 1 baselines</td></tr>
+<tr><td>V2 Design freeze<br>5 Feb 2027</td><td>M2–M5 under construction; M4/M5 angles tied to Phase 1 clearance numbers</td><td>Build in parallel with Car2 manufacture</td></tr>
+<tr><td>V3 Config B rolling<br>20 Feb 2027</td><td>All six modules built, characterised (μ, angles, as-built heights) and in the twin; four overhead cameras; dashboard</td><td>A/B can start the next day</td></tr>
+<tr><td>V4 A/B decision<br>10 Mar 2027</td><td>Track freeze 21 Feb – 9 Mar; resets logged per session</td><td>R7’s comparison is only valid on an unchanged instrument</td></tr>
+<tr><td>V5 Registration<br>15 Mar 2027</td><td>Clean, well-lit loop with two obstacle boxes for the video</td><td>Video of autonomous driving with obstacles</td></tr>
+<tr><td>V6 Race ready<br>30 Apr 2027</td><td>0.43 m bridge, head-to-head width, open borders; re-layout to the organiser track within 10 days of its publication (orientation 20 April); endurance sessions</td><td>Final tuning on the most race-like geometry available</td></tr></table>
+<h2>12.1 Bill of materials</h2>
+<p>Prices are December 2026 Indian prices from fetched listings and PR 2’s sourcing (IndiaMART, timber markets, online stores), ±30%. Items marked VERIFY need a quote. Totals exclude a 10% contingency, tools the college workshop already has, the car, its batteries and spares (Report 3), and the LiPo bag (PO-07).</p>
+<h3>Package 1: minimum viable track (by V1b) &nbsp;—&nbsp; ₹{{TOT_MVT}}</h3>
+{{BOM_MVT}}
+<h3>Package 2: full validation track (adds, by V3) &nbsp;—&nbsp; ₹{{TOT_FULL}}</h3>
+{{BOM_FULL}}
+<h3>Package 3: V6 scenario upgrades &nbsp;—&nbsp; ₹{{TOT_V6}}</h3>
+<div class="avoid">{{BOM_V6}}</div>
+<div class="box"><div class="t">Totals</div>
+Minimum viable track ₹{{TOT_MVT}} · full validation track ₹{{TOT_CUM}} · with V6 upgrades ₹{{TOT_ALL}} · with 10% contingency about ₹{{TOT_CONT}}. <b>Lean variant</b> (phone timing and phone/laptop instead of the C920, team laptop as lab PC, existing router and drives, inclinometer app, no extra floods): MVT about ₹{{TOT_LEAN}}. The six validation modules alone (M1–M6) cost about ₹{{TOT_MODS}}; the instrumentation is the larger share, which is intended: it is what turns a play area into a test instrument.</div>
+<h2>12.2 Space</h2>
+<p>Preferred: a 12 × 8 m room with a 3–3.5 m ceiling (camera mounts), lockable for four months, with power on two walls and a door ≥1 m wide for 2.44 m sheets carried on edge. Minimum: 8 × 6 m (Layout A, modules one at a time). Plus a hall or indoor court of 20 × 10 m on booked days for Layout C, head-to-head and speeds above 5 m/s. <span class="lab V">VERIFY</span> room availability (question Q-S1).</p>
+<h2>12.3 Who builds what</h2>
+<p>Report 2 defines four accountable roles. [R2 §2.1] Proposed track ownership:</p>
+<table><tr><th style="width:30%">Role (Report 2)</th><th>Track responsibilities</th></tr>
+<tr><td>Team Lead &amp; Chief Systems Integrator</td><td>DRI for the lab track as a whole: room booking, budget, layout configuration control and the track freeze, safety rules in the room, organiser questions.</td></tr>
+<tr><td>Vehicle, Embedded &amp; Electrical Lead (with the team member who has production experience)</td><td>Carpentry and fabrication of all modules and fixtures; ESP32 timing gates; module data sheets; tilt table and friction sled.</td></tr>
+<tr><td>Perception &amp; State Estimation Lead</td><td>Fiducials, overhead camera calibration and tag tracker, VIO drift pipeline, perception data collection and labelling.</td></tr>
+<tr><td>Planning, Control &amp; Simulation Lead</td><td>Module YAML and generator, <code>rr3d</code> twin and organiser-sim export, data pipeline (naming, sidecar, time sync), dashboard and metrics script.</td></tr>
+<tr><td>Mentor (Samarth)</td><td>Review of the module list and A/B readiness at V3; not an owner. [R2 §2.3]</td></tr></table>

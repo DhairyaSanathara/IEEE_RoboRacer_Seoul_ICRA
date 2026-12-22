@@ -1,0 +1,57 @@
+{
+ "unexpected_clashes": [],
+ "design_changes_needed": [
+  {
+   "parts": [
+    "RRP-063_BNO085_Adafruit_4754",
+    "CP13"
+   ],
+   "overlap_mm3": 409.5,
+   "fix": "CP13 cradle pocket was cut for the 15 x 16 BMI088 board: widen it to 25.4 x 22.9 for the BNO085 (design change)"
+  },
+  {
+   "parts": [
+    "RRP-049_Drive_pack_3S_5200",
+    "CP06"
+   ],
+   "overlap_mm3": 2639.0,
+   "fix": "Battery strap CP06 sits about 26 mm above CP01 (stock pack height); the 3S 5200 hard case is about 37 mm: lengthen the 2 battery posts by 12 mm after measuring the pack (design change)"
+  }
+ ],
+ "open_items": [
+  "S2 hall (RRP-065): no free spot at 1.5 mm from the spur magnets on either face in the provisional Slash transmission model. Not placed. Decide after measuring the real centre diff/gear cover, or use Traxxas 6538/6539 telemetry parts."
+ ],
+ "envelope_mm": {
+  "L": 598.0,
+  "W": 298.0,
+  "H": 311.5,
+  "min": [
+   -284.0,
+   -149.0,
+   -0.5
+  ],
+  "max": [
+   314.0,
+   149.0,
+   311.0
+  ]
+ },
+ "mass_g": 4572,
+ "cg_mm": [
+  -7.0,
+  -0.6,
+  89.9
+ ],
+ "counts": {
+  "slash_provisional": 180,
+  "our_plates": 26,
+  "kept_revD": 12,
+  "collected_parts": 32
+ },
+ "rules": {
+  "L": "511-625",
+  "W": "266-326",
+  "H": "<=400",
+  "mass": "<=5000 g"
+ }
+}

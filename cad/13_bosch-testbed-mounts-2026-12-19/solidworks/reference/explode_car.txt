@@ -1,0 +1,14 @@
+tyre_front_left,tyre_rear_left|Y|120
+tyre_front_right,tyre_rear_right|Y|-120
+wheel_nut_front_left,wheel_nut_rear_left|Y|150
+wheel_nut_front_right,wheel_nut_rear_right|Y|-150
+rim_front_left,rim_rear_left|Y|70
+rim_front_right,rim_rear_right|Y|-70
+hub_and_upright_front_left,hub_and_upright_rear_left|Y|35
+hub_and_upright_front_right,hub_and_upright_rear_right|Y|-35
+shock_front|X|45
+shock_rear|X|-45
+battery-1|Y|130
+battery_top_plate|Y|90
+motor-1|Y|-110
+steering_servo|Y|-70

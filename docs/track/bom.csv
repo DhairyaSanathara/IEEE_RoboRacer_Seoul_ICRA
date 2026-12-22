@@ -1,0 +1,52 @@
+option,item,qty,unit,rs_per_unit,rs_total,note
+A,"Yellow PP sunpack sheet 4 mm, 8x4 ft (cut 4 strips of 300 mm)",4,sheet,150,600,38 m of wall incl. 8% overlap
+A,"Wall feet: 12 mm ply offcut L-brackets or 3D-printed clips, 1 per 0.6 m",64,pc,20.0,1280,ballast with half bricks / sandbags (free in most labs)
+A,"Black PVC tape 48 mm (diagonal stripes, like the competition pipes)",3,roll,120,360,1 roll per ~15 m of wall
+A,"Floor marking tape 48 mm (centerline, start line, open-wall gaps)",2,roll,130,260,
+A,Binder clips 51 mm + zip ties (join strips),1,lot,600,600,
+A,EVA foam tiles 2x2 ft 12 mm (crash pads on hairpin outer walls),8,tile,120,960,
+A,"Plywood 12 mm MR/BWR 8x4 (ramp decks, kicker)",1,sheet,2300,2300,
+A,"Plywood 18 mm 8x4 (bridge top, wave ribs)",1,sheet,3000,3000,
+A,Flexible ply / 3 mm MDF 8x4 (wave skin),1,sheet,1500,1500,
+A,Pine/sal battens 2x1 inch,22,m,45,990,
+A,Artificial grass 25-35 mm pile,22,sq ft,45,990,
+A,Low-pile carpet / runner (surface change),20,sq ft,35,700,
+A,Curbs: pine half-round 40 mm or split 110 mm PVC + red/white paint,1.0,m,250,250,
+A,"Screws, wood glue, hinges, anti-slip rubber strip under ramps, sandpaper",1,lot,1500,1500,
+A,"Obstacle boxes (registration video: avoid obstacles), 2 cardboard boxes 40 cm",2,pc,80,160,
+A (optional upgrade),"110 mm PVC pipe 6 m (SWR/2.5 kgf), 3 stacked, one 6 m straight both sides",6,pipe,750,4500,
+A (optional upgrade),"6 inch aluminium flexible duct 7.5 m, 2 stacked, on the two tightest hairpins",4,piece,850,3400,
+B,"Yellow PP sunpack sheet 4 mm, 8x4 ft (cut 4 strips of 300 mm)",7,sheet,150,1050,63 m of wall incl. 8% overlap
+B,"Wall feet: 12 mm ply offcut L-brackets or 3D-printed clips, 1 per 0.6 m",106,pc,20.0,2120,ballast with half bricks / sandbags (free in most labs)
+B,"Black PVC tape 48 mm (diagonal stripes, like the competition pipes)",5,roll,120,600,1 roll per ~15 m of wall
+B,"Floor marking tape 48 mm (centerline, start line, open-wall gaps)",3,roll,130,390,
+B,Binder clips 51 mm + zip ties (join strips),1,lot,600,600,
+B,EVA foam tiles 2x2 ft 12 mm (crash pads on hairpin outer walls),12,tile,120,1440,
+B,"Plywood 12 mm MR/BWR 8x4 (ramp decks, kicker)",2,sheet,2300,4600,
+B,"Plywood 18 mm 8x4 (bridge top, wave ribs)",1,sheet,3000,3000,
+B,Flexible ply / 3 mm MDF 8x4 (wave skin),2,sheet,1500,3000,
+B,Pine/sal battens 2x1 inch,33,m,45,1485,
+B,Artificial grass 25-35 mm pile,32,sq ft,45,1440,
+B,Low-pile carpet / runner (surface change),32,sq ft,35,1120,
+B,Curbs: pine half-round 40 mm or split 110 mm PVC + red/white paint,1.0,m,250,250,
+B,"Screws, wood glue, hinges, anti-slip rubber strip under ramps, sandpaper",1,lot,1500,1500,
+B,"Obstacle boxes (registration video: avoid obstacles), 2 cardboard boxes 40 cm",2,pc,80,160,
+B (optional upgrade),"110 mm PVC pipe 6 m (SWR/2.5 kgf), 3 stacked, one 6 m straight both sides",6,pipe,750,4500,
+B (optional upgrade),"6 inch aluminium flexible duct 7.5 m, 2 stacked, on the two tightest hairpins",4,piece,850,3400,
+C,"Yellow PP sunpack sheet 4 mm, 8x4 ft (cut 4 strips of 300 mm)",12,sheet,150,1800,113 m of wall incl. 8% overlap
+C,"Wall feet: 12 mm ply offcut L-brackets or 3D-printed clips, 1 per 0.6 m",189,pc,20.0,3780,ballast with half bricks / sandbags (free in most labs)
+C,"Black PVC tape 48 mm (diagonal stripes, like the competition pipes)",8,roll,120,960,1 roll per ~15 m of wall
+C,"Floor marking tape 48 mm (centerline, start line, open-wall gaps)",4,roll,130,520,
+C,Binder clips 51 mm + zip ties (join strips),1,lot,600,600,
+C,EVA foam tiles 2x2 ft 12 mm (crash pads on hairpin outer walls),20,tile,120,2400,
+C,"Plywood 12 mm MR/BWR 8x4 (ramp decks, kicker)",4,sheet,2300,9200,
+C,"Plywood 18 mm 8x4 (bridge top, wave ribs)",2,sheet,3000,6000,
+C,Flexible ply / 3 mm MDF 8x4 (wave skin),2,sheet,1500,3000,
+C,Pine/sal battens 2x1 inch,84,m,45,3780,
+C,Artificial grass 25-35 mm pile,49,sq ft,45,2205,
+C,Low-pile carpet / runner (surface change),41,sq ft,35,1435,
+C,Curbs: pine half-round 40 mm or split 110 mm PVC + red/white paint,2.0,m,250,500,
+C,"Screws, wood glue, hinges, anti-slip rubber strip under ramps, sandpaper",1,lot,2500,2500,
+C,"Obstacle boxes (registration video: avoid obstacles), 2 cardboard boxes 40 cm",2,pc,80,160,
+C (optional upgrade),"110 mm PVC pipe 6 m (SWR/2.5 kgf), 3 stacked, one 6 m straight both sides",6,pipe,750,4500,
+C (optional upgrade),"6 inch aluminium flexible duct 7.5 m, 2 stacked, on the two tightest hairpins",4,piece,850,3400,

@@ -1,0 +1,35 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Carlito, "Liberation Sans", sans-serif; font-size: 9.3pt; line-height: 1.3; color:#1b2333; }
+.page { width:210mm; height:297mm; padding:11mm 12.5mm 10mm; overflow:hidden; page-break-after:always; position:relative; }
+.page:last-child { page-break-after:auto; }
+.head { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.2pt solid #12305a; padding-bottom:4pt; margin-bottom:6pt; }
+.kick { font-size:8.3pt; color:#1f6f78; font-weight:bold; letter-spacing:.3pt; text-transform:uppercase; }
+h1 { font-size:17pt; margin:1pt 0; color:#12305a; line-height:1.1; }
+.sub { font-size:9.6pt; color:#3a4558; }
+.meta { text-align:right; font-size:8.3pt; color:#3a4558; line-height:1.4; white-space:nowrap; margin-left:10pt; }
+h2 { font-size:10.8pt; color:#12305a; margin:7pt 0 3pt; padding-bottom:1.5pt; border-bottom:0.7pt solid #b9c6d8; }
+h3 { font-size:9.4pt; color:#1f6f78; margin:4pt 0 2pt; }
+p { margin:2pt 0 3pt; }
+ul { margin:1pt 0 3pt; padding-left:12pt; } li { margin:1.2pt 0; }
+ul.tight li { margin:1.6pt 0; }
+.cols { display:flex; gap:11pt; } .cols > div { flex:1; min-width:0; }
+table { width:100%; border-collapse:collapse; font-size:8.4pt; margin:2pt 0 4pt; }
+th { background:#12305a; color:#fff; text-align:left; padding:2.2pt 4pt; font-weight:bold; }
+td { padding:2pt 4pt; border-bottom:0.5pt solid #ccd5e2; vertical-align:top; }
+.r { text-align:right; white-space:nowrap; }
+td.n { font-size:7.7pt; color:#3a4558; }
+tr.sub td { background:#eef3f9; font-weight:bold; }
+tr.tot td { background:#12305a14; font-weight:bold; border-top:1pt solid #12305a; }
+table.kv td:first-child { width:19%; font-weight:bold; color:#12305a; white-space:nowrap; }
+table.fee td, table.fee th { font-size:8.2pt; }
+.callout { background:#eef3f9; border-left:3pt solid #1f6f78; padding:4pt 7pt; margin:3pt 0 4pt; }
+.fig { margin:2pt 0 3pt; } .cap { font-size:7.6pt; color:#5a6578; font-style:italic; margin-top:1pt; }
+.small { font-size:8pt; color:#3a4558; }
+.tbc { background:#fdf3e1; color:#8a5a12; padding:0 3pt; border-radius:2pt; font-weight:bold; font-size:8pt; }
+.sign { display:flex; justify-content:space-between; margin-top:16pt; font-weight:bold; }
+.sign div { width:30%; border-top:0.8pt solid #1b2333; padding-top:3pt; font-size:9pt; }
+.sign span { font-weight:normal; color:#5a6578; font-size:8pt; }
+.page::after { content:""; }
+
+ul.two { columns:2; column-gap:14pt; } ul.two li { break-inside:avoid; }

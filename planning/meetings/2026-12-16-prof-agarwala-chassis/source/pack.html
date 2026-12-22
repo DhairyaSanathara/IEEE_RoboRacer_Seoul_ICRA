@@ -1,0 +1,184 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>RR27 chassis brief</title>
+<style>
+@page{size:A4;margin:14mm 15mm 13mm 15mm}
+body{font-family:Carlito,'Liberation Sans',sans-serif;font-size:9.9pt;color:#1b1f24;line-height:1.27;margin:0}
+.page{page-break-after:always;position:relative;height:268mm;overflow:hidden}
+.page:last-child{page-break-after:auto}
+h1{font-size:20pt;color:#1d3557;margin:0 0 2mm}
+h2{font-size:14.5pt;color:#1d3557;margin:0 0 2.5mm;border-bottom:2px solid #2a9d8f;padding-bottom:1mm}
+h3{font-size:11.5pt;color:#1d3557;margin:3.5mm 0 1.2mm}
+.sub{color:#555;font-size:10.5pt;margin-bottom:4mm}
+p{margin:1.2mm 0}
+table{border-collapse:collapse;width:100%;font-size:8.9pt;margin:1.2mm 0 1.6mm}
+th{background:#1d3557;color:#fff;text-align:left;padding:1mm 1.5mm;font-weight:bold}
+td{border-bottom:1px solid #d5dbe3;padding:0.8mm 1.5mm;vertical-align:top}
+tr.tot td{font-weight:bold;border-top:1.5px solid #1d3557;background:#eef3f8}
+td.n,th.n{text-align:right;white-space:nowrap}
+.box{background:#f3f6f9;border-left:4px solid #2a9d8f;padding:2mm 3mm;margin:2mm 0}
+.warn{background:#fff4e5;border-left:4px solid #e76f51;padding:2mm 3mm;margin:2mm 0;font-size:9.8pt}
+.est{color:#b5581b;font-weight:bold;font-size:8.6pt}
+.ok{color:#2a7d3f;font-weight:bold}
+img{display:block;max-width:100%}
+.foot{position:absolute;bottom:0;left:0;right:0;font-size:8.3pt;color:#777;border-top:1px solid #ddd;padding-top:1mm}
+.two{display:flex;gap:4mm;align-items:flex-start}
+ul,ol{margin:1mm 0 1mm 5mm;padding-left:3mm}
+li{margin:0.6mm 0}
+.cap{font-size:8.8pt;color:#555;margin-top:0.5mm}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<div class="page">
+<h1>RR27 race-car chassis: design brief</h1>
+<div class="sub">For Prof. Shweta Agarwala, SEAS, Ahmedabad University &nbsp;·&nbsp; Meeting 16 Dec 2026, 11:00-12:00 &nbsp;·&nbsp; IEEE RoboRacer (F1TENTH) race at ICRA 2027, Seoul, 25-28 May 2027 &nbsp;·&nbsp; Prepared by Dhairya Sanathara and team, 15 Dec 2026</div>
+<img src="../img/iso_crop.png" style="height:95mm;margin:2mm auto">
+<div class="cap">Figure 1. Current CAD of the full race car (rev C, camera-only configuration). Black: our carbon/aluminium plates and blocks. Grey/blue: bought Traxxas Slash 4x4 running gear. Tall white box at the rear: the mandatory signature box. Black block at the front: soft foam bumper.</div>
+<h3>What we are building</h3>
+<p>A 1/10-scale autonomous race car. The <b>running gear is bought</b>: suspension arms, shocks, differentials, driveshafts, steering and wheels from the Traxxas Slash 4x4, which is the chassis family the rules recommend. <b>We design and make the structure</b>: a flat bottom plate (CP01), a top brace (CP02), motor, servo and battery mounts (CP03-CP07), an electronics deck (CP08), a camera mast (CP09-CP10), the signature box (CP11) and a bumper carrier (CP15).</p>
+<p>The team works in two steps. <b>Config A</b> is the stock Slash with our electronics on it, used to learn, measure and start autonomy work (until about 31 Jan 2027). <b>Config B</b> is the same running gear moved onto our own plate chassis, which lowers the centre of gravity and frees space for the electronics. Your advice is mainly for Config B.</p>
+<h3>Where the design stands</h3>
+<ul>
+<li>CAD in Fusion 360 and Python/CadQuery: 26 parts we make, no clashes, overall 598 x 298 x 310 mm, all inside the size rules.</li>
+<li><b>Hole positions that meet Traxxas parts come from Traxxas exploded views, not from measurement.</b> Nothing has been cut in carbon or aluminium yet. A 3 mm acrylic mock-up was laser-cut on 12 Dec 2026 to check fits.</li>
+<li>A Traxxas Slash 4x4 Ultimate is being ordered. When it arrives we measure it and issue the next revision. It has the Low-CG tub, so the plate's mounting pattern must be re-measured against that tub.</li>
+<li>All masses and CG heights in this pack are <span class="est">ESTIMATES</span> from CAD volumes and handbook densities until the car is weighed.</li>
+</ul>
+<div class="box"><b>Pages:</b> 2 CAD views and dimensions &nbsp;·&nbsp; 3 Target weight, mass budget and CG &nbsp;·&nbsp; 4 Competition rules that affect the chassis &nbsp;·&nbsp; 5 Material options, fabrication routes and our questions for you</div>
+<div class="foot">RR27 chassis brief · IEEE RoboRacer ICRA 2027 · Ahmedabad University · page 1 of 5</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h2>1. Current chassis CAD: views and overall dimensions</h2>
+<img src="../img/fig_side.png" style="width:78%;margin:0 auto">
+<div class="cap">Figure 2. Side view (front to the right). Shaded band: the height range where the rules require the 12 x 12 cm signature profile. Circle: estimated centre of gravity.</div>
+<div class="two" style="margin-top:1mm;width:92%;margin-left:auto;margin-right:auto">
+<div style="flex:2.1"><img src="../img/fig_top.png"><div class="cap">Figure 3. Top view. From the rear: rear bumper loop, signature box (black lid), electronics deck with the Jetson computer and STM32 board, camera mast (orange camera cables), foam bumper. The bottom plate CP01 sits under the deck, between the two differential housings.</div></div>
+<div style="flex:1"><img src="../img/fig_front.png"><div class="cap">Figure 4. Front view.</div></div>
+</div>
+<h3>Parts we make (structure only)</h3>
+<table>
+<tr><th>Part</th><th>What it does</th><th class="n">Size (mm)</th><th>Drawn in</th><th class="n">Mass (g) <span style="font-weight:normal">est.</span></th></tr>
+<tr><td>CP01</td><td>Bottom plate: carries both differential housings, motor, servo, battery</td><td class="n">260 x 164 x 3</td><td>3 mm carbon (alt. 6061)</td><td class="n">174</td></tr>
+<tr><td>CP02</td><td>Top brace: ties front and rear housings together (replaces Traxxas tie bars)</td><td class="n">344 x 63 x 2.5-3</td><td>carbon</td><td class="n">71</td></tr>
+<tr><td>CP08</td><td>Electronics deck on 10 mm standoffs above CP02</td><td class="n">197 x 190 x 3</td><td>carbon</td><td class="n">148</td></tr>
+<tr><td>CP03, CP05</td><td>Motor mount (L-bracket with bearing seat), servo blocks</td><td class="n">milled</td><td>6061-T6</td><td class="n">59</td></tr>
+<tr><td>CP09, CP10</td><td>One-piece camera mast and feet (keeps the stereo pair aligned)</td><td class="n">164 x 129 x 6</td><td>7075-T6</td><td class="n">230</td></tr>
+<tr><td>CP11</td><td>Signature box: 2 plates, 4 panels, 4 corner posts</td><td class="n">120 x 120 x 215</td><td>carbon, PVC foam, Al</td><td class="n">389</td></tr>
+<tr><td>CP15 + foam</td><td>Bumper carrier plate and 55 mm EVA foam</td><td class="n">200 x 55 x 40 foam</td><td>carbon + EVA</td><td class="n">50</td></tr>
+</table>
+<p style="font-size:9.4pt">Alternative bottom plate drawn on 13 Dec: <b>"aluminium tub v3"</b>, a 310 x 180 mm 6061-T6 plate that drops into the place of the stock Traxxas tub (part 6822) and reuses its mounting points. Wheelbase 324 mm is the Traxxas figure.</p>
+<div class="warn"><b>Accuracy:</b> overall dimensions come from our CAD. Parts that meet Traxxas components are placed from exploded views and published sizes, <b>not measured</b>. Expect a few millimetres of change once the real car is on the bench.</div>
+<div class="foot">RR27 chassis brief · page 2 of 5 · Source: CAD rev C/D, /rr27-chassis/finalcar_revC, finalcar_revD, alu_tub_v3</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+<h2>2. Target weight, mass budget and centre of gravity</h2>
+<div class="box"><b>Targets:</b> complete race car <b>4.0-4.3 kg</b> against the 5.0 kg rule (team ceiling 4.5 kg) &nbsp;·&nbsp; chassis plate + top brace + deck <b>350-450 g</b> &nbsp;·&nbsp; centre of gravity <b>at or below about 90 mm</b> above the ground.</div>
+<h3>Mass budget of the current CAD (rev C, carbon plates)</h3>
+<table>
+<tr><th style="width:20%">Group</th><th>Contents</th><th class="n" style="width:12%">Mass (g)</th><th style="width:22%">Basis</th></tr>
+<tr><td>Running gear</td><td>Wheels, suspension, differentials, driveline, motor, steering servo</td><td class="n">1,650</td><td><span class="est">ESTIMATE</span></td></tr>
+<tr><td>Drive battery</td><td>3S LiPo 5000 mAh</td><td class="n">390</td><td>typical pack</td></tr>
+<tr><td>Chassis structure</td><td>CP01 plate, CP02 brace, motor/servo/battery mounts (CP03-CP07)</td><td class="n">319</td><td>CAD volume x density</td></tr>
+<tr><td>Electronics deck</td><td>CP08</td><td class="n">148</td><td>CAD volume x density</td></tr>
+<tr><td>Camera mast</td><td>CP09 + CP10 (7075, 6 mm)</td><td class="n">230</td><td>CAD volume x density</td></tr>
+<tr><td>Signature box</td><td>CP11 plates, foam panels, Al corner posts</td><td class="n">389</td><td>CAD volume x density</td></tr>
+<tr><td>Bumper</td><td>CP15 carrier + EVA foam</td><td class="n">50</td><td>CAD + estimate</td></tr>
+<tr><td>IMU and encoder mounts</td><td>CP12-CP14</td><td class="n">26</td><td>CAD volume x density</td></tr>
+<tr><td>Electronics</td><td>Jetson Orin Nano, 2 cameras, STM32, motor controller, power board, receiver</td><td class="n">455</td><td>datasheets / estimates</td></tr>
+<tr><td>Wiring and fasteners</td><td></td><td class="n">220</td><td><span class="est">ESTIMATE</span></td></tr>
+<tr class="tot"><td>Total, as drawn</td><td></td><td class="n">3,877</td><td></td></tr>
+<tr><td>+ separate compute battery</td><td>2S pack for the Jetson, if used</td><td class="n">+150 to 250</td><td>gives about 4.0-4.1 kg</td></tr>
+</table>
+<h3>Plate + brace + deck (CP01 + CP02 + CP08) by material</h3>
+<table>
+<tr><th>Option</th><th class="n">Mass (g)</th><th>Comment</th></tr>
+<tr><td>All three in 3 mm carbon fibre (as drawn)</td><td class="n">393</td><td class="ok">Inside the 350-450 g target.</td></tr>
+<tr><td>6061-T6 3 mm bottom plate, carbon brace and deck</td><td class="n">523</td><td>About 130 g over the target.</td></tr>
+<tr><td>All three in 3 mm 6061-T6</td><td class="n">685</td><td>About 290 g over; whole car still about 4.2-4.4 kg.</td></tr>
+<tr><td>Drop-in 6061 "tub v3" plate alone, 3 mm / 4 mm</td><td class="n">294 / 390</td><td>310 x 180 mm with about 35 % lightening pockets (376 / 501 g unpocketed).</td></tr>
+<tr><td>Stock Traxxas moulded tub (for reference)</td><td class="n">~280</td><td><span class="est">ESTIMATE</span>, maker does not publish it.</td></tr>
+</table>
+<p style="font-size:9.6pt">So the 350-450 g estimate holds for carbon. An aluminium bottom plate costs 130-290 g. Note that the <b>signature box (389 g) and camera mast (230 g) together weigh more than the plate, brace and deck</b>, and they sit high. Their materials matter for the CG as much as the plate does.</p>
+<h3>Centre of gravity</h3>
+<table>
+<tr><th>Configuration (full kit on board)</th><th class="n">CG height (mm)</th><th class="n">Lateral accel. at wheel lift (g)</th></tr>
+<tr><td>Stock Slash (Config A), electronics deck on the tub</td><td class="n">101-105</td><td class="n">0.98-1.02</td></tr>
+<tr><td>Our plate chassis (Config B), 3 mm plate</td><td class="n">93</td><td class="n">1.11</td></tr>
+<tr><td>Config B optimised (low Jetson, lighter box, +12 mm wheel spacers)</td><td class="n">89</td><td class="n">1.28</td></tr>
+<tr><td>Rev C CAD roll-up (running gear lumped at 52 mm, optimistic)</td><td class="n">82</td><td class="n">-</td></tr>
+</table>
+<p style="font-size:9.4pt">Wheel lift on flat ground: a/g = 0.9 · t / (2h), with contact track t ≈ 230 mm (254 mm with spacers) and the 0.9 allowing for body roll. On high-grip carpet the tyres reach about 1 g, so a CG above about 100 mm tips before it slides. That is why we target ≤ 90 mm. All values are <span class="est">ESTIMATES</span> from our mass model (13 Dec 2026); we will weigh the car and measure the CG by tilting one axle.</p>
+<div class="foot">RR27 chassis brief · page 3 of 5 · Sources: full-car CAD check (rev C), winning-car CG model 13 Dec 2026 (cg_model.py)</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+<h2>3. Competition rules that affect the chassis</h2>
+<p style="font-size:9.6pt">Source: RoboRacer General Rules v3.2026 (draft, as posted 8 Dec 2026), "Vehicle specifications", and the ICRA 2027 race site (icra2027-race.roboracer.ai). Limits apply to the <b>fully equipped car as raced</b>.</p>
+<table>
+<tr><th style="width:20%">Rule</th><th style="width:29%">Limit (rule text)</th><th class="n" style="width:12%">Our CAD</th><th>What it means for the chassis</th></tr>
+<tr><td>Width</td><td>296 mm ± 10 % (266.4-325.6)</td><td class="n">298</td><td>28 mm left for wider track (wheel spacers) or a wider bumper.</td></tr>
+<tr><td>Length</td><td>568 mm ± 10 % (511.2-624.8)</td><td class="n">598</td><td>Includes the foam bumper; 27 mm margin.</td></tr>
+<tr><td>Height</td><td>≤ 400 mm, "at all times", e.g. not exceeded because of springs</td><td class="n">310</td><td>Mast and box must stay under 400 mm on suspension rebound after a jump.</td></tr>
+<tr><td>Mass</td><td>≤ 5 kg</td><td class="n">3.9-4.3 <span class="est">est.</span></td><td>About 0.7-1.1 kg of margin for spares, protection or a sensor later.</td></tr>
+<tr><td>Chassis</td><td>No additional limits. Recommended: Traxxas 1:10 (TRA74054, TRA6804R, TRA68086)</td><td class="n">Slash 4x4 gear</td><td>We are free to make our own chassis.</td></tr>
+<tr><td>Front bumper</td><td>Soft material, at least 5 cm thick; must not fall off at any time</td><td class="n">55 mm EVA</td><td>The carrier plate and fixing must survive repeated wall hits.</td></tr>
+<tr><td>Signature box</td><td>The car must fill a square of at least 12 x 12 cm at every horizontal plane 10-30 cm above the ground, in a LiDAR-perceivable material; usually a 12 x 12 x 20 cm box at the back</td><td class="n">120 x 120, 91-306 mm</td><td>A tall, mostly empty structure high above the CG. Needs to be light, survive crashes and rollovers, and not be reflective or hidden.</td></tr>
+<tr><td>Motor</td><td>Single electric motor; torque ≤ 0.237 N·m (100 A at 3500 RPM/V) + 10 %</td><td class="n">3500 kV class</td><td>Sets the drive torque the motor mount, plate and driveline must react.</td></tr>
+<tr><td>Battery</td><td>Up to 4S LiPo for the motor; other batteries not limited</td><td class="n">3S 5000</td><td>The battery (≈ 390 g) must stay put through impacts; a LiPo must not be punctured.</td></tr>
+<tr><td>Kill switch</td><td>Remote, immediate stop</td><td class="n">yes</td><td>Receiver and switch mounted inside the box.</td></tr>
+<tr><td>Cost</td><td>From 2027 about US$5,000 limit (current estimate), incl. a company price for custom parts</td><td class="n">-</td><td>Custom plates are priced as if bought from a manufacturer.</td></tr>
+<tr><td>Inspection</td><td>Referees check the car is not dangerous to people, track or opponents</td><td class="n">-</td><td>No sharp carbon edges or protruding fasteners.</td></tr>
+</table>
+<h3>ICRA 2027 is a 3D off-road race</h3>
+<ul>
+<li>The organisers state that ICRA 2027 uses <b>only a three-dimensional off-road track</b>, with the same 1/10-scale chassis and a 3D depth camera in place of the 2D LiDAR. The detailed track rules are still "to be announced".</li>
+<li>The general rules list track features a race may use: friction changes between surfaces (with a small height step at the edge), slopes such as a bridge, banked turns and track splits.</li>
+<li>So the chassis must take <b>repeated jump landings, bottoming-out, wall impacts and rollovers</b>, not just flat-floor running.</li>
+</ul>
+<h3>Load cases we have estimated so far <span class="est">ESTIMATES, to be checked</span></h3>
+<table>
+<tr><th>Case</th><th>Our estimate</th><th>Concern for the chassis</th></tr>
+<tr><td>Landing from a 0.30 m drop, about 45 mm of usable suspension travel</td><td>about 6.7 g mean, about 13 g peak deceleration</td><td>Plate bending between the two differential housings; deck and mast inertia loads; bolt holes.</td></tr>
+<tr><td>Bottoming out (Low-CG tub gives 47 mm clearance, plate design about 70 mm)</td><td>the plate hits the ground directly</td><td>Abrasion and impact on the underside; carbon edge damage.</td></tr>
+<tr><td>Head-on wall impact</td><td>not yet quantified</td><td>Bumper fixing, front bulkhead screws, battery retention.</td></tr>
+<tr><td>Rollover on a side slope</td><td>wheel lift at 0.75-0.90 g on a 10-15° cross-slope</td><td>Mast and signature box take the hit when the car lands on its roof.</td></tr>
+</table>
+<div class="foot">RR27 chassis brief · page 4 of 5 · Full rules text: master-plan/roboracer-general-rules-3.2026-draft_as-posted-2026-12-08.txt</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+<h2>4. Material options and fabrication routes</h2>
+<table style="table-layout:fixed">
+<colgroup><col style="width:19%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:10%"><col style="width:27%"><col style="width:24%"></colgroup><tr><th>Option</th><th class="n" style="white-space:normal">ρ (g/cm³)</th><th class="n" style="white-space:normal">E (GPa)</th><th class="n" style="white-space:normal">CP01 (g)</th><th class="n" style="white-space:normal">Stiffness E·t³ rel.</th><th>How it fails</th><th>How we would make it</th></tr>
+<tr><td><b>3 mm carbon fibre</b>, 3K twill 0/90 plate</td><td class="n">1.55</td><td class="n">50-60</td><td class="n">174</td><td class="n">1.0</td><td>Stiff and light, but cracks or delaminates at holes and edges; damage can be hidden.</td><td>CNC routing by a vendor (carbon dust is hazardous); edges sealed.</td></tr>
+<tr><td><b>3 mm 6061-T6</b> aluminium</td><td class="n">2.70</td><td class="n">69</td><td class="n">304</td><td class="n">1.25</td><td>Dents and bends rather than breaking; can be straightened; fatigue at notches and holes.</td><td>Waterjet or CNC by a vendor; countersinking and tapping by us.</td></tr>
+<tr><td><b>4 mm 6061-T6</b> aluminium</td><td class="n">2.70</td><td class="n">69</td><td class="n">405</td><td class="n">3.0</td><td>As above, much stiffer; heaviest option.</td><td>As above.</td></tr>
+<tr><td><b>Stock Traxxas tub</b> (moulded composite)</td><td class="n">-</td><td class="n">-</td><td class="n">~280 <span class="est">est.</span></td><td class="n">-</td><td>Flexes and absorbs hits; proven in RC racing; grade not published.</td><td>Bought; no work, but fixed geometry and a higher electronics deck (CG about 101-105 mm).</td></tr>
+<tr><td>Also possible: G10/FR4 glass-epoxy</td><td class="n">1.85</td><td class="n">18-22</td><td class="n">208</td><td class="n">~0.35</td><td>Tough and forgiving, rarely cracks; much less stiff.</td><td>CNC routing (dusty).</td></tr>
+</table>
+<p class="cap">Densities and moduli are typical handbook values. CP01 masses use our CP01 outline (260 x 164 mm, 112.5 cm³ at 3 mm); 4 mm scales by thickness. Mass per square metre: 3 mm carbon 4.7 kg, 3 mm aluminium 8.1 kg, 4 mm aluminium 10.8 kg. Small machined parts (motor mount, servo blocks, mast) are 6061-T6 or 7075-T6.</p>
+<h3>Fabrication routes</h3>
+<table>
+<tr><th style="width:24%">Route</th><th style="width:17%">Status</th><th>Used for</th></tr>
+<tr><td>FDM 3D printing (PETG, PLA; nylon-carbon possible)</td><td>available to us</td><td>Battery end stops, encoder bracket, test brackets and jigs.</td></tr>
+<tr><td>Laser cutting, 3 mm acrylic</td><td>used for the 12 Dec mock-up</td><td>Full-size fit-check of every plate before cutting the real material.</td></tr>
+<tr><td>Waterjet, 6061 plate</td><td>vendor, not yet chosen</td><td>Bottom plate and brackets (6061 stock on IndiaMART about ₹382-500/kg).</td></tr>
+<tr><td>CNC routing, carbon plate</td><td>vendor, not yet chosen</td><td>Bottom plate, brace, deck, box plates, bumper carrier.</td></tr>
+<tr><td>CNC milling, aluminium blocks</td><td>vendor, not yet chosen</td><td>Motor mount with bearing seat, servo blocks, mast feet.</td></tr>
+</table>
+<h3>Questions we would like your opinion on</h3>
+<ol>
+<li><b>Bottom plate material</b> for repeated jump landings and wall impacts: 3 mm carbon, 3-4 mm 6061-T6, or keep the stock moulded tub? Or a hybrid: aluminium plate with carbon deck and brace?</li>
+<li><b>Bolted joints in carbon plate:</b> how to protect holes from bearing damage and cracking (metal bushings or inserts, washers, minimum edge distance), and how to inspect for hidden crash damage.</li>
+<li><b>Fatigue and impact toughness</b> at these thicknesses: is a sandwich panel or another layup worth the complexity at this scale?</li>
+<li><b>Signature box and camera mast</b> (about 620 g together, mounted high): which light, crash-tolerant, non-reflective material would you use? Today: PVC foam board on aluminium posts; 6 mm 7075 mast.</li>
+<li><b>Testing:</b> a simple drop or impact test we could run at SEAS to compare candidate plates before the race.</li>
+<li><b>Facilities and vendors:</b> which SEAS labs we may use (cutting, machining, testing), and which local vendors you trust for carbon routing, aluminium waterjet and anodising.</li>
+</ol>
+<div class="foot">RR27 chassis brief · page 5 of 5 · Files: CAD (STEP, DXF, Fusion) and drawings are in the team GitHub repository and Drive; we will bring them to the meeting.</div>
+</div>
+</body></html>

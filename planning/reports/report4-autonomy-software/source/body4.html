@@ -1,0 +1,68 @@
+<h1>7. Planning and control</h1>
+<h2>7.1 Raceline on a mapped 3D track</h2>
+<p>From the mapping lap the pit laptop produces a 2.5D track model: centreline, left/right corridor limits from walls and boundary detections, and height and slope along the line. On that model compute a minimum-curvature line inside the corridor with a safety margin (Heilmeier et al., the TUMFTM tool used by ForzaETH; PR 1 §4.1), then the 3D speed profile below. The team already has a working version of exactly this pipeline in Python: <code>software/sim3d/rr3d/plan.py</code> (lane choice around features, minimum-curvature line in the chosen corridor, 3D speed plan with grip, slope, crest lift-off, cross-slope and jump take-off/landing checks). Port it, do not rewrite it. <span class="lab R">RECOMMENDED</span> For 3D tracks with real banking the literature step up is Rowold et al. (load-dependent gg-diagram, PR 1 §4.4); not needed for the first race version.</p>
+<h2>7.2 Speed profile with friction and slope limits</h2>
+<figure><img src="../fig/speedlimits.png"><figcaption>Figure 3. The three physical limits the speed planner must respect. Left: lateral grip, v = √(μgR). Right: a crest lifts the wheels when v &gt; √(g·R<sub>crest</sub>); inset: available uphill acceleration μ·g·cosθ − g·sinθ collapses on loose ground beyond ~19°. Friction values are planning assumptions (Report 3 range, PR 2 measured ~0.54 on the ICRA 2026 floor). <span class="lab I">INFERRED</span></figcaption></figure>
+<p>Implement it as the BFMC trajectory generator’s forward/backward passes with three extra constraints at each point: a friction circle (a<sub>lat</sub>² + a<sub>lon</sub>² ≤ (μ<sub>eff</sub>g cosθ)²) with μ from the grip map; the slope term in the longitudinal limits; and vertical limits (crest lift-off and a landing-speed cap for jumps). Then cap by sensor range: the car must be able to stop within the reliable depth range (≈3 m) unless the line is mapped and clear. <span class="lab R">RECOMMENDED</span> Online velocity replanning on top of a fixed line is a cheap, proven win: about 8.3% faster laps with fewer crashes on the RoboRacer platform (Piccinini et al., PR 1 §2.2).</p>
+<h2>7.3 Terrain-aware speed adaptation (Samarth’s Scenario E)</h2>
+<p>Samarth’s Scenario E diagram (camera depth → terrain estimation → gravel/carpet → reduce/increase speed → MPC) is the right idea and should be built literally, with one addition: the look-ahead classification is only a <i>prior</i>; what the wheels feel corrects it.</p>
+<figure><img src="../fig/terrain_speed.png"><figcaption>Figure 4. Scenario E formalised. The surface class ahead sets μ before the car arrives; slip evidence from wheel speed vs VIO, lateral-acceleration residual and VESC current updates μ along the line within about half a second; the speed profile is re-solved at 10 Hz. This is a 1/10-scale version of TUM’s GripMap (PR 1 §2.4).</figcaption></figure>
+<p>Concretely: a 1D grip map along the raceline arc length s with a per-class prior (e.g. carpet 0.9, floor 0.55, turf 0.5, loose 0.35; to be measured with the PR 2 side-pull test), a simple Bayesian (or exponentially weighted) update from slip events, and decay back to the prior over a few laps. The VESC current limit is the traction-control actuator on loose ground (Report 5 owns the limit itself). <span class="lab R">RECOMMENDED</span></p>
+<h2>7.4 Controller choice and the NMPC</h2>
+<table>
+<tr><th style="width:19%">Controller</th><th style="width:35%">Strengths</th><th style="width:27%">Weaknesses</th><th>Role</th></tr>
+<tr><td>Pure pursuit with speed-scaled look-ahead</td><td>Simple, robust, already implemented by the team (<code>sim2d</code> <code>core/controllers.py</code>, <code>sim3d</code> <code>stack.py</code>)</td><td>Cuts corners at speed; no explicit limits</td><td>V1b baseline on Car1 and stock Slash</td></tr>
+<tr><td>MAP (model- and acceleration-based pursuit)</td><td>Pure pursuit plus a tyre-model lateral-acceleration map; the ForzaETH race controller (PR 1 §5.3)</td><td>Needs a steering/acceleration map from system ID</td><td>Race controller until NMPC v2 wins</td></tr>
+<tr><td>Stanley</td><td>Good at low speed; designed off-road</td><td>Sensitive to heading noise at speed</td><td>Mapping-lap and recovery manoeuvres</td></tr>
+<tr><td>NMPC v2 (Samarth’s, rebuilt)</td><td>Respects steering-rate and friction limits; anticipates on a known line</td><td>Model-dependent; compute; tuning effort</td><td>Candidate after V4</td></tr>
+<tr><td>MPPI / learned</td><td>Handles non-smooth terrain costs (PR 1 §5.7, §9.3)</td><td>GPU budget; data</td><td>Research, not 2027 race path</td></tr>
+</table>
+<p>What NMPC v2 should change relative to <code>trajectory_controller_node.cpp</code> <span class="lab R">RECOMMENDED</span>:</p>
+<ol>
+<li>Initial state from <b>measured</b> speed (and yaw rate) from the EKF; delete the target-speed EMA.</li>
+<li>Use the optimiser’s acceleration: map a<sub>ref</sub> to a VESC current/speed command through an identified longitudinal model, or command speed and let a VESC speed loop close it (Report 5 decides which).</li>
+<li>Put input and rate limits <i>inside</i> the QP (OSQP, or acados with HPIPM, both run in a few ms on ARM <span class="lab I">INFERRED</span>) instead of post-projection.</li>
+<li>Horizon ≥1 s (N = 20 at 0.05 s, or speed-scaled dt); add a lateral-acceleration (friction) constraint using μ from the grip map; consider a kinematic model with a slip-angle correction before a full dynamic bicycle.</li>
+<li>Run at 50 Hz on a reserved core, timestamped against the trajectory; report solve time and deadline misses.</li>
+<li>Promotion rule (decision D6): NMPC v2 replaces MAP only if, on the same Slash configuration, it improves median lap by ≥3% with no drop in clean-lap rate over ≥30 laps (Report 7 statistics).</li>
+</ol>
+<h2>7.5 Head-to-head behaviour and collision avoidance</h2>
+<p>Rules reward progress without collisions (canon). The behaviour layer is the BFMC behaviour planner with city manoeuvres replaced by four: <b>FOLLOW</b> (adaptive gap from relative speed and own stopping distance), <b>PASS</b> (pick the side with room in Frenet coordinates, ramp/hold/return offset, the existing BFMC overtake phase machine), <b>YIELD</b> (when a faster car is close behind on a narrow section; needs a rear view, hence the optional second camera) and <b>DEFEND</b> (hold the inside line only if rules allow). Opponent prediction starts as constant velocity along the track; Predictive Spliner (PR 1 §6.4) is the upgrade if time allows. On top of every mode sits a time-to-collision emergency brake in the supervisor, independent of the planner. Keep DetectionTimer hysteresis on all opponent-triggered transitions. The team’s <code>sim3d</code> 4-car race shows how much work remains: the stack finished 5 of 9 nominal races and passed 6 of 27 slower cars (<code>summary3d.md</code>). <span class="lab C">CONFIRMED</span></p>
+<h2>7.6 End-to-end latency budget</h2>
+<figure><img src="../fig/latency.png"><figcaption>Figure 5. Photon-to-PWM latency. The BFMC chain samples each stage on its own 20 Hz timer, so mean waits add up (estimate from launch rates; never measured because messages carry no stamps). The ICRA target makes planning event-driven on new perception/state data and runs control at 50 Hz on the newest trajectory. <span class="lab I">INFERRED</span></figcaption></figure>
+<p>Target ≤60 ms photon-to-PWM at P95, measured per release with an LED-in-view test and message stamps. At 5 m/s that is 30 cm of travel, which the controller can compensate by predicting forward by the measured delay (the team’s <code>LatencyEstimator</code> in <code>sim2d</code> <code>core/robust.py</code> already does this in simulation). <span class="lab R">RECOMMENDED</span></p>
+
+<h1>8. Racing intelligence and supervision</h1>
+<p>Samarth framed the project as three products developed together: mechanical platform, autonomy platform, racing intelligence (canon decision 15). The supervisor is where racing intelligence meets safety: it decides <i>what mode the car is in</i>, never <i>how to steer</i>.</p>
+<figure><img src="../fig/supervisor.png"><figcaption>Figure 6. Race supervisor state machine. It extends the BFMC <code>system_state_machine</code> (which only gates READY) with race modes and an explicit degraded mode.</figcaption></figure>
+<h2>8.1 Health monitoring</h2>
+<table>
+<tr><th style="width:26%">Signal</th><th style="width:30%">Threshold (start values)</th><th>Action</th></tr>
+<tr><td>Camera IR / depth rate</td><td>&lt;80% of nominal for 0.5 s</td><td>DEGRADED; &lt;30% → SAFE_STOP</td></tr>
+<tr><td>VIO tracking / map match</td><td>tracking lost or innovation gate failures &gt;3 in 1 s</td><td>DEGRADED (odometry + depth corridor, ≤50% speed)</td></tr>
+<tr><td>Wheel / VESC telemetry</td><td>stale &gt;100 ms</td><td>Speed cap 1.5 m/s; SAFE_STOP if both lost</td></tr>
+<tr><td>Command chain</td><td>controller output stale &gt;60 ms; deadline misses &gt;5%</td><td>Supervisor brakes; STM32 deadman as backstop</td></tr>
+<tr><td>Attitude</td><td>roll &gt;35° or pitch &gt;40° sustained 0.3 s</td><td>SAFE_STOP (rollover)</td></tr>
+<tr><td>Thermal / power</td><td>module &gt;85 °C, throttling flag, rail sag</td><td>Speed cap, then SAFE_STOP</td></tr>
+<tr><td>Operator / RC</td><td>RC takeover or e-stop</td><td>Immediate SAFE_STOP (hardware path acts independently, Report 5)</td></tr>
+</table>
+<p>Thresholds are placeholders to be set from bags. Readiness must depend only on essentials (camera, VIO initialised, wheel speed, command path), not on whether the detector has seen anything (finding 8).</p>
+<h2>8.2 Fallback ladder when VIO is lost</h2>
+<ol>
+<li><b>Short loss (&lt;1 s)</b>: continue on the EKF (wheel + IMU) along the raceline; speed unchanged on known straights, capped in corners.</li>
+<li><b>Longer loss</b>: DEGRADED. Switch the reference from the map raceline to a reactive corridor from the terrain grid (follow-the-gap on depth, the team’s <code>sim2d</code> fallback); ≤50% speed; try re-localisation each second.</li>
+<li><b>Recovered</b>: require 2 s of consistent map match before returning to RACE; blend references to avoid a step.</li>
+<li><b>Stuck or off the line</b>: RECOVER (reverse 0.5 m, re-plan), the manoeuvre the team’s sim stack already uses.</li>
+</ol>
+<p>This ladder keeps “consecutive uninterrupted laps” alive, which Time Trial scores (canon). A car that stops at the first VIO glitch loses that score even if its best lap is fast.</p>
+
+<h1>9. The team’s own simulators and code</h1>
+<table>
+<tr><th style="width:17%">Asset</th><th style="width:36%">What it is (read from the repo)</th><th>Keep / how it relates to the Brain</th></tr>
+<tr><td><code>software/sim3d</code></td><td>Pure-Python 3D-terrain simulator (dynamic bicycle, friction circle, slope gravity, crest/landing, camera-style elevation patch with occlusion, stress conditions), terrain-aware stack, learned driver, release-gated test suite</td><td><b>Keep as the planning lab.</b> Port <code>plan.py</code> (raceline + 3D speed profile) to the pit tool; reuse stress conditions as SIL tests. Its stack interface (<code>Stack3D.step(obs)</code>) maps onto ROS with one bridge node, as its README says</td></tr>
+<tr><td><code>software/sim2d-and-ros2</code></td><td>ROS 2 Jazzy + Gazebo Harmonic workspace, Python race stack (min-curvature raceline, pure pursuit, RaceStack with overtake/follow, follow-the-gap fallback), robustness layer (<code>PoseRefiner</code>, <code>GripMonitor</code>, <code>LatencyEstimator</code>, <code>TrimEstimator</code>, <code>WallGuard</code>), ML driver; 198/198 stress runs clean, 45/45 races without contact in its 2D sim</td><td><b>Keep the algorithms, not the front end.</b> It is LiDAR-based (Hokuyo model), which conflicts with camera-first; the robustness ideas port directly. Python nodes run on Humble with launch changes. <span class="lab X">CONFLICT</span> with canon decisions 10–11 until ported</td></tr>
+<tr><td>Organiser Isaac Sim off-road sim</td><td>Autoware Foundation <code>autoware_off-road_sim</code>, ROS 2 Humble, RTX 4070+, <code>/ego/*</code> topics, <code>AckermannDriveStamped</code> input [S6]</td><td>Final SIL check on the HPC/RTX machine before each gate</td></tr>
+<tr><td>BFMC Brain</td><td>Real-car C++ stack</td><td>Becomes the on-car runtime</td></tr>
+</table>
+<p>The relationship to settle: <b>the Brain is the runtime; the simulators are the test bench</b>. Algorithms are prototyped in Python in <code>sim3d</code>, frozen as a reference, then implemented in the Brain’s C++ nodes with a test that compares outputs on the same inputs (a “golden” check). This is what Samarth did when he replaced Python prototypes with C++ (Brain decision 8), now made explicit and testable.</p>
+<figure><img src="../fig/target_arch.png"><figcaption>Figure 7. Target ICRA architecture. Green: kept from BFMC; amber: BFMC component changed; blue: new.</figcaption></figure>

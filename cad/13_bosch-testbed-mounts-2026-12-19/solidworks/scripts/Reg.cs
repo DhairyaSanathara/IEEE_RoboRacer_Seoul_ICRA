@@ -1,0 +1,1 @@
+using System; using System.Linq; using System.Collections.Generic; static class Reg{ public static Dictionary<string,Action> All(){ return T.All().Concat(H.All()).ToDictionary(k=>k.Key,k=>k.Value); } }

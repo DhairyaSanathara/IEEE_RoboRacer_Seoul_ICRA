@@ -1,0 +1,90 @@
+<h1>13. Decisions, risks and questions</h1>
+<h2>13.1 Decision register (proposed)</h2>
+<table><tr><th style="width:8%">ID</th><th style="width:44%">Decision</th><th style="width:18%">Owner</th><th>By</th></tr>
+<tr><td>T-01</td><td>Adopt Layout B3 as the default; PR 2 A and C as fallbacks</td><td>Team Lead</td><td>V0 (20 Dec)</td></tr>
+<tr><td>T-02</td><td>Module grid = 2.44 × 1.22 m sheet; discrete settings only; T-nut grids for M3/M6</td><td>Vehicle Lead</td><td>V0</td></tr>
+<tr><td>T-03</td><td>Lab speed ceilings 5 m/s loop, 4 m/s bay, enforced in the VESC (R5)</td><td>Team Lead + R5 owner</td><td>V1b</td></tr>
+<tr><td>T-04</td><td>Ground truth stack: survey P1–P8, AprilTag boards, overhead tracker, ESP32 gates, one clock</td><td>Perception Lead</td><td>V1</td></tr>
+<tr><td>T-05</td><td>Module YAML as the single description for reset cards, <code>rr3d</code> and <code>roboracer_sim</code></td><td>Sim Lead</td><td>V1b</td></tr>
+<tr><td>T-06</td><td>Track freeze 21 Feb – 9 Mar; re-characterise after any unavoidable repair</td><td>Team Lead</td><td>V3</td></tr>
+<tr><td>T-07</td><td>No aluminium duct or other reflective walls unless the organisers announce them</td><td>Perception Lead</td><td>V0</td></tr>
+<tr><td>T-08</td><td>No jumps or kicker until R3 has measured suspension travel and passed the progressive drop tests</td><td>Vehicle Lead</td><td>after V1</td></tr>
+<tr><td>T-09</td><td>Race code must never consume lab fiducials; CI check in the R4 stack</td><td>Perception Lead</td><td>V1b</td></tr></table>
+<h2>13.2 Risk register</h2>
+<table><tr><th style="width:26%">Risk</th><th style="width:9%">P / I</th><th>Mitigation</th><th style="width:16%">Owner</th></tr>
+<tr><td>No suitable room, or a shared room that must be cleared daily</td><td>M / H</td><td>Book now through the mentor; Layout A; fixed floor marks speed set-up</td><td>Team Lead</td></tr>
+<tr><td>Track drifts during A/B (surface wear, ramp angle, rock looseness)</td><td>M / H</td><td>Freeze; reset cards; μ and angle at every session start</td><td>Team Lead</td></tr>
+<tr><td>Gravel dust damages the car or is banned in the lab</td><td>M / M</td><td>Washed stone, enclosed trays, vacuum, lens/inlet covers; fall back to coir + rough plates</td><td>Vehicle Lead</td></tr>
+<tr><td>Overhead tracking too inaccurate at speed</td><td>M / M</td><td>Global shutter + floods; validate on static surveyed poses; mocap cross-check</td><td>Perception Lead</td></tr>
+<tr><td>Injury: lifting 35–40 kg decks, a 4.5 kg car at 5 m/s, 1.2 m ramp top</td><td>L / H</td><td>Two-person lifts, sectional modules, speed caps, spotter rules, nobody in lanes while armed</td><td>Team Lead</td></tr>
+<tr><td>LiPo incident in the room</td><td>L / H</td><td>Charging only in LiPo bags on a non-flammable surface, extinguisher at the door (R5/R7 rules)</td><td>Vehicle Lead</td></tr>
+<tr><td>Organiser track differs sharply (outdoor, dirt, bigger features)</td><td>M / M</td><td>Adjustable envelope; re-layout sprint after 20 April; twin of the published track</td><td>Sim Lead</td></tr>
+<tr><td>Over-fitting to B3</td><td>M / M</td><td>Weekly re-layout outside the freeze; held-out layouts in sim and data splits by layout</td><td>Sim Lead</td></tr>
+<tr><td>Budget squeeze</td><td>M / M</td><td>Lean MVT; modules in gate order; instruments before decoration</td><td>Team Lead</td></tr></table>
+<h2>13.3 Questions for Samarth</h2>
+<ol>
+<li><b>Q-S1</b> Can you help secure a room of about 12 × 8 m (or the largest available) from late December to May, and a hall for occasional 20 × 10 m days?</li>
+<li><b>Q-S2</b> Did Odysiix build a lab track or test rig for BFMC? Anything you would repeat or avoid (surfaces, timing, ground truth)?</li>
+<li><b>Q-S3</b> Do you agree that the six modules plus the track freeze are the instrument for your A/B experiment, and would you accept a priority order if time runs short (proposal: M1, M6, M4, M2, M3, M5)?</li>
+<li><b>Q-S4</b> Does the university have a motion-capture room (OptiTrack/Vicon) we could use for one calibration afternoon?</li>
+<li><b>Q-S5</b> Are 5 m/s (loop) and 4 m/s (bay) acceptable lab ceilings, with faster running only on hall days?</li>
+<li><b>Q-S6</b> Is loose gravel acceptable in the lab, or should M2 start as a coir-and-rough-plate substitute?</li>
+</ol>
+<h2>13.4 Questions for the organisers (add to the Report 3 / Samarth §15 list)</h2>
+<ol>
+<li>Maximum slope, step height, crest/jump geometry and minimum width on the 3D track (already on Samarth’s list).</li>
+<li>Which surfaces: carpet, turf, loose material (gravel, sand), bare concrete? Any wet or dusty sections?</li>
+<li>Boundaries: walls (which kind and colour), open borders, or terrain edges? Any bridges or tunnels that change lighting?</li>
+<li>Will motion-capture ground truth be provided as at ICRA 2026, and if so, what marker footprint must the car carry?</li>
+<li>Will the track be published as a mesh/scan for <code>roboracer_sim</code> before the event, and how long will practice-track access be on 25–26 May?</li>
+<li>Venue lighting: hall lights only, or any daylight?</li>
+</ol>
+<h2>13.5 Conflicts found while writing this report</h2>
+<table><tr><th style="width:30%">Item</th><th>Conflict and handling</th></tr>
+<tr><td>PR 2 car assumptions</td><td><span class="lab X">CONFLICT</span> PR 2 sized clearances and turning for a 0.33 m-wheelbase, ~20 mm-clearance car; canon car is the Slash 4x4 (324 mm). Corrected here (Sections 2–3); PR 2 Option B’s 0.70 m chicane is not kept as a default.</td></tr>
+<tr><td>PR 2 aluminium duct walls</td><td><span class="lab X">CONFLICT</span> with camera-first; dropped (T-07).</td></tr>
+<tr><td><code>software/sim3d</code> car model</td><td><span class="lab X">CONFLICT</span> <code>offroad10</code> uses a ZED X Mini (110° FOV) and wheelbase 0.325 m from the organiser USD; canon is a D435i on a 324 mm Slash. The organiser <code>roboracer_sim</code> car also carries a ZED X. Not changed here; flagged to Report 4 (camera model in the twin).</td></tr>
+<tr><td>Slash ground clearance</td><td><span class="lab V">VERIFY</span> Knowledge base lists 72 mm (VXL, retailer figure); Report 3 treats usable travel and CoG as estimates. M4/M5 upper angles and the M3 hard layout wait for Phase 1 numbers.</td></tr>
+<tr><td>Report 3 v1.0 gate table and endurance test</td><td>Report 3 v1.0 shows the old two-car V4/V6 wording; this report uses the canon gates (V1b added, one car first). Report 3’s “3 × 10-minute sessions on the lab track (Report 6)” endurance test runs on Layout B3 in race-loop mode.</td></tr>
+<tr><td>Memory note on a 1/5-scale “RoboRacer-Max”</td><td>Superseded by the organiser teaser (same 1/10 chassis), as Report 3 already notes; not used.</td></tr></table>
+
+<h1 class="nobreak">Appendix A. Sources</h1>
+<table><tr><th style="width:7%">ID</th><th style="width:40%">Source</th><th>URL or location</th></tr>
+<tr><td>S1</td><td>RoboRacer “going 3D” page (/3d), data committed 10 Dec 2026</td><td>https://roboracer.ai/3d (PDF copy: knowledge-base/01_official_sites/roboracer.ai/pages/3d.pdf)</td></tr>
+<tr><td>S2</td><td>ICRA 2027 RoboRacer competition rules (Track details: To be announced), fetched 12 Dec 2026</td><td>https://icra2027-race.roboracer.ai/competition_rules.html</td></tr>
+<tr><td>S3</td><td>ICRA 2027 race timeline (registration 4 Feb – 18 Apr; orientation 20 Apr track set-up; practice 25–26 May)</td><td>https://icra2027-race.roboracer.ai/ (via Report 3 notes and knowledge base)</td></tr>
+<tr><td>S4</td><td>RoboRacer General Rules 3.2026-draft</td><td>knowledge-base/01_official_sites/rules/ ; Report 3 §2</td></tr>
+<tr><td>S5</td><td>RoboRacer 3-D simulator docs (<code>roboracer_sim</code> v0.1: MuJoCo, map import, friction zones)</td><td>https://roboracer.ai/sim ; https://github.com/f1tenth/roboracer_sim</td></tr>
+<tr><td>S6</td><td>ICRA 2026 RoboRacer competition rules (track details, side-pull, bridge, Qualisys)</td><td>https://github.com/f1tenth/icra2026_race (copy: knowledge-base/02_github_repos/past_races/icra2026/competition_rules.md)</td></tr>
+<tr><td>S7</td><td>Bengaluru aggregate prices (20 mm ₹1,652/t; 40 mm ₹1,534/t; M-sand ₹1,250/t)</td><td>https://infralens.in/prices/aggregates/bangalore</td></tr>
+<tr><td>S8</td><td>DFRobot SEN0503 IR break-beam sensor, ₹976.84 incl. GST</td><td>https://www.tanotis.com/products/dfrobot-sen0503-ir-break-beam-sensor-500-mm-npn-spst-no-0-1-a-3-to-5-vdc-gtin-upc-ean-6959420918997</td></tr>
+<tr><td>S9</td><td>Logitech webcam prices in India (C920 ₹7,849; C270 ₹2,195), 12 Dec 2026</td><td>https://www.smartprix.com/computer_webcams/logitech-brand</td></tr>
+<tr><td>S10</td><td>rosbag2 MCAP storage plugin</td><td>https://github.com/ros2/rosbag2/tree/rolling/rosbag2_storage_mcap ; https://mcap.dev</td></tr>
+<tr><td>S11</td><td>AprilTag fiducial system</td><td>https://april.eecs.umich.edu/software/apriltag</td></tr>
+<tr><td>S12</td><td><code>evo</code> trajectory evaluation (ATE/RPE)</td><td>https://github.com/MichaelGrupp/evo</td></tr>
+<tr><td>S13</td><td>Digital inclinometer listings in India (₹1,000–2,500 range)</td><td>https://www.flipkart.com (angle-finder listings, e.g. Balrama, Divinext); https://www.industrybuying.com</td></tr>
+<tr><td>S14</td><td>Arducam OV9281 global-shutter cameras (listing)</td><td>https://www.theengineerstore.in/products/arducam-b0224-b0225-ov9281-1mp-mono-global-shutter-camera-module</td></tr>
+<tr><td>PR 2</td><td>Lab test track plan, 11 Dec 2026 (prices for sunpack, ply, turf, carpet, vinyl, EVA, tape from IndiaMART, Moglix, industrybuying)</td><td>repo branch <code>claude/project-thread-wigge4</code>, <code>docs/track/</code></td></tr>
+<tr><td>TD</td><td>TEAMDISCUSSION (Samarth’s review): §11 validation track, scenarios A–G, §15 questions</td><td>/tmp/r4/notes/tab_3_0.txt</td></tr></table>
+<h1 class="nobreak">Appendix B. What was read</h1>
+<ul>
+<li>CANON.md (single source of truth for Reports 3–7) in full.</li>
+<li>TEAMDISCUSSION: §10–16 and the custom-chassis scenario section (A–J sections, scenarios A–G, §11 six-environment validation track and metric table).</li>
+<li>PR 2, every file: README, bom.md/csv/json, summary.json, layout set-out and centreline CSVs, map YAMLs, generator tools (<code>options.py</code>, <code>geom.py</code>, <code>features.py</code>, <code>render.py</code>, <code>bom.py</code>). PNG/PDF/DXF drawings are LFS pointers in the clone and were regenerated from the tools where needed.</li>
+<li><code>software/sim3d</code>: README, <code>rr3d/terrain.py</code>, <code>tracks.py</code>, <code>track.py</code>, <code>sim.py</code> (car parameters), <code>results/summary3d.md</code>.</li>
+<li>Report 1 and Report 2 text (roles, verification ladder, benchmark dashboard, data rules); Report 3 v1.0 sections 2, 5 and 9.</li>
+<li>Knowledge base: README, <code>04_design_reference/design_reference.md</code> (Slash numbers), <code>02_github_repos/tracks_and_maps/README.md</code>, ICRA 2026 competition rules and the Qualisys sample lap, <code>roboracer.ai</code> /3d and /sim page PDFs.</li>
+<li>Memory notes: lab-track plan (11 Dec), team report series, 10 Dec voice note (lab track with friction surfaces requested; one member with production experience).</li>
+<li>Web: ICRA 2027 competition rules page, ICRA 2027 conference event page, Indian price pages listed in Appendix A.</li>
+</ul>
+<h1 class="nobreak">Appendix C. Module data-sheet template</h1>
+<table><tr><th style="width:28%">Field</th><th>Example (M4)</th></tr>
+<tr><td>ID / revision / builder</td><td>M4 inclined ramp / r1 / Vehicle Lead</td></tr>
+<tr><td>Footprint, mass, sections</td><td>2.44 × 1.22 m deck + 0.3 m toe; ~38 kg; one piece + legs</td></tr>
+<tr><td>Settings available</td><td>0–30° in 2.5° steps (measured values written on the legs); skins CP / TF / ply / GR (≤12°)</td></tr>
+<tr><td>Pose in track frame</td><td>Locating pins at infield markers K1, K2 (B3) or lane 3 (bay)</td></tr>
+<tr><td>Reset procedure</td><td>Pin; inclinometer ×3; sled μ on skin; foam catch in place; spotter assigned</td></tr>
+<tr><td>Last characterisation</td><td>Date, angle readings, μ (static / kinetic), photo ID</td></tr>
+<tr><td>Measures</td><td>Max climb angle, completion %, restart on slope, motor current on climb</td></tr>
+<tr><td>Hazards</td><td>Top edge up to 1.2 m; car falling backwards; pinch at hinge</td></tr>
+<tr><td>Twin entry</td><td><code>lab_track/modules/M4.yaml</code> → test scene <code>ramp_M4</code></td></tr></table>

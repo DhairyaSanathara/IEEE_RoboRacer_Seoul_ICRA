@@ -1,0 +1,12 @@
+corner,direction,angle_deg,radius_m,width_m,s_start,s_end,v_design_mps,line_radius_min_m,v_plan_min_mps,lesson
+T1_hairpin,right,180,1.9,2.8,10.6,17.76,3.28,1.38,2.78,"Heaviest braking zone after the fastest point; brake in a straight line, late apex, overtaking spot."
+T2_carousel,left,180,3.4,2.4,20.76,32.94,4.38,2.57,4.08,"180 deg banked left: the bank adds grip, so the plan carries more speed than a flat corner of the same radius."
+T3_esses_L,left,35,6.0,2.2,35.94,41.1,5.82,11.87,6.96,Esses on the climb: link left and right so the second corner's line is not compromised.
+T4_esses_R,right,65,5.5,2.2,41.1,48.84,5.57,7.98,6.03,Over the blind crest: the camera loses the road beyond the top; the map and the plan must carry the car.
+T5_right,right,60,4.0,2.2,51.34,57.02,4.75,7.58,4.61,"Downhill right: load comes off the front at the crest, brake before, not on, the crest."
+T6_right,right,90,3.0,2.4,60.56,66.48,4.12,3.87,4.67,90 deg onto the back straight: exit speed matters more than entry speed.
+T7_chicane_L,left,55,2.2,1.9,77.48,80.4,3.53,6.44,5.76,"Chicane: straight-line it over the kerbs, minimum steering, keep speed up."
+T8_chicane_R,right,55,2.2,1.9,80.9,83.82,3.53,2.38,3.2,Chicane exit: set up the left-side approach to the sweeper and the flat lane past the jumbo ramp.
+T9_sweeper,right,90,8.5,2.4,87.82,103.18,5.66,7.03,4.33,"Fast 90 deg sweeper on turf (grip 0.60): commit early, smooth steering, no mid-corner corrections."
+T10_offcamber,left,50,3.0,2.4,106.18,109.8,4.12,7.02,5.6,"Off-camber left in a dip: road falls away to the outside, less grip than the radius suggests."
+T11_final,right,140.0,4.2,2.4,111.8,123.56,4.87,3.3,4.31,Long 140 deg final corner onto the main straight: exit speed sets the whole straight (lap time).

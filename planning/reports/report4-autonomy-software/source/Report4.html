@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RoboRacer ICRA 2027 Report 4 - Autonomy Software Dossier</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.75in 0.8in 0.75in; }
+html { font-family: 'Noto Serif', serif; font-size: 9.4pt; line-height: 1.42; color: #222; }
+body { margin: 0; }
+h1, h2, h3, h4, .sans { font-family: 'Carlito', sans-serif; }
+h1 { color: #1d3a5c; font-size: 19pt; margin: 0 0 8pt; page-break-before: always; break-after: avoid; }
+h1.nobreak { page-break-before: auto; }
+h2 { color: #1a7f8e; font-size: 13pt; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { color: #1d3a5c; font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: left; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+table.avoid { break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.2pt; line-height: 1.32; break-inside: auto; }
+tr { break-inside: avoid; }
+th { background: #17304d; color: #fff; font-family: 'Noto Serif', serif; font-weight: bold; text-align: left; padding: 4pt 5pt; font-size: 8pt; }
+td { border: 0.6pt solid #b9c3cc; padding: 3.5pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f3f6f8; }
+.box { background: #dcedf1; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.box .t { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 10.5pt; margin-bottom: 3pt; }
+.warn { background: #fdf3dc; border-left: 3pt solid #c8761a; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.warn .t { font-family: 'Carlito'; font-weight: bold; color: #c8761a; font-size: 10.5pt; margin-bottom: 3pt; }
+.lab { font-family: 'Carlito'; font-weight: bold; font-size: 7.6pt; padding: 0.5pt 3.5pt; border-radius: 2pt; color: #fff; white-space: nowrap; }
+.C { background: #2c7a4b; } .R { background: #1a7f8e; } .V { background: #c8761a; } .X { background: #b23a3a; } .I { background: #6b7785; }
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+figure img { width: 100%; }
+figcaption { font-size: 8pt; color: #555; font-style: italic; margin-top: 2pt; text-align: left; }
+.eq { font-family: 'DejaVu Serif', serif; text-align: center; margin: 6pt 0 8pt; font-size: 9.6pt; background: #f3f6f8; padding: 5pt; break-inside: avoid; }
+.small { font-size: 8pt; color: #555; }
+.cover { }
+.cover .brand { font-family: 'Carlito'; font-weight: bold; color: #1a7f8e; font-size: 13pt; letter-spacing: 1pt; text-align: center; margin-top: 1.0in; }
+.cover .title { font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 27pt; line-height: 1.12; text-align: center; margin: 10pt 0 12pt; }
+.cover .rule { border-top: 1.2pt solid #1d3a5c; margin: 0 0 12pt; }
+.cover .sub { text-align: center; color: #1a7f8e; font-style: italic; font-size: 11.5pt; margin-bottom: 26pt; }
+.cover .meta { text-align: center; font-family: 'Carlito'; font-weight: bold; color: #1d3a5c; font-size: 11pt; margin-bottom: 40pt; }
+.cover .prep { text-align: center; color: #777; font-size: 8.6pt; line-height: 1.6; }
+.cover .thesis { margin-top: 1.1in; }
+.two { display: flex; gap: 12pt; } .two > div { flex: 1; }
+.toc td { border: none; padding: 1.5pt 4pt; background: none !important; font-size: 9pt; }
+.toc td.n { width: 22pt; color: #1a7f8e; font-family: 'Carlito'; font-weight: bold; }
+.pb { page-break-before: always; }
+.avoid { break-inside: avoid; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.8pt; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.2pt; line-height: 1.3; background: #f3f6f8; border-left: 3pt solid #1a7f8e; padding: 5pt 8pt; margin: 4pt 0 9pt; white-space: pre-wrap; break-inside: avoid; }
+td code { font-size: 7.2pt; }
+.tight td { padding: 2.5pt 4pt; }
+</style></head><body>
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 4</div>
+<div class="title">Autonomy Software Dossier<br>The Jetson Stack</div>
+<div class="rule"></div>
+<div class="sub">Dissecting the BFMC Brain, the upgrades a 3D off-road race needs, and a CNN vs classical vision study</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy), Report 2 (Team Operating System) and Report 3 (Vehicle Development Dossier, with the TEAMDISCUSSION decisions)<br>
+Prepared from a line-by-line reading of the BFMC 2026 Brain repository (26 packages, ~14,800 lines of C++/CUDA), the Embedded interface, the team’s own <code>software/</code> simulators, the PR 1 paper survey, the PR 2 lab-track plan and current primary sources<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+Samarth’s BFMC Brain is the right skeleton and the wrong body for Seoul. Its architecture (ROS 2 Humble, C++ composable nodes, lifecycle management, a command arbiter between planner and wheels, a firmware deadman) is better engineered than most student stacks and should be forked, not rewritten. But almost everything it perceives and plans was built for a slow, flat, lane-marked city: painted-lane geometry in pixels, flat-ground free space, an IMU-only planar EKF that reports zero speed, a fixed mission graph, and a controller that steers by NMPC but sets throttle open-loop. The ICRA car is ten times faster on 3D terrain with no lane markings, so the work is: fix the interfaces first, close the speed loop with wheel and VESC data, localise with stereo-inertial VIO, perceive geometry from depth before reaching for CNNs, and plan a raceline from a mapping lap. Prove each step on the lab track against the gates V0–V6.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 4 is the software companion to Report 3. Report 3 decided what the car is; this report decides what runs on its Jetson. It has three jobs, in the order Samarth asked for them: (1) dissect the BFMC 2026 Brain he wrote, honestly, file by file, and say what carries over; (2) explain how the new hardware and the 3D race change the software; (3) settle the perception question (CNN or classical vision) with a study plan the team can run on its own lab track, then turn everything into a prioritised backlog tied to the programme gates.</p>
+<p>Lanes: the STM32 firmware, the who-controls-what split, VESC torque compliance and the kill chain are Report 5. The lab track as a test instrument is Report 6. Test cards, statistics and regression gates are Report 7. This report only touches the Embedded repository at its interface (<code>ControlCommand</code>, rates, deadman). Citations of the form <code>path/file.cpp:120–140</code> point into Samarth’s Brain repository (release <code>v1.0.0-bfmc-2026</code>, commit <code>36f43d3</code>) unless another repository is named.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Read directly in the code, a datasheet, an official source or a team file, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report’s engineering recommendation. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>A planning estimate, a benchmark from different hardware, or a code reading that Samarth should confirm before we act on it.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and the code or a primary source, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from physics, rates or indirect evidence; not measured.</td></tr></table>
+<p class="small">A note on tone. Samarth asked for his code to be taken apart. Where this report says something is wrong it means “wrong for the code as released, as we read it”; several items may have been handled in a binary or a Python prototype that is not in the public release. Those are marked VERIFY and collected as questions in Section 11.</p>
+
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary: ten recommendations, decisions, top risks</td></tr>
+<tr><td class="n">1</td><td>The BFMC Brain as built: architecture, nodes, topics, every subsystem</td></tr>
+<tr><td class="n">2</td><td>Quality review and the findings that matter</td></tr>
+<tr><td class="n">3</td><td>Keep, change, drop: the package-by-package verdict</td></tr>
+<tr><td class="n">4</td><td>What the new hardware and the 3D race change (sensors, dynamics, compute, JetPack/ROS, Isaac ROS)</td></tr>
+<tr><td class="n">5</td><td>Perception study: CNN vs classical computer vision, with an experiment plan</td></tr>
+<tr><td class="n">6</td><td>State estimation and localisation in 3D</td></tr>
+<tr><td class="n">7</td><td>Planning and control: raceline, speed, NMPC, head-to-head, latency</td></tr>
+<tr><td class="n">8</td><td>Racing intelligence and supervision</td></tr>
+<tr><td class="n">9</td><td>The team’s own simulators and code, and the target architecture</td></tr>
+<tr><td class="n">10</td><td>Code upgrade backlog (P0/P1/P2), engineering practice, roadmap per gate</td></tr>
+<tr><td class="n">11</td><td>Decisions, risks, conflicts and questions for Samarth</td></tr>
+<tr><td class="n">A</td><td>Appendix: sources and what was read</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The ICRA 2027 race is the first RoboRacer 3D race: the same 1/10 class, a stereo depth camera and IMU instead of a 2D LiDAR, and an explicit emphasis on visual-inertial odometry and 3D SLAM. <span class="lab C">CONFIRMED</span> (organiser /3d teaser, 10 Dec 2026). The team already owns a working camera-first autonomy stack: Samarth’s BFMC 2026 Brain, which ran the team’s car on an Orin Nano with a D435i, the same compute and camera family as Car2. That is a real head start. The question is what to keep.</p>
+<p>Reading every package gives a clear answer. The <b>platform layer</b> (ROS 2 Humble, CycloneDDS, composable perception container with intra-process transport, nav2 lifecycle manager, CUDA-accelerated image path, TensorRT detector wrapper, ByteTrack tracker, safety supervisor, health telemetry, firmware deadman) is sound and transfers. The <b>task layer</b> (lane geometry, sign FSM, GraphML mission, V2X, flat-ground free space, planar IMU-only EKF, open-loop speed) is BFMC-specific and must be replaced. Between the two sit eight concrete defects that should be fixed before the code drives the Slash (Section 2.2): most importantly a units mismatch between lane geometry (image pixels) and the local planner (metres), two publishers fighting over <code>/safety/emergency_stop</code>, colour boxes projected through an unaligned depth image, and messages with no timestamps or frames.</p>
+<div class="box"><div class="t">The ten recommendations of this report</div>
+<ol style="margin-bottom:0">
+<li><b>Fork the Brain as the base of the team <code>autonomy</code> repository</b> (Report 2 layout). Keep its architecture and safety pattern; move the BFMC city packages to a legacy folder. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Freeze JetPack 6.2.x + Ubuntu 22.04 + ROS 2 Humble + Isaac ROS 3.2 through ICRA</b> (canon decision 11). JetPack 7.2 with Jazzy and Isaac ROS 4.6 now supports Orin, and Humble reaches end of life in May 2027, but the organisers’ off-road simulator is Humble and a mid-season OS migration is pure risk. <span class="lab R">RECOMMENDED</span></li>
+<li><b>P0 interface fixes before the first Slash lap</b>: stamped, framed messages; metres in <code>base_link</code> everywhere; one owner per safety topic; aligned depth and extrinsics from TF; a safe stop that brakes. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Close the speed loop.</b> Hall encoder plus VESC eRPM into the estimator and the controller; delete the open-loop speed estimate (<code>trajectory_controller_node.cpp:230–231</code>). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Localise with cuVSLAM stereo-inertial on the D435i IR pair</b>, fused with wheel speed and the BNO085 in a 3D <code>robot_localization</code> EKF with slip and airborne gating; mapping lap first, localisation-only race laps. OpenVINS and ORB-SLAM3 as offline baselines. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Perception is geometry-first, CNN where it wins.</b> Depth gives the 2.5D terrain grid, walls and obstacles; a YOLO-n detector for opponents; a light segmentation net for boundary and surface only if experiments E1–E4 show it beats the classical baseline. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Plan a raceline from the mapping lap</b> with a 3D speed profile (friction circle, slope, crest lift-off, landing) and online velocity replanning driven by a grip map (Samarth’s Scenario E, formalised in Figure 4). <span class="lab R">RECOMMENDED</span></li>
+<li><b>Drive with MAP/pure pursuit first, earn the NMPC.</b> Samarth’s NMPC is a good start but only steers; NMPC v2 (constraints in the QP, measured speed, 50 Hz) replaces pure pursuit only if it wins the A/B test after V4. <span class="lab R">RECOMMENDED</span></li>
+<li><b>A race supervisor with a DEGRADED mode</b>: when VIO confidence drops the car keeps going at reduced speed on odometry and a depth corridor instead of stopping. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Engineering discipline from week one</b>: CI with <code>colcon test</code>, always-on rosbag2 (MCAP), YAML parameters per vehicle, replay tests in sim time, an event-driven chain with a measured photon-to-PWM budget of about 50 ms. <span class="lab R">RECOMMENDED</span></li>
+</ol></div>
+
+<h3>Decisions requested from the team</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:34%">Decision</th><th style="width:40%">Recommendation</th><th>By gate</th></tr>
+<tr><td>D1</td><td>Base of the race software</td><td>Fork BFMC Brain; legacy-folder the city packages</td><td>V0 (20 Dec)</td></tr>
+<tr><td>D2</td><td>OS / ROS distribution</td><td>JetPack 6.2.x, Humble, Isaac ROS 3.2; no migration before ICRA</td><td>V0</td></tr>
+<tr><td>D3</td><td>Message contract v2 (headers, units, frames)</td><td>Adopt Section 10 list; version the <code>*_msgs</code> package</td><td>V1 (15 Jan)</td></tr>
+<tr><td>D4</td><td>Primary localisation</td><td>cuVSLAM stereo-inertial + robot_localization EKF</td><td>V3 (20 Feb)</td></tr>
+<tr><td>D5</td><td>Perception split CNN/classical</td><td>Decide from E1–E4 results with the pass criteria in Section 5.5</td><td>V4 (10 Mar)</td></tr>
+<tr><td>D6</td><td>Race controller</td><td>MAP/pure pursuit until NMPC v2 wins A/B by ≥3% median lap with no loss in clean-lap rate</td><td>V4, V6</td></tr>
+<tr><td>D7</td><td>Second camera</td><td>Only after V4, and only for a measured coverage gap (opponent behind/beside)</td><td>V4</td></tr>
+</table>
+
+<h3>Top risks</h3>
+<table>
+<tr><th style="width:30%">Risk</th><th style="width:12%">Likelihood / impact</th><th>Mitigation in this report</th></tr>
+<tr><td>VIO loses track on dark, textureless, reflective or fast sections, or after landings</td><td>High / High</td><td>Stereo-inertial with IR pair, emitter strategy test, wheel + IMU dead reckoning, DEGRADED mode (Sections 6, 8)</td></tr>
+<tr><td>Software not driving the stock Slash by V1b (31 Jan)</td><td>Medium / High</td><td>P0 backlog limited to 12 items; MAP/pure pursuit baseline; Car1 laps by V1</td></tr>
+<tr><td>Latency at 5+ m/s: the BFMC timer chain is ~150 ms (0.75 m of travel)</td><td>High / Medium</td><td>Event-driven chain, stamps, measured budget ≤60 ms (Section 7.6)</td></tr>
+<tr><td>GPU/CPU/thermal saturation on the 8 GB Orin Nano Super</td><td>Medium / High</td><td>Compute budget (Figure 2), 25 W mode, headless OS, gated CNNs</td></tr>
+<tr><td>Small team spread over hardware and software</td><td>High / High</td><td>Backlog with owner roles and effort; CNN work only after the classical path drives</td></tr>
+</table>
+<h1>1. The BFMC Brain as built</h1>
+<p>The Brain is the Jetson half of the team Odysiix car that raced in the Bosch Future Mobility Challenge 2026: 26 first-party ROS 2 packages, about 14,800 lines of C++ and CUDA, 1,600 lines of Python launch code and 1,800 lines of design documentation. <span class="lab C">CONFIRMED</span> It runs on a Jetson Orin Nano under JetPack 6.x and ROS 2 Humble with CycloneDDS, ROS_DOMAIN_ID 42; the RealSense driver and the micro-ROS agent run in a Docker container with host networking, and everything else runs natively (<code>README.md</code>, <code>docs/design_decisions/decisions.md</code> §1–3). The documentation is unusually good for a student stack: every major choice has a decision record and a trade-off table. That alone is worth copying.</p>
+<figure><img src="../fig/bfmc_arch.png"><figcaption>Figure 1. The deployed BFMC Brain (<code>system_bringup/launch/race_day.launch.py</code>), drawn from the code rather than the docs. Red numbers mark the findings in Section 2.2.</figcaption></figure>
+
+<h2>1.1 Deployment and orchestration</h2>
+<p><code>race_day.launch.py</code> (466 lines) is the deployment artefact. It starts a <code>component_container_mt</code> holding the image preprocessor, lane geometry and free-space nodes with intra-process transport (lines 73–112), the detector and tracker as separate processes, the planning and control chain, four safety executables, the UI, three static transforms, and a nav2 lifecycle manager that activates eight lifecycle nodes two seconds after the controller process starts (lines 390–411). The watchdog starts ten seconds after launch (413–419). Every tunable is pinned in the launch file “so a code-default drift cannot silently re-introduce a regression” (decision 10). The race-day comments read like a lab notebook (stale-frame thresholds raised from 100 to 500 ms after a cascade of drops, parking speed raised because 0.08 fell inside the ESC deadband); this is evidence that the stack was debugged on a real car, which is the most valuable thing about it.</p>
+
+<h2>1.2 Nodes, topics and messages</h2>
+<p>The table lists the deployed data path, extracted from the <code>create_publisher</code>/<code>create_subscription</code> calls (script in <code>scripts/topics.py</code>). Rates are the launch-file settings.</p>
+<table class="tight">
+<tr><th style="width:22%">Node (package)</th><th style="width:9%">Rate</th><th style="width:30%">Subscribes</th><th>Publishes</th></tr>
+<tr><td>realsense2_camera (Docker)</td><td>15 Hz</td><td>—</td><td><code>/camera/camera/color/image_raw</code> 1280×720, <code>depth/image_rect_raw</code> 848×480 (unaligned)</td></tr>
+<tr><td>micro_ros_agent (Docker)</td><td>~100 Hz IMU</td><td><code>/control/command</code></td><td><code>/microros/imu_raw_hardware</code></td></tr>
+<tr><td>imu_driver_node</td><td>event</td><td><code>/microros/imu_raw_hardware</code></td><td><code>/imu/data_filtered</code></td></tr>
+<tr><td>image_preprocessor_node</td><td>15 Hz</td><td>colour image</td><td><code>/perception/image_preprocessed</code> (binary edge mask)</td></tr>
+<tr><td>lane_geometry_node</td><td>15 Hz</td><td>preprocessed image</td><td><code>/perception/lane_geometry</code> (LaneGeometry)</td></tr>
+<tr><td>free_space_node</td><td>10 Hz</td><td>depth + depth camera_info</td><td><code>/perception/free_space</code> (FreeSpace grid)</td></tr>
+<tr><td>object_detection_node</td><td>8 Hz</td><td>colour, depth, colour camera_info</td><td><code>/perception/objects</code> (ObjectArray)</td></tr>
+<tr><td>object_tracker_node</td><td>event</td><td><code>/perception/objects</code></td><td><code>/perception/tracked_objects</code></td></tr>
+<tr><td>ekf_localization_node</td><td>100 Hz</td><td><code>/imu/data_filtered</code>, yaw bias, optional fix</td><td><code>/vehicle/state_raw</code>, <code>/fusion/imu_confidence</code></td></tr>
+<tr><td>drift_estimator / vehicle_state / tf2_publisher</td><td>event</td><td>lane geometry, state</td><td><code>/fusion/yaw_bias_correction</code>, <code>/vehicle/state</code>, <code>odom→base_link</code></td></tr>
+<tr><td>mission_semantics_node</td><td>10 Hz</td><td><code>/vehicle/state</code></td><td><code>/planning/global_path</code>, region, speed limit, flags</td></tr>
+<tr><td>behavior_planner_node</td><td>5 Hz</td><td>state, tracked objects, lane, free space, flags, semaphores</td><td><code>/planning/behavior_state</code> (String), <code>target_speed</code>, <code>lateral_offset</code></td></tr>
+<tr><td>local_path_planner_node</td><td>20 Hz</td><td>state, lane, behaviour, target speed, objects, lateral offset</td><td><code>/planning/local_path</code> (<b>JSON in std_msgs/String</b>), path confidence</td></tr>
+<tr><td>trajectory_generator_node</td><td>20 Hz</td><td><code>/planning/local_path</code></td><td><code>/planning/trajectory</code> (Trajectory)</td></tr>
+<tr><td>trajectory_controller_node</td><td>20 Hz</td><td>trajectory, state, e-stop, IMU confidence</td><td><code>/control/command_raw</code></td></tr>
+<tr><td>safety_supervisor_node</td><td>50 Hz</td><td>command_raw, e-stop, vehicle_ready</td><td><code>/control/command</code> → STM32</td></tr>
+<tr><td>emergency_stop / watchdog / state machine</td><td>5 / 10 / 2 Hz</td><td>state, IMU conf., manual, trajectory, …</td><td><code>/safety/emergency(_stop)</code>, <code>/system/vehicle_ready</code></td></tr>
+</table>
+<p>The seven custom messages in <code>bfmc_msgs/msg/</code> are small and readable. Two things stand out: <b>none of them except ObjectArray carries a timestamp, and none carries a frame_id</b> (<code>ControlCommand</code> is three floats, <code>VehicleState</code> a pose, twist and confidence, <code>Trajectory</code> poses with velocities and curvatures). Several internal topics are strings: <code>/planning/local_path</code> is hand-written JSON (<code>local_planner_node.cpp:233–255</code>) parsed back with nlohmann::json (<code>trajectory_generator_node.cpp:78–105</code>), and behaviour states are free-form strings. There are no services or actions; everything is a topic (<code>docs/tradeoffs/tradeoffs.md</code> §6). <span class="lab C">CONFIRMED</span></p>
+
+<h2>1.3 Perception</h2>
+<p><b>Image preprocessor</b> (<code>perception/image_preprocessor_cpp</code>). A well-optimised classical front end: pinned host buffers, an async H2D copy, one fused CUDA kernel for 1280×720→640×360 bilinear resize plus sRGB→Lab L* (<code>preprocess_cuda.cu:60–156</code>), then CLAHE, Gaussian, Sobel x/y, weighted sum and a fixed threshold of 140 on the bottom 60% of the frame on the CPU (header lines 23–27). The source comment measures CPU cost falling from ~14 ms to ~3 ms per frame (<code>image_preprocessor_node.cpp:16–20</code>). It is a plain <code>rclcpp::Node</code>, not a lifecycle node, despite the docs. Verdict: the CUDA/pinned-memory pattern is reusable; the Sobel-threshold lane mask is not (there are no painted lanes at ICRA).</p>
+<p><b>Lane geometry</b> (<code>lane_geometry_node.cpp</code>). Histogram-seeded dual sliding windows, a zero-mean Cholesky quadratic fit, an EMA on coefficients and a four-factor confidence (point count × fit residual × left/right balance × temporal stability, lines 189–247). The engineering is careful: preallocated buffers, no heap allocation in the hot path, “anti-donut” decay when the line is lost (371–380). The output, however, is the polynomial <i>x_image = c0 + c1·y + c2·y²</i> in <b>image pixels</b>; the drift estimator says so explicitly (<code>drift_estimator_node.hpp:80–84</code>: “center_poly is in IMAGE PIXEL UNITS”).</p>
+<p><b>Free space</b> (<code>free_space_node.cpp</code>). Back-projects every fourth depth pixel, removes the floor with a <i>flat-ground</i> test using a fixed camera height and pitch (lines 248–250; defaults 0.30 m and 6°, lines 65–66), marks obstacles in a 2 × 3 m grid at 5 cm, ray-clears each column and smooths with a NEON EMA. On a ramp, the rising floor exceeds the clearance threshold and becomes an “obstacle”; on a crest, the falling floor disappears. This is the clearest example of a BFMC assumption that breaks in 3D. The race-day launch leaves the 0.30 m height at its default while the static transform puts the camera at 0.155 m (<code>race_day.launch.py:234–237</code>). <span class="lab C">CONFIRMED</span></p>
+<p><b>Object detection</b> (<code>object_detection_cpp</code>). A clean TensorRT 10 engine wrapper (<code>trt_engine.cpp</code>), CUDA letterbox preprocessing, NMS, a health monitor with p50/p95 latency, and a benchmark script that records <code>tegrastats</code>. YOLOv8n FP16 at 640×640 with 13 BFMC classes (cars, signs, pedestrian, traffic light), confidence 0.60 after false positives on cluttered benches (<code>config/object_detection.yaml</code>). 3D position comes from the median of the central 20% of the box in the depth image (lines 33–92). Two problems: the box is in colour-image pixels (1280×720) but is used to index the unaligned 848×480 depth image (<code>realsense_params.yaml:11</code>: <code>align_depth.enable: false</code>), and the camera-to-vehicle transform is a hard-coded axis swap that ignores the 0.235 m / 0.155 m mounting offset and any pitch (lines 107–114). When the patch is empty the range defaults to 1.5 m (line 453).</p>
+<p><b>Tracker</b> (<code>object_tracker_cpp</code>). ByteTrack association with per-track constant-velocity Kalman filters, stable track IDs appended to <code>DetectedObject</code> in a backward-compatible way, and debug topics for ID switches and latency. Reusable as is.</p>
+
+<h2>1.4 Fusion and state estimation</h2>
+<p><code>ekf_localization_node</code> estimates <i>[x, y, yaw, yaw_bias]</i>. Yaw is predicted from the bias-corrected gyro and corrected by the BNO085 fused quaternion with gates on norm and covariance and an adaptive R (header lines 12–46). The rationale for <b>not</b> integrating the accelerometer for speed is written down and correct: without encoders, vibration and double integration produce phantom speed. The consequence is equally explicit: speed comes only from an external localisation server, and in race-day that client is configured with an empty host (<code>race_day.launch.py:55–62</code>), so <code>v_blended_ = 0</code> (<code>ekf_localization_node.cpp:298</code>) and position never moves. The <code>drift_estimator</code> then nudges the yaw bias from the lane slope at image row 280. In effect the BFMC car drove as a reactive lane follower with good heading and no odometry; the mission supervisor’s nearest-node search (<code>mission_semantics_node.cpp:493–545</code>) would see a stationary car unless the server was enabled. <span class="lab V">VERIFY</span> with Samarth whether a localisation server ran in competition.</p>
+
+<h2>1.5 Planning</h2>
+<p><b>Mission supervisor and global planner.</b> The BFMC course is a GraphML graph; a 420-node BFS-expanded mission with per-node region tags and speed limits is cycled at 10 Hz with monotonic progress and hysteresis (lines 470–545). The A* global planner is kept warm with <code>disable_pub=True</code>. Sensible for a fixed city mission; irrelevant for a closed race loop.</p>
+<p><b>Behaviour planner.</b> A 5 Hz FSM with 14 manoeuvres (lane keep, stop, follow, pedestrian wait, crosswalk, roundabout, parking, intersections, highway, emergency stop, overtake) in <code>fsm.cpp</code> (414 lines). Two pieces are worth keeping: the <code>DetectionTimer</code> confirm/clear hysteresis (lines 36–63), which is exactly how to stop one-frame detector ghosts from changing behaviour, and the overtake phase machine (ramp, hold, return as a sigmoid lateral offset; header line 265 and launch lines 321–325).</p>
+<p><b>Local planner and trajectory generator.</b> Every 50 ms the local planner samples the lane polynomial at 40 stations over 2 m in the vehicle frame, applies a behaviour-specific speed profile, a curvature cap <i>v ≤ √(a_lat/|κ|)</i> with a_lat = 0.8 m/s² (lines 174–189), a lateral offset for overtakes, and a “decelerate to the obstacle” clip for tracked objects inside a 0.30 m disc (191–231). The generator then runs forward and backward acceleration passes (a_max = 1.2 m/s²) and time-parameterises the path (<code>trajectory_generator_node.cpp:107–166</code>). This is a textbook, robust design. Note that the local planner does not subscribe to the global path or free space at all, although the docs say it does.</p>
+
+<h2>1.6 Control: the NMPC, read closely</h2>
+<p><code>trajectory_controller_node.cpp</code> (514 lines) is the most ambitious package. It is a real-time-iteration style Gauss-Newton NMPC on a kinematic bicycle: state <i>[X, Y, ψ, v]</i>, input <i>[δ, a]</i>, horizon N = 10 at dt = 0.05 s (0.5 s look-ahead), a first-order speed lag (<i>kv</i> = 0.8), analytic Jacobians (lines 283–322), a condensed QP built by hand with a heading-aligned position weight (lateral error weighted 20× longitudinal, lines 344–371) and Δu smoothing terms, solved by Eigen LLT with a gradient-step fallback (411–417), three iterations per tick, warm-started by shifting. Constraints are applied afterwards by projection (419–439). It runs at 20 Hz because 50 Hz “dominated CPU” (lines 48–49).</p>
+<pre>// trajectory_controller_node.cpp
+171  // VIBRATION FIX: We explicitly DO NOT trust the EKF speed here.
+231  veh_speed_ = 0.8 * veh_speed_ + 0.2 * (target_v * imu_accel_confidence_);
+326  x_pred_[0].setZero(); x_pred_[0](3) = veh_speed_;
+445  (void)a_ref;  // NMPC accel is informational here; throttle is feed-forward below.
+480  const double norm_v = std::clamp(target_v / v_max_, 0.0, 1.0);
+481  throttle = min_throttle_ + norm_v * (max_throttle_ - min_throttle_);</pre>
+<p>Read together, these lines say what the controller really does: <b>the NMPC chooses the steering angle; the throttle is a linear feed-forward of the planner’s target speed</b>, and the speed the NMPC predicts from is itself a filtered copy of that target. There is no measured speed anywhere in the loop, because the BFMC car had no wheel encoder. For BFMC at 0.12–0.55 m/s on a flat floor with a 0.35 throttle cap this was a pragmatic and stable choice; the comments show it was arrived at by fixing real bugs (“Bug-1”, lines 450–473). For a Slash on gravel and ramps it cannot work: the same throttle gives very different speeds uphill, downhill and on loose ground, and the controller would never know.</p>
+<p>Smaller points for the rewrite: constraints are projected after an unconstrained solve, so the solution is not optimal when steering saturates (frequent at race speed); the steering clamp is ±0.32 rad in <code>forward_simulate</code> (line 328) but ±0.37 rad as a parameter (33) and ±0.436 rad in the header (67); the predicted initial heading is always 0 in a vehicle-frame reference, which is correct only if the trajectory is regenerated from the current pose every tick (it is, by the local planner, but nothing checks staleness against the vehicle pose); interpolated headings are not re-wrapped (275); and <code>create_wall_timer</code> makes replay in simulated time non-deterministic.</p>
+
+<h2>1.7 Safety chain and the Embedded interface</h2>
+<p>The safety design is layered and mostly right. The controller publishes <code>/control/command_raw</code>; <code>safety_supervisor_node</code> republishes at 50 Hz with a 0.2 s staleness fallback to zeros, a startup gate on <code>/system/vehicle_ready</code>, an emergency gate, and hard clamps (throttle ≤0.35, no reverse, brake ≤0.5 because brake = 1.0 maps to full reverse on the QuicRun; <code>safety_supervisor_node.cpp:77–146</code>). <code>system_state_machine_node</code> asserts READY only after 20 consecutive healthy ticks (10 s) and drops it after 50 bad ones (25 s). The STM32 returns both PWM channels to 1500 µs after 500 ms without a command, and fault handlers reset to neutral (Embedded <code>README.md</code>). <span class="lab C">CONFIRMED</span></p>
+<p>Interface facts that Report 5 owns but this stack depends on: <code>ControlCommand</code> = {steering_angle [rad], throttle [0..1], brake [0..1]} at 20 Hz into a 50 Hz PWM; steering maps 1 rad to 1000 µs with “positive = right” according to the firmware docs (Embedded <code>docs/subsystems/control/README.md</code>, <code>freertos.c:66–72</code>), whereas the NMPC bicycle model and ROS REP-103 use positive = left; neutral (all zeros) means <i>coast</i>, not brake. <span class="lab V">VERIFY</span> the steering sign on the jig; on a downhill a coasting car keeps rolling, so the ICRA stop must brake (Report 5).</p>
+
+<h2>1.8 Why Samarth’s choices were right for BFMC</h2>
+<table>
+<tr><th style="width:30%">Choice</th><th style="width:35%">Why it made sense for BFMC</th><th>What changes in Seoul</th></tr>
+<tr><td>Classical lane detection (CLAHE + Sobel + sliding windows)</td><td>High-contrast painted lanes on a flat mat; deterministic, cheap, no data to label</td><td>No painted lanes; boundaries are walls, tape, turf edges and height steps</td></tr>
+<tr><td>YOLOv8n for signs, pedestrians, cars</td><td>13 discrete semantic classes that geometry cannot see</td><td>Only opponents (and maybe cones/markers) are semantic; terrain is geometric</td></tr>
+<tr><td>IMU-only planar EKF, external localisation, no speed</td><td>Organiser localisation available; no encoder on the kit; 0.55 m/s max</td><td>Onboard 6-DoF VIO is the event’s theme; speed must be measured</td></tr>
+<tr><td>Fixed mission graph and region semantics</td><td>Scored city tasks along a known route</td><td>Closed loop, laps, opponents; a raceline replaces the graph</td></tr>
+<tr><td>20 Hz timer chain, 15 Hz camera</td><td>150 ms latency = 8 cm of travel at 0.55 m/s</td><td>At 5 m/s the same latency is 0.75 m: event-driven chain needed</td></tr>
+<tr><td>Open-loop throttle, low caps (0.35)</td><td>Flat floor, single ESC map, safety in scored manoeuvres</td><td>Slopes and surface changes make open-loop speed unusable</td></tr>
+<tr><td>Docker for drivers, native autonomy</td><td>Reproducible RealSense + agent; direct CUDA for perception</td><td>Isaac ROS is distributed as containers: revisit (Section 4.5)</td></tr>
+</table>
+<p>Every row is a reasonable engineering answer to the BFMC problem. The 3D race changes the problem, not the quality of the answers.</p>
+
+<h1>2. Quality review and the findings that matter</h1>
+<h2>2.1 Engineering scorecard</h2>
+<table>
+<tr><th style="width:16%">Dimension</th><th style="width:10%">Grade</th><th>Evidence (good / needs work)</th></tr>
+<tr><td>Architecture</td><td>Good</td><td>Clear layering; arbiter between control and actuators; composable perception; lifecycle. / Docs and code have drifted (preprocessor not lifecycle; local planner does not read global path or free space; watchdog topic name).</td></tr>
+<tr><td>Timing</td><td>Fair</td><td>Rate limiting and stale-frame drops everywhere. / Timer-sampled chain (planner 20 Hz → generator 20 Hz → controller 20 Hz) adds a period of wait per stage; no message stamps to measure age end to end; wall timers.</td></tr>
+<tr><td>Threading</td><td>Good</td><td>MT container; separate callback groups for watchdog vs depth (free space, detector); mutex-protected caches and atomics. / Some shared state in single-threaded executors read without locks (harmless today).</td></tr>
+<tr><td>Failure handling</td><td>Good, one defect</td><td>Staleness everywhere, soft/hard emergency classes, READY hysteresis, deadman, safe defaults. / Two writers on <code>/safety/emergency_stop</code> (finding 5); READY depends on the detector publishing.</td></tr>
+<tr><td>Testing</td><td>Weak</td><td>A go/no-go rate script (<code>tools/check_run.sh</code>) and a detector benchmark. / No unit or integration tests; only one CMakeLists has a lint stub (<code>trajectory_generator/CMakeLists.txt:52–55</code>); no CI; no bag-replay regression.</td></tr>
+<tr><td>Configuration</td><td>Fair</td><td>Launch-pinned parameters with reasons in comments. / The same physical constant has different defaults in different nodes: wheelbase 0.26 in two nodes; steering limit 0.32/0.37/0.436 rad; trajectory timeout 0.25 vs 0.75 s; camera height 0.30 m vs 0.155 m.</td></tr>
+<tr><td>Logging</td><td>Fair</td><td>Throttled logs, rich debug topics, optional CSV in EKF and FSM. / No recording policy; debug topics are std_msgs without stamps, so they cannot be aligned in time.</td></tr>
+<tr><td>Determinism</td><td>Weak</td><td><code>use_sim_time</code> is plumbed everywhere. / <code>create_wall_timer</code> ignores it, so replay and simulation timing differ from the car.</td></tr>
+<tr><td>Documentation</td><td>Excellent</td><td>Decision records, trade-offs, subsystem docs, authorship and licence hygiene. Keep this habit.</td></tr>
+</table>
+
+<h2>2.2 Eight findings to fix before the code drives the Slash</h2>
+<p>Numbers match Figure 1. These are the items where the released code, as we read it, would misbehave on the ICRA car. Each becomes a P0 or P1 backlog item in Section 10.</p>
+<table>
+<tr><th style="width:3%">#</th><th style="width:30%">Finding (file:lines)</th><th style="width:37%">Why it matters</th><th>Fix</th></tr>
+<tr><td>1</td><td>Lane polynomial is published in image pixels (<code>lane_geometry_node.cpp:383–388</code>; confirmed by <code>drift_estimator_node.hpp:80–84</code>) but consumed as metres in the vehicle frame (<code>local_planner_node.cpp:277–289</code>, <code>local_planner.hpp:24–31</code>). A centred lane gives c0 ≈ 320.</td><td>Units contract broken at the most important interface. Either a conversion lived outside the release or the NMPC saturated and the planner fell back on the confidence gate. <span class="lab V">VERIFY</span></td><td>Every perception output in metres in <code>base_link</code> with a header; a contract unit test.</td></tr>
+<tr><td>2</td><td>Detector boxes in 1280×720 colour pixels index the unaligned 848×480 depth image (<code>object_detection_node.cpp:33–92, 447–465</code>; <code>realsense_params.yaml:11</code>); camera extrinsic ignored (107–114); range defaults to 1.5 m.</td><td>Opponent range and bearing wrong, worst at the image edges; obstacle clip and FOLLOW act on wrong distances.</td><td>Align depth to colour (or detect on the IR image), use TF for extrinsics, flag “no depth” instead of 1.5 m.</td></tr>
+<tr><td>3</td><td>EKF speed is 0 without the localisation server (<code>ekf_localization_node.cpp:298–313</code>); pose never moves.</td><td>Planner deceleration profiles start from v = 0; mission progress frozen.</td><td>Wheel/VESC speed + VIO into a 3D EKF (Section 6).</td></tr>
+<tr><td>4</td><td>Controller ignores measured speed and NMPC acceleration; throttle = f(target v) (<code>trajectory_controller_node.cpp:171–173, 230–231, 445, 477–481</code>).</td><td>No speed regulation on slopes or loose ground.</td><td>Speed loop on measured wheel speed; NMPC v2.</td></tr>
+<tr><td>5</td><td><code>/safety/emergency_stop</code> has two publishers: <code>emergency_stop_node.cpp:45</code> (5 Hz) and <code>watchdog_node.cpp:11–14</code> (publishes <i>false</i> every 100 ms when healthy, lines 46–55). Nobody publishes <code>/safety/watchdog_alarm</code>, which the e-stop node listens to.</td><td>A manual or IMU emergency “true” can be overwritten within 100 ms by the watchdog’s “false” at the controller and supervisor. Classic multi-writer race.</td><td>Watchdog publishes only <code>/safety/watchdog_alarm</code>; the e-stop node is the single, latching owner.</td></tr>
+<tr><td>6</td><td>Messages lack headers; local path is JSON in a String; the generator only republishes on a new path, while the watchdog uses the trajectory as heartbeat.</td><td>Ages and frames are invisible; latency cannot be measured; a frozen planner looks “alive” for up to 500 ms.</td><td>Message contract v2 (Section 10.2).</td></tr>
+<tr><td>7</td><td>Camera at 15 Hz, manual exposure 5 ms, D435i IMU unused, RGB is rolling-shutter (<code>realsense_params.yaml</code>).</td><td>15 Hz and rolling shutter are too slow and smeared at 5 m/s; VIO needs the IR pair and IMU.</td><td>IR stereo 848×480 at 60–90 Hz + IMU; RGB at 30 Hz only if a CNN needs colour.</td></tr>
+<tr><td>8</td><td>Safe state = neutral PWM (coast); deadman 500 ms (Embedded). <code>vehicle_ready</code> requires detector output (<code>system_state_machine_node.cpp:137–152</code>).</td><td>Coasting on a downhill; 500 ms at 5 m/s is 2.5 m; a detector crash blocks driving.</td><td>Brake on stop and shorter deadman (Report 5); readiness from essential topics only.</td></tr>
+</table>
+<div class="warn"><div class="t">How to read finding 1</div>
+It is possible that the competition binary differed from the release, or that the lane was never far from the image centre in metres-per-pixel terms that happened to work with the confidence fallback. We do not need to know which: the ICRA stack will not use lane geometry. What matters is the lesson. Every interface in the new stack carries units and frames in its message type and is covered by a contract test that fails in CI if a node publishes pixels where metres are expected.</div>
+
+<h1>3. Keep, change, drop: the package-by-package verdict</h1>
+<p>Effort is for one competent team member, including tests. “Keep” still means: move to the new repo, add headers, add a unit test.</p>
+<table class="tight">
+<tr><th style="width:23%">Package</th><th style="width:9%">Verdict</th><th>What to do for ICRA</th><th style="width:7%">Effort</th></tr>
+<tr><td>bfmc_msgs</td><td>Change</td><td>Rename <code>rr_msgs</code>; headers on all; typed LocalPath, TerrainGrid, Boundary, WheelSpeed, RaceState; ControlCommand gains header, target speed and source</td><td>2 d</td></tr>
+<tr><td>image_preprocessor_cpp</td><td>Change</td><td>Keep the pinned-memory CUDA pattern and resize kernel as a generic GPU preprocessing node for the CNNs; drop the Sobel lane mask</td><td>1 d</td></tr>
+<tr><td>lane_geometry_cpp</td><td>Drop</td><td>Reuse the polyfit + confidence ideas in the boundary fitter</td><td>—</td></tr>
+<tr><td>free_space_cpp</td><td>Replace</td><td>Becomes the terrain grid: height, slope, roughness, occupancy registered by VIO; no flat-ground assumption</td><td>5 d</td></tr>
+<tr><td>object_detection_cpp</td><td>Keep + fix</td><td>TensorRT wrapper, health monitor and benchmark script as is; retrain for opponent class; aligned depth; TF extrinsics</td><td>3 d</td></tr>
+<tr><td>object_tracker_cpp</td><td>Keep</td><td>Track in the odom frame so opponent velocity is ground-referenced</td><td>1 d</td></tr>
+<tr><td>ekf_localization, drift_estimator, vehicle_state, tf2_publisher</td><td>Replace</td><td>cuVSLAM + robot_localization; keep the IMU gating ideas (quaternion norm, covariance reject, adaptive R) in a pre-filter</td><td>4 d</td></tr>
+<tr><td>mission_supervisor_cpp, global_path_planner_cpp</td><td>Drop</td><td>Lap counter and progress ideas go into the race supervisor</td><td>—</td></tr>
+<tr><td>behavior_planner_cpp</td><td>Change</td><td>Keep DetectionTimer and the overtake phase machine; replace city manoeuvres with follow / pass / yield / defend</td><td>4 d</td></tr>
+<tr><td>local_path_planner_cpp</td><td>Change</td><td>Frenet offsets around the raceline, typed output, keep obstacle clip and curvature cap</td><td>3 d</td></tr>
+<tr><td>trajectory_generator</td><td>Keep + extend</td><td>Same passes plus friction circle, slope and crest limits; event-driven</td><td>2 d</td></tr>
+<tr><td>bfmc_control (NMPC)</td><td>Change</td><td>Pure pursuit/MAP first; NMPC v2 later (Section 7.4); teleop bridge kept for mapping laps, routed through the supervisor</td><td>2 d + 8 d</td></tr>
+<tr><td>safety (4 executables)</td><td>Keep + fix</td><td>Single e-stop owner, brake semantics, readiness on essentials only</td><td>1 d</td></tr>
+<tr><td>health_monitor_cpp, runtime_telemetry_cpp, tools/check_run.sh</td><td>Keep</td><td>On by default; add VIO, thermal and deadline-miss metrics</td><td>1 d</td></tr>
+<tr><td>bfmc_ui_*, bfmc_ui (Bosch React), v2x_bridge_cpp</td><td>Drop</td><td>Use Foxglove over a WebSocket bridge for the pit view</td><td>—</td></tr>
+<tr><td>imu_driver, clock_sync_node, ultrasonic driver</td><td>Keep / evaluate / drop</td><td>BNO085 path kept; clock sync useful for STM32 stamps (Report 5)</td><td>1 d</td></tr>
+<tr><td>system_bringup, docker</td><td>Change</td><td>Per-vehicle YAML (Car1, Slash A, Slash B) plus mode launches; Isaac ROS base image</td><td>2 d</td></tr>
+</table>
+<p>Net: roughly 40% of the code by line count carries over with fixes, and nearly 100% of the architecture. That is the right balance for a 23-week programme.</p>
+<h1>4. What the new hardware and the 3D race change</h1>
+<h2>4.1 Sensors: what each one is for in software</h2>
+<table class="tight">
+<tr><th style="width:18%">Sensor (canon)</th><th style="width:34%">Software role</th><th>Configuration and caveats</th></tr>
+<tr><td>Front D435i: IR stereo pair</td><td>VIO input (cuVSLAM), depth for terrain grid, walls, obstacles and opponent range</td><td>Global shutter; 848×480 at 60–90 Hz is the useful mode. Use the left IR image (rectified, aligned with depth by construction) for any detector that tolerates monochrome. Best depth 0.3–3 m (Report 3). Emitter: test on/off/alternating; the dot pattern helps depth on plain floors but can confuse feature tracking. <span class="lab V">VERIFY</span> in E4 and Section 6.6</td></tr>
+<tr><td>Front D435i: RGB</td><td>Colour cues (turf vs carpet, yellow/orange wall pipes) for boundary and surface classification</td><td>Rolling shutter: smears at speed. 640×480 at 30 Hz is enough. Align depth to it if colour boxes need range.</td></tr>
+<tr><td>Front D435i: internal IMU</td><td>The IMU for VIO (canon decision 8: camera and IMU rigid, calibrated extrinsics)</td><td>Rates (Bosch BMI055 class) about 200/400 Hz gyro and 63/250 Hz accel; enable both and unite in the driver. <span class="lab V">VERIFY</span> exact rates in the installed librealsense.</td></tr>
+<tr><td>BNO085 (STM32)</td><td>Vehicle-frame attitude and yaw-rate reference; backup heading; tip-over and airborne detection</td><td>Game rotation vector (magnetometer off near the motor, Report 3); timestamped on the STM32; calibrated mounting relative to <code>base_link</code>.</td></tr>
+<tr><td>Hall encoder on centre shaft</td><td>Measured speed for the controller and the EKF; slip detection against VIO</td><td>Counts on an F401 timer (Report 5); publish speed with stamp at ≥100 Hz.</td></tr>
+<tr><td>Rear-wheel encoders (option)</td><td>Left/right slip and yaw-rate check on loose ground</td><td>Keep the message type ready (<code>WheelSpeed</code> with 1 or 3 channels) so they can be added without software churn.</td></tr>
+<tr><td>VESC telemetry</td><td>eRPM (second speed source), motor current (traction and torque-cap monitor), input voltage (sag), temperature</td><td>Route via STM32 or USB to the Jetson (Report 5). eRPM → wheel speed needs pole pairs and gear ratio in the vehicle YAML.</td></tr>
+<tr><td>Second camera (after V4)</td><td>Rear or side opponent awareness</td><td>Only for a measured coverage gap (canon decision 10); budget a second USB 3 controller path and about 4 ms GPU.</td></tr>
+</table>
+
+<h2>4.2 The Slash is a different vehicle to control</h2>
+<table>
+<tr><th style="width:32%">Quantity</th><th style="width:20%">BFMC car</th><th style="width:22%">ICRA Car2 (Slash)</th><th>Software consequence</th></tr>
+<tr><td>Wheelbase</td><td>0.26 m (code)</td><td>0.324 m (Report 3)</td><td>One vehicle YAML; no duplicated constants</td></tr>
+<tr><td>Speed range</td><td>0.12–0.55 m/s (launch table)</td><td>2–5 m/s planning, 9–10 m/s geared top (Report 3)</td><td>10× faster: latency, camera rate, horizon all scale</td></tr>
+<tr><td>Mass</td><td>~2 kg class <span class="lab I">INFERRED</span></td><td>≤4.5 kg target</td><td>More inertia, longer braking; feed mass to the speed planner</td></tr>
+<tr><td>Travel per 150 ms of latency</td><td>8 cm</td><td>75 cm at 5 m/s</td><td>Event-driven chain, ≤60 ms budget</td></tr>
+<tr><td>NMPC look-ahead (N·dt = 0.5 s)</td><td>0.28 m</td><td>2.5 m at 5 m/s</td><td>Longer horizon (≥1 s) or speed-scaled dt</td></tr>
+<tr><td>Stopping distance from cruise</td><td>0.25 m at 0.55 m/s (launch comment)</td><td>~2.5 m from 5 m/s at 0.5 g <span class="lab I">INFERRED</span></td><td>Opponent and obstacle horizon ≥4 m; depth range limits speed</td></tr>
+<tr><td>Terrain</td><td>Flat, painted lanes</td><td>Ramps, waves, curbs, turf, track splits (PR 2 evidence from organiser <code>iv26</code> sim)</td><td>3D state, terrain grid, airborne handling</td></tr>
+<tr><td>Drive and speed sensing</td><td>QuicRun, no encoder</td><td>VESC + hall encoder</td><td>Closed-loop speed; current-limited traction</td></tr>
+</table>
+<p>The camera follows from this. At 5 m/s and 15 Hz the car moves 33 cm between frames; at 60 Hz, 8 cm. VIO also tracks better with small inter-frame motion. Run the IR pair at 60 Hz as the default and test 90 Hz in E4. <span class="lab R">RECOMMENDED</span></p>
+
+<h2>4.3 Compute budget on the Orin Nano Super 8 GB</h2>
+<p>The Super developer kit has a 1,024-core Ampere GPU with 32 tensor cores at up to 1,020 MHz, a 6-core Cortex-A78AE at 1.7 GHz, 8 GB of 128-bit LPDDR5 at 102 GB/s shared by CPU and GPU, and 7/15/25 W modes plus MAXN SUPER; NVIDIA rates it at 67 sparse INT8 TOPS and 17 FP16 TFLOPS. <span class="lab C">CONFIRMED</span> [S10] Unlike Orin NX and AGX, the Orin Nano has <b>no DLA</b> and <b>no hardware video encoder</b>, so every network runs on the GPU and any compressed video logging costs CPU. <span class="lab V">VERIFY</span> against the module data sheet [S11]. Plan the budget like a flight computer: fixed per-frame allowances, a measured margin, and a CPU core reserved for planning and control.</p>
+<figure><img src="../fig/compute.png"><figcaption>Figure 2. Planning budget for the race configuration at a 30 Hz perception cycle (VIO runs at camera rate on its own stream). GPU numbers are estimates from the benchmarks in Table 5.2 scaled to the Orin Nano; they must be replaced by measurements in E1–E4. <span class="lab I">INFERRED</span></figcaption></figure>
+<table>
+<tr><th style="width:38%">Memory consumer (8 GB shared)</th><th style="width:16%">Plan</th><th>Note</th></tr>
+<tr><td>Ubuntu headless (no desktop), drivers, DDS</td><td>1.0 GB</td><td>Disabling the desktop frees several hundred MB <span class="lab I">INFERRED</span></td></tr>
+<tr><td>Isaac ROS cuVSLAM with map</td><td>0.8 GB</td><td>Grows with map size; measure after a full mapping lap</td></tr>
+<tr><td>TensorRT engines + activations (detector, optional seg net)</td><td>0.6 GB</td><td>FP16; INT8 halves weights</td></tr>
+<tr><td>Terrain grid, perception buffers</td><td>0.4 GB</td><td>Rolling 2.5D grid, 10 × 10 m at 5 cm</td></tr>
+<tr><td>Autonomy nodes, robot_localization, supervisor</td><td>0.8 GB</td><td>C++ nodes are small; Python tools are not</td></tr>
+<tr><td>rosbag2 write cache</td><td>0.5 GB</td><td>Write to NVMe, not SD</td></tr>
+<tr><td>Margin</td><td>≥3.5 GB</td><td>nvblox, if adopted, comes out of this</td></tr>
+</table>
+<p>Power and thermals: run MAXN SUPER (25 W) on the car with a ducted fan (Report 3), log <code>tegrastats</code> into every bag, and treat any thermal throttle event in a 15-minute run as a failed test (Report 7). Pin the planning/control process to one core with <code>SCHED_FIFO</code> so a perception spike cannot delay a steering command.</p>
+
+<h2>4.4 JetPack and ROS distribution: decide once, now</h2>
+<p>The landscape changed in 2026. JetPack 7.2 (Ubuntu 24.04) reached Orin in mid-2026 and 7.2.1 is in production (12 Aug 2026); Isaac ROS 4.6.0 (18 Aug 2026) added Jetson Orin on JetPack 7.2 with ROS 2 Jazzy, and Isaac ROS 5.x has since moved to the newer ROS 2 Lyrical. Isaac ROS 3.2 remains the Humble release for JetPack 6.1/6.2 and explicitly added the Orin Nano Super in its January 2025 update; JetPack 6.2.2 (L4T 36.5) is current on the 6.x line. <span class="lab C">CONFIRMED</span> [S1–S5] ROS 2 Humble is supported until May 2027, i.e. through the event. The organisers’ Isaac Sim off-road simulator is documented as integrating with ROS 2 Humble. <span class="lab C">CONFIRMED</span> [S6]</p>
+<table>
+<tr><th style="width:24%">Option</th><th style="width:38%">For</th><th>Against</th></tr>
+<tr><td><b>A. JetPack 6.2.x + Humble + Isaac ROS 3.2</b> (canon)</td><td>BFMC Brain runs today; micro-ROS Humble agent proven; organiser off-road sim is Humble; Isaac ROS 3.2 supports Orin Nano Super; no migration work</td><td>Humble EOL May 2027 (irrelevant for this event); Isaac ROS 3.2 receives no new features</td></tr>
+<tr><td>B. JetPack 7.2.1 + Jazzy + Isaac ROS 4.6</td><td>Newer cuVSLAM/nvblox; Ubuntu 24.04 matches the team’s Jazzy sim laptops</td><td>Full re-flash, rebuild of every package and the drivers container; micro-ROS and RealSense on JP7/Orin less field-tested; weeks lost in Jan–Feb when the car must drive</td></tr>
+<tr><td>C. JetPack 6.2 host, Jazzy in a container</td><td>Lets laptops and car share a distro</td><td>Two distros on one robot; Humble↔Jazzy DDS interop is not guaranteed; complexity for no race benefit</td></tr>
+</table>
+<div class="box"><div class="t">Decision D2</div>Option A, frozen until after ICRA: JetPack 6.2.x (pin the exact L4T in the release manifest), ROS 2 Humble, Isaac ROS 3.2, TensorRT from that JetPack. Development laptops run the same Humble image in a container (Report 2 dev containers), so “works on my laptop” means “works on the car”. Re-evaluate JetPack 7.x for the 2028 season. <span class="lab R">RECOMMENDED</span></div>
+<p class="small">CONFLICT note: Report 3 §3.5 says “the organiser gym targets ROS 2 Jazzy”. The team’s own <code>sim2d-and-ros2</code> stack is Jazzy, and the 2D gym ecosystem may be; the organisers’ 3D off-road simulator README states Humble. Option A stands; the Jazzy sim code is plain Python and ports to Humble with launch-file changes only (Section 9). <span class="lab X">CONFLICT</span></p>
+
+<h2>4.5 Isaac ROS on the Orin Nano</h2>
+<table>
+<tr><th style="width:22%">Package (Isaac ROS 3.2)</th><th style="width:12%">Use?</th><th>Reason</th></tr>
+<tr><td>isaac_ros_visual_slam (cuVSLAM)</td><td>Yes, primary</td><td>GPU-accelerated stereo-inertial VO + SLAM with localisation in a saved map; 1.8 ms stereo and 3.8 ms stereo-inertial per frame on AGX Orin; KITTI RTE 0.27% [S7]. Has a RealSense-with-IMU tutorial. Expect 2–3× slower on the Nano <span class="lab I">INFERRED</span>.</td></tr>
+<tr><td>isaac_ros_nvblox</td><td>Optional</td><td>3D reconstruction and ESDF; supported on Orin Nano but NVIDIA warns performance drops with other GPU load [S8]. Start with our own 2.5D grid; adopt nvblox only if E4 shows the grid is the weak link.</td></tr>
+<tr><td>isaac_ros_dnn_inference / TensorRT</td><td>Maybe</td><td>The BFMC TensorRT wrapper already works; keep it unless NITROS zero-copy is needed.</td></tr>
+<tr><td>isaac_ros_apriltag</td><td>Test rig only</td><td>Ground truth markers on the lab track (Report 6), not on the race car.</td></tr>
+<tr><td>isaac_ros_common (Docker)</td><td>Yes</td><td>Isaac ROS ships as a container. This revisits BFMC decision 3: build the team’s C++ autonomy inside the same pinned Isaac ROS image so CUDA, TensorRT and ROS versions cannot drift; keep host networking. <span class="lab R">RECOMMENDED</span></td></tr>
+</table>
+
+<h1>5. Perception study: CNN vs classical computer vision</h1>
+<p>Report 1 already set the principle: “start with model-based estimation… add learned components only where the team can demonstrate value.” <span class="lab C">CONFIRMED</span> (Report 1 §4.2). BFMC shows the same instinct: classical lanes, learned signs. This section applies it task by task to the ICRA problem, then gives an experiment plan that lets the lab track decide.</p>
+<h2>5.1 The perception tasks in a 3D race</h2>
+<table>
+<tr><th style="width:22%">Task</th><th style="width:38%">What the planner needs</th><th>Nature of the signal</th></tr>
+<tr><td>P1 Track boundary / drivable area</td><td>Left/right edge in metres up to 3–4 m ahead; open-wall gaps marked by floor tape (PR 2)</td><td>Mostly geometric (walls ≥30 cm, height steps); partly visual (tape, turf edge)</td></tr>
+<tr><td>P2 Terrain geometry</td><td>Height, slope, roughness, ramps, crests, curbs, jumps</td><td>Purely geometric: depth</td></tr>
+<tr><td>P3 Surface class / grip prior</td><td>Carpet vs turf vs tile vs loose material ahead, with confidence</td><td>Visual texture and colour; confirmed by slip</td></tr>
+<tr><td>P4 Opponents</td><td>Position, velocity, extent of other cars, 0.3–5 m, through crests</td><td>Geometric (non-ground blob) + semantic (“this is a car, not a wall”)</td></tr>
+<tr><td>P5 Static obstacles</td><td>Boxes or debris on the line</td><td>Geometric</td></tr>
+</table>
+<h2>5.2 Options and benchmarks</h2>
+<table class="tight">
+<tr><th style="width:21%">Option</th><th style="width:9%">Tasks</th><th style="width:22%">Latency on Orin Nano (source)</th><th style="width:12%">Data cost</th><th>Robustness / failure modes</th></tr>
+<tr><td>Classical colour/edge (BFMC preprocessor style)</td><td>P1, P3</td><td>~3 ms GPU resize + ~3 ms CPU at 640×360 (Brain code comment) <span class="lab C">CONFIRMED</span></td><td>None; tuning</td><td>Lighting, glare, floor texture; thresholds drift between venues</td></tr>
+<tr><td>Depth geometry: ground-plane/height grid, wall and step detection</td><td>P1, P2, P4, P5</td><td>2–5 ms GPU at 424×240 to 848×480 <span class="lab I">INFERRED</span></td><td>None</td><td>Depth holes on black/shiny surfaces, sunlight, range &gt;3 m noisy; needs VIO pose to fuse</td></tr>
+<tr><td>YOLOv8n / YOLO11n detection, TensorRT</td><td>P4 (+P5)</td><td>YOLOv8n 640²: 4.4 ms FP16, 3.5 ms INT8 GPU on Orin Nano Super [S12]; pre/post-processing extra</td><td>~1–3k labelled boxes <span class="lab I">INFERRED</span></td><td>Domain shift; false positives on clutter (BFMC raised conf to 0.60); needs depth for range</td></tr>
+<tr><td>Light semantic segmentation (PIDNet-S, BiSeNetV2, PP-LiteSeg)</td><td>P1, P3</td><td>PIDNet-S: 25.9 FPS at 1080×1920 FP32 TensorRT on Orin NX [S13]; ≈5–10 ms at 640×360 FP16 on Orin Nano Super <span class="lab I">INFERRED</span></td><td>300–800 masks with SAM-assisted labelling <span class="lab I">INFERRED</span></td><td>Generalises across lighting better than thresholds when trained with augmentation; silent wrong outputs; needs a confidence check</td></tr>
+<tr><td>Foundation-backbone segmentation (DINOv3-s + light decoder)</td><td>P1, P3</td><td>~10 ms at 320×512 on AGX Orin [S14] → ~30–40 ms on Nano <span class="lab I">INFERRED</span></td><td>Few hundred masks</td><td>Best zero-shot robustness; too slow for 30 Hz on the Nano, usable at 10 Hz for surface class</td></tr>
+<tr><td>Learned monocular depth (Depth Anything V2)</td><td>P2</td><td>Tens of ms <span class="lab I">INFERRED</span></td><td>None</td><td>Not needed: the D435i measures depth. Excluded</td></tr>
+<tr><td>Texture classifier on ground patches (LBP/HSV + random forest, or MobileNetV3-small 64×64)</td><td>P3</td><td>&lt;2 ms CPU (RF) / ~1 ms GPU (tiny CNN) <span class="lab I">INFERRED</span></td><td>Patches auto-labelled from the track layout</td><td>Good when surfaces are few and known; the label comes for free from the lab map</td></tr>
+</table>
+<h2>5.3 The recommended hybrid</h2>
+<div class="box"><div class="t">Geometry first, CNNs where geometry is blind</div>
+<ol style="margin-bottom:0">
+<li><b>Depth → VIO-registered 2.5D terrain grid</b> (height, slope, roughness, occupancy). It answers P2 and P5 and most of P1 (walls and steps). No training data, deterministic, testable on bags. Built first. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Opponents = depth clusters fused with a YOLO-n “car” detector</b> (the BFMC wrapper retrained on Car1, other RC cars and the 12×12 cm signature box). The cluster gives range; the detector says “car” and survives when the car sits on a ramp face that geometry calls terrain. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Boundary refinement and surface class from a light segmentation net only if E1/E2 show a measured gain</b>; otherwise the classical colour/texture classifier stays. Segmentation earns its place where the boundary is flat (tape lines on open-wall gaps, turf-to-floor edges). <span class="lab V">VERIFY</span> by experiment.</li>
+<li><b>Every learned output carries a confidence and a geometric sanity check</b> (a “drivable” pixel must also be geometrically flat enough). Disagreement lowers the speed limit, not the steering.</li>
+</ol></div>
+<h2>5.4 Why not end-to-end learning?</h2>
+<p>The team’s own simulators show both the promise and the limit. In <code>sim3d</code> the learned driver finishes clean 3-lap time trials on five of six tracks, but on the rough mixed-surface <code>rr3d_wild</code> it fails, and under stress it completes 52/72 runs against 53/72 for the model-based stack (<code>software/sim3d/results/summary3d.md</code>). <span class="lab C">CONFIRMED</span> The sim’s camera is an elevation patch, not pixels, so a real-image policy would face a larger sim-to-real gap. Keep learned driving as a research line (RLPP-style residuals, PR 1 §10.4) and out of the race path.</p>
+
+<h2>5.5 Experiment plan: let the lab track decide</h2>
+<p>All four experiments use the same recording protocol on the PR 2 lab track (Report 6 builds it): the stock Slash (Config A) or Car1 driven manually and autonomously at 1, 2 and 3 m/s, in two lighting conditions (lab lights; dimmed with the windows covered, like a hall), on at least three surfaces (floor, carpet, turf), with the 0.10 m ramp, kicker, wave and curbs in place. Record IR pair, depth, RGB, both IMUs, wheel speed and VESC data in MCAP. Ground truth from the surveyed track layout (wall set-out tables in PR 2), AprilTags and the overhead camera (Report 6). Split by session, never by frame, so test data is never seen in training.</p>
+<table class="tight">
+<tr><th style="width:12%">Experiment</th><th style="width:22%">Data</th><th style="width:22%">Candidates</th><th style="width:24%">Metrics</th><th>Pass criterion (adopt the CNN only if…)</th></tr>
+<tr><td><b>E1</b> Boundary / drivable</td><td>6 sessions × 20 min; 1 Hz subsample → ~1,200 labelled frames (SAM-assisted masks)</td><td>A depth geometry; B colour/edge; C PIDNet-S or BiSeNetV2 FP16; D hybrid A+C</td><td>False-drivable rate in the 0–2 m zone; edge lateral error at 1 m and 2 m; P99 latency; closed-loop laps without wall contact at 2 m/s</td><td>Baseline must reach: false-drivable &lt;1% of near-zone pixels, edge error &lt;5 cm at 1 m, P99 &lt;15 ms. C or D adopted only if it cuts false-drivable by ≥30% or holds the criteria in dim light where A/B fail</td></tr>
+<tr><td><b>E2</b> Surface class</td><td>Ground patches 0.5–2.5 m ahead, auto-labelled from the surface map; ≥20k patches</td><td>A HSV+LBP+depth roughness → random forest; B MobileNetV3-small; C DINOv3-s decoder at 10 Hz</td><td>Balanced accuracy; <i>low-grip predicted as high-grip</i> rate (the dangerous error); correlation of class with measured slip</td><td>≥90% balanced accuracy and dangerous error &lt;3%. Choose the cheapest model meeting both</td></tr>
+<tr><td><b>E3</b> Opponents</td><td>Car1 and other RC cars as moving opponents, signature box; 30 scripted passes, crests included</td><td>A depth clusters; B YOLO-n car class; C fusion A+B with tracker</td><td>Recall at 0.5–4 m; range error; false positives per minute; track continuity through occlusion</td><td>Recall ≥95% within 3 m, range error &lt;10 cm at 2 m, FP &lt;0.1/min. Expect C to win; adopt B alone never</td></tr>
+<tr><td><b>E4</b> Terrain geometry</td><td>Ramps, kicker, wave, curbs with measured heights; IR at 30/60/90 Hz; emitter on/off/alternating</td><td>A per-frame grid; B VIO-registered grid; C nvblox</td><td>Height RMSE; slope error; detection range of a 0.10 m ramp; GPU ms; VIO tracking loss per lap</td><td>Height error &lt;1.5 cm within 2 m, ramp detected ≥1.5 m ahead, ≤5 ms GPU; pick frame rate and emitter mode that minimise tracking loss</td></tr>
+</table>
+<p>Timing: E3 and E4 start on Car1 bags in January; E1 and E2 need the stock Slash and the lab track surfaces (February). Decision D5 is taken at V4 from the table above. Every result goes into Report 7’s regression set so a later model change is tested against the same sessions. <span class="lab R">RECOMMENDED</span></p>
+
+<h1>6. State estimation and localisation in 3D</h1>
+<h2>6.1 What the estimator must survive</h2>
+<p>Samarth’s Scenario D names it exactly: on a crest and landing “wheel odometry becomes unreliable” and “the visual-inertial estimator must also account for sudden motion and changes in viewing geometry” (TEAMDISCUSSION). Add surface changes where wheels slip, dark halls with plain floors, other cars filling the image, and camera vibration at motor frequencies (600–750 Hz, Report 3). The estimator must give a 6-DoF pose (pitch and roll matter on ramps and cross-slopes), body velocity, and an honest confidence.</p>
+<h2>6.2 VIO and SLAM options with the D435i</h2>
+<table class="tight">
+<tr><th style="width:15%">Method</th><th style="width:20%">Type / ROS 2</th><th style="width:27%">Orin Nano evidence</th><th>Verdict</th></tr>
+<tr><td><b>cuVSLAM</b> (Isaac ROS 3.2)</td><td>GPU stereo(-inertial) VO + SLAM, map save/localise; Humble package</td><td>3.8 ms stereo-inertial on AGX Orin; best KITTI and EuRoC-stereo accuracy in its paper [S7]; Orin Nano supported</td><td><b>Primary.</b> Lowest CPU load, built-in localisation mode for race laps</td></tr>
+<tr><td>OpenVINS</td><td>CPU MSCKF filter, ROS 2 support</td><td>Light enough for embedded CPUs; not in [S15] <span class="lab V">VERIFY</span> on the Nano</td><td>Secondary / offline baseline; good diagnostics and calibration tools</td></tr>
+<tr><td>ORB-SLAM3</td><td>CPU features, stereo-inertial, multi-map</td><td>Stereo-inertial ~62–70 ms per frame on Orin Nano (~14 FPS) [S16]</td><td>Too slow at camera rate; offline ground-truth-ish baseline only</td></tr>
+<tr><td>VINS-Fusion</td><td>CPU optimisation; community ROS 2 ports</td><td>Failed for lack of CPU/memory on TX2; GPU variant needed [S15]</td><td>Not recommended</td></tr>
+<tr><td>RTAB-Map</td><td>RGB-D/stereo graph SLAM; takes external odometry</td><td>CPU heavy at full rate <span class="lab I">INFERRED</span></td><td>Optional offline map building and loop closure from the mapping-lap bag</td></tr>
+<tr><td>Kimera</td><td>Stereo VIO + mesh/semantics</td><td>Highest CPU and memory of tested methods [S15]</td><td>Not recommended</td></tr>
+</table>
+<h2>6.3 The estimator design</h2>
+<p>Use two layers, following the ROS REP-105 frame convention (<code>map → odom → base_link</code>). <span class="lab R">RECOMMENDED</span></p>
+<ul>
+<li><b>Continuous layer (odom, ≥100 Hz)</b>: <code>robot_localization</code> EKF in 3D mode (<code>two_d_mode: false</code>) fusing cuVSLAM body velocity and attitude, wheel speed (hall, VESC eRPM as a cross-check) as a forward-velocity measurement with non-holonomic zero lateral/vertical velocity, and BNO085 angular rate. Publishes <code>odom → base_link</code>. It never jumps.</li>
+<li><b>Global layer (map)</b>: cuVSLAM in localisation mode against the mapping-lap map publishes <code>map → odom</code> corrections. If it loses the map, the continuous layer carries on.</li>
+<li><b>Gating, the part that wins races</b>: the measurement covariance of wheel speed is a function of the slip estimate λ = (v<sub>wheel</sub> − v<sub>VIO</sub>)/max(v<sub>wheel</sub>, v<sub>VIO</sub>, 0.5 m/s) and of contact. Airborne: |a| &lt; 0.3 g for &gt;30 ms, or VESC current falling while eRPM rises → wheel speed weight to zero, predict on IMU + VIO. Landing: |a| &gt; 3 g spike → hold VIO resets for 100 ms and check the pose jump. High slip (|λ| &gt; 0.15) → inflate wheel covariance and publish a slip event to the grip map (Section 7.3). Thresholds are starting values <span class="lab V">VERIFY</span> in E4 bags.</li>
+<li><b>Confidence output</b>: one <code>LocalisationHealth</code> message (VIO tracking state, feature count, map match, innovation statistics, slip state) feeds the supervisor’s DEGRADED transition (Section 8).</li>
+</ul>
+<h2>6.4 Mapping lap, then race laps</h2>
+<p>The event allows on-site practice (25–26 May, Report 1). Plan for it explicitly: (1) a slow mapping lap (1–1.5 m/s, teleop or reactive corridor following) records the IR/IMU/wheel bag and builds the cuVSLAM map and a terrain map; (2) offline on the pit laptop: loop-close and check the map, extract walls and the drivable corridor, compute the raceline and speed profile (Section 7); (3) race laps run cuVSLAM in localisation mode with the saved map. The same procedure runs every week on the lab track so it is routine by May. If the rules forbid stored maps (unknown, ask organisers), the fallback is reactive corridor following with online speed limits, which the DEGRADED mode already provides. <span class="lab V">VERIFY</span></p>
+<h2>6.5 Calibration and timing</h2>
+<ul>
+<li><b>Intrinsics and camera–IMU extrinsics</b> with Kalibr (AprilGrid target, the D435i IMU, IR left/right) at each mounting change; BNO085-to-camera extrinsic by Kalibr’s multi-IMU option or by rotation alignment. Canon decision 8 is what makes this valid: camera and IMU on the same rigid structure, no independent isolation.</li>
+<li><b>One URDF</b> holds every transform; no node hard-codes offsets (finding 2). The calibration file’s hash is written into every bag and into the release manifest (Report 2 §4.2).</li>
+<li><b>Time</b>: RealSense hardware timestamps for camera and its IMU; STM32 messages stamped on the MCU and mapped to ROS time (the BFMC <code>clock_sync_node</code> is a start; Report 5). Measure camera-to-IMU time offset in Kalibr and log it.</li>
+</ul>
+<h2>6.6 Known failure modes and what to do</h2>
+<table>
+<tr><th style="width:30%">Failure</th><th>Detection and response</th></tr>
+<tr><td>Dark or textureless sections, glare</td><td>Feature count and tracking state from cuVSLAM; increase exposure limit; emitter mode from E4; DEGRADED mode</td></tr>
+<tr><td>IR projector of other cars (if several teams use D4xx)</td><td>Ask organisers whether projectors are allowed (TEAMDISCUSSION §15); test with two D435i facing each other in the lab</td></tr>
+<tr><td>Airborne and landing</td><td>Gating above; never feed wheel speed while airborne</td></tr>
+<tr><td>Map ambiguity (symmetric halls)</td><td>Track progress prior from the raceline; reject map jumps &gt;0.5 m without wheel/IMU support</td></tr>
+<tr><td>Camera mast vibration</td><td>IMU spectrum check in PRECHECK; mechanical fix (Report 3)</td></tr>
+</table>
+<h1>7. Planning and control</h1>
+<h2>7.1 Raceline on a mapped 3D track</h2>
+<p>From the mapping lap the pit laptop produces a 2.5D track model: centreline, left/right corridor limits from walls and boundary detections, and height and slope along the line. On that model compute a minimum-curvature line inside the corridor with a safety margin (Heilmeier et al., the TUMFTM tool used by ForzaETH; PR 1 §4.1), then the 3D speed profile below. The team already has a working version of exactly this pipeline in Python: <code>software/sim3d/rr3d/plan.py</code> (lane choice around features, minimum-curvature line in the chosen corridor, 3D speed plan with grip, slope, crest lift-off, cross-slope and jump take-off/landing checks). Port it, do not rewrite it. <span class="lab R">RECOMMENDED</span> For 3D tracks with real banking the literature step up is Rowold et al. (load-dependent gg-diagram, PR 1 §4.4); not needed for the first race version.</p>
+<h2>7.2 Speed profile with friction and slope limits</h2>
+<figure><img src="../fig/speedlimits.png"><figcaption>Figure 3. The three physical limits the speed planner must respect. Left: lateral grip, v = √(μgR). Right: a crest lifts the wheels when v &gt; √(g·R<sub>crest</sub>); inset: available uphill acceleration μ·g·cosθ − g·sinθ collapses on loose ground beyond ~19°. Friction values are planning assumptions (Report 3 range, PR 2 measured ~0.54 on the ICRA 2026 floor). <span class="lab I">INFERRED</span></figcaption></figure>
+<p>Implement it as the BFMC trajectory generator’s forward/backward passes with three extra constraints at each point: a friction circle (a<sub>lat</sub>² + a<sub>lon</sub>² ≤ (μ<sub>eff</sub>g cosθ)²) with μ from the grip map; the slope term in the longitudinal limits; and vertical limits (crest lift-off and a landing-speed cap for jumps). Then cap by sensor range: the car must be able to stop within the reliable depth range (≈3 m) unless the line is mapped and clear. <span class="lab R">RECOMMENDED</span> Online velocity replanning on top of a fixed line is a cheap, proven win: about 8.3% faster laps with fewer crashes on the RoboRacer platform (Piccinini et al., PR 1 §2.2).</p>
+<h2>7.3 Terrain-aware speed adaptation (Samarth’s Scenario E)</h2>
+<p>Samarth’s Scenario E diagram (camera depth → terrain estimation → gravel/carpet → reduce/increase speed → MPC) is the right idea and should be built literally, with one addition: the look-ahead classification is only a <i>prior</i>; what the wheels feel corrects it.</p>
+<figure><img src="../fig/terrain_speed.png"><figcaption>Figure 4. Scenario E formalised. The surface class ahead sets μ before the car arrives; slip evidence from wheel speed vs VIO, lateral-acceleration residual and VESC current updates μ along the line within about half a second; the speed profile is re-solved at 10 Hz. This is a 1/10-scale version of TUM’s GripMap (PR 1 §2.4).</figcaption></figure>
+<p>Concretely: a 1D grip map along the raceline arc length s with a per-class prior (e.g. carpet 0.9, floor 0.55, turf 0.5, loose 0.35; to be measured with the PR 2 side-pull test), a simple Bayesian (or exponentially weighted) update from slip events, and decay back to the prior over a few laps. The VESC current limit is the traction-control actuator on loose ground (Report 5 owns the limit itself). <span class="lab R">RECOMMENDED</span></p>
+<h2>7.4 Controller choice and the NMPC</h2>
+<table>
+<tr><th style="width:19%">Controller</th><th style="width:35%">Strengths</th><th style="width:27%">Weaknesses</th><th>Role</th></tr>
+<tr><td>Pure pursuit with speed-scaled look-ahead</td><td>Simple, robust, already implemented by the team (<code>sim2d</code> <code>core/controllers.py</code>, <code>sim3d</code> <code>stack.py</code>)</td><td>Cuts corners at speed; no explicit limits</td><td>V1b baseline on Car1 and stock Slash</td></tr>
+<tr><td>MAP (model- and acceleration-based pursuit)</td><td>Pure pursuit plus a tyre-model lateral-acceleration map; the ForzaETH race controller (PR 1 §5.3)</td><td>Needs a steering/acceleration map from system ID</td><td>Race controller until NMPC v2 wins</td></tr>
+<tr><td>Stanley</td><td>Good at low speed; designed off-road</td><td>Sensitive to heading noise at speed</td><td>Mapping-lap and recovery manoeuvres</td></tr>
+<tr><td>NMPC v2 (Samarth’s, rebuilt)</td><td>Respects steering-rate and friction limits; anticipates on a known line</td><td>Model-dependent; compute; tuning effort</td><td>Candidate after V4</td></tr>
+<tr><td>MPPI / learned</td><td>Handles non-smooth terrain costs (PR 1 §5.7, §9.3)</td><td>GPU budget; data</td><td>Research, not 2027 race path</td></tr>
+</table>
+<p>What NMPC v2 should change relative to <code>trajectory_controller_node.cpp</code> <span class="lab R">RECOMMENDED</span>:</p>
+<ol>
+<li>Initial state from <b>measured</b> speed (and yaw rate) from the EKF; delete the target-speed EMA.</li>
+<li>Use the optimiser’s acceleration: map a<sub>ref</sub> to a VESC current/speed command through an identified longitudinal model, or command speed and let a VESC speed loop close it (Report 5 decides which).</li>
+<li>Put input and rate limits <i>inside</i> the QP (OSQP, or acados with HPIPM, both run in a few ms on ARM <span class="lab I">INFERRED</span>) instead of post-projection.</li>
+<li>Horizon ≥1 s (N = 20 at 0.05 s, or speed-scaled dt); add a lateral-acceleration (friction) constraint using μ from the grip map; consider a kinematic model with a slip-angle correction before a full dynamic bicycle.</li>
+<li>Run at 50 Hz on a reserved core, timestamped against the trajectory; report solve time and deadline misses.</li>
+<li>Promotion rule (decision D6): NMPC v2 replaces MAP only if, on the same Slash configuration, it improves median lap by ≥3% with no drop in clean-lap rate over ≥30 laps (Report 7 statistics).</li>
+</ol>
+<h2>7.5 Head-to-head behaviour and collision avoidance</h2>
+<p>Rules reward progress without collisions (canon). The behaviour layer is the BFMC behaviour planner with city manoeuvres replaced by four: <b>FOLLOW</b> (adaptive gap from relative speed and own stopping distance), <b>PASS</b> (pick the side with room in Frenet coordinates, ramp/hold/return offset, the existing BFMC overtake phase machine), <b>YIELD</b> (when a faster car is close behind on a narrow section; needs a rear view, hence the optional second camera) and <b>DEFEND</b> (hold the inside line only if rules allow). Opponent prediction starts as constant velocity along the track; Predictive Spliner (PR 1 §6.4) is the upgrade if time allows. On top of every mode sits a time-to-collision emergency brake in the supervisor, independent of the planner. Keep DetectionTimer hysteresis on all opponent-triggered transitions. The team’s <code>sim3d</code> 4-car race shows how much work remains: the stack finished 5 of 9 nominal races and passed 6 of 27 slower cars (<code>summary3d.md</code>). <span class="lab C">CONFIRMED</span></p>
+<h2>7.6 End-to-end latency budget</h2>
+<figure><img src="../fig/latency.png"><figcaption>Figure 5. Photon-to-PWM latency. The BFMC chain samples each stage on its own 20 Hz timer, so mean waits add up (estimate from launch rates; never measured because messages carry no stamps). The ICRA target makes planning event-driven on new perception/state data and runs control at 50 Hz on the newest trajectory. <span class="lab I">INFERRED</span></figcaption></figure>
+<p>Target ≤60 ms photon-to-PWM at P95, measured per release with an LED-in-view test and message stamps. At 5 m/s that is 30 cm of travel, which the controller can compensate by predicting forward by the measured delay (the team’s <code>LatencyEstimator</code> in <code>sim2d</code> <code>core/robust.py</code> already does this in simulation). <span class="lab R">RECOMMENDED</span></p>
+
+<h1>8. Racing intelligence and supervision</h1>
+<p>Samarth framed the project as three products developed together: mechanical platform, autonomy platform, racing intelligence (canon decision 15). The supervisor is where racing intelligence meets safety: it decides <i>what mode the car is in</i>, never <i>how to steer</i>.</p>
+<figure><img src="../fig/supervisor.png"><figcaption>Figure 6. Race supervisor state machine. It extends the BFMC <code>system_state_machine</code> (which only gates READY) with race modes and an explicit degraded mode.</figcaption></figure>
+<h2>8.1 Health monitoring</h2>
+<table>
+<tr><th style="width:26%">Signal</th><th style="width:30%">Threshold (start values)</th><th>Action</th></tr>
+<tr><td>Camera IR / depth rate</td><td>&lt;80% of nominal for 0.5 s</td><td>DEGRADED; &lt;30% → SAFE_STOP</td></tr>
+<tr><td>VIO tracking / map match</td><td>tracking lost or innovation gate failures &gt;3 in 1 s</td><td>DEGRADED (odometry + depth corridor, ≤50% speed)</td></tr>
+<tr><td>Wheel / VESC telemetry</td><td>stale &gt;100 ms</td><td>Speed cap 1.5 m/s; SAFE_STOP if both lost</td></tr>
+<tr><td>Command chain</td><td>controller output stale &gt;60 ms; deadline misses &gt;5%</td><td>Supervisor brakes; STM32 deadman as backstop</td></tr>
+<tr><td>Attitude</td><td>roll &gt;35° or pitch &gt;40° sustained 0.3 s</td><td>SAFE_STOP (rollover)</td></tr>
+<tr><td>Thermal / power</td><td>module &gt;85 °C, throttling flag, rail sag</td><td>Speed cap, then SAFE_STOP</td></tr>
+<tr><td>Operator / RC</td><td>RC takeover or e-stop</td><td>Immediate SAFE_STOP (hardware path acts independently, Report 5)</td></tr>
+</table>
+<p>Thresholds are placeholders to be set from bags. Readiness must depend only on essentials (camera, VIO initialised, wheel speed, command path), not on whether the detector has seen anything (finding 8).</p>
+<h2>8.2 Fallback ladder when VIO is lost</h2>
+<ol>
+<li><b>Short loss (&lt;1 s)</b>: continue on the EKF (wheel + IMU) along the raceline; speed unchanged on known straights, capped in corners.</li>
+<li><b>Longer loss</b>: DEGRADED. Switch the reference from the map raceline to a reactive corridor from the terrain grid (follow-the-gap on depth, the team’s <code>sim2d</code> fallback); ≤50% speed; try re-localisation each second.</li>
+<li><b>Recovered</b>: require 2 s of consistent map match before returning to RACE; blend references to avoid a step.</li>
+<li><b>Stuck or off the line</b>: RECOVER (reverse 0.5 m, re-plan), the manoeuvre the team’s sim stack already uses.</li>
+</ol>
+<p>This ladder keeps “consecutive uninterrupted laps” alive, which Time Trial scores (canon). A car that stops at the first VIO glitch loses that score even if its best lap is fast.</p>
+
+<h1>9. The team’s own simulators and code</h1>
+<table>
+<tr><th style="width:17%">Asset</th><th style="width:36%">What it is (read from the repo)</th><th>Keep / how it relates to the Brain</th></tr>
+<tr><td><code>software/sim3d</code></td><td>Pure-Python 3D-terrain simulator (dynamic bicycle, friction circle, slope gravity, crest/landing, camera-style elevation patch with occlusion, stress conditions), terrain-aware stack, learned driver, release-gated test suite</td><td><b>Keep as the planning lab.</b> Port <code>plan.py</code> (raceline + 3D speed profile) to the pit tool; reuse stress conditions as SIL tests. Its stack interface (<code>Stack3D.step(obs)</code>) maps onto ROS with one bridge node, as its README says</td></tr>
+<tr><td><code>software/sim2d-and-ros2</code></td><td>ROS 2 Jazzy + Gazebo Harmonic workspace, Python race stack (min-curvature raceline, pure pursuit, RaceStack with overtake/follow, follow-the-gap fallback), robustness layer (<code>PoseRefiner</code>, <code>GripMonitor</code>, <code>LatencyEstimator</code>, <code>TrimEstimator</code>, <code>WallGuard</code>), ML driver; 198/198 stress runs clean, 45/45 races without contact in its 2D sim</td><td><b>Keep the algorithms, not the front end.</b> It is LiDAR-based (Hokuyo model), which conflicts with camera-first; the robustness ideas port directly. Python nodes run on Humble with launch changes. <span class="lab X">CONFLICT</span> with canon decisions 10–11 until ported</td></tr>
+<tr><td>Organiser Isaac Sim off-road sim</td><td>Autoware Foundation <code>autoware_off-road_sim</code>, ROS 2 Humble, RTX 4070+, <code>/ego/*</code> topics, <code>AckermannDriveStamped</code> input [S6]</td><td>Final SIL check on the HPC/RTX machine before each gate</td></tr>
+<tr><td>BFMC Brain</td><td>Real-car C++ stack</td><td>Becomes the on-car runtime</td></tr>
+</table>
+<p>The relationship to settle: <b>the Brain is the runtime; the simulators are the test bench</b>. Algorithms are prototyped in Python in <code>sim3d</code>, frozen as a reference, then implemented in the Brain’s C++ nodes with a test that compares outputs on the same inputs (a “golden” check). This is what Samarth did when he replaced Python prototypes with C++ (Brain decision 8), now made explicit and testable.</p>
+<figure><img src="../fig/target_arch.png"><figcaption>Figure 7. Target ICRA architecture. Green: kept from BFMC; amber: BFMC component changed; blue: new.</figcaption></figure>
+<h1>10. Code upgrade backlog, engineering practice and roadmap</h1>
+<h2>10.1 Prioritised backlog</h2>
+<p>Owner roles follow Report 2 §2.1: <b>SI</b> Team Lead &amp; Systems Integrator; <b>PSE</b> Perception &amp; State Estimation Lead; <b>PCS</b> Planning, Control &amp; Simulation Lead; <b>VEE</b> Vehicle, Embedded &amp; Electrical Lead. Effort in person-days including tests. Gate = the canon gate by which it must be done. Each row becomes a GitHub issue with the acceptance test as its definition of done.</p>
+<table class="tight">
+<tr><th style="width:5%">ID</th><th style="width:30%">Item</th><th style="width:5%">Days</th><th style="width:6%">Owner</th><th style="width:6%">Gate</th><th>Acceptance test</th></tr>
+<tr><td colspan="6" style="background:#f4d6d6"><b>P0: before Car1 laps (V1, 15 Jan) and the stock Slash (V1b, 31 Jan)</b></td></tr>
+<tr><td>B01</td><td>Create <code>autonomy</code> repo from the Brain; city packages to <code>legacy/</code>; builds on Jetson and x86 CI</td><td>2</td><td>SI</td><td>V1</td><td>CI green on a PR; <code>colcon test</code> runs (even if few tests)</td></tr>
+<tr><td>B02</td><td>Message contract v2: headers on all messages; typed LocalPath; ControlCommand with header, target speed, source</td><td>3</td><td>PCS</td><td>V1</td><td>Bag replay shows monotonic stamps and frames on every topic; JSON-in-String removed</td></tr>
+<tr><td>B03</td><td>Single owner of <code>/safety/emergency_stop</code>; watchdog → <code>/safety/watchdog_alarm</code>; latching e-stop</td><td>0.5</td><td>SI</td><td>V1</td><td>Unit test: manual stop stays true for 10 s while the watchdog is healthy</td></tr>
+<tr><td>B04</td><td>Steering sign and units contract (REP-103, rad at wheels) end to end; servo map from jig</td><td>1</td><td>VEE+PCS</td><td>V1</td><td>+0.2 rad command turns left on the jig; map residual ≤1° (Report 3 method)</td></tr>
+<tr><td>B05</td><td>One vehicle YAML (Car1, Slash A, Slash B): wheelbase, limits, gear ratio, pole pairs; remove duplicated defaults</td><td>0.5</td><td>PCS</td><td>V1</td><td><code>grep</code> finds no physical constants in node defaults; launch fails if YAML missing</td></tr>
+<tr><td>B06</td><td>Always-on rosbag2 (MCAP) recorder with topic whitelist on NVMe; calibration hash and git SHAs in metadata</td><td>1</td><td>SI</td><td>V1</td><td>10-min run produces one readable bag with all whitelisted topics, no drops</td></tr>
+<tr><td>B07</td><td>Health monitor on by default; readiness from essentials only</td><td>1</td><td>SI</td><td>V1</td><td>READY asserts with detector stopped; drops within 1 s if camera stops</td></tr>
+<tr><td>B08</td><td>Measured speed: hall + VESC eRPM → <code>/vehicle/wheel_speed</code>; controller uses it; open-loop EMA deleted</td><td>3</td><td>VEE+PCS</td><td>V1b</td><td>Speed error vs video &lt;3% (Report 3 test); speed holds ±10% on the 0.10 m ramp</td></tr>
+<tr><td>B09</td><td>Perception outputs in metres in <code>base_link</code>; aligned depth or IR-based detection; extrinsics from TF</td><td>2</td><td>PSE</td><td>V1b</td><td>Contract test; detected box at 2.00 m measured within ±5 cm across the image width</td></tr>
+<tr><td>B10</td><td>Baseline tracker: pure pursuit (speed-scaled look-ahead) in C++, consuming typed trajectory</td><td>2</td><td>PCS</td><td>V1b</td><td>10 laps on lab layout B at 1.5 m/s, no wall contact</td></tr>
+<tr><td>B11</td><td>Safe stop brakes (supervisor + firmware semantics, Report 5)</td><td>1</td><td>VEE</td><td>V1b</td><td>Stop from 2 m/s on the ramp descent: car holds, does not roll</td></tr>
+<tr><td>B12</td><td>Camera config: IR 848×480 @60 + IMU on; RGB 640×480 @30; driver container pinned</td><td>1</td><td>PSE</td><td>V1b</td><td>Measured rates within 2% for 10 min; no USB resets</td></tr>
+</table>
+<table style="page-break-before:always">
+<tr><th style="width:5%">ID</th><th style="width:30%">Item</th><th style="width:5%">Days</th><th style="width:6%">Owner</th><th style="width:6%">Gate</th><th>Acceptance test</th></tr>
+<tr><td colspan="6" style="background:#fbe9cf"><b>P1: localisation, terrain and race structure (V3 20 Feb → V4 10 Mar)</b></td></tr>
+<tr><td>B13</td><td>Isaac ROS 3.2 image; cuVSLAM stereo-inertial on D435i; map save/load</td><td>5</td><td>PSE</td><td>V3</td><td>Drift &lt;2% of distance on flat lab loop (Report 3 test); relocalises from saved map in &lt;2 s</td></tr>
+<tr><td>B14</td><td>Kalibr camera–IMU + BNO085 extrinsics; URDF single source</td><td>3</td><td>PSE</td><td>V3</td><td>Reprojection &lt;0.3 px; time offset logged; re-run after each mount change</td></tr>
+<tr><td>B15</td><td>robot_localization 3D EKF with slip and airborne gating; <code>LocalisationHealth</code></td><td>4</td><td>PSE</td><td>V4</td><td>On ramp/kicker bags: no pose jump &gt;5 cm at landing; slip events flagged on turf</td></tr>
+<tr><td>B16</td><td>Terrain grid node (height, slope, roughness, occupancy; VIO-registered)</td><td>5</td><td>PSE</td><td>V4</td><td>E4 pass criteria</td></tr>
+<tr><td>B17</td><td>Mapping-lap tool: track model, corridor, min-curvature line, 3D speed profile (port <code>rr3d/plan.py</code>)</td><td>6</td><td>PCS</td><td>V4</td><td>Line + profile for lab layout from one bag in &lt;5 min; golden test against <code>plan.py</code></td></tr>
+<tr><td>B18</td><td>Race supervisor FSM incl. DEGRADED and RECOVER</td><td>5</td><td>SI</td><td>V4</td><td>Fault injection: kill VIO mid-lap → car finishes lap at reduced speed</td></tr>
+<tr><td>B19</td><td>Perception experiments E1–E4 and dataset pipeline</td><td>10</td><td>PSE</td><td>V4</td><td>Results table filled; decision D5 recorded</td></tr>
+<tr><td>B20</td><td>Event-driven chain + latency instrumentation (stamps, LED test)</td><td>2</td><td>PCS</td><td>V4</td><td>P95 photon-to-PWM ≤60 ms</td></tr>
+<tr><td>B21</td><td>SIL: bag-replay regression in CI (sim time, no wall timers); sim3d ↔ ROS bridge; organiser sim on HPC</td><td>5</td><td>PCS</td><td>V4</td><td>CI job replays 3 reference bags and checks outputs within tolerance</td></tr>
+<tr><td>B22</td><td>MAP controller + steering/acceleration map from system ID</td><td>3</td><td>PCS</td><td>V4</td><td>Beats pure pursuit median lap on the same car over 30 laps</td></tr>
+<tr><td colspan="6" style="background:#dcedf1"><b>P2: performance and racing (V5 15 Mar → V6 30 Apr)</b></td></tr>
+<tr><td>B23</td><td>Opponent detector retrained (car class) + depth-cluster fusion; tracker in odom frame</td><td>5</td><td>PSE</td><td>V5</td><td>E3 pass criteria</td></tr>
+<tr><td>B24</td><td>Grip map + online velocity replanning (Scenario E)</td><td>5</td><td>PCS</td><td>V6</td><td>Fewer slides on the carpet→turf transition with equal or better lap time</td></tr>
+<tr><td>B25</td><td>Behaviour: FOLLOW/PASS/YIELD/DEFEND, TTC emergency brake</td><td>6</td><td>PCS</td><td>V6</td><td>20 scripted interactions with Car1 as opponent: zero contacts (Report 7)</td></tr>
+<tr><td>B26</td><td>NMPC v2 (constraints in QP, measured speed, ≥1 s horizon, 50 Hz)</td><td>8</td><td>PCS</td><td>V6</td><td>Decision D6 promotion rule</td></tr>
+<tr><td>B27</td><td>Second camera (only if V4 approves)</td><td>5</td><td>PSE</td><td>V6</td><td>Rear opponent detected ≥2 m; GPU within budget</td></tr>
+<tr><td>B28</td><td>Determinism hardening: CPU pinning, SCHED_FIFO, deadline-miss counters, thermal soak</td><td>2</td><td>SI</td><td>V6</td><td>15-min run at 25 W: no throttling, deadline misses &lt;0.1%</td></tr>
+</table>
+<p>Totals: P0 ≈18 days, P1 ≈48 days, P2 ≈31 days, ≈97 person-days in about 19 working weeks. With two people on software that is feasible only if P2 items are cut in reverse order when time runs short; B26 and B27 are the first to go. <span class="lab I">INFERRED</span></p>
+
+<h2>10.2 Engineering practice</h2>
+<table>
+<tr><th style="width:18%">Practice</th><th>Standard for the autonomy repo</th></tr>
+<tr><td>Repository</td><td>Report 2 layout: <code>autonomy</code> (ROS 2 packages: <code>rr_msgs</code>, <code>rr_perception</code>, <code>rr_estimation</code>, <code>rr_planning</code>, <code>rr_control</code>, <code>rr_safety</code>, <code>rr_bringup</code>), <code>simulation</code> (sim3d, sim2d, bridges, reference bags), <code>vehicle-integration</code> (pinned <code>.repos</code>, Docker, release manifest).</td></tr>
+<tr><td>Message contract</td><td>Every message has <code>std_msgs/Header</code>; SI units; frames per REP-105; versioned <code>rr_msgs</code> with a changelog; prefer standard types (<code>nav_msgs/Odometry</code>, <code>ackermann_msgs</code>, <code>sensor_msgs</code>) where they fit.</td></tr>
+<tr><td>Tests</td><td><code>ament_cmake_gtest</code> for algorithms (controller step on canned inputs, speed profile, gating logic, e-stop latch); <code>launch_testing</code> for node contracts (units, frames, rates); bag-replay regression in sim time. A PR that changes driving code must run the <code>sim3d</code> gate suite (as the team’s <code>software/README.md</code> already requires).</td></tr>
+<tr><td>CI</td><td>GitHub Actions: build + test in the same Humble container used on laptops; ARM build on a self-hosted Jetson runner weekly or per release.</td></tr>
+<tr><td>Parameters</td><td>YAML per vehicle and per mode, loaded by launch; the launch file may override only race-day values, each with a comment (keeps Samarth’s pinning discipline without duplicating defaults).</td></tr>
+<tr><td>Logging</td><td>rosbag2 MCAP always on during driving; images downscaled or every n-th frame (no hardware encoder); <code>tegrastats</code>, health and supervisor transitions in every bag; bags indexed in Drive with run sheet (Report 2/7).</td></tr>
+<tr><td>Timing</td><td>Use <code>create_timer</code> on the node clock (respects sim time); stamp at the sensor; publish ages; one executor thread per critical chain.</td></tr>
+<tr><td>Docker</td><td>One pinned Isaac ROS 3.2 based image (drivers + Isaac ROS + team autonomy), host network, built in CI, tagged per release; development containers on laptops from the same Dockerfile.</td></tr>
+<tr><td>Releases</td><td>Tag per gate; manifest with JetPack/L4T, container tag, git SHAs, firmware version, calibration hash (Report 2 §4.2).</td></tr>
+<tr><td>Documentation</td><td>Keep Samarth’s decision-record and trade-off habit; add a docs-vs-code check to the release checklist (finding 6 shows how docs drift).</td></tr>
+</table>
+
+<h2 style="page-break-before:always">10.3 Software roadmap per gate</h2>
+<figure><img style="width:82%" src="../fig/roadmap.png"><figcaption>Figure 8. Software work packages against the canon gates V0–V6.</figcaption></figure>
+<table>
+<tr><th style="width:15%">Gate</th><th>Software state required</th></tr>
+<tr><td>V0 20 Dec</td><td>Decisions D1–D2 recorded; repo created; Brain builds in the pinned container.</td></tr>
+<tr><td>V1 15 Jan</td><td>“Software stack running on Car1” (canon): P0 items B01–B07 done; Car1 drives laps with pure pursuit on a fixed line; bags recorded.</td></tr>
+<tr><td>V1b 31 Jan</td><td>Stock Slash autonomous at low speed on the lab track: measured speed loop (B08), metric perception (B09), brake-on-stop (B11), IR+IMU streams (B12). E3/E4 data collection started.</td></tr>
+<tr><td>V2 5 Feb / V3 20 Feb</td><td>cuVSLAM and Kalibr on the stock Slash (B13–B14), so Config B gets the same software on day one; mapping-lap tool in progress.</td></tr>
+<tr><td>V4 10 Mar</td><td>A/B comparison with the <i>same</i> controller and parameters on A and B, then retuned (canon decision 3, Phase 3); 10 clean autonomous laps; EKF, terrain grid, raceline, supervisor, latency budget, E1–E4 decided (D5).</td></tr>
+<tr><td>V5 15 Mar</td><td>Registration video: a clean multi-lap autonomous run with the race software release tagged.</td></tr>
+<tr><td>V6 30 Apr</td><td>Race release frozen: opponent handling, grip map, NMPC v2 only if promoted; full regression and torture tests (Report 7). After V6 only fixes, no features.</td></tr>
+</table>
+
+<h1>11. Decisions, risks, conflicts and questions for Samarth</h1>
+<h2>11.1 Risk register (software)</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:28%">Risk</th><th style="width:9%">L / I</th><th>Mitigation and owner</th></tr>
+<tr><td>R1</td><td>VIO unreliable on the real track (dark hall, plain floor, crests, other cars)</td><td>H / H</td><td>E4 emitter/frame-rate study; wheel+IMU EKF; DEGRADED mode; early tests in dim light (PSE)</td></tr>
+<tr><td>R2</td><td>Stored maps or mapping laps not allowed, or track changed between heats</td><td>M / H</td><td>Ask organisers; reactive corridor mode tested as a full lap mode, not only a fallback (PCS)</td></tr>
+<tr><td>R3</td><td>Compute or thermal saturation when all nodes run</td><td>M / H</td><td>Budget Figure 2, headless OS, CNNs gated by E1–E3, 15-min thermal soak per release (SI)</td></tr>
+<tr><td>R4</td><td>Too much rewriting: team rebuilds instead of forking</td><td>M / H</td><td>Section 3 verdicts; P0 limited to 12 items; golden tests rather than rewrites (SI)</td></tr>
+<tr><td>R5</td><td>Speed loop depends on encoder/VESC data not ready by V1b</td><td>M / M</td><td>VESC eRPM first if encoder late; Report 5 interface early (VEE)</td></tr>
+<tr><td>R6</td><td>Perception labelling effort underestimated</td><td>M / M</td><td>SAM-assisted masks; auto-labels from the surface map; geometry-first default (PSE)</td></tr>
+<tr><td>R7</td><td>Distribution churn (JetPack 7 / Jazzy temptation)</td><td>L / H</td><td>Decision D2 frozen; laptops in the same container (SI)</td></tr>
+<tr><td>R8</td><td>Latency hidden until high speed</td><td>H / M</td><td>Stamps from B02, LED test in B20, forward prediction (PCS)</td></tr>
+</table>
+<h2>11.2 Conflicts found</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:44%">Conflict</th><th>Resolution proposed</th></tr>
+<tr><td>C1</td><td>Report 1 §4.1 recommends 3D LiDAR sensing; canon decision 10 is camera-first, no LiDAR on the car</td><td>Canon stands; Report 1 superseded on this point (already recorded in canon)</td></tr>
+<tr><td>C2</td><td>Report 3 §3.5: “organiser gym targets ROS 2 Jazzy”; organiser 3D off-road sim README says Humble; the team’s <code>sim2d</code> is Jazzy</td><td>Humble on car and laptops (D2); port sim2d nodes</td></tr>
+<tr><td>C3</td><td>JetPack 7.2 + Jazzy + Isaac ROS 4.6 now support Orin (Aug 2026); canon decision 11 says JetPack 6.x/Humble</td><td>Keep canon for 2027 (D2); note as 2028 option</td></tr>
+<tr><td>C4</td><td>Report 3 §3.5 lists the NMPC as reusable after retuning; this report finds it steers only and runs open-loop speed</td><td>NMPC v2 per Section 7.4; MAP/pure pursuit first</td></tr>
+<tr><td>C5</td><td>Report 3 §3.5 quotes steering ±0.436 rad; code uses 0.32 (prediction), 0.37 (parameter), 0.436 (header)</td><td>Measure on the Slash jig (B04) and put one value in the vehicle YAML</td></tr>
+<tr><td>C6</td><td>Report 2 §2.1 Perception role says “Dual D435i pipeline”; canon decision 10: one D435i first, second only after V4</td><td>Canon stands</td></tr>
+<tr><td>C7</td><td>Report 3 §5.8 “Cameras rigid, IMU isolated”; canon decision 8 rigid camera–IMU</td><td>Canon stands; this report assumes decision 8 throughout</td></tr>
+<tr><td>C8</td><td>Brain docs vs code: preprocessor not lifecycle; local planner ignores global path and free space; watchdog topic name</td><td>Treat code as truth; docs-vs-code check in releases</td></tr>
+</table>
+<h2>11.3 Questions for Samarth</h2>
+<ol>
+<li>Lane geometry publishes pixel coefficients and the local planner reads metres (finding 1). Did the competition binary convert units somewhere outside this release, or did the car effectively steer on the confidence fallback?</li>
+<li>Was a localisation server (the TCP client) ever enabled in competition, or did the car run with zero EKF speed throughout?</li>
+<li>Do you have bags or logs from BFMC runs (rates, latencies, NMPC solve times, intervention counts)? Even a few would let us measure the real photon-to-PWM latency instead of estimating it.</li>
+<li>The NMPC acceleration output is discarded in favour of throttle feed-forward. Was that only because of the missing encoder, or did the closed-loop version misbehave for another reason we should know about?</li>
+<li>The firmware docs say steering “positive = right”; the bicycle model assumes positive = left. Which is true on the car (servo linkage)?</li>
+<li>Why does <code>vehicle_ready</code> require detector output? Was it a deliberate “perception alive” check?</li>
+<li>The watchdog publishes on <code>/safety/emergency_stop</code> rather than <code>/safety/watchdog_alarm</code>. Intended, or a late rename? We plan to make the e-stop node the single owner.</li>
+<li>Would you review the message contract v2 and the NMPC v2 changes before we implement them? Your knowledge of what broke on the BFMC car is the most valuable input we have.</li>
+<li>From your experience with micro-ROS at 460,800 Bd: is there headroom for wheel speed at 100 Hz plus VESC telemetry, or should VESC data take a separate path (Report 5)?</li>
+<li>Any objection to running everything inside one Isaac ROS container instead of your drivers-only split?</li>
+</ol>
+
+<h1>Appendix A. Sources and what was read</h1>
+<h3>Primary web sources (accessed December 2026)</h3>
+<table class="tight">
+<tr><th style="width:6%">Ref</th><th>Source</th></tr>
+<tr><td>S1</td><td>NVIDIA forum, “Is the Q2 2026 release target of JetPack 7 on Orin still accurate?” https://forums.developer.nvidia.com/t/is-the-q2-2026-release-target-of-jetpack-7-on-orin-still-accurate/369201</td></tr>
+<tr><td>S2</td><td>NVIDIA forum, “JetPack 7.2.1 … Jetson Linux 39.2.1” (12 Aug 2026) https://forums.developer.nvidia.com/t/jetpack-7-2-1-agent-video-skills-and-t3000-emulation-available-with-jetson-linux-39-2-1/379954</td></tr>
+<tr><td>S3</td><td>NVIDIA forum, “Roadmap for Isaac ROS Jazzy on Orin devices” https://forums.developer.nvidia.com/t/roadmap-for-isaac-ros-jazzy-on-orin-devices/375982 ; “ETA for Isaac ROS release for JP 7.2 on Orin devices” https://forums.developer.nvidia.com/t/eta-for-isaac-ros-release-for-jp-7-2-on-orin-devices/372134</td></tr>
+<tr><td>S4</td><td>Isaac ROS release notes (3.2, 3.2 Update 1, 4.6.0, 5.1.0) https://nvidia-isaac-ros.github.io/releases/index</td></tr>
+<tr><td>S5</td><td>Jetson Orin Nano benchmarks repository (JetPack 6.2.2 / L4T 36.5.0, YOLOv8n TensorRT) https://github.com/hokwangchoi/jetson-orin-nano-benchmarks</td></tr>
+<tr><td>S6</td><td>Autoware Foundation, autoware_off-road_sim (ROS 2 Humble, Isaac Sim, RTX 4070+) https://github.com/autowarefoundation/autoware_off-road_sim</td></tr>
+<tr><td>S7</td><td>Korovko et al., “cuVSLAM: CUDA accelerated visual odometry and mapping”, arXiv 2506.04359 https://arxiv.org/html/2506.04359v3</td></tr>
+<tr><td>S8</td><td>NVIDIA forum, “nvBlox is fully supported on Jetson Orin Nano Super?” https://forums.developer.nvidia.com/t/nvblox-is-fully-supported-on-jetson-orin-nano-super/323631</td></tr>
+<tr><td>S9</td><td>Isaac ROS cuVSLAM RealSense-with-IMU tutorial (release 3.2) https://nvidia-isaac-ros.github.io/v/release-3.2/_sources/concepts/visual_slam/cuvslam/tutorial_realsense.rst.txt</td></tr>
+<tr><td>S10</td><td>NVIDIA Technical Blog, “Jetson Orin Nano Developer Kit gets a Super boost” https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/</td></tr>
+<tr><td>S11</td><td>NVIDIA Jetson Orin module comparison https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/ (DLA / NVENC absence on Orin Nano: VERIFY in the module data sheet)</td></tr>
+<tr><td>S12</td><td>As S5 (YOLOv8n 640×640 FP16 4.43 ms, INT8 3.49 ms, MAXN SUPER); Ultralytics, “YOLO11 on Jetson Orin Nano Super” https://www.ultralytics.com/blog/ultralytics-yolo11-on-nvidia-jetson-orin-nano-super-fast-and-efficient</td></tr>
+<tr><td>S13</td><td>“Detecting Wildfires on UAVs with Real-time Segmentation…”, arXiv 2408.10843 (PIDNet-S on Orin NX) https://arxiv.org/pdf/2408.10843</td></tr>
+<tr><td>S14</td><td>“Autonomous Trail Racing with a Bicycle Robot”, arXiv 2611.15280 (DINOv3-s segmentation, AGX Orin) https://arxiv.org/pdf/2611.15280</td></tr>
+<tr><td>S15</td><td>Jeon, Jung, Myung, “Run Your Visual-Inertial Odometry on NVIDIA Jetson”, arXiv 2103.01655 https://arxiv.org/pdf/2103.01655</td></tr>
+<tr><td>S16</td><td>“Jetson-ORB-SLAM3: Accuracy-Preserving GPU Implementation for Edge Computing Devices”, arXiv 2608.17874 https://arxiv.org/pdf/2608.17874</td></tr>
+<tr><td>S17</td><td>Elevation Mapping CuPy (now ROS 2 Jazzy; Humble via forks) https://leggedrobotics.github.io/elevation_mapping_cupy/</td></tr>
+<tr><td>S18</td><td>Literature from the PR 1 paper survey (<code>docs/research/autonomous-racing-paper-survey.md</code>, branch <code>origin/claude/project-thread-69h4yv</code>): ForzaETH race stack (2403.11784), minimum-curvature raceline (Heilmeier 2020), online 3D raceline (2304.10954), MAP controller (2209.04346), Predictive Spliner (2410.04868), TUM A2RL GripMap (2602.08571), RoboRacer planning benchmark (2605.19881), nonplanar MPC (2602.16206), RLPP (2501.17311), ORB-SLAM3 (2007.11898), TerrainNet (2303.15771)</td></tr>
+</table>
+<h3>Team and mentor material read</h3>
+<ul class="small">
+<li>BFMC 2026 Brain (Samarth’s repository, release v1.0.0-bfmc-2026, read only, nothing built or executed): every package under <code>perception/</code>, <code>fusion/</code>, <code>planning/</code>, <code>control/</code>, <code>safety/</code>, <code>system/</code>, <code>drivers/</code>, <code>bfmc_msgs/</code>, <code>system_bringup/</code> (all five launch files, race_day in full), <code>docker/</code>, <code>tools/</code>, and all of <code>docs/</code> (system overview, pipeline, decisions, trade-offs, packages, lifecycle/QoS, hardware). Topic graph extracted with a read-only script (<code>R4/scripts/topics.py</code>).</li>
+<li>BFMC 2026 Embedded: <code>README.md</code> and <code>docs/subsystems/control/README.md</code> (interface only; firmware dissection is Report 5).</li>
+<li>TEAMDISCUSSION (Samarth’s review of Report 3): §8 camera and perception, §10 simulation and testing, §11 timeline, §13–16, and the second part with Scenarios A–G, §9–15 (integrated design, validation track, metrics, research hypotheses, phased plan).</li>
+<li>Reports 1, 2 and 3 (§3.5, §5.8 and the electronics tables); CANON for Reports 3–7.</li>
+<li>Team repository <code>software/</code>: <code>README.md</code>, <code>sim3d/README.md</code> and <code>results/summary3d.md</code>, <code>sim2d-and-ros2/README.md</code>, results and package layout; PR 2 lab-track plan (<code>docs/track/README.md</code>); PR 1 paper survey.</li>
+<li>Report 3 research notes (<code>market_and_repos.md</code> BFMC summary, <code>facts.md</code>).</li>
+</ul>
+<h3>Items worth remembering (for the team’s project memory)</h3>
+<ul class="small">
+<li>Isaac ROS 3.2 is the last Humble/JetPack 6 release; Orin on JetPack 7.2 needs Jazzy and Isaac ROS 4.6+ (Isaac ROS release notes).</li>
+<li>Organiser 3D off-road simulator uses ROS 2 Humble and an RTX 4070+ GPU (its README).</li>
+<li>BFMC Brain lane geometry is in image pixels; its EKF reports zero speed without the localisation server (code reading, Section 2.2).</li>
+</ul>
+</body></html>

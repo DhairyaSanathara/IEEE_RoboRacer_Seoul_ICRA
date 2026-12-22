@@ -149,12 +149,18 @@ def random_terrain(seed: int, scale: float = 1.0) -> Terrain:
     return Terrain(tr, feats, base, bounded=bounded, name=f"gen3d_{seed}", seed=seed)
 
 
-TRACKS = {"rr3d_hall": rr3d_hall, "rr3d_pump": rr3d_pump, "rr3d_wild": rr3d_wild}
+def rr3d_gp(scale: float = 1.0) -> Terrain:
+    """F1-style 3D training circuit (see rr3d/gp.py and tracks/rr3d_gp/README.md)."""
+    from .gp import rr3d_gp as _gp
+    return _gp(scale)
+
+
+TRACKS = {"rr3d_hall": rr3d_hall, "rr3d_pump": rr3d_pump, "rr3d_wild": rr3d_wild, "rr3d_gp": rr3d_gp}
 
 
 def load(name: str, car_scale: float = 1.0) -> Terrain:
     if name in TRACKS:
-        return TRACKS[name]() if name != "rr3d_hall" else rr3d_hall(car_scale)
+        return TRACKS[name](car_scale) if name in ("rr3d_hall", "rr3d_gp") else TRACKS[name]()
     if name.startswith("gen3d_"):
         return random_terrain(int(name.split("_")[1]), car_scale)
     raise KeyError(name)

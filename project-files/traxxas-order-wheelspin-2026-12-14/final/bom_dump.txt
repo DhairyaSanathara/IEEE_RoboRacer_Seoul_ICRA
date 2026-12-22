@@ -1,0 +1,106 @@
+UK (Wheelspin, GBP incl VAT each):
+  TRX68277-4-GRN | Traxxas Slash 4x4 VXL Ultimate RTR (motor, ESC, servo, radio included) | qty 1 | £ 559
+  L-T3223SBTR | Louise RC SC Uphill tyres, mounted, 12 mm hex (pair) | qty 2 | £ 18.99
+  L-T3146SBTR | Louise RC SC Groove tyres, mounted, 12 mm hex (pair) | qty 2 | £ 17.58
+  L-T3145SBTR | Louise RC SC Maglev tyres, mounted, 12 mm hex (pair) | qty 4 | £ 17.58
+  TRX6967 | Latch, body mounts (front + rear) | qty 1 | £ 9.26
+  TRX6966 | Latch mounts / retainers (clipless body) | qty 1 | £ 8.31
+  TRX5525 | Rod ends (12) / hollow balls (12) | qty 1 | £ 10.4
+  TRX7438 | Steering linkage (LCG) | qty 1 | £ 3.45
+  TRX6845X | Steering bellcranks / servo saver / spring / horn | qty 1 | £ 14.01
+  TRX6838 | Shock tower, rear (plastic) | qty 1 | £ 7.08
+  TRX6839 | Shock tower, front (plastic) | qty 1 | £ 7.08
+  TRX7429 | Bulkhead, rear (LCG) | qty 1 | £ 7.08
+  TRX7430X | Bulkhead, front (LCG) | qty 1 | £ 7.08
+  TRX3644 | Turnbuckles, camber link 39 mm, assembled (2) | qty 1 | £ 8.31
+  TRX3643 | Turnbuckles, camber link 49 mm, assembled (2) | qty 1 | £ 8.79
+  TRX1952 | Stub axle carriers, rear (plastic) (2) | qty 1 | £ 3.56
+  TRX6837 | Steering blocks, left + right (plastic) | qty 1 | £ 5.94
+  TRX6832 | Caster blocks (C-hubs), left + right (plastic) | qty 1 | £ 5.94
+  TRX6834 | Suspension pin set, complete (front + rear) | qty 1 | £ 4.7
+  TRX3655X | Suspension arms, 1 left + 1 right (front or rear) | qty 3 | £ 11.64
+  TRX1654R | 12 mm hex wheel hubs, steel (2) / axle pins (2) | qty 2 | £ 5.94
+  TRX5469 | Rod ends, GTR shocks (6) | qty 1 | £ 2.33
+  TRX5034 | Silicone shock oil 50 wt, 60 ml | qty 1 | £ 8.98
+  TRX7449 | Springs, GTR xx-long 1.004 rate (stiffest rear), pair | qty 1 | £ 5.94
+  TRX7448 | Springs, GTR long 0.892 rate (stiffest front), pair | qty 1 | £ 5.94
+  TRX7463 | Rebuild kit, GTR long / xx-long shocks (x-rings, bladders, pistons, rod ends) | qty 2 | £ 5.94
+  TRX2072X | Servo metal gear set (for 2070/2075) | qty 1 | £ 20.85
+  TRX5116 | Ball bearings, rubber sealed 5x11x4 mm (2) | qty 2 | £ 4.23
+  TRX2754 | Stub axle pins (4) | qty 2 | £ 1.19
+  TRX3945X | Pinion 15T, 32P, hardened, 3.2 mm shaft | qty 1 | £ 8.31
+  TRX3944X | Pinion 14T, 32P, hardened, 3.2 mm shaft | qty 1 | £ 8.31
+  TRX3956R | Spur gear 54T, 0.8 metric (32P), for centre diff | qty 2 | £ 3.56
+  TRX5381 | Differential carrier / x-ring gaskets / ring gear gasket | qty 1 | £ 4.99
+  TRX6882X | Differential gear set (output gears, spider gears, shaft) | qty 1 | £ 17.53
+  TRX6855 | Centre driveshaft, 6061-T6 aluminium, blue | qty 1 | £ 11.64
+  TRX9059X | Cross pins (2) / drive pins (2) - repairs 2 axle shafts | qty 1 | £ 7.08
+  TRX6754 | Stub axle, front, steel-splined constant-velocity (1) | qty 1 | £ 8.79
+  TRX6753 | Stub axle, rear, steel-splined constant-velocity (1) | qty 1 | £ 8.79
+  TRX6757 | Rebuild kit, steel-splined CV driveshafts (pins, boots, lube) | qty 1 | £ 18.76
+  TRX3351R | Velineon 3500 brushless motor (spare) | qty 1 | £ 106.35
+  TRX5878-BLK | SCT black wheels + BFGoodrich tyres, glued, 12 mm hex (pair) | qty 2 | £ 29.4
+  FAST632 | Fastrax 7 mm (M4) wheel-nut driver | qty 2 | £ 6.64
+VESC: Flipsky FSESC 6.7 PRO (VESC 6), aluminium case + heat sink, 8-60 V, 60 A cont / 150 A burst qty 1 $ 94.0
+INDIA (Rs each):
+  SanDisk Ultra GO 512 GB microSDXC UHS-I, 190 MB/s read | qty 1 | Rs 10709 | Robu.in
+  Honeywell SS451A omnipolar hall switch, through-hole TO-92, 3-24 V (2 + 2 spare) | qty 4 | Rs 89 | Robu.in
+  Neodymium disc magnets 6 x 2 mm (100 pcs) | qty 1 | Rs 574 | Flipkart
+  Female-female jumper wires 20 cm (20 pcs) | qty 2 | Rs 39 | Robu.in
+  25 V voltage sensor module (1 + 1 spare) | qty 2 | Rs 18 | Robu.in
+  USB A to Mini-B cable 1.5 m, ferrite core | qty 1 | Rs 179 | Robu.in
+  WS2812B 4x4 RGB LED module (status light) | qty 2 | Rs 99 | Robu.in
+  Bonka 3S 5200 mAh 45C hard-case LiPo (XT60) | qty 4 | Rs 4779 | Robu.in
+  SkyRC T100 dual balance charger | qty 1 | Rs 4959 | Robu.in
+  LiPo guard bag 230 x 300 mm | qty 3 | Rs 331 | Robu.in
+  FlySky FS-i6X transmitter + FS-iA10B receiver | qty 1 | Rs 6499 | Robu.in
+  10A RC relay switch (PWM) - e-stop (1 + 1 spare) | qty 2 | Rs 370 | Robu.in
+  5V 5A step-down buck converter (1 + 1 spare) | qty 2 | Rs 199 | Robu.in
+  Amass XT90-S anti-spark connector (female) | qty 1 | Rs 149 | Robu.in
+  XT90 male to XT60 female adapter | qty 2 | Rs 140 | Robu.in
+  SafeConnect XT60 pair with JST-BEC tap lead | qty 1 | Rs 197 | Robu.in
+  Blade fuse holder (PCB, medium) | qty 2 | Rs 32 | Robu.in
+  Littelfuse 7.5 A blade fuse (2 + 2 spare) | qty 4 | Rs 16 | Robu.in
+  17 AWG silicone wire red/black, 1 m | qty 1 | Rs 628 | Flipkart
+  Pro-Range 3S 2500 mAh 3C LiPo (compute pack) | qty 2 | Rs 1699 | Robu.in
+  UBEC 5 V / 7 A (servo supply) (1 + 1 spare) | qty 2 | Rs 532 | Robu.in
+  Amass 3.5 mm female bullet connector | qty 6 | Rs 18 | Robu.in
+  LiPo cell checker 1-8S with buzzer | qty 2 | Rs 149 | Robu.in
+  Creality CR-PETG filament 1.75 mm, 1 kg, black | qty 2 | Rs 1079 | Robu.in
+  Numakers TPU 95A filament 1.75 mm, 1 kg | qty 1 | Rs 1120 | Robu.in
+  EVA foam sheet 50 mm, 1200 x 1800 mm | qty 1 | Rs 1298 | IndiaMART
+  M3 12.9 socket cap screws kit (100 pcs) | qty 1 | Rs 359 | Robu.in
+  Pro-Range 200 pcs screw kit (assorted) | qty 1 | Rs 1099 | Robu.in
+  M3 brass standoff + screw kit (120 pcs) | qty 1 | Rs 499 | Robu.in
+  M4 stainless nyloc nuts (25 pcs) | qty 1 | Rs 69 | Robu.in
+  M3 stainless nyloc nuts (10 pcs) | qty 2 | Rs 207 | Flipkart
+  M3 stainless washers (50 pcs) | qty 1 | Rs 109 | Robu.in
+  M2.5 stainless hex nuts (50 pcs) | qty 1 | Rs 144 | Robu.in
+  Brass heat-set inserts M2/M2.5/M3 (500 pcs) | qty 1 | Rs 1129 | Robu.in
+  10-in-1 RC tool kit (hex drivers, pliers) | qty 1 | Rs 2899 | Robu.in
+  Loctite 243 threadlocker 50 ml | qty 1 | Rs 646 | Flipkart
+  Fevikwik 463 CA glue 20 g | qty 1 | Rs 197 | Flipkart
+  Lithium grease spray 150 ml | qty 1 | Rs 227 | Flipkart
+  Nylon cable zip ties 100 mm (100 pcs) | qty 1 | Rs 30 | Robu.in
+  Noel 60 W temperature-controlled soldering iron | qty 1 | Rs 1299 | Robu.in
+  Solder wire 0.8 mm, 50 g | qty 1 | Rs 170 | Robu.in
+  Soldering flux paste 10 g | qty 1 | Rs 21 | Robu.in
+  Wire stripper / cutter 130 mm | qty 1 | Rs 369 | Robu.in
+  Hugong 10-pc precision needle file set | qty 1 | Rs 259 | Robu.in
+  Stanley retractable knife (0-10-088) | qty 1 | Rs 159 | Robu.in
+  Sandpaper set 320-2000 grit (12 sheets) | qty 1 | Rs 317 | Flipkart
+  3:1 heat shrink kit (139 pcs) | qty 1 | Rs 319 | Robu.in
+  Universal 2-pin travel adapter, EU/Korea sockets, 250 V 10 A | qty 2 | Rs 77 | Robu.in
+  Multicomp Pro PVC insulation tape 19 mm x 20 m | qty 1 | Rs 181 | Robu.in
+  Electronics deck, acrylic laser cut (+1 spare) | qty 1 | Rs 1800 | Local laser shop
+  Camera mast + sensor mounts, 3D printed in lab (+ 2 spare sets) | qty 1 | Rs 0 | Lab 3D printer
+  Signature box 12 x 12 cm | qty 1 | Rs 800 | Local
+OWNED:
+  ('Compute', 'NVIDIA Jetson Nano', 1, 'Runs perception, planning, control')
+  ('Sensors', 'Intel RealSense D435i depth camera (built-in IMU)', 2, 'Front stereo depth + visual-inertial odometry')
+  ('Sensors', 'DFRobot URM37 ultrasonic sensor', 1, 'Rear / blind-spot distance')
+  ('Sensors', 'BNO085 IMU', 1, 'Spare IMU (D435i IMUs used first)')
+  ('Control', 'STM32 Nucleo-F401RE', 1, 'Low-level I/O, safety watchdog')
+  ('Power', 'Bosch (BFMC) power board', 1, 'Compute power rail')
+  ('Drive', 'Hobbywing QuicRun 1800 KV motor + ESC', 1, 'Not used in race (torque rule); bench only')
+LAB (not bought): ['Digital vernier caliper 150 mm', 'Digital multimeter DT830D']

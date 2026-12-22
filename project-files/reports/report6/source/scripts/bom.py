@@ -1,0 +1,42 @@
+# (package, code, item, qty, unit, unit_price, note)
+B=[
+('MVT','W','Sunpack 4 mm yellow PP 8x4 ft, cut to 300 mm strips',7,'sheet',150,'56 m of wall (B3) incl. overlap [PR 2]'),
+('MVT','W','Wall feet (12 mm ply L-foot) every 0.5 m + sand bag ballast',112,'pc',30,'heavier car than PR 2 assumed'),
+('MVT','W','Black PVC tape 48 mm (diagonal stripes) + floor marking tape',8,'roll',125,'[PR 2]'),
+('MVT','W','Binder clips, zip ties',1,'lot',600,'[PR 2]'),
+('MVT','W','Impact panels: EVA tiles 12 mm behind corner outer walls',16,'tile',120,'four corners'),
+('MVT','M1','Low-pile carpet runner 1.22 x 4.9 m (64 sq ft) + skidpad tape',1,'lot',2500,'carpet Rs 35/sq ft [PR 2]'),
+('MVT','S2','Vinyl 13 sq ft, carpet 13 sq ft, coir mat 1.2 x 1 m, feather strips',1,'lot',2150,'coir price VERIFY'),
+('MVT','M6','12 mm BWR ply 8x4 (two ramp decks, ribs)',2,'sheet',2300,'Rs 1,900-2,900 [PR 2]'),
+('MVT','M6','18 mm BWR ply 8x4 (top deck; offcut = crib-box tops)',1,'sheet',3000,'Rs 2,700-4,100 [PR 2]'),
+('MVT','M6','12 mm ply 8x4 for stackable crib boxes (0.15/0.25/0.30 m)',1,'sheet',2300,''),
+('MVT','M6','Sal battens 2x2 in. (frames)',24,'m',90,'INFERRED from 2x1 at Rs 45/m'),
+('MVT','M6','Bump strips (half-round 20-40 mm) + M8 T-nuts/bolts',1,'lot',1500,''),
+('MVT','M6','Side barriers (sunpack), anti-slip rubber, screws, glue, paint',1,'lot',2300,''),
+('MVT','I1','Timing gates: 3 x IR break-beam (DFRobot SEN0503) + 4 x ESP32 + housings',1,'lot',6300,'beam Rs 977 [tanotis]; ESP32 ~Rs 450 VERIFY'),
+('MVT','I2','Overhead camera v0: Logitech C920 + 3 m light stand + 10 m active USB',1,'lot',11500,'C920 Rs 7,849 [smartprix]'),
+('MVT','I3','AprilTag boards: 12 x A3 on 5 mm foam board, laminated; 2 car-roof tags',14,'pc',150,''),
+('MVT','I4','Survey kit: 40 m laser distance meter, 30 m steel tape, floor markers',1,'lot',2900,'VERIFY'),
+('MVT','I5','Digital inclinometer (0.1 deg display)',1,'pc',1500,'Rs 1,000-2,500 listings, VERIFY'),
+('MVT','I6','Friction sled: plate + 4 spare tyres + digital luggage scale',1,'lot',2500,'tyres from R3 spares'),
+('MVT','I7','Window blackout film/curtains + 2 x 50 W LED floods on stands',1,'lot',5400,'room dependent, VERIFY'),
+('MVT','I8','Dedicated Wi-Fi router + 1 TB SSD for the run archive',1,'lot',8500,'VERIFY'),
+('MVT','SF','Safety: ABC extinguisher 2 kg, first aid, barrier tape, signs',1,'lot',2300,'LiPo bag is PO-07'),
+('FULL','M2','Two gravel trays: 12 mm ply, 2x1 battens, tarp, screed, rake, wedges',1,'lot',6875,'2 sheets + fittings'),
+('FULL','M2','Washed aggregate 6-12 mm, ~0.2 m3 (~300 kg), bagged, delivered',1,'lot',2500,'bulk 20 mm Rs 1,652/t [infralens]; small lot INFERRED'),
+('FULL','M3','Rock garden: 18 mm ply, 300 M8 T-nuts, 80 bolts, timber blocks, paint',1,'lot',8060,''),
+('FULL','M4','Inclined ramp: 18 mm ply deck, frame, piano hinge, A-legs, rails, toe',1,'lot',6980,''),
+('FULL','M4','Ramp skins (turf 32 sq ft) + foam catch (EVA + crash foam)',1,'lot',3420,'turf Rs 38-51/sq ft [PR 2]'),
+('FULL','M5','Cross-slope deck: 18 mm ply, frame, hinge, legs, trip strip, turf skin',1,'lot',7820,''),
+('FULL','F1','Tilt table 0.8 x 0.6 m to 70 deg (hinge, strap, rope winch)',1,'lot',2500,'for R3/R7 rollover test'),
+('FULL','S3','20 cones + extra wall strips for the technical section',1,'lot',1800,''),
+('FULL','I2','Three global-shutter USB cameras (OV9281 class) + ceiling mounts',1,'lot',26500,'~Rs 7,500 each INFERRED, VERIFY'),
+('FULL','I7','Two more LED floods + stands',1,'lot',2400,''),
+('V6','S4','Crib boxes for 0.43 m top (bridge at organiser jumbo-ramp height)',1,'lot',2300,''),
+('V6','S5','Head-to-head width section: 20 m extra wall, floor tape',1,'lot',1500,''),
+('V6','S6','Open-border kit: turf edging 40 sq ft, edge markers',1,'lot',1800,''),
+]
+def tot(p): return sum(q*u for (pk,c,i,q,un,u,n) in B if pk==p)
+if __name__=='__main__':
+    for p in ['MVT','FULL','V6']: print(p, tot(p))
+    print('cum', tot('MVT')+tot('FULL'), tot('MVT')+tot('FULL')+tot('V6'))

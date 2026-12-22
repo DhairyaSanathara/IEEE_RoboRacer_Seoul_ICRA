@@ -1,0 +1,130 @@
+# 3D features (s along the centre line from the start/finish line, d across: left +). Heights in m, bank in rad.
+features:
+  - kind: "hill"
+    s_start: 2.6
+    length: 5.0
+    height: 0.08
+    d_from: null
+    d_to: null
+    surface: null
+    why: "crest before the T1 braking zone: the car goes light, so braking starts after it settles"
+  - kind: "kerb"
+    s_start: 12.98
+    length: 2.4
+    height: 0.025
+    d_from: -1.6
+    d_to: -1.0
+    surface: null
+    why: "T1 apex kerb: a late apex may clip it"
+  - kind: "kerb"
+    s_start: 16.2
+    length: 2.4
+    height: 0.025
+    d_from: 0.92
+    d_to: 1.52
+    surface: null
+    why: "T1 exit kerb: use all the road on the way out"
+  - kind: "flat_top"
+    s_start: 18.26
+    length: 1.9
+    height: 0.17
+    d_from: null
+    d_to: null
+    surface: null
+    why: "mini top-flat ramp (organiser size, 0.17 m) on the T1 exit, full width"
+  - kind: "bank"
+    s_start: 19.76
+    length: 14.18
+    height: -0.2
+    d_from: null
+    d_to: null
+    surface: null
+    why: "banked carousel: the bank adds grip, the plan carries more speed"
+  - kind: "hill"
+    s_start: 32.94
+    length: 26.08
+    height: 0.4
+    d_from: null
+    d_to: null
+    surface: null
+    why: "esses climb 0.40 m to a blind crest, then drop through T5"
+  - kind: "kerb"
+    s_start: 44.17
+    length: 1.6
+    height: 0.025
+    d_from: -1.3
+    d_to: -0.7
+    surface: null
+    why: "T4 apex kerb"
+  - kind: "wave"
+    s_start: 57.62
+    length: 1.82
+    height: 0.2
+    d_from: null
+    d_to: null
+    surface: null
+    why: "wave ramp (organiser size, 0.20 m), full width, between two corners"
+  - kind: "jump"
+    s_start: 69.98
+    length: 1.82
+    height: 0.3
+    d_from: -0.05
+    d_to: 1.4
+    surface: null
+    why: "jump (organiser size, 0.30 m) on the left half, flat lane on the right: lane choice and landing check"
+  - kind: "kerb"
+    s_start: 78.14
+    length: 1.6
+    height: 0.03
+    d_from: 0.56
+    d_to: 1.16
+    surface: null
+    why: "chicane apex kerb (left): straight-line the chicane over the kerbs"
+  - kind: "kerb"
+    s_start: 81.56
+    length: 1.6
+    height: 0.03
+    d_from: -1.15
+    d_to: -0.55
+    surface: null
+    why: "chicane apex kerb (right)"
+  - kind: "flat_top"
+    s_start: 84.32
+    length: 3.0
+    height: 0.43
+    d_from: 0.0
+    d_to: 1.25
+    surface: "turf"
+    why: "jumbo top-flat ramp (organiser size, 0.43 m) on the left half, turf skin: the planner should take the flat lane"
+  - kind: "surface"
+    s_start: 86.82
+    length: 17.36
+    height: 0.0
+    d_from: null
+    d_to: null
+    surface: "turf"
+    why: "fast sweeper on turf: lower grip mid-corner, commit early"
+  - kind: "bank"
+    s_start: 105.68
+    length: 4.62
+    height: 0.12
+    d_from: null
+    d_to: null
+    surface: null
+    why: "off-camber: the road falls away to the outside, less grip than it looks"
+  - kind: "hill"
+    s_start: 103.18
+    length: 9.62
+    height: -0.15
+    d_from: null
+    d_to: null
+    surface: null
+    why: "dip through T10: compression, then a rise into the final corner"
+  - kind: "kerb"
+    s_start: 121.77
+    length: 2.4
+    height: 0.025
+    d_from: 0.8
+    d_to: 1.4
+    surface: null
+    why: "final-corner exit kerb"

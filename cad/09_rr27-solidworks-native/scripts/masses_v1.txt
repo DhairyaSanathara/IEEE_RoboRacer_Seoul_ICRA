@@ -1,0 +1,5 @@
+bought\RR27-M-08a_nut_rail_5 3
+bought\RR27-M-08b_nut_rail_8 4.3
+bought\RR27-M-05_xt60_double_holder 7
+bought\RR27-M-06_cable_clip 1.1
+bought\RR27-M-07_antenna_holder 2.7

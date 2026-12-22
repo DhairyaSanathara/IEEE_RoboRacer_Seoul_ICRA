@@ -1,0 +1,2408 @@
+[
+ {
+  "sub": "1 Chassis & body",
+  "name": "Chassis (LCG tub)",
+  "pn": "7422",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "Car L 568, W 296, H 193, WB 324, ground clearance 47 (Traxxas page)",
+  "mass": "car RTR 2,280 g without battery (Traxxas)",
+  "q": "D",
+  "src": "https://traxxas.com/slash-4x4-vxl-ultimate-68277-4",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Tub outline, all hole positions, floor thickness, battery bay 165 x 49.5 x 23/25 mm (Traxxas): measure and photograph from top/side with a ruler in frame",
+  "notes": "No public CAD exists for any Slash part (Traxxas publishes none; GitHub/GrabCAD searched 16 Dec). Start from our estimated Fusion model \"RR27 Traxxas Slash 4x4 VXL detailed chassis\" and correct it with calipers.",
+  "id": "RRP-002",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-002_Chassis-LCG-tub"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Bulkhead, front",
+  "pn": "7430X",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Bolt pattern to tub, diff seat, tower holes",
+  "notes": "",
+  "id": "RRP-003",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-003_Bulkhead-front"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Bulkhead, rear",
+  "pn": "7429",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Bolt pattern to tub, diff seat, tower holes",
+  "notes": "",
+  "id": "RRP-004",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-004_Bulkhead-rear"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Bulkhead tie bars, front + rear (aluminium)",
+  "pn": "6823",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Our deck may replace these (rev A plan CP02): measure hole spacing",
+  "notes": "Ultimate colour variant 6823G/6823 - check box",
+  "id": "RRP-005",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-005_Bulkhead-tie-bars-front-rear-aluminium"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Shock tower, front",
+  "pn": "6839 (Ultimate may ship 6839X alu)",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Which tower is fitted (plastic 6839 or 7075 6839X); hole heights",
+  "notes": "",
+  "id": "RRP-006",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-006_Shock-tower-front"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Shock tower, rear",
+  "pn": "6838",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Hole heights",
+  "notes": "",
+  "id": "RRP-007",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-007_Shock-tower-rear"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Skid plate, front",
+  "pn": "7437",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-008",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-008_Skid-plate-front"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Bumper, front + support",
+  "pn": "6835X",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Our 50 mm EVA soft bumper mounts here: measure face and holes",
+  "notes": "",
+  "id": "RRP-009",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-009_Bumper-front-support"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Bumper, rear + mount",
+  "pn": "6836X",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-010",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-010_Bumper-rear-mount"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Nerf bars (2)",
+  "pn": "7423",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Overall width with nerf bars vs 326 mm max",
+  "notes": "",
+  "id": "RRP-011",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-011_Nerf-bars-2"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Battery hold-down + retainers",
+  "pn": "7426 (7426X tall option)",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Does the Bonka hard-case pack fit under 7426, or is 7426X (tall) needed",
+  "notes": "",
+  "id": "RRP-012",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-012_Battery-hold-down-retainers"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Receiver box (sealed)",
+  "pn": "7424",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "Stock TQi receiver lives here; FlySky receiver may go here instead",
+  "id": "RRP-013",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-013_Receiver-box-sealed"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Body mount front / rear (clipless)",
+  "pn": "6976 / 10125",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-014",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-014_Body-mount-front-rear-clipless"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Body latches + latch mounts",
+  "pn": "6967 / 6966",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-latch-body-mounts-front-rear-3",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-015",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-015_Body-latches-latch-mounts"
+ },
+ {
+  "sub": "1 Chassis & body",
+  "name": "Body, Slash 4x4 green (painted)",
+  "pn": "6932-GRN",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "Race may run without body; signature box needs a clear view",
+  "id": "RRP-016",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-016_Body-Slash-4x4-green-painted"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Suspension arms (front/rear, L+R)",
+  "pn": "3655 (colour)",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-suspension-arms-1-left-1-right",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Arm length and pin spacing (sets track width)",
+  "notes": "",
+  "id": "RRP-017",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-017_Suspension-arms-front-rear-L-R"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Suspension pin set (front + rear)",
+  "pn": "6834",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "pins 3 mm dia (VERIFY)",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Pin diameters and lengths",
+  "notes": "",
+  "id": "RRP-018",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-018_Suspension-pin-set-front-rear"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Caster blocks (C-hubs), aluminium",
+  "pn": "6832X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Ultimate alu or plastic 6832; caster angle",
+  "notes": "",
+  "id": "RRP-019",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-019_Caster-blocks-C-hubs-aluminium"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Steering blocks, aluminium",
+  "pn": "6837X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Kingpin length, bearing seats 5x11x4 + 8x16x5? (check)",
+  "notes": "",
+  "id": "RRP-020",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-020_Steering-blocks-aluminium"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Rear stub-axle carriers, aluminium",
+  "pn": "1952X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Ultimate alu or plastic 1952; toe angle",
+  "notes": "",
+  "id": "RRP-021",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-021_Rear-stub-axle-carriers-aluminium"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Camber links front, 7075 tubes",
+  "pn": "3643X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "83 mm c-c (parts list)",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-022",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-022_Camber-links-front-7075-tubes"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Camber links rear, 7075 tubes",
+  "pn": "3644X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Length c-c",
+  "notes": "",
+  "id": "RRP-023",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-023_Camber-links-rear-7075-tubes"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Toe links, 7075 tubes",
+  "pn": "6742X",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Length c-c",
+  "notes": "",
+  "id": "RRP-024",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-024_Toe-links-7075-tubes"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "GTR shocks, front (long) and rear (xx-long), hard-anodised",
+  "pn": "GTR long / xx-long (7466X bodies)",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Eye-to-eye extended + compressed, body dia, spring OD; exact PN on box",
+  "notes": "",
+  "id": "RRP-025",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-025_GTR-shocks-front-long-and-rear-xx-long-hard-anod"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Springs, GTR long 0.892 (front) / xx-long 1.004 (rear)",
+  "pn": "7448 / 7449",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "UK",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-spring-shock-white-gtr-long-0.",
+  "ds": "",
+  "cad": [],
+  "verify": "Free length, wire dia, OD",
+  "notes": "",
+  "id": "RRP-026",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-026_Springs-GTR-long-0-892-front-xx-long-1-004-rear"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Sway bar kit front + rear, links",
+  "pn": "6898 / 6895 / 6897",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Is the sway bar kit fitted on the Ultimate (parts list shows it)",
+  "notes": "",
+  "id": "RRP-027",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-027_Sway-bar-kit-front-rear-links"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Steering bellcranks / servo saver / drag link",
+  "pn": "6845X (+ 6845A alu drag link)",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-028",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-028_Steering-bellcranks-servo-saver-drag-link"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Steering linkage (servo to bellcrank)",
+  "pn": "7438",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-029",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-029_Steering-linkage-servo-to-bellcrank"
+ },
+ {
+  "sub": "2 Suspension & steering",
+  "name": "Steering servo, digital high-speed, metal gear, waterproof",
+  "pn": "2075R",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "55.1 x 21.6 x 42.9 mm overall (servodatabase, 2075X body)",
+  "mass": "57 g (servodatabase, 2075X)",
+  "q": "C",
+  "src": "https://servodatabase.com/servo/traxxas/2075x",
+  "ds": "",
+  "cad": [],
+  "verify": "2075R body/ear sizes, horn spline, output shaft position",
+  "notes": "",
+  "id": "RRP-030",
+  "files": [
+   "Steering-servo-digital-high-speed-metal-gear-wat_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Steering-servo-digital-high-speed-metal-gear-wat_datasheet_envelope.step": "55.1 x 20.0 x 42.9"
+  },
+  "folder": "RRP-030_Steering-servo-digital-high-speed-metal-gear-wat"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Brushless motor Velineon 3500 kV (sensorless)",
+  "pn": "3351R",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "can 36 dia x 56.3, overall 77, shaft 20.3 long (dealer page); shaft dia 3.175 (1/8 in, VERIFY - page says 2.8)",
+  "mass": "274 g on dealer page (VERIFY: weigh)",
+  "q": "C",
+  "src": "https://www.superstitionhobbies.com/products/traxxas-3351-motor-velineon-3",
+  "ds": "TRA-3351R manual: https://cdn.shopify.com/s/files/1/0024/8617/3749/files/TRA-3351R_manual.pdf",
+  "cad": [],
+  "verify": "Shaft dia, mount-hole pattern (25 mm, M3 typical 540), can length, weight, 3.5 mm bullets",
+  "notes": "",
+  "id": "RRP-031",
+  "files": [
+   "Brushless-motor-Velineon-3500-kV-sensorless_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Brushless-motor-Velineon-3500-kV-sensorless_datasheet_envelope.step": "36.0 x 36.0 x 76.6"
+  },
+  "folder": "RRP-031_Brushless-motor-Velineon-3500-kV-sensorless"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Pinion 15T 32P hardened (stock)",
+  "pn": "3945X",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "UK",
+  "dims": "15T, 32 DP (0.8 module)",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-32dp-hardened-pinion-gear-gear",
+  "ds": "",
+  "cad": [],
+  "verify": "Bore (3 or 3.175 mm), width",
+  "notes": "",
+  "id": "RRP-032",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-032_Pinion-15T-32P-hardened-stock"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Spur gear 54T 0.8 module (centre diff)",
+  "pn": "3956R",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "54T, module 0.8: pitch dia 43.2 mm",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-spur-gear-54tooth-0.8-metric-p",
+  "ds": "",
+  "cad": [],
+  "verify": "Face width; room for 4x 6x2 magnets in the face (hall S2)",
+  "notes": "",
+  "id": "RRP-033",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-033_Spur-gear-54T-0-8-module-centre-diff"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Centre differential, complete",
+  "pn": "6814 (Ultimate: centre diff, no slipper)",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Housing size, output positions",
+  "notes": "",
+  "id": "RRP-034",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-034_Centre-differential-complete"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Motor mount 6061 + motor plate",
+  "pn": "7460R / 7490",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Slot length (gear mesh range)",
+  "notes": "",
+  "id": "RRP-035",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-035_Motor-mount-6061-motor-plate"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Gear cover / wire retainer",
+  "pn": "7477",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "Hall S2 mounts on this cover",
+  "id": "RRP-036",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-036_Gear-cover-wire-retainer"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Centre driveshafts, front and rear",
+  "pn": "6855 (front, 6061) + rear centre shaft",
+  "maker": "Traxxas",
+  "qty": 2,
+  "st": "KIT",
+  "dims": "rear shaft about 20 mm long (Sd photo 15 Dec)",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-driveshaft-center-6061t6-alumi",
+  "ds": "",
+  "cad": [],
+  "verify": "Front shaft OD and length for the S1 magnet collar",
+  "notes": "",
+  "id": "RRP-037",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-037_Centre-driveshafts-front-and-rear"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Differential, front (13/37)",
+  "pn": "6788",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-038",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-038_Differential-front-13-37"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Differential, rear (13/37)",
+  "pn": "6789",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-039",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-039_Differential-rear-13-37"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "CV driveshafts, steel-spline, front / rear",
+  "pn": "6851R / 6852R",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "Plunge length",
+  "notes": "",
+  "id": "RRP-040",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-040_CV-driveshafts-steel-spline-front-rear"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Stub axles front / rear, steel-spline CV",
+  "pn": "6754 / 6753",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-041",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-041_Stub-axles-front-rear-steel-spline-CV"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "12 mm hex wheel hubs + axle pins",
+  "pn": "1654",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "12 mm hex",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/traxxas-12mm-hex-wheel-hubs-2-stub-axl",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-042",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-042_12-mm-hex-wheel-hubs-axle-pins"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Wheel nuts M4 flanged serrated",
+  "pn": "1747R (alu) / 3647 (steel)",
+  "maker": "Traxxas",
+  "qty": 4,
+  "st": "KIT",
+  "dims": "M4, 7 mm hex",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [
+   [
+    "gen:flange_nut_m4",
+    "M4_flange_nut_ISO4161_like.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-043",
+  "files": [
+   "M4_flange_nut_ISO4161_like.step"
+  ],
+  "meas": {
+   "M4_flange_nut_ISO4161_like.step": "9.2 x 9.2 x 5.0"
+  },
+  "folder": "RRP-043_Wheel-nuts-M4-flanged-serrated"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Wheels + tyres, SCT 2.2/3.0, 12 mm hex (race: Louise Maglev mounted)",
+  "pn": "L-T3145SBTR (race) / stock BFGoodrich",
+  "maker": "Louise RC / Traxxas",
+  "qty": 4,
+  "st": "UK",
+  "dims": "Tyre dia about 110 mm (VERIFY), width about 43",
+  "mass": "-",
+  "q": "D",
+  "src": "https://wheelspinmodels.co.uk/i/louise-rc-sc-maglev-tyres-mounted-on-b",
+  "ds": "",
+  "cad": [],
+  "verify": "Tyre OD, width, wheel offset for each of the 4 tyre types",
+  "notes": "",
+  "id": "RRP-044",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-044_Wheels-tyres-SCT-2-2-3-0-12-mm-hex-race-Louise-M"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Ball bearings 5x11x4 (wheels)",
+  "pn": "5116",
+  "maker": "Traxxas",
+  "qty": 8,
+  "st": "KIT",
+  "dims": "5 x 11 x 4 mm",
+  "mass": "about 1.5 g",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:bearing_5x11x4",
+    "bearing_5x11x4.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-045",
+  "files": [
+   "bearing_5x11x4.step"
+  ],
+  "meas": {
+   "bearing_5x11x4.step": "11.0 x 11.0 x 4.0"
+  },
+  "folder": "RRP-045_Ball-bearings-5x11x4-wheels"
+ },
+ {
+  "sub": "3 Drivetrain",
+  "name": "Ball bearings 10x15x4 / 12x18x4 / 6x12x4 / 8x16x5 / 5x8x2.5 (diffs, steering)",
+  "pn": "5119 / 5120 / 5117 / 5118 / 5114",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "sizes as named",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:bearing_10x15x4",
+    "bearing_10x15x4.step"
+   ],
+   [
+    "gen:bearing_12x18x4",
+    "bearing_12x18x4.step"
+   ],
+   [
+    "gen:bearing_6x12x4",
+    "bearing_6x12x4.step"
+   ],
+   [
+    "gen:bearing_8x16x5",
+    "bearing_8x16x5.step"
+   ],
+   [
+    "gen:bearing_5x8x2.5",
+    "bearing_5x8x2p5.step"
+   ]
+  ],
+  "verify": "Count of each size on the car",
+  "notes": "",
+  "id": "RRP-046",
+  "files": [
+   "bearing_10x15x4.step",
+   "bearing_12x18x4.step",
+   "bearing_6x12x4.step",
+   "bearing_8x16x5.step",
+   "bearing_5x8x2p5.step"
+  ],
+  "meas": {
+   "bearing_10x15x4.step": "15.0 x 15.0 x 4.0",
+   "bearing_12x18x4.step": "18.0 x 18.0 x 4.0",
+   "bearing_6x12x4.step": "12.0 x 12.0 x 4.0",
+   "bearing_8x16x5.step": "16.0 x 16.0 x 5.0",
+   "bearing_5x8x2p5.step": "8.0 x 8.0 x 2.5"
+  },
+  "folder": "RRP-046_Ball-bearings-10x15x4-12x18x4-6x12x4-8x16x5-5x8x"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "VESC motor controller FSESC 6.7 PRO, aluminium case + anti-spark switch",
+  "pn": "FSESC 6.7 PRO",
+  "maker": "Flipsky",
+  "qty": 1,
+  "st": "VESC",
+  "dims": "case 100 x 92 x 22.5 mm (Flipsky page, VERIFY: may be the larger case drawing)",
+  "mass": "380 g with case (Flipsky)",
+  "q": "C",
+  "src": "https://flipsky.net/products/fs-esc-6-6",
+  "ds": "Flipsky product page (specs copied into PART.md)",
+  "cad": [
+   [
+    "raw/vesc_ucsd.step",
+    "VESC6_board_with_mount_UCSD-ECE148_reference.step"
+   ]
+  ],
+  "verify": "Case size, mounting tabs, where the switch and leads exit; weigh it",
+  "notes": "Alternative 3rd-party VESC-6 board model included (UCSD ECE148, 58 x 141 x 38 with mount) - NOT the Flipsky case",
+  "id": "RRP-047",
+  "files": [
+   "VESC6_board_with_mount_UCSD-ECE148_reference.step",
+   "VESC-motor-controller-FSESC-6-7-PRO-aluminium-ca_datasheet_envelope.step"
+  ],
+  "meas": {
+   "VESC6_board_with_mount_UCSD-ECE148_reference.step": "58.0 x 141.1 x 37.7",
+   "VESC-motor-controller-FSESC-6-7-PRO-aluminium-ca_datasheet_envelope.step": "100.0 x 92.0 x 22.5"
+  },
+  "folder": "RRP-047_VESC-motor-controller-FSESC-6-7-PRO-aluminium-ca"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Stock ESC VXL-3s (fallback, not fitted in race)",
+  "pn": "3355R",
+  "maker": "Traxxas",
+  "qty": 1,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "Traxxas 68277-4 parts list (Drive RRP-001/4_DATASHEETS)",
+  "cad": [],
+  "verify": "",
+  "notes": "Removed for race: VESC replaces it",
+  "id": "RRP-048",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-048_Stock-ESC-VXL-3s-fallback-not-fitted-in-race"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Drive battery 3S 5200 mAh 45C hard case",
+  "pn": "Bonka 3S 5200 45C",
+  "maker": "Bonka",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 138 x 46 x 37 mm typical hard case (VERIFY)",
+  "mass": "about 370 g (VERIFY)",
+  "q": "C",
+  "src": "https://robu.in/product/bonka-11-1v-5200mah-45c-3s-hardcase-lithium-po",
+  "ds": "",
+  "cad": [],
+  "verify": "Real size vs bay 165 x 49.5 x 23/25 mm; connector (Robu says T-plug on some listings, we want XT60); weight",
+  "notes": "",
+  "id": "RRP-049",
+  "files": [
+   "Drive-battery-3S-5200-mAh-45C-hard-case_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Drive-battery-3S-5200-mAh-45C-hard-case_datasheet_envelope.step": "138.0 x 46.0 x 37.0"
+  },
+  "folder": "RRP-049_Drive-battery-3S-5200-mAh-45C-hard-case"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Compute battery 3S 2500 mAh 3C",
+  "pn": "Pro-Range 3S 2500 3C (TX pack)",
+  "maker": "Pro-Range",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 105 x 34 x 24 mm (VERIFY)",
+  "mass": "about 190 g (VERIFY)",
+  "q": "C",
+  "src": "https://robu.in/product/orange-11-1v-2500mah-3c-3s-tx-lithium-polymer-",
+  "ds": "",
+  "cad": [],
+  "verify": "Size, weight, connector (JST? XT60?)",
+  "notes": "",
+  "id": "RRP-050",
+  "files": [
+   "Compute-battery-3S-2500-mAh-3C_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Compute-battery-3S-2500-mAh-3C_datasheet_envelope.step": "105.0 x 34.0 x 24.0"
+  },
+  "folder": "RRP-050_Compute-battery-3S-2500-mAh-3C"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Bosch BFMC power board (compute rail)",
+  "pn": "BFMC kit power board",
+  "maker": "Bosch (BFMC kit)",
+  "qty": 1,
+  "st": "OWN",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "Board outline, holes, height, input range (3S OK?). Its model may be in the team BFMC Inventor export on the laptop",
+  "notes": "Carry-over from BFMC 2026 car",
+  "id": "RRP-051",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-051_Bosch-BFMC-power-board-compute-rail"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "UBEC 5 V 7 A (servo supply)",
+  "pn": "UBEC-5V/7A",
+  "maker": "generic",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 45 x 25 x 10 mm (VERIFY)",
+  "mass": "about 20 g (VERIFY)",
+  "q": "C",
+  "src": "https://robu.in/product/ubec-5v-7a/",
+  "ds": "",
+  "cad": [],
+  "verify": "Size, weight",
+  "notes": "",
+  "id": "RRP-052",
+  "files": [
+   "UBEC-5-V-7-A-servo-supply_datasheet_envelope.step"
+  ],
+  "meas": {
+   "UBEC-5-V-7-A-servo-supply_datasheet_envelope.step": "45.0 x 25.0 x 10.0"
+  },
+  "folder": "RRP-052_UBEC-5-V-7-A-servo-supply"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "RC relay switch 10 A (kill chain layer 3)",
+  "pn": "10A RC relay PWM",
+  "maker": "generic",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 40 x 22 x 18 mm (VERIFY)",
+  "mass": "about 15 g (VERIFY)",
+  "q": "C",
+  "src": "https://robu.in/product/10a-rc-tx-controlled-relay-switch-pwm-receiver",
+  "ds": "",
+  "cad": [],
+  "verify": "Size, holes",
+  "notes": "",
+  "id": "RRP-053",
+  "files": [
+   "RC-relay-switch-10-A-kill-chain-layer-3_datasheet_envelope.step"
+  ],
+  "meas": {
+   "RC-relay-switch-10-A-kill-chain-layer-3_datasheet_envelope.step": "40.0 x 22.0 x 18.0"
+  },
+  "folder": "RRP-053_RC-relay-switch-10-A-kill-chain-layer-3"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Blade fuse holder (medium/ATO, PCB) + 5 A fuse",
+  "pn": "Littelfuse 0287005 + holder",
+  "maker": "Littelfuse / generic",
+  "qty": 2,
+  "st": "IN",
+  "dims": "ATO fuse 19.1 x 5.1 x 18.5 mm (Littelfuse ATO std)",
+  "mass": "-",
+  "q": "C",
+  "src": "https://robu.in/product/0287005-pxcn-littlefuse-32v-1ka-blade-fuse-5a-",
+  "ds": "",
+  "cad": [],
+  "verify": "Holder size",
+  "notes": "",
+  "id": "RRP-054",
+  "files": [
+   "Blade-fuse-holder-medium-ATO-PCB-5-A-fuse_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Blade-fuse-holder-medium-ATO-PCB-5-A-fuse_datasheet_envelope.step": "24.0 x 8.0 x 20.0"
+  },
+  "folder": "RRP-054_Blade-fuse-holder-medium-ATO-PCB-5-A-fuse"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "XT60 connectors (pack, VESC, compute)",
+  "pn": "XT60 M/F",
+  "maker": "Amass",
+  "qty": 6,
+  "st": "UK",
+  "dims": "XT60: 15.5 x 8 x 16 mm housing (Amass)",
+  "mass": "about 3 g pair",
+  "q": "B",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "raw/xt60_m_openhornet.step",
+    "XT60_M_PCB_KiCad.step"
+   ],
+   [
+    "raw/xt60_f_openhornet.step",
+    "XT60_F_PCB_KiCad.step"
+   ],
+   [
+    "raw/xt60_m_opatiny.step",
+    "XT60_M_alt.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "PCB-mount models of the same housing; our plugs are cable-mount (same body)",
+  "id": "RRP-055",
+  "files": [
+   "XT60_M_PCB_KiCad.step",
+   "XT60_F_PCB_KiCad.step",
+   "XT60_M_alt.step"
+  ],
+  "meas": {
+   "XT60_M_PCB_KiCad.step": "15.9 x 8.1 x 20.5",
+   "XT60_F_PCB_KiCad.step": "15.9 x 8.1 x 21.2",
+   "XT60_M_alt.step": "8.1 x 15.5 x 20.5"
+  },
+  "folder": "RRP-055_XT60-connectors-pack-VESC-compute"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Bullet connectors 3.5 mm (motor leads)",
+  "pn": "GC3510-F",
+  "maker": "Amass",
+  "qty": 6,
+  "st": "IN",
+  "dims": "3.5 mm",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-056",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-056_Bullet-connectors-3-5-mm-motor-leads"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Battery voltage sensor 0-25 V",
+  "pn": "25V voltage sensor module",
+  "maker": "generic",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 30 x 14 x 13 mm (VERIFY)",
+  "mass": "3 g",
+  "q": "C",
+  "src": "https://robu.in/product/voltage-sensor-module/",
+  "ds": "",
+  "cad": [],
+  "verify": "Size",
+  "notes": "",
+  "id": "RRP-057",
+  "files": [
+   "Battery-voltage-sensor-0-25-V_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Battery-voltage-sensor-0-25-V_datasheet_envelope.step": "30.0 x 14.0 x 13.0"
+  },
+  "folder": "RRP-057_Battery-voltage-sensor-0-25-V"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "Wire 12 AWG (drive) / 17 AWG (compute)",
+  "pn": "RDNAC010140 / 17AWG",
+  "maker": "Radient / generic",
+  "qty": 1,
+  "st": "UK",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "Route in SolidWorks as sweep, not a part",
+  "id": "RRP-058",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-058_Wire-12-AWG-drive-17-AWG-compute"
+ },
+ {
+  "sub": "4 Power & motor control",
+  "name": "LiPo straps 30 cm",
+  "pn": "Pro-Range strap",
+  "maker": "Pro-Range",
+  "qty": 3,
+  "st": "IN",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-059",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-059_LiPo-straps-30-cm"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "NVIDIA Jetson Nano Developer Kit B01 (carrier P3449 + module P3448 + heatsink)",
+  "pn": "945-13450-0000-100",
+  "maker": "NVIDIA",
+  "qty": 1,
+  "st": "OWN",
+  "dims": "100 x 79 x 30.21 mm (NVIDIA data sheet); holes M2.5 at 86 x 58",
+  "mass": "about 140 g (VERIFY: weigh)",
+  "q": "B",
+  "src": "https://developer.nvidia.com/embedded/jetson-nano-developer-kit",
+  "ds": "Jetson Nano Developer Kit User Guide DA_09402_003; data sheet (Farnell 3799946)",
+  "cad": [
+   [
+    "rcm/jetson_nano_dev_kit_b01.stl",
+    "Jetson_Nano_DevKit_B01_ros-mobile-robots.stl"
+   ],
+   [
+    "raw/jetson_nano_jetcar.step",
+    "Jetson_Nano_simplified_JetCar.step"
+   ],
+   [
+    "rcm/jetson_nano_dev_kit_b01.md",
+    "Jetson_Nano_model_provenance.md"
+   ]
+  ],
+  "verify": "Weight; whether the team unit is B01 or A02; fan fitted",
+  "notes": "NVIDIA's own STEP (Jetson_Nano_Dev_Kit_3D_b01.stp) needs a developer login: laptop download list",
+  "id": "RRP-060",
+  "files": [
+   "Jetson_Nano_DevKit_B01_ros-mobile-robots.stl",
+   "Jetson_Nano_simplified_JetCar.step",
+   "Jetson_Nano_model_provenance.md"
+  ],
+  "meas": {
+   "Jetson_Nano_DevKit_B01_ros-mobile-robots.stl": "100.0 x 81.1 x 30.2",
+   "Jetson_Nano_simplified_JetCar.step": "100.0 x 80.7 x 30.0",
+   "Jetson_Nano_model_provenance.md": ""
+  },
+  "folder": "RRP-060_NVIDIA-Jetson-Nano-Developer-Kit-B01-carrier-P34"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Cooling fan 5 V 40 x 40 x 20 (Jetson)",
+  "pn": "4020 5V",
+  "maker": "generic",
+  "qty": 1,
+  "st": "IN",
+  "dims": "40 x 40 x 20 mm, holes 32 mm",
+  "mass": "about 15 g",
+  "q": "C",
+  "src": "https://robu.in/product/dc-5v-4020-cooling-fan-for-jetson-nano/",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-061",
+  "files": [
+   "Cooling-fan-5-V-40-x-40-x-20-Jetson_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Cooling-fan-5-V-40-x-40-x-20-Jetson_datasheet_envelope.step": "40.0 x 40.0 x 20.0"
+  },
+  "folder": "RRP-061_Cooling-fan-5-V-40-x-40-x-20-Jetson"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Intel RealSense D435i depth camera",
+  "pn": "82635DSD435IMP",
+  "maker": "Intel",
+  "qty": 2,
+  "st": "OWN",
+  "dims": "90 x 25 x 25 mm; 1/4-20 tripod + 2x M3 on back (Intel datasheet)",
+  "mass": "72 g (Intel)",
+  "q": "A",
+  "src": "https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/downloads.html",
+  "ds": "Intel RealSense D400 series datasheet",
+  "cad": [
+   [
+    "raw/d435_intel_official_mesh.stl",
+    "D435_Intel_official_mesh_realsense-ros.stl"
+   ],
+   [
+    "raw/d435_intel_official_mesh.dae",
+    "D435_Intel_official_mesh_realsense-ros.dae"
+   ],
+   [
+    "raw/d435_robotont.stp",
+    "D435_robotont_solid.step"
+   ],
+   [
+    "raw/d435_vigil.step",
+    "D435_envelope.step"
+   ]
+  ],
+  "verify": "M3 hole spacing on the back; USB-C cable bend radius",
+  "notes": "Intel mesh from IntelRealSense/realsense-ros (official). D435i housing = D435. Intel STEP from intel.com is a laptop download.",
+  "id": "RRP-062",
+  "files": [
+   "D435_Intel_official_mesh_realsense-ros.stl",
+   "D435_Intel_official_mesh_realsense-ros.dae",
+   "D435_robotont_solid.step",
+   "D435_envelope.step"
+  ],
+  "meas": {
+   "D435_Intel_official_mesh_realsense-ros.stl": "89.9 x 25.0 x 25.1",
+   "D435_Intel_official_mesh_realsense-ros.dae": "",
+   "D435_robotont_solid.step": "90.0 x 25.1 x 25.0",
+   "D435_envelope.step": "25.0 x 90.0 x 25.0"
+  },
+  "folder": "RRP-062_Intel-RealSense-D435i-depth-camera"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "IMU BNO085 breakout (Adafruit 4754 assumed)",
+  "pn": "Adafruit 4754",
+  "maker": "Adafruit (CEVA BNO085)",
+  "qty": 1,
+  "st": "OWN",
+  "dims": "25.4 x 17.8 mm board (Adafruit)",
+  "mass": "3 g",
+  "q": "A",
+  "src": "https://www.adafruit.com/product/4754",
+  "ds": "",
+  "cad": [
+   [
+    "raw/adafruit_4754_bno085.step",
+    "Adafruit_4754_BNO085_STEMMA_QT.step"
+   ],
+   [
+    "raw/gy_bno085.step",
+    "GY-BNO085_clone_board.step"
+   ]
+  ],
+  "verify": "Which BNO085 board the team owns (Adafruit 4754, SparkFun, or GY clone): check silkscreen",
+  "notes": "",
+  "id": "RRP-063",
+  "files": [
+   "Adafruit_4754_BNO085_STEMMA_QT.step",
+   "GY-BNO085_clone_board.step"
+  ],
+  "meas": {
+   "Adafruit_4754_BNO085_STEMMA_QT.step": "25.4 x 22.9 x 4.5",
+   "GY-BNO085_clone_board.step": "25.4 x 14.8 x 2.7"
+  },
+  "folder": "RRP-063_IMU-BNO085-breakout-Adafruit-4754-assumed"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "STM32 Nucleo-64 F401RE (MB1136)",
+  "pn": "NUCLEO-F401RE",
+  "maker": "STMicroelectronics",
+  "qty": 1,
+  "st": "OWN",
+  "dims": "82.5 x 70 mm board; 3 holes (rev D: (-9.2,-36.2) (39.1,-37.4) (23.8,-88.24))",
+  "mass": "about 35 g (VERIFY)",
+  "q": "B",
+  "src": "https://www.st.com/en/evaluation-tools/nucleo-f401re.html",
+  "ds": "UM1724 user manual; mb1136 manufacturing files",
+  "cad": [
+   [
+    "raw/nucleo64_enclosure_bottom.step",
+    "Nucleo64_enclosure_bottom_reference.step"
+   ]
+  ],
+  "verify": "Weight",
+  "notes": "Rev D rebuilt the board from ST manufacturing files inside Fusion (RR27 final car rev D). ST's own 3D STEP is a laptop download (st.com blocked here).",
+  "id": "RRP-064",
+  "files": [
+   "Nucleo64_enclosure_bottom_reference.step"
+  ],
+  "meas": {
+   "Nucleo64_enclosure_bottom_reference.step": "74.8 x 87.3 x 15.0"
+  },
+  "folder": "RRP-064_STM32-Nucleo-64-F401RE-MB1136"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Hall switch Honeywell SS451A (wheel speed S1, S2)",
+  "pn": "SS451A",
+  "maker": "Honeywell",
+  "qty": 2,
+  "st": "IN",
+  "dims": "TO-92 4.0 x 3.0 x 4.5 body",
+  "mass": "0.3 g",
+  "q": "A",
+  "src": "https://robu.in/product/honeywell-board-mount-hall-effect-magnetic-sen",
+  "ds": "https://www.farnell.com/datasheets/3154558.pdf",
+  "cad": [
+   [
+    "raw/kicad_TO-92_Inline.step",
+    "TO-92_Inline_KiCad.step"
+   ]
+  ],
+  "verify": "Pin order against the datasheet before soldering",
+  "notes": "",
+  "id": "RRP-065",
+  "files": [
+   "TO-92_Inline_KiCad.step"
+  ],
+  "meas": {
+   "TO-92_Inline_KiCad.step": "4.8 x 3.7 x 9.8"
+  },
+  "folder": "RRP-065_Hall-switch-Honeywell-SS451A-wheel-speed-S1-S2"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Neodymium disc magnets 6 x 2 mm",
+  "pn": "N35 6x2",
+  "maker": "generic",
+  "qty": 8,
+  "st": "IN",
+  "dims": "6 dia x 2 mm",
+  "mass": "0.42 g each (calc)",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:magnet_6x2",
+    "magnet_6x2.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-066",
+  "files": [
+   "magnet_6x2.step"
+  ],
+  "meas": {
+   "magnet_6x2.step": "6.0 x 6.0 x 2.0"
+  },
+  "folder": "RRP-066_Neodymium-disc-magnets-6-x-2-mm"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Ultrasonic sensor DFRobot URM37 V5.0",
+  "pn": "SEN0001",
+  "maker": "DFRobot",
+  "qty": 1,
+  "st": "OWN",
+  "dims": "board 51 x 22 mm (DFRobot wiki)",
+  "mass": "about 25 g (DFRobot)",
+  "q": "C",
+  "src": "https://wiki.dfrobot.com/SEN0001",
+  "ds": "",
+  "cad": [],
+  "verify": "Transducer dia/height, hole positions",
+  "notes": "",
+  "id": "RRP-067",
+  "files": [
+   "Ultrasonic-sensor-DFRobot-URM37-V5-0_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Ultrasonic-sensor-DFRobot-URM37-V5-0_datasheet_envelope.step": "51.0 x 22.0 x 13.6"
+  },
+  "folder": "RRP-067_Ultrasonic-sensor-DFRobot-URM37-V5-0"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "RC receiver FlySky FS-iA10B",
+  "pn": "FS-iA10B",
+  "maker": "FlySky",
+  "qty": 1,
+  "st": "IN",
+  "dims": "51 x 34 x 15 mm, 2 antennas 26 mm (FlySky sheet)",
+  "mass": "19.3 g (FlySky)",
+  "q": "C",
+  "src": "https://robu.in/product/flysky-fs-ia10b-radio-receiver",
+  "ds": "https://www.rcscomponents.kiev.ua/datasheets/FS-IA10B-inf.pdf",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-068",
+  "files": [
+   "RC-receiver-FlySky-FS-iA10B_datasheet_envelope.step"
+  ],
+  "meas": {
+   "RC-receiver-FlySky-FS-iA10B_datasheet_envelope.step": "51.0 x 34.0 x 15.0"
+  },
+  "folder": "RRP-068_RC-receiver-FlySky-FS-iA10B"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "Status LED WS2812B 4x4 module",
+  "pn": "WS2812B 4x4",
+  "maker": "generic",
+  "qty": 1,
+  "st": "IN",
+  "dims": "about 32 x 32 mm (VERIFY)",
+  "mass": "3 g",
+  "q": "C",
+  "src": "https://robu.in/product/ws2812b-4-x-4-rgb-led-module/",
+  "ds": "",
+  "cad": [],
+  "verify": "Board size and holes",
+  "notes": "",
+  "id": "RRP-069",
+  "files": [
+   "Status-LED-WS2812B-4x4-module_datasheet_envelope.step"
+  ],
+  "meas": {
+   "Status-LED-WS2812B-4x4-module_datasheet_envelope.step": "32.0 x 32.0 x 3.0"
+  },
+  "folder": "RRP-069_Status-LED-WS2812B-4x4-module"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "microSD 512 GB (in Jetson)",
+  "pn": "SanDisk Ultra GO 512 GB",
+  "maker": "SanDisk",
+  "qty": 1,
+  "st": "IN",
+  "dims": "15 x 11 x 1 mm",
+  "mass": "0.5 g",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-070",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-070_microSD-512-GB-in-Jetson"
+ },
+ {
+  "sub": "5 Compute & sensors",
+  "name": "USB cables: D435i USB-C (x2), STM32 Mini-B (ferrite)",
+  "pn": "-",
+  "maker": "generic",
+  "qty": 3,
+  "st": "IN",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "Bend radius and plug length (keep-out volumes in CAD)",
+  "notes": "",
+  "id": "RRP-071",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-071_USB-cables-D435i-USB-C-x2-STM32-Mini-B-ferrite"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Electronics deck (acrylic / CF plate)",
+  "pn": "CP08 (rev C/D)",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "rev C: CP08 on 10 mm standoffs",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP08.step",
+    "CP08_electronics_deck_revC.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "Rev C was for Orin + OV9281; redesign holes for Jetson Nano (86 x 58) + Nucleo + Bosch board",
+  "id": "RRP-072",
+  "files": [
+   "CP08_electronics_deck_revC.step"
+  ],
+  "meas": {
+   "CP08_electronics_deck_revC.step": "197.0 x 190.0 x 3.0"
+  },
+  "folder": "RRP-072_Electronics-deck-acrylic-CF-plate"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Camera mast (2x D435i)",
+  "pn": "CP09 (rev C)",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP09.step",
+    "CP09_camera_mast_revC.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "Rev C mast was for 2x OV9281 at 120 mm baseline: redesign for 2x D435i",
+  "id": "RRP-073",
+  "files": [
+   "CP09_camera_mast_revC.step"
+  ],
+  "meas": {
+   "CP09_camera_mast_revC.step": "6.0 x 164.0 x 129.0"
+  },
+  "folder": "RRP-073_Camera-mast-2x-D435i"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Mast foot blocks",
+  "pn": "CP10a/b",
+  "maker": "AU team",
+  "qty": 2,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP10a.step",
+    "CP10a.step"
+   ],
+   [
+    "rev:CP10b.step",
+    "CP10b.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-074",
+  "files": [
+   "CP10a.step",
+   "CP10b.step"
+  ],
+  "meas": {
+   "CP10a.step": "18.0 x 16.0 x 26.0",
+   "CP10b.step": "18.0 x 16.0 x 26.0"
+  },
+  "folder": "RRP-074_Mast-foot-blocks"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Signature box 12 x 12 cm (rule)",
+  "pn": "CP11 (rev C)",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "120 x 120, between 100 and 300 mm height (rules)",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP11a.step",
+    "CP11a.step"
+   ],
+   [
+    "rev:CP11b.step",
+    "CP11b.step"
+   ],
+   [
+    "rev:CP11c.step",
+    "CP11c.step"
+   ],
+   [
+    "rev:CP11d.step",
+    "CP11d.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-075",
+  "files": [
+   "CP11a.step",
+   "CP11b.step",
+   "CP11c.step",
+   "CP11d.step"
+  ],
+  "meas": {
+   "CP11a.step": "120.0 x 120.0 x 2.0",
+   "CP11b.step": "120.0 x 120.0 x 2.0",
+   "CP11c.step": "3.0 x 120.0 x 215.0",
+   "CP11d.step": "3.0 x 120.0 x 215.0"
+  },
+  "folder": "RRP-075_Signature-box-12-x-12-cm-rule"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "IMU base + cradle",
+  "pn": "CP12 / CP13",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP12.step",
+    "CP12_IMU_base.step"
+   ],
+   [
+    "rev:CP13.step",
+    "CP13_IMU_cradle.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "Team decision 13 Dec: IMU rigid with camera (no isolators)",
+  "id": "RRP-076",
+  "files": [
+   "CP12_IMU_base.step",
+   "CP13_IMU_cradle.step"
+  ],
+  "meas": {
+   "CP12_IMU_base.step": "40.0 x 30.0 x 4.0",
+   "CP13_IMU_cradle.step": "30.0 x 26.0 x 5.0"
+  },
+  "folder": "RRP-076_IMU-base-cradle"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Hall sensor bracket (S1)",
+  "pn": "CP14",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP14.step",
+    "CP14_hall_bracket.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-077",
+  "files": [
+   "CP14_hall_bracket.step"
+  ],
+  "meas": {
+   "CP14_hall_bracket.step": "22.0 x 9.0 x 27.0"
+  },
+  "folder": "RRP-077_Hall-sensor-bracket-S1"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Soft front bumper, EVA 50 mm (rule: >= 5 cm)",
+  "pn": "CP15",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "A",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "rev:CP15.step",
+    "CP15_front_bumper.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-078",
+  "files": [
+   "CP15_front_bumper.step"
+  ],
+  "meas": {
+   "CP15_front_bumper.step": "3.0 x 120.0 x 36.0"
+  },
+  "folder": "RRP-078_Soft-front-bumper-EVA-50-mm-rule-5-cm"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "Magnet collar for front centre shaft (S1), PETG",
+  "pn": "new",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "Needs measured shaft OD (part 6855)",
+  "notes": "Option: Traxxas 6538 spur-gear magnet holder / 6539 centre-diff magnet holder (official telemetry parts) for S2",
+  "id": "RRP-079",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-079_Magnet-collar-for-front-centre-shaft-S1-PETG"
+ },
+ {
+  "sub": "6 Parts we design",
+  "name": "URM37 rear bracket",
+  "pn": "new",
+  "maker": "AU team",
+  "qty": 1,
+  "st": "MAKE",
+  "dims": "-",
+  "mass": "-",
+  "q": "D",
+  "src": "",
+  "ds": "",
+  "cad": [],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-080",
+  "files": [],
+  "meas": {},
+  "folder": "RRP-080_URM37-rear-bracket"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M2.5 x 6",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 2.5, L 6",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_2.5_6",
+    "ISO4762_M2p5x6.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-081",
+  "files": [
+   "ISO4762_M2p5x6.step"
+  ],
+  "meas": {
+   "ISO4762_M2p5x6.step": "4.5 x 4.5 x 8.5"
+  },
+  "folder": "RRP-081_Socket-head-cap-screw-ISO-4762-M2-5-x-6"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M2.5 x 8",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 2.5, L 8",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_2.5_8",
+    "ISO4762_M2p5x8.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-082",
+  "files": [
+   "ISO4762_M2p5x8.step"
+  ],
+  "meas": {
+   "ISO4762_M2p5x8.step": "4.5 x 4.5 x 10.5"
+  },
+  "folder": "RRP-082_Socket-head-cap-screw-ISO-4762-M2-5-x-8"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M2.5 x 10",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 2.5, L 10",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_2.5_10",
+    "ISO4762_M2p5x10.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-083",
+  "files": [
+   "ISO4762_M2p5x10.step"
+  ],
+  "meas": {
+   "ISO4762_M2p5x10.step": "4.5 x 4.5 x 12.5"
+  },
+  "folder": "RRP-083_Socket-head-cap-screw-ISO-4762-M2-5-x-10"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 8",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 8",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_8",
+    "ISO4762_M3x8.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-084",
+  "files": [
+   "ISO4762_M3x8.step"
+  ],
+  "meas": {
+   "ISO4762_M3x8.step": "5.5 x 5.5 x 11.0"
+  },
+  "folder": "RRP-084_Socket-head-cap-screw-ISO-4762-M3-x-8"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 10",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 10",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_10",
+    "ISO4762_M3x10.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-085",
+  "files": [
+   "ISO4762_M3x10.step"
+  ],
+  "meas": {
+   "ISO4762_M3x10.step": "5.5 x 5.5 x 13.0"
+  },
+  "folder": "RRP-085_Socket-head-cap-screw-ISO-4762-M3-x-10"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 12",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 12",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_12",
+    "ISO4762_M3x12.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-086",
+  "files": [
+   "ISO4762_M3x12.step"
+  ],
+  "meas": {
+   "ISO4762_M3x12.step": "5.5 x 5.5 x 15.0"
+  },
+  "folder": "RRP-086_Socket-head-cap-screw-ISO-4762-M3-x-12"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 16",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 16",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_16",
+    "ISO4762_M3x16.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-087",
+  "files": [
+   "ISO4762_M3x16.step"
+  ],
+  "meas": {
+   "ISO4762_M3x16.step": "5.5 x 5.5 x 19.0"
+  },
+  "folder": "RRP-087_Socket-head-cap-screw-ISO-4762-M3-x-16"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 20",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 20",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_20",
+    "ISO4762_M3x20.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-088",
+  "files": [
+   "ISO4762_M3x20.step"
+  ],
+  "meas": {
+   "ISO4762_M3x20.step": "5.5 x 5.5 x 23.0"
+  },
+  "folder": "RRP-088_Socket-head-cap-screw-ISO-4762-M3-x-20"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Socket head cap screw ISO 4762 M3 x 25",
+  "pn": "ISO 4762",
+  "maker": "Robu kit (12.9 alloy)",
+  "qty": 0,
+  "st": "IN",
+  "dims": "d 3, L 25",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:shcs_3_25",
+    "ISO4762_M3x25.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-089",
+  "files": [
+   "ISO4762_M3x25.step"
+  ],
+  "meas": {
+   "ISO4762_M3x25.step": "5.5 x 5.5 x 28.0"
+  },
+  "folder": "RRP-089_Socket-head-cap-screw-ISO-4762-M3-x-25"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Countersunk screw ISO 10642 M3 x 10 (deck)",
+  "pn": "ISO 10642",
+  "maker": "Robu kit",
+  "qty": 0,
+  "st": "IN",
+  "dims": "M3 x 10",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:csk_3_10",
+    "ISO10642_M3x10.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-090",
+  "files": [
+   "ISO10642_M3x10.step"
+  ],
+  "meas": {
+   "ISO10642_M3x10.step": "6.7 x 6.7 x 10.0"
+  },
+  "folder": "RRP-090_Countersunk-screw-ISO-10642-M3-x-10-deck"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Button head ISO 7380 M3 x 6/8/10/12 (Traxxas-style)",
+  "pn": "ISO 7380",
+  "maker": "Traxxas kit / Robu kit",
+  "qty": 0,
+  "st": "KIT",
+  "dims": "-",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:bhcs_3_6",
+    "ISO7380_M3x6.step"
+   ],
+   [
+    "gen:bhcs_3_8",
+    "ISO7380_M3x8.step"
+   ],
+   [
+    "gen:bhcs_3_10",
+    "ISO7380_M3x10.step"
+   ],
+   [
+    "gen:bhcs_3_12",
+    "ISO7380_M3x12.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-091",
+  "files": [
+   "ISO7380_M3x6.step",
+   "ISO7380_M3x8.step",
+   "ISO7380_M3x10.step",
+   "ISO7380_M3x12.step"
+  ],
+  "meas": {
+   "ISO7380_M3x6.step": "5.7 x 5.7 x 7.7",
+   "ISO7380_M3x8.step": "5.7 x 5.7 x 9.7",
+   "ISO7380_M3x10.step": "5.7 x 5.7 x 11.7",
+   "ISO7380_M3x12.step": "5.7 x 5.7 x 13.7"
+  },
+  "folder": "RRP-091_Button-head-ISO-7380-M3-x-6-8-10-12-Traxxas-styl"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Nyloc nut ISO 10511 M3 / M4",
+  "pn": "ISO 10511",
+  "maker": "Robu / Traxxas 2745",
+  "qty": 0,
+  "st": "IN",
+  "dims": "-",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:nyloc_3",
+    "ISO10511_M3.step"
+   ],
+   [
+    "gen:nyloc_4",
+    "ISO10511_M4.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-092",
+  "files": [
+   "ISO10511_M3.step",
+   "ISO10511_M4.step"
+  ],
+  "meas": {
+   "ISO10511_M3.step": "6.4 x 5.5 x 4.0",
+   "ISO10511_M4.step": "8.1 x 7.0 x 5.0"
+  },
+  "folder": "RRP-092_Nyloc-nut-ISO-10511-M3-M4"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Hex nut ISO 4032 M2.5 / M3",
+  "pn": "ISO 4032",
+  "maker": "Robu",
+  "qty": 0,
+  "st": "IN",
+  "dims": "-",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:hexnut_2.5",
+    "ISO4032_M2p5.step"
+   ],
+   [
+    "gen:hexnut_3",
+    "ISO4032_M3.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-093",
+  "files": [
+   "ISO4032_M2p5.step",
+   "ISO4032_M3.step"
+  ],
+  "meas": {
+   "ISO4032_M2p5.step": "5.8 x 5.0 x 2.0",
+   "ISO4032_M3.step": "6.4 x 5.5 x 2.4"
+  },
+  "folder": "RRP-093_Hex-nut-ISO-4032-M2-5-M3"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Washer ISO 7089 M2.5 / M3",
+  "pn": "ISO 7089",
+  "maker": "Robu",
+  "qty": 0,
+  "st": "IN",
+  "dims": "-",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:washer_2.5",
+    "ISO7089_M2p5.step"
+   ],
+   [
+    "gen:washer_3",
+    "ISO7089_M3.step"
+   ]
+  ],
+  "verify": "",
+  "notes": "",
+  "id": "RRP-094",
+  "files": [
+   "ISO7089_M2p5.step",
+   "ISO7089_M3.step"
+  ],
+  "meas": {
+   "ISO7089_M2p5.step": "5.0 x 5.0 x 0.5",
+   "ISO7089_M3.step": "7.0 x 7.0 x 0.5"
+  },
+  "folder": "RRP-094_Washer-ISO-7089-M2-5-M3"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Hex standoff M3 male-female 10 / 15 / 20 (brass, 5.5 AF)",
+  "pn": "M3 brass pillar",
+  "maker": "Pro-Range kit",
+  "qty": 0,
+  "st": "IN",
+  "dims": "5.5 mm across flats (VERIFY kit)",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:standoff_10",
+    "standoff_M3_MF_10mm.step"
+   ],
+   [
+    "gen:standoff_15",
+    "standoff_M3_MF_15mm.step"
+   ],
+   [
+    "gen:standoff_20",
+    "standoff_M3_MF_20mm.step"
+   ]
+  ],
+  "verify": "Across-flats size and lengths in the kit",
+  "notes": "",
+  "id": "RRP-095",
+  "files": [
+   "standoff_M3_MF_10mm.step",
+   "standoff_M3_MF_15mm.step",
+   "standoff_M3_MF_20mm.step"
+  ],
+  "meas": {
+   "standoff_M3_MF_10mm.step": "6.4 x 5.5 x 16.0",
+   "standoff_M3_MF_15mm.step": "6.4 x 5.5 x 21.0",
+   "standoff_M3_MF_20mm.step": "6.4 x 5.5 x 26.0"
+  },
+  "folder": "RRP-095_Hex-standoff-M3-male-female-10-15-20-brass-5-5-A"
+ },
+ {
+  "sub": "7 Fasteners (we add)",
+  "name": "Heat-set insert M3 (and M2.5)",
+  "pn": "brass knurled",
+  "maker": "Robu kit",
+  "qty": 0,
+  "st": "IN",
+  "dims": "M3: OD 4.6 x 5.7 typical (VERIFY kit)",
+  "mass": "-",
+  "q": "S",
+  "src": "",
+  "ds": "",
+  "cad": [
+   [
+    "gen:insert_3",
+    "heat_set_insert_M3.step"
+   ]
+  ],
+  "verify": "Insert OD and length (sets the printed hole size)",
+  "notes": "",
+  "id": "RRP-096",
+  "files": [
+   "heat_set_insert_M3.step"
+  ],
+  "meas": {
+   "heat_set_insert_M3.step": "4.6 x 4.6 x 5.7"
+  },
+  "folder": "RRP-096_Heat-set-insert-M3-and-M2-5"
+ }
+]

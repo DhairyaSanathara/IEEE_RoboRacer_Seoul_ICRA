@@ -1,0 +1,8 @@
+item,x_m,y_m,z_m,note
+Deck top surface centre,0.162,0.0,0.08,"car frame = ground under rear axle centre, +X forward"
+LiDAR (scan plane / laser origin),0.302,0.0,0.133,VERIFY scan-plane height
+"Camera (optical centre, approx)",0.319,0.0,0.1795,"D435i: depth origin is ~ left imager, see Intel datasheet"
+"Transmitter spot (top of bridge, 80x120 mm)",0.212,0.0,0.139,"rule 2.1.11: front half, nothing on top"
+"Jetson carrier board (centre, top of standoffs)",0.212,0.0,0.09,ports face rear (-X)
+"VESC 6 (centre, IMU inside)",0.058,0.0,0.091,measure IMU offset from VESC drawing
+Signature box top (must be >= 0.300 m),0.058,0.0,0.305,rule 2.1 extra 4

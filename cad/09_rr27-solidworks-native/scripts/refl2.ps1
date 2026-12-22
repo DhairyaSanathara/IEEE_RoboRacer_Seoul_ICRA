@@ -1,0 +1,2 @@
+Add-Type -Path "$PSScriptRoot\SolidWorks.Interop.sldworks.dll"; $as=[AppDomain]::CurrentDomain.GetAssemblies()|?{$_.GetName().Name -eq 'SolidWorks.Interop.sldworks'}
+foreach($t in 'IMassProperty2','IMassPropertyOverrideOptions','IInterferenceDetectionMgr','IInterference'){ "== $t"; $as.GetType("SolidWorks.Interop.sldworks.$t").GetMethods()|%{ $_.ReturnType.Name+' '+$_.Name+'('+(($_.GetParameters()|%{$_.ParameterType.Name+' '+$_.Name}) -join ', ')+')' } }

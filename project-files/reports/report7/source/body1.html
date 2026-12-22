@@ -1,0 +1,183 @@
+<div class="cover">
+<div class="brand">ROBORACER &nbsp;|&nbsp; ICRA 2027 &nbsp;|&nbsp; REPORT 7</div>
+<div class="title">Hard Testing and<br>Validation Programme</div>
+<div class="rule"></div>
+<div class="sub">How the team proves that each part of a camera-first 1:10 off-road car works, before it trusts it in Seoul</div>
+<div class="meta">24–28 MAY 2027 &nbsp;|&nbsp; COEX, SEOUL, SOUTH KOREA</div>
+<div class="prep">Builds on Report 1 (Competition Strategy), Report 2 (Team Operating System) and Report 3 (Vehicle Development Dossier)<br>
+Works alongside Report 4 (Autonomy Software), Report 5 (Embedded Control and Integration) and Report 6 (Lab Track)<br>
+Prepared from the TEAMDISCUSSION review, the team repository and simulators, the BFMC Brain and Embedded code, and primary sources<br>
+Version 1.0 for mentor proofreading &nbsp;•&nbsp; Research cut-off: 13 December 2026</div>
+<div class="thesis"><div class="box"><div class="t">Core thesis</div>
+A test that cannot fail is not a test. Every custom feature must earn its place, so every claim in Reports 3 to 6 is written here as a hypothesis with a metric, an instrument, a repeat count and a pass line agreed <i>before</i> the run. Most defects must die on the host and the bench, not on the car. There is only one car, so the stock-versus-custom comparison is run in sequence and must be designed against that. The statistics are blunt: 7 clean runs out of 10 against 10 out of 10 proves nothing, so the team must plan around 20 to 30 repeats where it matters, and fewer runs where they do not.</div></div>
+</div>
+
+<h1>How to use this report</h1>
+<p>Report 7 is the verification companion to Reports 3 to 6. Report 3 says what the car is, Report 4 what the Jetson software does, Report 5 what the STM32, VESC and safety chain do, and Report 6 what the lab track is. This report says <b>how the team will know each of those works</b>: what to test, in what order, with which instrument, how many times, and what result counts as a pass. It owns the test strategy, procedures, metrics, statistics, pass/fail criteria and the evidence for each canon gate (V0 to V6). It does not redesign the car, the software or the track. Where a test needs something from another report, the report is named by number.</p>
+<p>Use it in three ways. Before a test session, take the relevant <b>test card</b> (Section 8) and do not change its pass line on the day. At each gate, use the <b>gate evidence matrix</b> (Section 10) as the checklist. For the stock-versus-custom decision at V4, use the <b>pre-registered A/B plan</b> (Section 2) and the metric table (Section 3). All numerical thresholds are internal targets, not organiser rules. They should be revised once the first real data exist, but only by a recorded decision, as Report 2 requires.</p>
+<h3>Evidence labels used throughout</h3>
+<table><tr><th style="width:22%">Label</th><th>Meaning</th></tr>
+<tr><td><span class="lab C">CONFIRMED</span></td><td>Stated in an official source, a datasheet, the team's own files or code, and checked for this report.</td></tr>
+<tr><td><span class="lab R">RECOMMENDED</span></td><td>This report's test design or threshold. Adopt unless the team records a reason not to.</td></tr>
+<tr><td><span class="lab V">VERIFY</span></td><td>An estimate or assumption that the first measurement must confirm or replace.</td></tr>
+<tr><td><span class="lab X">CONFLICT</span></td><td>Two team documents, or a team document and the canon decisions, disagree. Resolve in a decision record.</td></tr>
+<tr><td><span class="lab I">INFERRED</span></td><td>Reasoned from statistics, physics or indirect evidence, not stated by any source.</td></tr></table>
+<h3>Contents</h3>
+<table class="toc">
+<tr><td class="n"></td><td>Executive summary</td></tr>
+<tr><td class="n">1</td><td>Test philosophy, the test pyramid, regression policy and CI</td></tr>
+<tr><td class="n">2</td><td>A/B experiment design: stock Slash (Config A) against the plate chassis (Config B)</td></tr>
+<tr><td class="n">3</td><td>Samarth's metric table: definitions, instruments, sampling and pass lines</td></tr>
+<tr><td class="n">4</td><td>Electrical and embedded tests (power, kill chain, watchdog, VESC torque and thermals, sensors)</td></tr>
+<tr><td class="n">5</td><td>Software tests (perception, VIO and EKF, control, latency, Jetson headroom, fault injection, replay)</td></tr>
+<tr><td class="n">6</td><td>Mechanical torture tests (impact ladder, rollover, landing, vibration, fasteners, endurance, repairs)</td></tr>
+<tr><td class="n">7</td><td>Race-readiness tests (Time Trial, head-to-head, registration video, inspection mock, pit)</td></tr>
+<tr><td class="n">8</td><td>Test cards: template and fourteen filled cards</td></tr>
+<tr><td class="n">9</td><td>Data, logging and the weekly test review</td></tr>
+<tr><td class="n">10</td><td>Gate evidence matrix V0 to V6</td></tr>
+<tr><td class="n">11</td><td>Safety protocol for testing</td></tr>
+<tr><td class="n">12</td><td>Decisions, risks and questions for Samarth</td></tr>
+<tr><td class="n">A</td><td>Appendix: statistics notes, sources and what was read</td></tr>
+</table>
+
+<h1>Executive summary</h1>
+<p>The ICRA 2027 race is the first RoboRacer 3D race. The format, track and terrain are still to be announced. <span class="lab C">CONFIRMED</span> The draft rules score Time Trial on the fastest lap <i>and</i> on consecutive uninterrupted laps, and head-to-head on progress without collisions. So the programme must prove two things: that the car is fast enough, and that it does not stop. The second is harder to prove and needs more runs.</p>
+<p>Three findings from the sweep shape this report. First, the team's own simulators already have good release gates: the 2D sim passes 198/198 stress runs, but the 3D sim currently passes only <b>53/72 (74 %) against its own 95 % gate</b>. <span class="lab C">CONFIRMED</span> (repository <code>software/sim3d/results/summary3d.md</code>, 12 Nov 2026). Second, the BFMC Brain and Embedded code has strong design documents and an FMEA, but <b>no automated tests</b>, a 500 ms deadman and the hardware watchdog disabled. <span class="lab C">CONFIRMED</span> Third, there is <b>one Slash</b>. Config A is turned into Config B, so the A/B comparison is sequential, not side by side. <span class="lab I">INFERRED</span> from canon decision 3. The design must defend against everything that changes between the two blocks of runs.</p>
+<div class="box"><div class="t">The ten decisions this report recommends</div>
+<ol style="margin-bottom:0">
+<li><b>Six-level test pyramid</b> (host unit, SIL, HIL bench, Car1, Config A/B, race simulation). Nothing goes on the car unless L0 to L2 are green for that commit. <span class="lab R">RECOMMENDED</span></li>
+<li><b>CI on every pull request</b>: build, unit tests and a 2-minute sim smoke test. The full sim2d and sim3d gate suites run nightly. One Humble/Ubuntu 22.04 job matches the Jetson. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Pre-register the A/B analysis before the first Config A run</b> (by V2, 5 Feb). Use A, then B with A's frozen gains (B0), then B retuned (B1). Optionally re-run A at the end (A′) to measure drift. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Repeat counts by statistics, not habit</b>: 20 to 24 attempts per configuration on the three most informative environments, at least 30 clean laps per configuration for lap time. 10 against 10 is used only as a screening test. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Decision rule at V4</b>: race Config B only if it is non-inferior on lap time (within +2 %) and completion (within −10 points), and significantly better on at least one of traction, stability, perception or reliability. Otherwise race Config A, as Samarth's Stage 2 says. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Kill-chain pass lines</b>: RC override ≤ 50 ms to zero torque; Jetson software stop ≤ 100 ms; heartbeat loss ≤ 150 ms to braking (STM32 deadman 100 ms per Report 5, down from BFMC's 500 ms); hardware cut ≤ 100 ms. Test at 1, 3 and 6 m/s, 10 trials each. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Torque compliance is proved by measurement</b>: measure Kt on the bench, then set the VESC motor-current limit to 0.2477 N·m / Kt, which is 5 % under the 0.2607 N·m cap. If Kt is above 2.75 mN·m/A, 90 A is no longer legal. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Progressive torture tests on dummy masses and sacrificial parts first</b>, then proof-level tests only with live electronics. Never test to destruction on the only race car. <span class="lab R">RECOMMENDED</span></li>
+<li><b>Buy or build a cheap teleoperated sparring car</b> carrying a bumper and a 12 × 12 cm signature, because Car1 leaves on 1 Feb and head-to-head testing needs an opponent. <span class="lab R">RECOMMENDED</span></li>
+<li><b>One results table per run, one per lap</b>, keyed to commit SHA and hardware revision, reviewed at the test-day debrief and the weekly programme review (Report 2, Section 10). <span class="lab R">RECOMMENDED</span></li>
+</ol></div>
+<div class="avoid"><h3>The four biggest testing risks</h3>
+<table><tr><th style="width:24%">Risk</th><th>Why it matters</th><th style="width:34%">Mitigation in this report</th></tr>
+<tr><td>Sequential A/B is confounded</td><td>Track wear, tyres, battery age, software and operator skill all change between the Config A runs (early Feb) and the Config B runs (late Feb).</td><td>Freeze a software tag; run reference runs every session; track condition check; optional A′ re-run (Section 2.2).</td></tr>
+<tr><td>Too few runs to decide</td><td>One configuration can look better by luck. At 10 runs each, a real 70 % to 100 % improvement is detected only 15 % of the time (two-sided).</td><td>Power calculation and run budget (Section 2.5); three primary environments get the repeats.</td></tr>
+<tr><td>Six-environment track not ready by 31 Jan</td><td>The Config A baseline window is only about two weeks before the Slash parts move to the plate chassis.</td><td>Report 6 builds gravel, ramp and cross-slope first; Config A teardown waits until the plates arrive.</td></tr>
+<tr><td>Torture tests damage the only car</td><td>A cracked plate or a dead Jetson in April has no backup unless the team approves a second car at V4.</td><td>Dummy-mass ladder, sacrificial parts, spare plates cut with the first batch (Section 6).</td></tr>
+</table></div>
+
+<h1>1. Test philosophy, the test pyramid, regression policy and CI</h1>
+<h2>1.1 Every custom feature must earn its place</h2>
+<p>Samarth's review sets the rule for the whole programme: build the custom car, but make <i>"every custom feature earn its place through measurable improvements in traction, stability, perception or reliability"</i>. <span class="lab C">CONFIRMED</span> (TEAMDISCUSSION §15). In testing terms, every feature is a claim, every claim needs a metric, and every metric needs a pass line written down before the run. The table turns the Config B features from Report 3 and Samarth's four research hypotheses (§14) into testable claims. If a feature's claim fails, the feature is simplified or removed at the next revision.</p>
+<table class="tight"><tr><th style="width:18%">Feature (Config B)</th><th style="width:22%">Claim</th><th style="width:22%">Primary metric (Section 3)</th><th style="width:20%">Where tested</th><th>Fails its place if</th></tr>
+<tr><td>Low plate chassis, low electronics</td><td>Lower CoG gives a larger roll margin (H1)</td><td>Static rollover angle; clean-lap % on cross-slope</td><td>Tilt table; cross-slope environment</td><td>Measured CoG &gt; 85 mm, or no gain in tilt angle over A</td></tr>
+<tr><td>Adjustable battery rail</td><td>Weight distribution improves climbing traction (H2)</td><td>Wheel slip ratio; ramp completion %</td><td>Gravel climb, inclined ramp</td><td>No slip or completion change across three rail positions</td></tr>
+<tr><td>Adjustable shock towers</td><td>Tunable articulation keeps tyres on the ground (H2)</td><td>Ground-contact failures per 10 passes</td><td>Rock garden</td><td>No difference between tower positions</td></tr>
+<tr><td>Rigid camera mast, camera and IMU on one structure</td><td>Lower vibration, so less VIO drift (H3)</td><td>Camera vibration RMS; VIO drift %; tracking losses</td><td>Wave panel, uneven descent, full laps</td><td>Drift or vibration no better than the stock-mounted camera</td></tr>
+<tr><td>Replaceable skid plate and bumper</td><td>Faster, cheaper repairs</td><td>Repairs per 10 laps; repair time</td><td>Torture ladder, repair drills</td><td>Repair time no better than the stock tub</td></tr>
+<tr><td>Whole platform</td><td>Same autonomy stack performs better (H4)</td><td>Median lap, P90 lap, clean-lap %</td><td>Six environments and composite lap</td><td>Fails the V4 decision rule (Section 2.5)</td></tr>
+</table>
+
+<h2>1.2 The test pyramid</h2>
+<p>The pyramid is the Report 2 verification ladder (SIL, HIL, CIL, race rehearsal) with two lower levels added: host unit tests and a separate Car1 level. Each test runs at the lowest level that can catch the defect. A logic bug found in a 2-second unit test costs nothing. The same bug found on the track can cost a crash and a day. <span class="lab R">RECOMMENDED</span></p>
+<figure><img src="fig/pyramid.png" style="width:82%"><figcaption>Figure 1. Test pyramid. Levels L0 to L2 run without the car and must be green before any track session. L3 ends when Car1 leaves on 1 February 2027.</figcaption></figure>
+<table class="tight"><tr><th style="width:12%">Level</th><th style="width:30%">What it covers</th><th style="width:20%">Tools</th><th style="width:14%">Owner (Report 2 role)</th><th>Exit criterion</th></tr>
+<tr><td>L0 Host unit</td><td>Pure functions: controllers, raceline, EKF maths, slip estimator, message conversions; firmware logic (deadman, command clamp, RC decode, VESC packet build) compiled for x86 with HAL mocks</td><td>GoogleTest, pytest, colcon test; firmware host build with CMake</td><td>Each subsystem DRI</td><td>All tests pass; new code has tests; firmware safety logic covered by branch tests</td></tr>
+<tr><td>L1 SIL</td><td>Closed loop in sim2d (Gazebo / fast 2D) and sim3d; camera-model SIL from Report 4; rosbag replay of real logs</td><td><code>evaluate.py --gate</code>, <code>evaluate3d.py --gate</code>, ros2 bag</td><td>Planning, Control &amp; Simulation Lead</td><td>Gate suites pass (2D ≥ 97 % clean, 3D ≥ 95 %, 0 contacts); replay metrics within tolerance</td></tr>
+<tr><td>L2 HIL bench</td><td>Real STM32 + VESC + servo + RC receiver + e-stop + powerboard, motor unloaded or on inertia dyno, Jetson or a laptop replaying commands</td><td>Scope, logic analyser, current clamp, bench PSU, HIL script (Report 5)</td><td>Vehicle, Embedded &amp; Electrical Lead</td><td>Kill chain, deadman, watchdog and fault tests pass on the flashed firmware SHA</td></tr>
+<tr><td>L3 Car1 mule</td><td>Power integrity, kill chain, encoder, VIO, latency, Jetson thermal on a flat floor ≤ 4 m/s</td><td>Report 3 Section 4 test list</td><td>Systems Integrator</td><td>V1 evidence logged (Section 10)</td></tr>
+<tr><td>L4 Config A / B</td><td>Autonomous laps on the Report 6 lab track and six environments; A/B experiment</td><td>Timing gates, overhead camera, AprilTags (Report 6)</td><td>Systems Integrator + test conductor</td><td>V1b, V3, V4 evidence</td></tr>
+<tr><td>L5 Race simulation</td><td>5-minute heats, head-to-head with sparring car, inspection mock, pit drills, endurance</td><td>Race-day checklists</td><td>Team Lead</td><td>V5, V6 evidence</td></tr>
+</table>
+
+<h2 style="page-break-before:always">1.3 What exists today: an honest audit</h2>
+<table class="tight"><tr><th style="width:24%">Asset</th><th style="width:40%">What it already does well</th><th>Gap for this programme</th></tr>
+<tr><td><code>sim2d-and-ros2</code> (team repo, 11 Nov 2026)</td><td>8 unit tests in <code>test_core.py</code>; stress matrix of 11 conditions; release gates (≥ 97 % clean, zero contact, every 65 %-pace rival passed); last run 198/198 stress runs clean, 45/45 races without contact. <span class="lab C">CONFIRMED</span></td><td>LiDAR-based and ROS 2 Jazzy on Ubuntu 24.04. The race car is camera-first on Humble. Its gate checks the planning logic, not camera perception. <span class="lab X">CONFLICT</span> of distro with canon decision 11, for Report 4 to settle.</td></tr>
+<tr><td><code>sim3d</code> (team repo, 12 Nov 2026)</td><td>3D terrain, crests, landings, roll-over; 8 stress conditions; gate ≥ 95 % clean time-trial runs, zero car contact. <span class="lab C">CONFIRMED</span></td><td><b>Gate currently fails</b>: stack3d 53/72 stress runs clean, failing on very low grip, 80 ms latency and odometry trim. 4-car races: 2 contacts in 18. It has no suspension, tyre-soil, real images, motor heat or battery sag. Use it to rank ideas, not to predict lap times.</td></tr>
+<tr><td>BFMC Brain (Samarth)</td><td>Rich debug topics already exist: <code>/fusion/debug/node_latency_ms</code>, <code>/perception/debug/tracker_latency_ms</code>, <code>/system/health/metrics</code>, <code>/safety/emergency_reason</code>. These are ideal test hooks. <span class="lab C">CONFIRMED</span></td><td>No unit or launch tests found in the repository (only a <code>pytest</code> declaration in <code>system_bringup/setup.py</code>). Add tests as the code is ported (Report 4).</td></tr>
+<tr><td>BFMC Embedded (Samarth)</td><td>Design-decision records, an FMEA and an engineering-constants register: deadman 500 ms to PWM neutral, 1 kHz loop, BNO085 auto-recovery after 50 errors. <span class="lab C">CONFIRMED</span></td><td>IWDG disabled (decision 15). Single task, so a polled I²C stall of up to 200 ms also stalls the deadman check. No host tests. Report 5 owns the fixes. This report owns proving them.</td></tr>
+</table>
+
+<h2>1.4 Regression policy and continuous integration</h2>
+<p>Report 2 already requires build, lint and unit tests before merge and a simulation smoke test for autonomy changes. Report 1 adds the promotion rule: <i>"a controller is promoted to the race branch only if it improves performance without worsening completion and collision rates beyond a pre-agreed tolerance."</i> <span class="lab C">CONFIRMED</span> This report makes both concrete.</p>
+<table class="tight"><tr><th style="width:18%">Trigger</th><th style="width:44%">Jobs</th><th style="width:12%">Time</th><th>Blocks</th></tr>
+<tr><td>Every push / PR</td><td>colcon build (Humble container matching JetPack 6.x) + gtest + pytest; firmware host build + host tests; firmware cross-compile; lint; sim2d smoke (1 track, 2 laps)</td><td>≤ 10 min</td><td>Merge</td></tr>
+<tr><td>Nightly on main</td><td>sim2d <code>--suite all --gate</code> (~13 min on 4 cores); sim3d <code>--suite all --gate</code> (~5 min); rosbag replay of the golden bag set (Section 5.6); trend plot to the dashboard</td><td>≤ 45 min</td><td>Next day's track session if red</td></tr>
+<tr><td>Weekly on the Jetson</td><td>Replay of golden bags on the Orin Nano in 25 W mode: latency P50/P99, CPU/GPU, throttle events</td><td>≤ 1 h</td><td>Race-branch promotion</td></tr>
+<tr><td>Firmware release</td><td>Full HIL card set T-KC-01, T-KC-02 and fault cases on the bench, firmware SHA recorded</td><td>≤ 2 h</td><td>Flashing the car</td></tr>
+<tr><td>Race-branch promotion</td><td>On-car A/B against the current race tag: ≥ 30 laps each, median not slower, clean-lap % not lower than −5 points, zero new safety events</td><td>1 session</td><td>Tagging <code>race-*</code></td></tr>
+</table>
+<div class="warn"><div class="t">Rule for red builds</div>No track session runs on a commit whose nightly gate is red, unless the test card's purpose is to investigate that failure and the safety officer agrees. A known failing gate, such as the sim3d gate today, is recorded as an open issue with an owner. It must not be quietly ignored.</div>
+
+<h1>2. A/B experiment design: stock Slash against the plate chassis</h1>
+<h2>2.1 The question and the two effects to separate</h2>
+<p>Samarth's §11 asks for a controlled experiment, not a declaration. The same autonomy stack runs on Config A (stock Slash with the autonomy electronics) and on Config B (the same Slash assemblies on the plate chassis). The controller is used <i>"first with unchanged controller gains, then retuned per chassis"</i>. This gives two separate results: the mechanical effect and the tuning effect. <span class="lab C">CONFIRMED</span> (TEAMDISCUSSION §11, canon decision 3)</p>
+<table class="tight"><tr><th style="width:14%">Block</th><th style="width:30%">Configuration</th><th style="width:22%">Controller</th><th>What the comparison measures</th></tr>
+<tr><td>A</td><td>Stock Slash + electronics (Config A)</td><td>Tuned on A (tag <code>ab-ctl-A</code>)</td><td>Baseline</td></tr>
+<tr><td>B0</td><td>Plate chassis, same assemblies (Config B), setup matched to A</td><td>Same tag <code>ab-ctl-A</code>, gains frozen</td><td>B0 − A = <b>mechanical effect</b> (research hypothesis H4)</td></tr>
+<tr><td>B1</td><td>Config B</td><td>Retuned on B (tag <code>ab-ctl-B</code>)</td><td>B1 − B0 = <b>tuning effect</b>; B1 − A = total gain</td></tr>
+<tr><td>A′ (optional)</td><td>Assemblies moved back to the stock tub</td><td><code>ab-ctl-A</code></td><td>A′ − A = <b>drift</b> in track, tyres, battery and operators over the campaign</td></tr>
+</table>
+
+<h2>2.2 One Slash means a sequential design</h2>
+<p>The canon plan moves <i>the same</i> Slash arms, bulkheads, diffs and shocks from the stock tub onto the plate chassis. A and B therefore never exist at the same time. All Config A data must be collected between V1b (31 Jan) and teardown, which should wait until the plates arrive, about 14 Feb. Config B data is collected between V3 (20 Feb) and V4 (10 Mar). <span class="lab I">INFERRED</span> A sequential design cannot randomise configuration order, so the team must control everything else and measure drift:</p>
+<ul>
+<li><b>Freeze the software</b>: the whole Jetson stack and the STM32 firmware are tagged (<code>ab-sw-v1</code>) and used unchanged for A and B0. Bug fixes that touch the driving path wait, or both blocks are re-run.</li>
+<li><b>Reference runs every session</b>: three scripted open-loop runs at the start of each session (constant 2 m/s on the straight, a fixed steering sweep, one launch at the current limit). These detect changes in tyres, floor and battery that are not caused by the chassis.</li>
+<li><b>Track condition check</b>: a side-pull friction test (luggage-scale method from the Report 6 / PR 2 plan) on each surface, gravel re-raked to a depth template, ramp angles checked with an inclinometer. Log all values in the run metadata.</li>
+<li><b>A′ re-run</b>: the Slash assemblies bolt back into the stock tub (keep tub 6822 and its screws). About one working day buys a direct measure of drift. <span class="lab R">RECOMMENDED</span> if the B0 − A difference is small or borderline. Report it as a question for Samarth (Section 12).</li>
+</ul>
+<h2>2.3 Controlled variables</h2>
+<table class="tight"><tr><th style="width:20%">Variable</th><th style="width:40%">How it is held constant</th><th>Logged as</th></tr>
+<tr><td>Electronics, motor, VESC config</td><td>Same physical units moved across; VESC config XML hashed</td><td>Serial numbers; VESC config SHA-256</td></tr>
+<tr><td>Software and gains</td><td>Tags <code>ab-sw-v1</code>, <code>ab-ctl-A</code>, <code>ab-ctl-B</code></td><td>Git SHA for Jetson and firmware</td></tr>
+<tr><td>Tyres</td><td>One dedicated set "T-AB", scrubbed 20 laps before the first A run; diameter and tread depth measured before and after each session; replace both ends if diameter loss &gt; 1 %</td><td>Tyre set ID, diameter (mm)</td></tr>
+<tr><td>Battery state</td><td>Drive packs rotated P1…Pn equally across blocks; run only between 4.15 and 3.80 V/cell at rest; stop at 3.70 V/cell under load; internal resistance measured weekly</td><td>Pack ID, rest voltage, IR</td></tr>
+<tr><td>Suspension and geometry</td><td>B0 matched to A: same springs, shock oil, diff oil, ride height (±1 mm), camera height (±5 mm) and pitch (±1°); battery rail at the position closest to A's CoG</td><td>Setup sheet per run</td></tr>
+<tr><td>Track and environment</td><td>Same layout version and environment modules (Report 6); lights fixed; windows covered</td><td>Layout version, friction values, room temperature</td></tr>
+<tr><td>Speed cap</td><td>Same planner speed cap per environment for A and B0</td><td>Planner config hash</td></tr>
+<tr><td>People</td><td>Same safety operator; operator never touches the car within a counted run</td><td>Names in metadata</td></tr>
+</table>
+<h2>2.4 Randomisation, blocking and order effects</h2>
+<ul>
+<li><b>Environment order</b> is randomised per session with a Latin square, so no environment is always first (fresh battery, cold tyres) or last (operator fatigue).</li>
+<li><b>B0 against B1 can be truly randomised</b>, because the gain sets switch in software. Alternate them in ABBA blocks of four runs within each session. This is the cleanest comparison in the campaign.</li>
+<li><b>Warm-up</b>: two uncounted laps after every battery change. Runs aborted for reasons outside the car (a person on the track, a timing-gate fault) are logged and repeated, never silently dropped. Runs aborted by the car count as failures.</li>
+<li><b>Session as a block</b>: laps within one session are correlated. Analyses use the session as a cluster (block bootstrap, Appendix A.1), not each lap as independent.</li>
+</ul>
+
+<h2>2.5 Statistics: how many runs are enough</h2>
+<h3>Completion rates: 7/10 against 10/10 is not significant</h3>
+<p>Samarth's example is a stock car that completes 7 of 10 gravel runs against a custom car that completes 10 of 10. That looks decisive. It is not. Fisher's exact test on the 2 × 2 table [[10, 0], [7, 3]] gives <b>p = 0.21 two-sided</b> and <b>p = 0.105 one-sided</b>. A difference this size happens by chance about one time in ten even when the two cars are equal. <span class="lab I">INFERRED</span> (computed for this report with SciPy). The same proportions at larger counts:</p>
+<table class="tight avoid"><tr><th>Config A</th><th>Config B</th><th>Fisher p (two-sided)</th><th>Verdict at α = 0.05</th></tr>
+<tr><td>7/10</td><td>10/10</td><td>0.21</td><td>Not significant</td></tr>
+<tr><td>14/20</td><td>20/20</td><td>0.020</td><td>Significant</td></tr>
+<tr><td>15/20</td><td>20/20</td><td>0.047</td><td>Just significant</td></tr>
+<tr><td>21/30</td><td>30/30</td><td>0.002</td><td>Clearly significant</td></tr>
+</table>
+<p>A test also needs <b>power</b>, the chance of detecting a real difference. If the true rates were 70 % and 100 %, 10 runs per configuration would detect it only 15 % of the time (two-sided) or 35 % (one-sided). The runs needed for 80 % power at α = 0.05 (exact Fisher, one-sided because the hypothesis is directional):</p>
+<table class="tight avoid"><tr><th>True rate A</th><th>True rate B</th><th>Runs per configuration (one-sided)</th><th>Runs per configuration (two-sided)</th></tr>
+<tr><td>50 %</td><td>90 %</td><td>19</td><td>23</td></tr>
+<tr><td>70 %</td><td>100 %</td><td>21</td><td>21</td></tr>
+<tr><td>70 %</td><td>95 %</td><td>34</td><td>39</td></tr>
+<tr><td>80 %</td><td>100 %</td><td>33</td><td>39</td></tr>
+<tr><td>70 %</td><td>90 %</td><td>56</td><td>69</td></tr>
+<tr><td>80 %</td><td>95 %</td><td>67</td><td>82</td></tr>
+</table>
+<p>So 20 to 24 attempts per configuration can detect a large improvement (about 30 points or more). Small improvements (10 to 15 points) need 60 to 80 attempts. That is not affordable on six environments, and it is not needed for a race decision. <span class="lab R">RECOMMENDED</span> Plan 20 to 24 attempts per configuration on the three environments where the chassis is expected to matter most (loose gravel climb, rock garden, cross-slope). Plan 10 attempts on the other three as descriptive data. Use a screening rule: after 10 attempts each, stop early only if one configuration has 3 or more failures and the other none, <i>and</i> the failures have the same physical cause on video.</p>
+<h3>Consecutive clean laps: what "10 clean laps" proves</h3>
+<p>Canon gate V4 asks for 10 clean autonomous laps. With zero failures in n laps, the one-sided 95 % lower bound on the per-lap clean probability is 0.05<sup>1/n</sup>. Ten clean laps show only that p ≥ 0.74. To show p ≥ 0.90 needs <b>29</b> clean laps in a row. To show p ≥ 0.95 needs <b>59</b>. <span class="lab I">INFERRED</span> A Time Trial heat of about 5 minutes on a 15-second lap is about 20 laps. A car with p = 0.95 per lap completes all 20 only 36 % of the time. So V4 keeps 10 laps as the canon minimum, and V6 raises the bar to 59 consecutive clean laps across three simulated heats (Section 7).</p>
+<h3>Lap time</h3>
+<p>Lap times are compared on clean laps. The median difference is estimated with the Hodges–Lehmann estimator, with a 95 % block-bootstrap confidence interval by session, and tested with a Mann–Whitney test. Sample size depends on the effect size, the gain divided by the lap-to-lap standard deviation. The standard deviation is not known until Config A runs. 0.4 s on a 15 s lap (2.7 %) is the planning value. <span class="lab V">VERIFY</span> To detect a 0.4 s gain needs about 20 clean laps per configuration. A 0.2 s gain needs about 74. <span class="lab R">RECOMMENDED</span> 30 clean laps per configuration on the composite lap (about 5 minutes of driving, or half a battery pack). Laps are cheap, so there is no reason to skimp.</p>
+<figure><img src="fig/samplesize.png" style="width:88%"><figcaption>Figure 2. Runs needed for 80 % power. Left: completion rate (exact Fisher, one-sided); the dashed line marks the 10-run habit. Right: clean laps per configuration against effect size; the Mann–Whitney curve divides the t-test number by the asymptotic relative efficiency 0.864.</figcaption></figure>
+<h3>Pre-registered V4 decision rule</h3>
+<div class="box"><div class="t">Write this down by V2 (5 Feb) and do not change it after the first Config A run</div>
+<b>Primary metrics (five):</b> completion % on gravel climb, rock garden and cross-slope; median clean-lap time on the composite lap; VIO drift per lap. Apply a Holm correction across the five. <b>Non-inferiority margins:</b> lap time +2 %, completion −10 points, VIO drift +0.5 % of distance. <b>Race Config B if</b> (1) no primary metric is worse beyond its margin (upper confidence bound inside the margin), and (2) at least one of traction, stability, perception or reliability is significantly better (Holm-adjusted p &lt; 0.05), or repairs per 10 laps are at least halved. <b>Otherwise race Config A</b>, as Samarth's Stage 2 says ("if the stock Slash can satisfy these requirements, I would retain it"), provided Config A also passes the inspection mock. <span class="lab R">RECOMMENDED</span></div>
+<h2>2.6 Run budget: is this affordable?</h2>
+<p>Planning values: lab track Option B lap 29.4 m (Report 6 / PR 2 plan); one environment attempt with reset about 1.5 minutes; one 3S 5000 mAh pack about 10 to 12 minutes of driving. <span class="lab V">VERIFY</span> on Config A.</p>
+<table class="tight avoid"><tr><th>Item</th><th>Block A</th><th>Block B0</th><th>Block B1</th><th>Total</th></tr>
+<tr><td>Primary environments: 3 × 22 attempts</td><td>66</td><td>66</td><td>66</td><td>198 attempts ≈ 5 h</td></tr>
+<tr><td>Secondary environments: 3 × 10 attempts</td><td>30</td><td>30</td><td>30</td><td>90 attempts ≈ 2.3 h</td></tr>
+<tr><td>Composite lap: 30 clean laps + failures</td><td>~35</td><td>~35</td><td>~35</td><td>~105 laps ≈ 0.6 h</td></tr>
+<tr><td>Reference runs, warm-ups, tilt and vibration</td><td>1.5 h</td><td>1.5 h</td><td>1 h</td><td>4 h</td></tr>
+<tr><td><b>Driving time / packs / sessions</b></td><td>~5 h / ~14 packs / 3 sessions</td><td>~5 h / ~14 packs / 3 sessions</td><td>~4 h / ~12 packs / 3 sessions</td><td>~9 sessions of 2.5 h of driving</td></tr>
+</table>
+<p>Nine sessions in two two-week windows is tight but possible for four people. It needs at least four charged drive packs per session and a parallel charger. The canon PO-03 is a single pack, so <b>buy at least three more 3S packs before 31 Jan</b>. <span class="lab R">RECOMMENDED</span></p>
