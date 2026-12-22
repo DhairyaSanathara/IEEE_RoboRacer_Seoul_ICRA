@@ -1,0 +1,91 @@
+Source: https://flipsky.net/products/flipsky-fsesc-6-7-pro-based-upon-vesc6-with-aluminum-case-and-anti-spark-switch-with-heat-sink
+Captured 19 Dec 2026 (product page text, verbatim)
+
+
+Warm tips:
+The current factory-installed firmware is version 7.0 (the latest version). If you require a different version, please specify this in a note when placing your order.
+Spec:
+Hardware: 7.00 (Support 7.00 or above)
+ ERPM:150000
+ Firmware: 
+Latest firmware version
+ Voltage: 8V - 60V (Safe for 4S to 12S LiPo)
+ Voltage spikes may not exceed 60V
+ Current: Continuous 60A, instantaneous current 150A. Values depend on the temperature and air circulation around the device
+ 5V 1.5A output for external electronics
+ 3.3V 1A output for external electronics
+ Modes: DC, BLDC, FOC (sinusoidal)
+ Supported sensors: ABI, HALL, AS5047
+ Motor wire: 12AWG
+include Anti-spark switch
+include aluminum case or h
+eatsink
+The shipping package contains(
+with Aluminum Case and Anti-spark switch/ Heatsink
+):
+1*FSECS6.7 + Aluminium case or 
+ Heatsink
+1* Micro USB 
+1*VESC Sensor Wire
+1*PPM cable
+1*Manual
+FLIPSKY FSESC 6.7 SIZE:
+Manual download：
+FSESC_6.7_Aluminum_Case_60A_MANUAL
+The shipping package contains(with Heat Sink):
+1*FSECS6.6 + Heatsink
+1* Micro USB  
+1* VESC Sensor Wire
+1* PPM cable 
+1*Manual
+Button Collection
+SIZE of Aluminium case
+ 100mm*92mm*22.5mm
+N.W.
+380g(
+include 
+case)
+Manual download
+：
+FSESC_6.7_with Heat Sink_60A_MANUAL
+1. Power advantage
+In order to effectively and safely protect the power contact from oxidation caused by electric spark burn and the electronic components of integrated circuits from breakdown and to prevent the occurrence of an electric spark which may cause explosion, we added an anti-spark switch to the front of the power supply to allow a maximum current to pass up to 300A. Also, it’s more convenient to use.
+In order to make the power supply filter better and the voltage more stable, we replaced the original C46 and C47 with large electrolytic capacitors with larger capacity and better energy storage. Meanwhile, C37 ,C39 ,C41,C40,C43,C44 were all replaced by 10uF 100V with High voltage capacitors. In this way, the voltage change of the MOS becomes more stable and efficient.
+2. Processing Advantages of GND on the Circuit
+In order to better handle the large current GND and the mutual interference between the GND of the MCU circuit and the GND of the NRF circuit, we added three O ohm resistors to better achieve the filtering effect.
+3. Output optimization of Power Supply 3.3V
+Replaced the LM3671 chip with the two-channel MIC5219-3.3YM5, upgrading from the original 3.3V, 600MA to 500MA*2=1A output, better supply power to peripherals, meanwhile, adding two IN5819 diode rectifiers to achieve 3.3V for short-circuit protection, replace the C9 2.2uF on the capacitor with 10uF and add a 4.7uF filter capacitor.
+4. Output optimization of Power Supply 5V
+Replacing capacitor C31 2.2uF with 22uF
+5. Other optimization
+Replacing capacitor C15 2.2uF with 22uF
+6. Optimization of Mosfet
+12 Power MOSFETs NTMFS5C628NL is specially processed on heat dissipation and over-current to achieve continuous 60A output and more stable performance.
+7. Optimization of PCB layout and process
+1). The PCB adopts a gold-thickening process with a 6-layer PCB layout design. The thickness of each layer of copper foil is 3OZ, and the total copper foil thickness is 3OZ*6=18OZ. meanwhile, the PCB increases heat dissipation and the over-current treatment process at key part--sunken sunroof, making the overall effect better and having more advantages!
+2).PCB size layout is more convenient to use. We integrated the XT60, XT90, banana connector 4.0 and so on, making the overall looks more beautiful.
+8. aluminum case
+Using aluminum case with aviation-grade aluminum alloy material. It's anodized to ensure that it has good heat dissipation, while achieving IP65 waterproof level.
+Features
+- Measure current and voltage of all phases
+- Regenerative braking
+- Traction control (single and double settings)
+- Sensor or sensorless operation + hybrid mode
+- Configurable RPM, Current, Voltage and Power Limits
+- Input source: PPM, simulation, NRF Nyko Kama Nunchuck
+- Communication ports: USB, CAN, UART, NRF, Bluetooth
+- Throttle curves and ramps for all input sources
+- Separate acceleration and brake throttle curves
+- Seamless four-quadrant operation
+- Motor speed, ampere hours, watt hour count
+- Instant data analysis and reading via communication port
+- Adjustable different protections:
+- Low input voltage
+            - High input voltage
+            - High motor current
+            - High input current
+            - High regenerative braking current (separate limit of motor and input)
+            - High speed (separate limit in each direction).
+            - Over temperature (MOSFET and motor)
+Click here for Frequently Asked Questions
+FSESC6.6 with firmware version VESC_default_no_hw_limits, compatible with Benjamin VESC TOOL, can be used for models, multi-axis aircraft, electric vehicles, electric skateboards, golf carts, smart cars, robots, and simple industrial position control.

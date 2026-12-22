@@ -214,6 +214,11 @@ Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (PR #22) · Dri
 ### Bosch test car: open mount kit RR27-TB (2 cameras, ultrasonic, low CoG)
 New screw-on PETG mounts for the BFMC/Bosch car (no body): open 20 mm grid deck with the Jetson low and central, UPS removed, power board centred, IMU at the CoM, front + rear D435i on 20x20 posts with swap-in pitch wedges, URM37 at the nose, drill jig. Clash-checked against the team CAD. CoG 64 mm, 52.6 % front, rollover 1.18 g (mounts alone drop CoG 5 mm; second camera adds it back). Only 2 new holes, bottom plate right edge (x -34.3 and +31.7, 4.5 mm in); nothing drilled in the spine.
 Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, drilling PDF, README) · Drive [Bosch test-bed open mounts RR27-TB (19 Dec 2026)](https://drive.google.com/drive/folders/1CYel0hH3LE6hkMB7KXTdI7hAcKBMTph0) (56 MB full reference STL is repo only)
+## 19 Dec 2026
+
+### Motor and ESC datasheets for both cars
+Official maker files for the Bosch car motor (Hobbywing QuicRun Fusion SE 1800 Kv), the RR27 motor (Traxxas Velineon 3500 Kv, 3351R) and the RR27 ESC (Flipsky FSESC 6.7 PRO), with a side-by-side spec table. Flag: Flipsky's own manual says the FSESC 6.7 PRO needs 14 V minimum (4S), but its product page says 8 V. Confirm with Flipsky before running it on our 3S packs. Traxxas publishes no current rating or shaft size for the Velineon, so measure the shaft.
+Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.md` + `datasheet/` folders under RRP-031, RRP-047, RRP-128 · Drive [Datasheets - motor and ESC, both cars (19 Dec 2026)](https://drive.google.com/drive/folders/150HcOQROiq6XqKa1ygonVu3Uw4bXALuQ) (16 MB Hobbywing original is repo only)
 
 ## 13 Dec 2026
 
