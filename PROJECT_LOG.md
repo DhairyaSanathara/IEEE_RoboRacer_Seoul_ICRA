@@ -219,6 +219,11 @@ Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, d
 ### Motor and ESC datasheets for both cars
 Official maker files for the Bosch car motor (Hobbywing QuicRun Fusion SE 1800 Kv), the RR27 motor (Traxxas Velineon 3500 Kv, 3351R) and the RR27 ESC (Flipsky FSESC 6.7 PRO), with a side-by-side spec table. Flag: Flipsky's own manual says the FSESC 6.7 PRO needs 14 V minimum (4S), but its product page says 8 V. Confirm with Flipsky before running it on our 3S packs. Traxxas publishes no current rating or shaft size for the Velineon, so measure the shaft.
 Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.md` + `datasheet/` folders under RRP-031, RRP-047, RRP-128 · Drive [Datasheets - motor and ESC, both cars (19 Dec 2026)](https://drive.google.com/drive/folders/150HcOQROiq6XqKa1ygonVu3Uw4bXALuQ) (16 MB Hobbywing original is repo only)
+## 21 Dec 2026
+
+### Drawing datasheet of our previous car (BFMC 2026, team Odysiix)
+20-sheet A3 datasheet drawn straight from the team's own Fusion CAD: cover with key data, general arrangement in 4 views at 1:2 with dimensions (L 348.7, W 193.6, H 149.5, WB 231.4, track 150.3/150.9, tyre 63.8 x 34.4, ground clearance 23.7), iso and exploded views, 4 sections (also as DXF), part call-outs and height stack, a parts list of 48 part types, and a 3-view + iso sheet with sizes for every part. The original Fusion sketches can only be read inside Fusion, so a one-click export script is included.
+Files: repo `cad/01_bfmc-odysiix-original/drawing-datasheet-2026-12-21/` · Drive [BFMC car drawing datasheet (21 Dec 2026)](https://drive.google.com/drive/folders/1Jn_quqvZMKQnkG1fpUoHiieLp9HMlSjH) (PDF in 5 parts, Drive upload limit 7 MB; the single 26 MB PDF is repo only)
 
 ## 13 Dec 2026
 
