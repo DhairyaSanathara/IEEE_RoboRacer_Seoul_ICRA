@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 22 Dec 2026
 
+### New direction: BFMC 2026 car on the Reely Deathwatcher EVO (final CAD), with mount kit and season plan
+Sd: the final CAD is now [Samarth030312/reelydeathwatchercad](https://github.com/Samarth030312/reelydeathwatchercad) (Reely Deathwatcher EVO BL 4WD, "b23"), for BFMC 2026; earlier work is set aside. Designed the RR-BF mount kit for the standard BFMC electronics (Pi 5, Nucleo, power board, IMU, Camera Module 3 Wide, 2S LiPo): 9 parts on 6 existing mount points, no drilling, 0 clashes against the b23 CAD. Whole car 1966 g, centre of mass 45 mm high, camera at ~235 mm (limit 300). Plan covers assumptions, rules, €1000 budget use (~€370), software, and the timeline (Report 2 on 1 Feb, qualifier video on 8 Mar, final mid-May in Cluj). Open: Report 1 was due 21 Dec; the official kit page lists a Reely TC-04 chassis.
+Files: repo `bfmc2026/` · Drive folder "BFMC 2026 (Deathwatcher EVO)" in RoboRacer
+
 ### Everything put on GitHub; repo ready to use from a terminal
 All 25 open pull requests merged into main in one go, plus a full copy of the shared cloud project folder (2,672 files) under `project-files/`. Added `CLAUDE.md` (current goal, rules, folder map) so Claude Code in a terminal knows the project, and `tools/setup-windows.ps1` to clone the repo to `C:\Users\<you>\roboracer`.
 Files: repo `project-files/`, `CLAUDE.md`, `tools/setup-windows.ps1` (repo only: 1.4 GB raw copy is too big for Drive through Claude)

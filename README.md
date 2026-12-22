@@ -10,6 +10,8 @@ This repo holds everything for our IEEE RoboRacer (formerly F1TENTH) entry at IC
 
 > Every file here is also kept in the team Google Drive folder **RoboRacer**. If one copy is lost, the other is the backup.
 
+> **22 Dec 2026: new direction.** The team now builds a **BFMC 2026** (Bosch Future Mobility Challenge) car on the Reely Deathwatcher EVO from the final CAD in [Samarth030312/reelydeathwatchercad](https://github.com/Samarth030312/reelydeathwatchercad). Start in [`bfmc2026/`](bfmc2026/README.md). The RoboRacer material below is kept for reference.
+
 ## Start here
 - **Where is the latest of everything?** Google Drive: [00 START HERE - Drive index](https://docs.google.com/document/d/1j0LTxtf7Jmjkn1QxOoMQOWmJa45agsV8V4TtTQAPbFs/edit) (repo copy: [`docs/DRIVE_INDEX.md`](docs/DRIVE_INDEX.md)).
 - **Build the car now:** print [`cad/12_PRINT_NOW_17_Dec_2026/`](cad/12_PRINT_NOW_17_Dec_2026/), cut [`cad/13_imu-laser-base-2026-12-17/`](cad/13_imu-laser-base-2026-12-17/), master dimensions in [`planning/vehicle/design-lead-package-2026-12-16/`](planning/vehicle/design-lead-package-2026-12-16/), real parts and CAD in [`cad/07_rr27-new-car-real-parts/`](cad/07_rr27-new-car-real-parts/) and [`cad/08_rr27-new-car-assembly/`](cad/08_rr27-new-car-assembly/).

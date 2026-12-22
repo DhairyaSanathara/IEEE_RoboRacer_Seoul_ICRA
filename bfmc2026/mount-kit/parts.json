@@ -1,0 +1,316 @@
+{
+ "frame": "b23 car frame: X right, Y up (ground 0), Z rearward (front axle 0)",
+ "deck_underside_Y": 88.0,
+ "camera_lens_Y": 230.0,
+ "camera_pitch_deg": 20.0,
+ "parts": {
+  "RR-BF-01_main-deck": {
+   "material": "3 mm acrylic / G10 / 5052-H32 alu (laser cut), or PETG printed",
+   "qty": 1,
+   "make": "laser cut (DXF) or print",
+   "note": "Top deck on 4 standoffs + front and rear tower brackets. Underside Y 88.",
+   "volume_cm3": 101.22,
+   "mass_g": 120.4,
+   "cog_mm": [
+    1.1,
+    89.5,
+    126.3
+   ],
+   "bbox_mm": [
+    -70.0,
+    88.0,
+    -24.0,
+    70.0,
+    91.0,
+    272.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-02_front-tower-bracket": {
+   "material": "PETG, 4 walls, 40% gyroid",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Uses the 2 existing front-tower screws (replace with M3x20). Deck screws into it from above.",
+   "volume_cm3": 7.14,
+   "mass_g": 5.0,
+   "cog_mm": [
+    0.0,
+    71.9,
+    -13.2
+   ],
+   "bbox_mm": [
+    -18.0,
+    50.0,
+    -17.5,
+    18.0,
+    88.0,
+    -2.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-03R_rear-tower-tab": {
+   "material": "PETG, 4 walls, 40% gyroid",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Bolts through the rear tower body-post holes (M3x16 + nyloc). Replaces the body posts.",
+   "volume_cm3": 2.3,
+   "mass_g": 1.6,
+   "cog_mm": [
+    51.0,
+    79.4,
+    260.6
+   ],
+   "bbox_mm": [
+    44.0,
+    66.0,
+    250.0,
+    58.0,
+    88.0,
+    266.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-03L_rear-tower-tab": {
+   "material": "PETG, 4 walls, 40% gyroid",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Bolts through the rear tower body-post holes (M3x16 + nyloc). Replaces the body posts.",
+   "volume_cm3": 2.3,
+   "mass_g": 1.6,
+   "cog_mm": [
+    -51.0,
+    79.4,
+    260.6
+   ],
+   "bbox_mm": [
+    -58.0,
+    66.0,
+    250.0,
+    -44.0,
+    88.0,
+    266.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-04_nucleo-tray": {
+   "material": "PETG",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Edge-located tray: no reliance on Nucleo hole positions. Strap with 2 zip ties through the side slots.",
+   "volume_cm3": 20.42,
+   "mass_g": 14.3,
+   "cog_mm": [
+    -0.6,
+    93.1,
+    226.0
+   ],
+   "bbox_mm": [
+    -52.0,
+    91.0,
+    189.0,
+    52.0,
+    100.0,
+    263.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-05_imu-pad": {
+   "material": "PETG 100% infill (rigid)",
+   "qty": 1,
+   "make": "3D print",
+   "note": "IMU sits on the aluminium spine, 8 mm from the car centreline, at the car CoG station (Z 148). Uses the existing side-ear screw (M3x10) + key into the spine slot.",
+   "volume_cm3": 2.15,
+   "mass_g": 1.5,
+   "cog_mm": [
+    -7.0,
+    42.9,
+    148.3
+   ],
+   "bbox_mm": [
+    -19.0,
+    39.0,
+    136.0,
+    4.0,
+    45.0,
+    160.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-06_camera-mast": {
+   "material": "PETG (or swap the tube for 20x20 alu/CF square tube)",
+   "qty": 1,
+   "make": "3D print, upright",
+   "note": "Lens at Y 230 mm (rule limit 300). Hollow tube carries the 30 cm CSI ribbon down to the Pi.",
+   "volume_cm3": 22.87,
+   "mass_g": 16.0,
+   "cog_mm": [
+    0.0,
+    143.5,
+    -4.9
+   ],
+   "bbox_mm": [
+    -15.0,
+    91.0,
+    -20.0,
+    15.0,
+    218.0,
+    10.0
+   ],
+   "kind": "made"
+  },
+  "RR-BF-07_camera-head": {
+   "material": "PETG",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Camera Module 3 Wide on 4x M2 (21 x 12.5 mm pattern). Pivot M3x30 + nyloc; locking pin M3 in the arc slot.",
+   "volume_cm3": 6.04,
+   "mass_g": 4.2,
+   "cog_mm": [
+    -0.0,
+    216.2,
+    -12.4
+   ],
+   "bbox_mm": [
+    -14.0,
+    198.3,
+    -24.7,
+    14.0,
+    236.8,
+    2.5
+   ],
+   "kind": "made"
+  },
+  "RR-BF-08_battery-strap-bridge": {
+   "material": "PETG",
+   "qty": 1,
+   "make": "3D print",
+   "note": "Bridge for the stock velcro strap over the 2S hard-case pack; strap runs through the plate battery slots.",
+   "volume_cm3": 2.45,
+   "mass_g": 1.7,
+   "cog_mm": [
+    -38.5,
+    38.7,
+    184.0
+   ],
+   "bbox_mm": [
+    -64.0,
+    37.0,
+    176.0,
+    -13.0,
+    41.5,
+    192.0
+   ],
+   "kind": "made"
+  },
+  "PP_battery_2S_hardcase_5000": {
+   "mass_g": 290,
+   "note": "2S LiPo hard case ~138x47x25 (BFMC: 2S 4500-6200 mAh)",
+   "cog_mm": [
+    -35.8,
+    24.5,
+    149.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_raspberry_pi5_active_cooler": {
+   "mass_g": 62,
+   "note": "board on M2.5x6 spacers; envelope incl. cooler and USB stack",
+   "cog_mm": [
+    0.0,
+    106.5,
+    138.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_bfmc_power_board": {
+   "mass_g": 60,
+   "note": "ASSUMED 90x60x20 envelope - measure the real board",
+   "cog_mm": [
+    -0.0,
+    107.0,
+    70.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_nucleo_f401re": {
+   "mass_g": 35,
+   "note": "70 x 82.5 board + headers",
+   "cog_mm": [
+    0.0,
+    105.5,
+    226.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_imu_board": {
+   "mass_g": 4,
+   "note": "BFMC IMU / Adafruit 9-DOF class board",
+   "cog_mm": [
+    -7.0,
+    47.0,
+    148.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_camera_module3_wide": {
+   "mass_g": 4,
+   "note": "25x24x11.5 incl. lens",
+   "cog_mm": [
+    0.0,
+    220.6,
+    -25.6
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_standoff_M3_47mm_1": {
+   "mass_g": 2.5,
+   "note": "M3 male-female 25 mm + 20 mm + washers, hex 5.5",
+   "cog_mm": [
+    28.0,
+    64.5,
+    43.7
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_standoff_M3_47mm_2": {
+   "mass_g": 2.5,
+   "note": "M3 male-female 25 mm + 20 mm + washers, hex 5.5",
+   "cog_mm": [
+    -28.0,
+    64.5,
+    43.7
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_standoff_M3_47mm_3": {
+   "mass_g": 2.5,
+   "note": "M3 male-female 25 mm + 20 mm + washers, hex 5.5",
+   "cog_mm": [
+    7.7,
+    64.5,
+    213.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_standoff_M3_47mm_4": {
+   "mass_g": 2.5,
+   "note": "M3 male-female 25 mm + 20 mm + washers, hex 5.5",
+   "cog_mm": [
+    -7.7,
+    64.5,
+    213.0
+   ],
+   "kind": "purchased envelope"
+  },
+  "PP_wiring_loom": {
+   "mass_g": 60,
+   "note": "lumped wiring, connectors, zip ties (mass only)",
+   "cog_mm": [
+    -0.0,
+    91.5,
+    150.0
+   ],
+   "kind": "purchased envelope"
+  }
+ }
+}

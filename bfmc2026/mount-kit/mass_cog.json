@@ -1,0 +1,213 @@
+{
+ "items": [
+  {
+   "name": "b23 car as measured (no battery, incl. body shell)",
+   "mass_g": 1275.0,
+   "cog_mm": [
+    -4.5,
+    32.8,
+    141.5
+   ]
+  },
+  {
+   "name": "RR-BF-01_main-deck",
+   "mass_g": 120.4,
+   "cog_mm": [
+    1.1,
+    89.5,
+    126.3
+   ]
+  },
+  {
+   "name": "RR-BF-02_front-tower-bracket",
+   "mass_g": 5.0,
+   "cog_mm": [
+    0.0,
+    71.9,
+    -13.2
+   ]
+  },
+  {
+   "name": "RR-BF-03R_rear-tower-tab",
+   "mass_g": 1.6,
+   "cog_mm": [
+    51.0,
+    79.4,
+    260.6
+   ]
+  },
+  {
+   "name": "RR-BF-03L_rear-tower-tab",
+   "mass_g": 1.6,
+   "cog_mm": [
+    -51.0,
+    79.4,
+    260.6
+   ]
+  },
+  {
+   "name": "RR-BF-04_nucleo-tray",
+   "mass_g": 14.3,
+   "cog_mm": [
+    -0.6,
+    93.1,
+    226.0
+   ]
+  },
+  {
+   "name": "RR-BF-05_imu-pad",
+   "mass_g": 1.5,
+   "cog_mm": [
+    -7.0,
+    42.9,
+    148.3
+   ]
+  },
+  {
+   "name": "RR-BF-06_camera-mast",
+   "mass_g": 16.0,
+   "cog_mm": [
+    0.0,
+    143.5,
+    -4.9
+   ]
+  },
+  {
+   "name": "RR-BF-07_camera-head",
+   "mass_g": 4.2,
+   "cog_mm": [
+    -0.0,
+    216.2,
+    -12.4
+   ]
+  },
+  {
+   "name": "RR-BF-08_battery-strap-bridge",
+   "mass_g": 1.7,
+   "cog_mm": [
+    -38.5,
+    38.7,
+    184.0
+   ]
+  },
+  {
+   "name": "PP_battery_2S_hardcase_5000",
+   "mass_g": 290.0,
+   "cog_mm": [
+    -35.8,
+    24.5,
+    149.0
+   ]
+  },
+  {
+   "name": "PP_raspberry_pi5_active_cooler",
+   "mass_g": 62.0,
+   "cog_mm": [
+    0.0,
+    106.5,
+    138.0
+   ]
+  },
+  {
+   "name": "PP_bfmc_power_board",
+   "mass_g": 60.0,
+   "cog_mm": [
+    -0.0,
+    107.0,
+    70.0
+   ]
+  },
+  {
+   "name": "PP_nucleo_f401re",
+   "mass_g": 35.0,
+   "cog_mm": [
+    0.0,
+    105.5,
+    226.0
+   ]
+  },
+  {
+   "name": "PP_imu_board",
+   "mass_g": 4.0,
+   "cog_mm": [
+    -7.0,
+    47.0,
+    148.0
+   ]
+  },
+  {
+   "name": "PP_camera_module3_wide",
+   "mass_g": 4.0,
+   "cog_mm": [
+    0.0,
+    220.6,
+    -25.6
+   ]
+  },
+  {
+   "name": "PP_standoff_M3_47mm_1",
+   "mass_g": 2.5,
+   "cog_mm": [
+    28.0,
+    64.5,
+    43.7
+   ]
+  },
+  {
+   "name": "PP_standoff_M3_47mm_2",
+   "mass_g": 2.5,
+   "cog_mm": [
+    -28.0,
+    64.5,
+    43.7
+   ]
+  },
+  {
+   "name": "PP_standoff_M3_47mm_3",
+   "mass_g": 2.5,
+   "cog_mm": [
+    7.7,
+    64.5,
+    213.0
+   ]
+  },
+  {
+   "name": "PP_standoff_M3_47mm_4",
+   "mass_g": 2.5,
+   "cog_mm": [
+    -7.7,
+    64.5,
+    213.0
+   ]
+  },
+  {
+   "name": "PP_wiring_loom",
+   "mass_g": 60.0,
+   "cog_mm": [
+    -0.0,
+    91.5,
+    150.0
+   ]
+  }
+ ],
+ "result": {
+  "total_mass_g": 1966.0,
+  "cog_mm": {
+   "x_right": -8.2,
+   "y_height": 45.2,
+   "z_behind_front_axle": 139.7
+  },
+  "front_pct": 46.3,
+  "left_pct": 54.9,
+  "rollover_threshold_g": 1.85,
+  "rollover_threshold_heavy_side_g": 1.67,
+  "grip_limit_g_assumed": 0.8,
+  "slides_before_rolls": true,
+  "base_car": {
+   "mass_g": 1275,
+   "cog_h_mm": 32.8,
+   "rollover_g": 2.54
+  },
+  "note": "Friction 0.80 is the b23 assumption (not measured). Power board mass/position assumed."
+ }
+}
