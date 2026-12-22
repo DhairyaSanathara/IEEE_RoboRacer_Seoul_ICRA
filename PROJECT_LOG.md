@@ -28,6 +28,51 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 22 Dec 2026
+
+### Everything put on GitHub; repo ready to use from a terminal
+All 25 open pull requests merged into main in one go, plus a full copy of the shared cloud project folder (2,672 files) under `project-files/`. Added `CLAUDE.md` (current goal, rules, folder map) so Claude Code in a terminal knows the project, and `tools/setup-windows.ps1` to clone the repo to `C:\Users\<you>\roboracer`.
+Files: repo `project-files/`, `CLAUDE.md`, `tools/setup-windows.ps1` (repo only: 1.4 GB raw copy is too big for Drive through Claude)
+
+## 21 Dec 2026
+
+### Bosch test car: Jetson UPS and real Orin Nano put back, whole car in one SolidWorks assembly
+The 19-20 Dec kit had left out the BFMC 2026 Jetson UPS (Waveshare UPS Power Module C, 3 cells) and used a Jetson Nano B01 instead of the team's Orin Nano dev kit. Both are now taken from the team file `Final+Assembly.stl`. The prints Sd already made are kept. Only 3 small new parts are needed: TB-15 URM37 holder on the printed nose (the real URM37 is too wide for the nose window), TB-16 UPS frame and TB-17 Jetson frame on the printed Jetson tray. Cap TB-08 is not used.
+`BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM`: 248 parts on one level, no sub-assemblies, 570 mates good, none loose, nothing missing against the car assembly. Opens from Sd's Desktop folder `IEEE ROBORACER/1_SOLIDWORKS_NEW`.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (`KEEP_CHANGE_PRINT.md`, PR #22) · Drive [PRINT_THESE_3 zip](https://drive.google.com/file/d/1Vni460N6tScEJdwdLiZZzccd2L6TKxW5/view) and [KEEP, CHANGE, PRINT](https://docs.google.com/document/d/10IwmLwkBjLMwe1nEo8viYiMcLKx6A1s6AckU2banf0Q/edit) (SolidWorks files are repo/laptop only, too big for Drive upload)
+
+### Drawing datasheet of our previous car (BFMC 2026, team Odysiix)
+20-sheet A3 datasheet drawn straight from the team's own Fusion CAD: cover with key data, general arrangement in 4 views at 1:2 with dimensions (L 348.7, W 193.6, H 149.5, WB 231.4, track 150.3/150.9, tyre 63.8 x 34.4, ground clearance 23.7), iso and exploded views, 4 sections (also as DXF), part call-outs and height stack, a parts list of 48 part types, and a 3-view + iso sheet with sizes for every part. The original Fusion sketches can only be read inside Fusion, so a one-click export script is included.
+Files: repo `cad/01_bfmc-odysiix-original/drawing-datasheet-2026-12-21/` · Drive [BFMC car drawing datasheet (21 Dec 2026)](https://drive.google.com/drive/folders/1Jn_quqvZMKQnkG1fpUoHiieLp9HMlSjH) (PDF in 5 parts, Drive upload limit 7 MB; the single 26 MB PDF is repo only)
+
+### Fresh start: Slash 4x4 VXL Ultimate only, simulation first
+Restart on Sd's call: the Slash 4x4 VXL Ultimate (68277-4) is the only target car, BFMC is a loose reference, no printing or building for now. Sourced data for every component (Orin Nano Super, STM32 F401RE, VESC vs VXL-3s, UPS, power split, IMU, URM37, 2x D435i), an unbiased LiDAR vs stereo comparison (drop 2D LiDAR, cameras first, 3D LiDAR tested in sim until the 31 Jan gate), the chassis split (keep stock / stock + 6061 parts / new 6061 plate) and a test-then-build HPC sweep plan with gates G0-G4. New finding: the organisers' 3D simulator (f1tenth/roboracer_sim, MuJoCo/MJX) is public. Nothing runs on the HPC until Sd says go.
+Files: repo `planning/2026-12-21-slash-sim-first-plan/` · Drive [RR27 fresh start - Slash 4x4 VXL Ultimate, simulation first (21 Dec 2026)](https://docs.google.com/document/d/100x14yQQtANU6qW83r2oYXEUsty9Mr6WZLY4g_fvUeU/edit) · live doc https://claude.ai/artifact/TrURuSEwUZ7Ed7FxZok7Y9
+
+## 20 Dec 2026
+
+### Bosch test car: full SolidWorks car on Sd's Desktop + assembly guide
+Desktop folder "IEEE ROBORACER" (Pack and Go, 370 MB, opens with no missing parts or broken mates): every part, all 136 screws/nuts/inserts/washers/sleeves mated, exploded view with collapse animation in build order, 12-page assembly guide PDF, HOW_TO_ASSEMBLE.md. TB-07 nose fixed (a bar blocked the URM37 sensors; old prints: cut the 5 mm top bar between the screw posts). Print pack rev2 replaces the earlier zips.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (commit 21a7995, PR #22) · Drive [SolidWorks native build - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (full SolidWorks folder is laptop/repo only, too big for Drive upload)
+
+## 19 Dec 2026
+
+### Bosch test car mounts rebuilt natively in SolidWorks (CURRENT print files)
+All RR27-TB mounts rebuilt on Sd's laptop as native SolidWorks 2027 parts (feature trees, dimensions file), assembled on the Bosch car: 495 mates, 0 broken, no clash with kept Bosch parts, height 191 mm, ~2.3 kg, CoG z ~66 mm (estimated masses). The rebuild found and fixed faults in the cloud files (closed nut pockets TB-07/09/11, blocked clamp holes, TB-07 screws over nothing, TB-05 Nucleo pin clash, TB-03 Jetson clearance, TB-11/12/14 camera screws). Print only the SolidWorks STLs; TB-11/12/14 fit only each other. Corrected screw list in CHECKS.md. To measure before printing: plate slots/edge, power board holes, Nucleo pin length, Jetson model/ports, rear tower thickness, URM37 size.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (PR #22) · Drive [SolidWorks native build (19 Dec 2026) - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (assemblies and 141 MB Pack and Go are repo/laptop only)
+
+### Bosch test car: open mount kit RR27-TB (2 cameras, ultrasonic, low CoG)
+New screw-on PETG mounts for the BFMC/Bosch car (no body): open 20 mm grid deck with the Jetson low and central, UPS removed, power board centred, IMU at the CoM, front + rear D435i on 20x20 posts with swap-in pitch wedges, URM37 at the nose, drill jig. Clash-checked against the team CAD. CoG 64 mm, 52.6 % front, rollover 1.18 g (mounts alone drop CoG 5 mm; second camera adds it back). Only 2 new holes, bottom plate right edge (x -34.3 and +31.7, 4.5 mm in); nothing drilled in the spine.
+Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, drilling PDF, README) · Drive [Bosch test-bed open mounts RR27-TB (19 Dec 2026)](https://drive.google.com/drive/folders/1CYel0hH3LE6hkMB7KXTdI7hAcKBMTph0) (56 MB full reference STL is repo only)
+
+### Motor and ESC datasheets for both cars
+Official maker files for the Bosch car motor (Hobbywing QuicRun Fusion SE 1800 Kv), the RR27 motor (Traxxas Velineon 3500 Kv, 3351R) and the RR27 ESC (Flipsky FSESC 6.7 PRO), with a side-by-side spec table. Flag: Flipsky's own manual says the FSESC 6.7 PRO needs 14 V minimum (4S), but its product page says 8 V. Confirm with Flipsky before running it on our 3S packs. Traxxas publishes no current rating or shaft size for the Velineon, so measure the shaft.
+Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.md` + `datasheet/` folders under RRP-031, RRP-047, RRP-128 · Drive [Datasheets - motor and ESC, both cars (19 Dec 2026)](https://drive.google.com/drive/folders/150HcOQROiq6XqKa1ygonVu3Uw4bXALuQ) (16 MB Hobbywing original is repo only)
+
+### Vehicle engineering knowledge base (screws to sockets)
+One knowledge base for the physical car: 198 items (Slash parts, electronics, connectors, wiring, fasteners, inserts, bearings, 52 printed mounts, machined/CF/laser parts, aero, tools) in 12 systems, one folder per part with PART.md, CAD (STEP/STL/3MF/SLDPRT), drawings, datasheets and preview images; master register (xlsx/csv + live Google Sheet), fastener roll-up and a gaps list. Keeps the Parts Library RRP numbering and RR27-M mount names. Found 13 needed items not on the purchase list (dowels, M3x30/M3x6/M2.5x12/M2x6, 9 mm washers, sleeves, 10x3 magnets, CF tube, 6061 stock, CF plate), ~27 thumb screws vs 16 knobs, and the M-26d/M-26e name clash.
+Files: repo [`vehicle-kb/`](vehicle-kb/) (PR #21) · Drive [00 RR27 Vehicle KB - START HERE](https://docs.google.com/document/d/1KunlchwvAw6tGZEQCAQ1RU9L1HIZU6Dv_t-eIYPLEyM), [05_VEHICLE_KB](https://drive.google.com/drive/folders/1uRRZxJ53XXj7cvBizqdcgoEVMN-4MgrH), [Master register sheet](https://docs.google.com/spreadsheets/d/11OQ8Xg24mgri-FdQSPtSCAfmAtUi1rVGfit16y_nFf0)
+
 ## 18 Dec 2026
 
 ### Drive and GitHub brought up to date; all open pull requests gathered into one
@@ -192,48 +237,6 @@ Files: same as below.
 ### Other base cars available in India (not the Slash 4x4)
 Sd asked for other models we can buy in India. Checked about 15 more 1/10 4WD cars at Havoc Hobby, CrazyRC, Ubuy India and cart2india against the size and 5 kg rules. Only the Losi Tenacity SCT (535x297, 2.47 kg, Havoc Rs 50,000) passes on paper, and it is sold out. Senton 223S is in stock (Ubuy Rs 40,923 + customs; cart2india Rs 91,100 all-in) but its listed 3.55 kg fails the weight rule. ZD DBX-10 (Havoc, in stock, aluminium chassis) has a disputed length (470 vs 520 mm). Recommendation: stay with the Slash 4x4 plan; ask Havoc about Tenacity SCT / Slash Ultimate restock and the DBX-10 length.
 Files: repo `planning/purchasing/other-base-cars-2026-12-14/` · Drive [Other base cars available in India (not Slash) - 14 Dec 2026](https://docs.google.com/document/d/1gTQk3d7gWrFJoav_uxpa1rhzJb4o3FOYdYhaGq17SaM/edit)
-## 21 Dec 2026
-
-### Bosch test car: Jetson UPS and real Orin Nano put back, whole car in one SolidWorks assembly
-The 19-20 Dec kit had left out the BFMC 2026 Jetson UPS (Waveshare UPS Power Module C, 3 cells) and used a Jetson Nano B01 instead of the team's Orin Nano dev kit. Both are now taken from the team file `Final+Assembly.stl`. The prints Sd already made are kept. Only 3 small new parts are needed: TB-15 URM37 holder on the printed nose (the real URM37 is too wide for the nose window), TB-16 UPS frame and TB-17 Jetson frame on the printed Jetson tray. Cap TB-08 is not used.
-`BFMC2026_FULL_CAR_ONE_ASSEMBLY.SLDASM`: 248 parts on one level, no sub-assemblies, 570 mates good, none loose, nothing missing against the car assembly. Opens from Sd's Desktop folder `IEEE ROBORACER/1_SOLIDWORKS_NEW`.
-Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (`KEEP_CHANGE_PRINT.md`, PR #22) · Drive [PRINT_THESE_3 zip](https://drive.google.com/file/d/1Vni460N6tScEJdwdLiZZzccd2L6TKxW5/view) and [KEEP, CHANGE, PRINT](https://docs.google.com/document/d/10IwmLwkBjLMwe1nEo8viYiMcLKx6A1s6AckU2banf0Q/edit) (SolidWorks files are repo/laptop only, too big for Drive upload)
-
-## 20 Dec 2026
-
-### Bosch test car: full SolidWorks car on Sd's Desktop + assembly guide
-Desktop folder "IEEE ROBORACER" (Pack and Go, 370 MB, opens with no missing parts or broken mates): every part, all 136 screws/nuts/inserts/washers/sleeves mated, exploded view with collapse animation in build order, 12-page assembly guide PDF, HOW_TO_ASSEMBLE.md. TB-07 nose fixed (a bar blocked the URM37 sensors; old prints: cut the 5 mm top bar between the screw posts). Print pack rev2 replaces the earlier zips.
-Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (commit 21a7995, PR #22) · Drive [SolidWorks native build - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (full SolidWorks folder is laptop/repo only, too big for Drive upload)
-
-## 19 Dec 2026
-
-### Bosch test car mounts rebuilt natively in SolidWorks (CURRENT print files)
-All RR27-TB mounts rebuilt on Sd's laptop as native SolidWorks 2027 parts (feature trees, dimensions file), assembled on the Bosch car: 495 mates, 0 broken, no clash with kept Bosch parts, height 191 mm, ~2.3 kg, CoG z ~66 mm (estimated masses). The rebuild found and fixed faults in the cloud files (closed nut pockets TB-07/09/11, blocked clamp holes, TB-07 screws over nothing, TB-05 Nucleo pin clash, TB-03 Jetson clearance, TB-11/12/14 camera screws). Print only the SolidWorks STLs; TB-11/12/14 fit only each other. Corrected screw list in CHECKS.md. To measure before printing: plate slots/edge, power board holes, Nucleo pin length, Jetson model/ports, rear tower thickness, URM37 size.
-Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/solidworks/` (PR #22) · Drive [SolidWorks native build (19 Dec 2026) - CURRENT](https://drive.google.com/drive/folders/1soSu1wa5yt8HZdpV108JyqRUisKioUrW) (assemblies and 141 MB Pack and Go are repo/laptop only)
-
-### Bosch test car: open mount kit RR27-TB (2 cameras, ultrasonic, low CoG)
-New screw-on PETG mounts for the BFMC/Bosch car (no body): open 20 mm grid deck with the Jetson low and central, UPS removed, power board centred, IMU at the CoM, front + rear D435i on 20x20 posts with swap-in pitch wedges, URM37 at the nose, drill jig. Clash-checked against the team CAD. CoG 64 mm, 52.6 % front, rollover 1.18 g (mounts alone drop CoG 5 mm; second camera adds it back). Only 2 new holes, bottom plate right edge (x -34.3 and +31.7, 4.5 mm in); nothing drilled in the spine.
-Files: repo `cad/13_bosch-testbed-mounts-2026-12-19/` (STL print folder, STEP, drilling PDF, README) · Drive [Bosch test-bed open mounts RR27-TB (19 Dec 2026)](https://drive.google.com/drive/folders/1CYel0hH3LE6hkMB7KXTdI7hAcKBMTph0) (56 MB full reference STL is repo only)
-## 19 Dec 2026
-
-### Motor and ESC datasheets for both cars
-Official maker files for the Bosch car motor (Hobbywing QuicRun Fusion SE 1800 Kv), the RR27 motor (Traxxas Velineon 3500 Kv, 3351R) and the RR27 ESC (Flipsky FSESC 6.7 PRO), with a side-by-side spec table. Flag: Flipsky's own manual says the FSESC 6.7 PRO needs 14 V minimum (4S), but its product page says 8 V. Confirm with Flipsky before running it on our 3S packs. Traxxas publishes no current rating or shaft size for the Velineon, so measure the shaft.
-Files: repo `vehicle-kb/05_power-motor-control/MOTOR_ESC_DATASHEETS_2026-12-19.md` + `datasheet/` folders under RRP-031, RRP-047, RRP-128 · Drive [Datasheets - motor and ESC, both cars (19 Dec 2026)](https://drive.google.com/drive/folders/150HcOQROiq6XqKa1ygonVu3Uw4bXALuQ) (16 MB Hobbywing original is repo only)
-## 21 Dec 2026
-
-### Drawing datasheet of our previous car (BFMC 2026, team Odysiix)
-20-sheet A3 datasheet drawn straight from the team's own Fusion CAD: cover with key data, general arrangement in 4 views at 1:2 with dimensions (L 348.7, W 193.6, H 149.5, WB 231.4, track 150.3/150.9, tyre 63.8 x 34.4, ground clearance 23.7), iso and exploded views, 4 sections (also as DXF), part call-outs and height stack, a parts list of 48 part types, and a 3-view + iso sheet with sizes for every part. The original Fusion sketches can only be read inside Fusion, so a one-click export script is included.
-Files: repo `cad/01_bfmc-odysiix-original/drawing-datasheet-2026-12-21/` · Drive [BFMC car drawing datasheet (21 Dec 2026)](https://drive.google.com/drive/folders/1Jn_quqvZMKQnkG1fpUoHiieLp9HMlSjH) (PDF in 5 parts, Drive upload limit 7 MB; the single 26 MB PDF is repo only)
-## 21 Dec 2026
-
-### Fresh start: Slash 4x4 VXL Ultimate only, simulation first
-Restart on Sd's call: the Slash 4x4 VXL Ultimate (68277-4) is the only target car, BFMC is a loose reference, no printing or building for now. Sourced data for every component (Orin Nano Super, STM32 F401RE, VESC vs VXL-3s, UPS, power split, IMU, URM37, 2x D435i), an unbiased LiDAR vs stereo comparison (drop 2D LiDAR, cameras first, 3D LiDAR tested in sim until the 31 Jan gate), the chassis split (keep stock / stock + 6061 parts / new 6061 plate) and a test-then-build HPC sweep plan with gates G0-G4. New finding: the organisers' 3D simulator (f1tenth/roboracer_sim, MuJoCo/MJX) is public. Nothing runs on the HPC until Sd says go.
-Files: repo `planning/2026-12-21-slash-sim-first-plan/` · Drive [RR27 fresh start - Slash 4x4 VXL Ultimate, simulation first (21 Dec 2026)](https://docs.google.com/document/d/100x14yQQtANU6qW83r2oYXEUsty9Mr6WZLY4g_fvUeU/edit) · live doc https://claude.ai/artifact/TrURuSEwUZ7Ed7FxZok7Y9
-## 19 Dec 2026
-
-### Vehicle engineering knowledge base (screws to sockets)
-One knowledge base for the physical car: 198 items (Slash parts, electronics, connectors, wiring, fasteners, inserts, bearings, 52 printed mounts, machined/CF/laser parts, aero, tools) in 12 systems, one folder per part with PART.md, CAD (STEP/STL/3MF/SLDPRT), drawings, datasheets and preview images; master register (xlsx/csv + live Google Sheet), fastener roll-up and a gaps list. Keeps the Parts Library RRP numbering and RR27-M mount names. Found 13 needed items not on the purchase list (dowels, M3x30/M3x6/M2.5x12/M2x6, 9 mm washers, sleeves, 10x3 magnets, CF tube, 6061 stock, CF plate), ~27 thumb screws vs 16 knobs, and the M-26d/M-26e name clash.
-Files: repo [`vehicle-kb/`](vehicle-kb/) (PR #21) · Drive [00 RR27 Vehicle KB - START HERE](https://docs.google.com/document/d/1KunlchwvAw6tGZEQCAQ1RU9L1HIZU6Dv_t-eIYPLEyM), [05_VEHICLE_KB](https://drive.google.com/drive/folders/1uRRZxJ53XXj7cvBizqdcgoEVMN-4MgrH), [Master register sheet](https://docs.google.com/spreadsheets/d/11OQ8Xg24mgri-FdQSPtSCAfmAtUi1rVGfit16y_nFf0)
 
 ## 13 Dec 2026
 

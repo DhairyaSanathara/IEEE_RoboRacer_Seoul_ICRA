@@ -31,6 +31,9 @@ This repo holds everything for our IEEE RoboRacer (formerly F1TENTH) entry at IC
 | [`knowledge-base/`](knowledge-base/) | Research for the 12 Dec 2026 planning meeting |
 | [`planning/`](planning/) | Master plan, planning session, voice-note plan, strategy |
 | [`media/`](media/) | Simulation videos and car photos |
+| [`vehicle-kb/`](vehicle-kb/) | Every car part, screws to sockets |
+| [`project-files/`](project-files/) | Raw full copy of the shared cloud folder (22 Dec 2026) |
+| [`CLAUDE.md`](CLAUDE.md) | Context for Claude Code: current goal, rules, where things are |
 
 ## Rules for this repo
 - **Big files use Git LFS** (STL, STEP, DWG, DXF, F3Z, PDF, ZIP, MP4, images). Run `git lfs install` once before cloning. See `.gitattributes`.
@@ -40,6 +43,8 @@ This repo holds everything for our IEEE RoboRacer (formerly F1TENTH) entry at IC
 - Never overwrite a teammate's working copy: pull first, then commit.
 
 ## Clone
+Windows: run [`tools/setup-windows.ps1`](tools/setup-windows.ps1) (clones to `C:\Users\<you>\roboracer`).
+
 ```bash
 sudo apt install git-lfs    # once
 git lfs install             # once
