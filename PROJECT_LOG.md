@@ -28,6 +28,13 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 23 Dec 2026
+
+### Team OdyssiX `mechanical` repo documented; cone (cylinder) colours confirmed
+Read all 4 branches of the team org repo (read-only, nothing changed there): main = BST1 track (Dhairya owns it, banking CAD first), b26v1 = the race car on the Reely FS53113CE chassis (231 parts, FEA SF 9.3, 4 calliper checks before driving), b26v0 archived, b23 chassis study.
+Cones: blue = left boundary, yellow = right, orange = start/finish + braking, matte paint (main `track/bst1/README.md` lines 40-43, 93). The cylinder is only the sim proxy; real cones are tapered.
+Files: repo `docs/odyssix-org/2026-12-23-mechanical-repo-guide.md` · Drive [Team OdyssiX mechanical repo - full guide](https://docs.google.com/document/d/190POwyqZcWo1OSuuk5uBNXVh4AbMlU2fzxbRFjGui5E/edit)
+
 ## 22 Dec 2026
 
 ### Everything put on GitHub; repo ready to use from a terminal
