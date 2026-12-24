@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 24 Dec 2026
+
+### LinkedIn post announcing the team for IEEE RoboRacer at ICRA 2027
+Post text with tags and hashtags plus a 6-slide carousel (cover, what RoboRacer is, race format, inside the car, simulation first, team). Facts checked on the ICRA 2027 race site. Not posted: Sd posts it.
+Files: repo `docs/linkedin/2026-12-24-roboracer-announcement/` · Drive [carousel PDF](https://drive.google.com/file/d/1Eh-l_QKwFK5eIBF1grXN6ougQIXIaMHm/view), [post text](https://docs.google.com/document/d/120x1T_RyYlVXW5YEztBSacu_YInX6n4F4wRQH1G4wbU/edit)
+
 ## 22 Dec 2026
 
 ### Everything put on GitHub; repo ready to use from a terminal

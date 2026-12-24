@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DejaVu Sans",Arial,sans-serif;background:#111}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0d1b2a;color:#fff;padding:80px 72px;page-break-after:always}
+.tag{display:inline-block;background:#e63946;color:#fff;font-weight:700;font-size:26px;letter-spacing:2px;padding:10px 22px;border-radius:6px}
+h1{font-size:88px;line-height:1.02;margin:34px 0 18px;font-weight:800}
+h2{font-size:64px;line-height:1.08;margin:28px 0 30px;font-weight:800}
+.sub{font-size:34px;color:#a9c4de;line-height:1.35}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:#7f9bb6;border-top:2px solid #24425f;padding-top:20px}
+.img{background:#c4c9d4;border-radius:18px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.img img{width:100%;display:block}
+.card{background:#14283d;border-left:8px solid #e63946;border-radius:10px;padding:26px 30px;margin-bottom:22px}
+.card b{display:block;font-size:34px;margin-bottom:8px}
+.card span{font-size:27px;color:#c9d9e8;line-height:1.35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.big{font-size:70px;font-weight:800;color:#ffb703}
+.small{font-size:26px;color:#c9d9e8}
+.box{background:#14283d;border-radius:12px;padding:26px}
+.step{display:flex;gap:26px;align-items:flex-start;margin-bottom:26px}
+.num{flex:0 0 74px;height:74px;border-radius:50%;background:#e63946;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step div b{font-size:34px;display:block;margin-bottom:6px}
+.step div span{font-size:27px;color:#c9d9e8;line-height:1.35}
+.note{font-size:22px;color:#7f9bb6;margin-top:14px;line-height:1.35}
+ul{margin-left:34px} li{font-size:29px;line-height:1.45;color:#dbe7f2;margin-bottom:10px}
+</style></head><body>
+
+<!-- 1 cover -->
+<div class="s">
+  <span class="tag">TEAM ODYSSIX · ROAD TO SEOUL 2027</span>
+  <h1>Building an autonomous race car from scratch</h1>
+  <div class="sub">IEEE RoboRacer Autonomous Racing Competition at ICRA 2027 · COEX, Seoul · 24–28 May 2027</div>
+  <div class="img" style="margin-top:54px;height:640px"><img src="on.png" style="width:100%"></div>
+  <div class="foot"><span>1/10-scale · no driver · no remote</span><span>1 / 6</span></div>
+</div>
+
+<!-- 2 what is roboracer -->
+<div class="s">
+  <span class="tag">THE COMPETITION</span>
+  <h2>What is RoboRacer?</h2>
+  <div class="sub" style="margin-bottom:40px">An international race series where university teams build and program 1/10-scale cars that race completely on their own. It was called F1TENTH until recently and has run since 2016.</div>
+  <div class="grid">
+    <div class="box"><div class="big">1:10</div><div class="small">scale race cars, built and programmed by each team</div></div>
+    <div class="box"><div class="big">0</div><div class="small">human drivers. The car sees, plans and drives by itself</div></div>
+    <div class="box"><div class="big">32nd</div><div class="small">edition of the race, held at IEEE ICRA 2027</div></div>
+    <div class="box"><div class="big">2016</div><div class="small">first race. Open-source car, course and software</div></div>
+  </div>
+  <div class="card" style="margin-top:34px"><b>Where and when</b><span>IEEE International Conference on Robotics and Automation (ICRA 2027), COEX Convention &amp; Exhibition Center, Seoul, South Korea, 24–28 May 2027.</span></div>
+  <div class="foot"><span>roboracer.ai</span><span>2 / 6</span></div>
+</div>
+
+<!-- 3 race format -->
+<div class="s">
+  <span class="tag">RACE FORMAT</span>
+  <h2>How the race works</h2>
+  <div class="step"><div class="num">1</div><div><b>Build</b><span>Each team brings its own 1/10-scale car inside the size and weight limits: about 51–63 cm long, 27–33 cm wide, up to 40 cm tall and 5 kg (draft rules).</span></div></div>
+  <div class="step"><div class="num">2</div><div><b>Practice on the real track</b><span>Teams map the venue track and tune their software on site.</span></div></div>
+  <div class="step"><div class="num">3</div><div><b>Time trial</b><span>The car races alone against the clock to qualify. Fast laps count, and so do clean laps in a row.</span></div></div>
+  <div class="step"><div class="num">4</div><div><b>Race day</b><span>Several cars race together on the same track and must overtake safely, fully autonomously.</span></div></div>
+  <div class="card" style="margin-top:20px"><b>The hard part</b><span>Perception, planning and control at racing speed, on a car that has to survive crashes, bumps and a long trip to Seoul.</span></div>
+  <div class="foot"><span>Rules: ICRA 2027 race site (draft, subject to change)</span><span>3 / 6</span></div>
+</div>
+
+<!-- 4 inside the car -->
+<div class="s">
+  <span class="tag">MY ROLE · MECHANICAL</span>
+  <h2>Inside the car</h2>
+  <div class="img" style="height:560px"><img src="off.png"></div>
+  <ul style="margin-top:36px">
+    <li>Chassis, suspension and drivetrain layout in CAD</li>
+    <li>Mounts for the cameras, compute and electronics</li>
+    <li>Low centre of gravity and crash protection</li>
+    <li>Strength checks before anything gets built</li>
+  </ul>
+  <div class="note">Concept render, body off. The design is still changing.</div>
+  <div class="foot"><span>Team OdyssiX · Mechanical</span><span>4 / 6</span></div>
+</div>
+
+<!-- 5 simulation first -->
+<div class="s">
+  <span class="tag">SIMULATION FIRST</span>
+  <h2>Test it in simulation before we build it</h2>
+  <div class="img" style="background:#fff;height:620px"><img src="sim.png" style="width:92%"></div>
+  <div class="sub" style="margin-top:34px">Our race software driving a test track in simulation. The colour shows speed along the racing line. Every design idea is tested virtually first, then on a lab track, then on the real car.</div>
+  <div class="foot"><span>Simulate → test → build</span><span>5 / 6</span></div>
+</div>
+
+<!-- 6 team -->
+<div class="s">
+  <span class="tag">THE TEAM</span>
+  <h2>Team OdyssiX</h2>
+  <div class="sub" style="margin-bottom:34px">A student team from Ahmedabad University working toward the IEEE RoboRacer race at ICRA 2027.</div>
+  <div class="card"><b>Mechanical</b><span>Chassis, suspension, CAD and the test track</span></div>
+  <div class="card"><b>Electronics</b><span>Power, wiring and the boards that run the car</span></div>
+  <div class="card"><b>Perception &amp; software</b><span>Cameras, mapping, planning and control</span></div>
+  <div class="card"><b>Testing</b><span>Simulation, lab runs and making it reliable</span></div>
+  <div class="sub" style="margin-top:40px;color:#ffb703;font-weight:700">Follow along as the car comes together.</div>
+  <div class="foot"><span>#RoboRacer #ICRA2027 #TeamOdyssiX</span><span>6 / 6</span></div>
+</div>
+</body></html>
