@@ -8,9 +8,9 @@ Team OdyssiX from @Ahmedabad University is preparing for the IEEE RoboRacer Auto
 
 As the Vehicle Engineer on the team, this past month I've been working on:
 🔩 Chassis design and CAD modelling in Fusion 360 and SolidWorks
-🧪 Material selection for the car: PETG and TPU for 3D-printed parts, 6061 aluminium where stiffness matters
+🧪 Material studies for the chassis: comparing aluminium (6061, 7075) and carbon fibre, plus PETG and TPU for the 3D-printed parts
 🖨️ Design for 3D printing: print orientation, wall thickness and infill chosen for strength, not just looks
-📊 Strength checks under crash, bump and cornering loads before anything gets made
+📊 Strength and vibration checks under crash, landing and cornering loads before anything gets made
 
 It's been a month of a lot of CAD, a lot of redesigns and a lot of learning, and there's much more to come before May.
 
