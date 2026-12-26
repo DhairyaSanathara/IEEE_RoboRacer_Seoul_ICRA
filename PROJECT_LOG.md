@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 26 Dec 2026
 
+### Final car (b26v1) pictures from the team's mechanical repo
+Samarth's b26v1 renders (branch b26v1, commit 5ff3d63, 25 Dec, round 5) captured in 4 views: front-left, rear-right, top, left side. 3D model is `cad/neutral/b26v1_car.glb` there.
+Files: repo `docs/odyssix-org/b26v1-renders-2026-12-25/` · Drive [OdyssiX b26v1 final car renders](https://drive.google.com/drive/folders/1FOWhm0HOjQMPmqGPEhiI3fQagFxvqemn)
+
 ### IMU dimensions from the team's mechanical repo (answer)
 BNO085 (Adafruit 4754) on b26v1 (commit 5ff3d63): board "about 23 x 18 mm" (`docs/B26V1_PARTS.md` L103), M2 holes 17.78 x 20.32 mm, dia 2.5 (`b26v1/FASTENERS.md` L115), PCB 1.6 mm, 2.5 g, printed support 31 x 31 x 7.5 mm. Board size conflicts with the hole pattern (23 Dec version said 25.4 x 22.9 mm): calliper the board.
 Files: chat answer only (thread "Document the team's mechanical repo")
