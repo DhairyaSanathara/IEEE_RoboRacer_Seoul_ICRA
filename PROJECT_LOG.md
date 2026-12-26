@@ -28,6 +28,23 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 26 Dec 2026
+
+### Final car (b26v1) pictures from the team's mechanical repo
+Samarth's b26v1 renders (branch b26v1, commit 5ff3d63, 25 Dec, round 5) captured in 4 views: front-left, rear-right, top, left side. 3D model is `cad/neutral/b26v1_car.glb` there.
+Files: repo `docs/odyssix-org/b26v1-renders-2026-12-25/` · Drive [OdyssiX b26v1 final car renders](https://drive.google.com/drive/folders/1FOWhm0HOjQMPmqGPEhiI3fQagFxvqemn)
+
+### IMU dimensions from the team's mechanical repo (answer)
+BNO085 (Adafruit 4754) on b26v1 (commit 5ff3d63): board "about 23 x 18 mm" (`docs/B26V1_PARTS.md` L103), M2 holes 17.78 x 20.32 mm, dia 2.5 (`b26v1/FASTENERS.md` L115), PCB 1.6 mm, 2.5 g, printed support 31 x 31 x 7.5 mm. Board size conflicts with the hole pattern (23 Dec version said 25.4 x 22.9 mm): calliper the board.
+Files: chat answer only (thread "Document the team's mechanical repo")
+
+## 23 Dec 2026
+
+### Team OdyssiX `mechanical` repo documented; cone (cylinder) colours confirmed
+Read all 4 branches of the team org repo (read-only, nothing changed there): main = BST1 track (Dhairya owns it, banking CAD first), b26v1 = the race car on the Reely FS53113CE chassis (231 parts, FEA SF 9.3, 4 calliper checks before driving), b26v0 archived, b23 chassis study.
+Cones: blue = left boundary, yellow = right, orange = start/finish + braking, matte paint (main `track/bst1/README.md` lines 40-43, 93). The cylinder is only the sim proxy; real cones are tapered.
+Files: repo `docs/odyssix-org/2026-12-23-mechanical-repo-guide.md` · Drive [Team OdyssiX mechanical repo - full guide](https://docs.google.com/document/d/190POwyqZcWo1OSuuk5uBNXVh4AbMlU2fzxbRFjGui5E/edit)
+
 ## 22 Dec 2026
 
 ### Everything put on GitHub; repo ready to use from a terminal
