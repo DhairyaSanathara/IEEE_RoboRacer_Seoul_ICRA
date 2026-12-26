@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 27 Dec 2026
+
+### Best rule-legal car to buy now: Traxxas Slash 4x4 VX3 68454-4
+Checked the live rules and stock. Pick: Slash 4x4 Brushless VX3 68454-4 (568 x 296 mm, 2.64 kg, the current Slash 4x4; the VXL 68386-4 is discontinued). In stock at Wheelspin UK (£439); India stores out of stock (Cinerigs ₹59,000 OOS), desertcart.in ~₹82k with customs. Needs a soft bumper and a ~87 A motor current cap (or Velineon 3500). Team's b26v1 Reely base (420 x 195 mm) fails the size rule. Runner-up: Slash Ultimate 68277-4 if a seller confirms stock.
+Files: repo `planning/purchasing/best-car-to-buy-2026-12-26/README.md`, Drive (see link in the Drive log)
+
 ## 22 Dec 2026
 
 ### Everything put on GitHub; repo ready to use from a terminal
