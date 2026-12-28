@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 28 Dec 2026
+
+### What "A" and "B" mean in the team's mechanical repo (answer)
+They are two G-code versions of every b26v1 printed part: A = CAD hole sizes, B = every hole +0.10 mm (b26v1 `b26v1/print/README.md` L24, L197). Print the fit coupon to pick per printer; print both, fit the better, keep the other as spare.
+Files: chat answer only (thread "Document the team's mechanical repo")
+
 ## 26 Dec 2026
 
 ### Final car (b26v1) pictures from the team's mechanical repo
