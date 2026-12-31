@@ -18,5 +18,6 @@ Numbered in the order the work happened. Each folder has its own README. Older R
 | `12_PRINT_NOW_17_Dec_2026/` | **Print these now**: 16 STLs, 4 STEPs, print settings, IMU script | **Current print list** | `PRINT_NOW_17_Dec_2026/` |
 | `13_imu-laser-base-2026-12-17/` | Laser-cut acrylic IMU base on the 19 mm bracket: DXFs, drawing, STEP | Current; cut the test coupon first | `imu-laser-base-2026-12-17/` |
 | `14_bfmc-car-mounts-print-2026-12-17/` | Printed mounts of the old BFMC car as STLs | Reference / reprint | `BFMC_car_mounts_all.zip` |
+| `15_rst-banked-corner-mdf-2026-12-31/` | Banked corner kit for the r-series track: 15° press-fit laser-cut MDF modules (180° hairpin or 90° corner), DXF sheets, 3D, build manual | **Current** (31 Dec 2026); cut the test sheet first | (new) |
 
 Zip bundles that only repeated a folder's own files were left out (they are in Drive).
