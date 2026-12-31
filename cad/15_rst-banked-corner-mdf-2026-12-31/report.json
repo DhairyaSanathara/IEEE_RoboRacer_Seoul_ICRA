@@ -496,9 +496,10 @@
      "TEST-POCKET",
      "TEST-KNOB-M",
      "TEST-STRIP",
-     "TEST-KNOB-F"
+     "TEST-KNOB-F",
+     "TEST-KEY"
     ],
-    "cut_m": 2.4,
+    "cut_m": 2.58,
     "engrave_m": 0.36,
     "fill": 0.103
    }
@@ -2068,7 +2069,7 @@
   },
   {
    "id": "TEST-KEY",
-   "module": "joint",
+   "module": "test",
    "kind": "test",
    "note": "bow-tie key across a module joint",
    "size_mm": [

@@ -61,6 +61,7 @@ def coupon_parts():
     kp = PT.key_part()
     kp.id = "TEST-KEY"
     kp.kind = "test"
+    kp.module = "test"     # so it is nested on the fit-test sheet with its pocket
     out.append(kp)
     kk = P.KEY
     pocket = Polygon([(-kk["end"] / 2, -kk["half_len"]), (kk["end"] / 2, -kk["half_len"]), (kk["neck"] / 2, 0.0),

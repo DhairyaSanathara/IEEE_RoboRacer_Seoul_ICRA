@@ -30,6 +30,10 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## 31 Dec 2026
 
+### Banked corner kit: step-by-step cut file
+One zip with every DXF numbered in build order plus a 19-page guide (what to cut, what comes off each sheet, what to build and check next): fit test, keys, a drivable 90° corner after 36 cuts, then 6 C modules for the 180° (84 cuts in all). Also fixed the fit-test sheet, which was missing the test bow-tie key.
+Files: repo `cad/15_rst-banked-corner-mdf-2026-12-31/step_by_step/` · Drive [Banked corner kit (RST, laser-cut MDF) 31 Dec 2026](https://drive.google.com/drive/folders/1Plnz5-MDA--aSACW23e9AI09Or8xoqB3)
+
 ### Banked corner kit for the r-series track: laser-cut MDF, press-fit, cut files + build manual
 180° banked hairpin (or 90° corner) for the stock Traxxas Slash r0, as 15° press-fit modules of 6 mm MDF: 12° bank, 0.98 m deck, lane R 1.70 m, 45° half-cosine entry/exit ramps (no crease anywhere), 50 mm guard wall. Full 180° set = 73 sheets of 600 × 400, 22 dowels, 33 keys, 8 printed lead-in ramps, 52 kg. Checked in 3D (only the designed press fits overlap) and with the r0 car driven through (clearance ≥ 18 mm, warp ≤ 21 mm). No new track drawing exists yet (org + Drive checked), so it is a stand-alone corner for now.
 Files: repo `cad/15_rst-banked-corner-mdf-2026-12-31/` (DXF sheets, parts, 3D, drawings, `MANUAL.md`, source) · Drive [Banked corner kit (RST, laser-cut MDF) 31 Dec 2026](https://drive.google.com/drive/folders/1Plnz5-MDA--aSACW23e9AI09Or8xoqB3) · [build manual (Claude Doc)](https://claude.ai/artifact/RBwSy7EUnTwBZuMHmcqiDt)

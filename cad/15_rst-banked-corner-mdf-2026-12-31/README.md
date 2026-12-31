@@ -7,6 +7,11 @@ bow-tie keys and 8 mm dowels.
 **Build manual:** [MANUAL.md](MANUAL.md) (also as [PDF](MANUAL_banked_corner_kit.pdf); editable Claude Doc:
 https://claude.ai/artifact/RBwSy7EUnTwBZuMHmcqiDt).
 
+**Cut it step by step:** [step_by_step/](step_by_step/) has one zip with every DXF numbered in build order
+(STEP01 fit test, STEP02 keys, STEP03-08 a drivable 90° corner, STEP09 six C modules, STEP10 lay out the 180°)
+and a 19-page guide PDF: what to cut, what comes off each sheet, what to build and check before the next step.
+84 cuts in all (36 for the 90° corner). Regenerate with `python source/stepkit.py <build output>`.
+
 ![180° hairpin](renders/01_hairpin_180.png)
 
 ## Key numbers
@@ -27,6 +32,7 @@ https://claude.ai/artifact/RBwSy7EUnTwBZuMHmcqiDt).
 
 | Path | What |
 | --- | --- |
+| `step_by_step/` | ordered cut kit (zip) + step-by-step guide PDF |
 | `dxf_sheets/HAIRPIN_180_ALL/` | 73 nested sheets: one complete 180° hairpin incl. keys (cheapest) |
 | `dxf_sheets/T1`, `T2`, `T3`, `C`, `KEYS`, `00_TEST` | per-module sets (4/6/7/8 sheets), keys sheet, fit-test sheet |
 | `dxf_parts/<module>/` | every part alone |

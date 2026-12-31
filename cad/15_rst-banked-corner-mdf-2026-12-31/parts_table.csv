@@ -55,5 +55,5 @@ TEST-SLOTS,test,test,,210.0,78.0,145.1,65.0,1.24
 TEST-STRIP,test,test,,90.0,20.0,18.0,8.0,0.22
 TEST-KNOB-M,test,test,,56.0,50.0,18.9,9.0,0.214
 TEST-KNOB-F,test,test,,50.0,40.0,16.1,7.0,0.234
-TEST-KEY,joint,test,bow-tie key across a module joint,56.0,30.0,12.9,6.0,0.175
+TEST-KEY,test,test,bow-tie key across a module joint,56.0,30.0,12.9,6.0,0.175
 TEST-POCKET,test,test,,90.0,70.0,50.1,23.0,0.495
