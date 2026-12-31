@@ -28,6 +28,12 @@ Repo base: https://github.com/DhairyaSanathara/IEEE_RoboRacer_Seoul_ICRA (links 
 
 ## Log
 
+## 31 Dec 2026
+
+### Presentation prep: physics of our cars and lab tracks
+Prep notes for Sd's talk on the vehicle physics and lab tracks: key numbers, first-principles formulas, 50 likely questions with answers, track ideas. Built from the team org repos (read-only), so the doc stays in Drive only while this repo is public.
+Files: Drive [Presentation prep - b-series and r-series physics, BST and RST tracks](https://docs.google.com/document/d/11ubsAPKqDalV3bci4icrSrfuBUzGZII3nt_3wPer8eE/edit)
+
 ## 22 Dec 2026
 
 ### Everything put on GitHub; repo ready to use from a terminal
