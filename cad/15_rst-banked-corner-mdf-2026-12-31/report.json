@@ -1,0 +1,2570 @@
+{
+ "generated": "2026-12-31 10:34",
+ "params": {
+  "CARS": {
+   "r0": {
+    "wheelbase": 324.0,
+    "track": 252.8,
+    "width": 296.0,
+    "length": 568.0,
+    "lowest": 24.0,
+    "floor": 47.0,
+    "mass": 2.65,
+    "tyre_d": 109.2,
+    "r_min": 960.0,
+    "mu_lat": 0.786,
+    "roll_k_f": 11.6,
+    "roll_k_r": 12.2,
+    "cog_h": 63.7
+   },
+   "b26": {
+    "wheelbase": 260.0,
+    "track": 167.5,
+    "width": 194.0,
+    "length": 375.0,
+    "lowest": 10.0,
+    "floor": 10.0,
+    "mass": 2.335,
+    "tyre_d": 60.0,
+    "r_min": 454.0,
+    "mu_lat": 0.79,
+    "roll_k_f": null,
+    "roll_k_r": null,
+    "cog_h": 49.8
+   }
+  },
+  "COUNT_180": {
+   "T1": 2,
+   "T2": 2,
+   "T3": 2,
+   "C": 6
+  },
+  "COUNT_90": {
+   "T1": 2,
+   "T2": 2,
+   "T3": 2,
+   "C": 0
+  },
+  "DECK_BANDS": [
+   1540.0,
+   1870.0
+  ],
+  "DECK_EDGE_GAP": 0.5,
+  "DECK_MORTISE_LEN_CLR": 0.6,
+  "DEG": 0.017453292519943295,
+  "DOWEL_D": 8.0,
+  "DOWEL_HOLE": 7.9,
+  "DOWEL_LEN": 20.0,
+  "DOWEL_U": [
+   1580.0,
+   2060.0
+  ],
+  "E_MDF": 3500.0,
+  "FIT_DECK": 0.1,
+  "FIT_HALFLAP": -0.05,
+  "FIT_TENON": 0.05,
+  "HAIRPIN": [
+   "T1",
+   "T2",
+   "T3",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "T3'",
+   "T2'",
+   "T1'"
+  ],
+  "H_MIN_RIB": 8.0,
+  "H_MIN_STR": 14.0,
+  "H_TENON_MIN": 24.0,
+  "KERF": 0.15,
+  "KEY": {
+   "neck": 16.0,
+   "end": 30.0,
+   "half_len": 28.0
+  },
+  "KEY_R": [
+   1420.0,
+   1705.0,
+   2005.0
+  ],
+  "KNOB": {
+   "neck": 12.0,
+   "neck_len": 8.0,
+   "head_r": 10.0
+  },
+  "KNOB_PHI": [
+   3.75,
+   11.25
+  ],
+  "MAX_PART": [
+   590.0,
+   390.0
+  ],
+  "MODULES": {
+   "T1": [
+    0.0,
+    3.0
+   ],
+   "T2": [
+    3.0,
+    9.0
+   ],
+   "T3": [
+    9.0,
+    12.0
+   ],
+   "C": [
+    12.0,
+    12.0
+   ]
+  },
+  "MODULE_DEG": 15.0,
+  "MODULE_ORDER": [
+   "T1",
+   "T2",
+   "T3",
+   "C"
+  ],
+  "MODULE_PHI0": {
+   "T1": 0.0,
+   "T2": 15.0,
+   "T3": 30.0,
+   "C": 45.0
+  },
+  "MOR_MDF": 30.0,
+  "PART_GAP": 3.0,
+  "RAMP": "cosine",
+  "RHO_MDF": 7.5e-07,
+  "RIB_DEG": [
+   0.0,
+   7.5,
+   15.0
+  ],
+  "RULE_MAX_MASS": 5.0,
+  "R_I": 1210.0,
+  "R_O": 2190.0,
+  "SHEET": [
+   600.0,
+   400.0
+  ],
+  "SHEET_MARGIN": 5.0,
+  "SLOT_TRIM": 0.0,
+  "STRINGER_D": [
+   1450.0,
+   1705.0,
+   1960.0,
+   2140.0
+  ],
+  "T": 6.0,
+  "TAB_H": 5.6,
+  "TAB_KEEPOUT": 22.0,
+  "TAB_LEN": 30.0,
+  "TAB_U": [
+   1360.0,
+   1480.0,
+   1620.0,
+   1790.0,
+   1930.0,
+   2080.0
+  ],
+  "THETA_MAX": 12.0,
+  "TRANS_DEG": 45.0,
+  "WALL_TAB_FRAC": [
+   [
+    0.18,
+    0.4
+   ],
+   [
+    0.6,
+    0.82
+   ]
+  ],
+  "WALL_UP": 50.0
+ },
+ "sheets": {
+  "T1": [
+   {
+    "sheet": "T1_sheet01of04",
+    "parts": [
+     "T1-D3",
+     "T1-R2B",
+     "T1-S4",
+     "T1-S3"
+    ],
+    "cut_m": 4.11,
+    "engrave_m": 0.32,
+    "fill": 0.792
+   },
+   {
+    "sheet": "T1_sheet02of04",
+    "parts": [
+     "T1-D2",
+     "T1-R1"
+    ],
+    "cut_m": 2.67,
+    "engrave_m": 0.14,
+    "fill": 0.628
+   },
+   {
+    "sheet": "T1_sheet03of04",
+    "parts": [
+     "T1-D1"
+    ],
+    "cut_m": 1.56,
+    "engrave_m": 0.09,
+    "fill": 0.496
+   },
+   {
+    "sheet": "T1_sheet04of04",
+    "parts": [
+     "T1-W",
+     "T1-R2A"
+    ],
+    "cut_m": 2.37,
+    "engrave_m": 0.13,
+    "fill": 0.212
+   }
+  ],
+  "T2": [
+   {
+    "sheet": "T2_sheet01of06",
+    "parts": [
+     "T2-D3",
+     "T2-R0B"
+    ],
+    "cut_m": 3.21,
+    "engrave_m": 0.22,
+    "fill": 0.743
+   },
+   {
+    "sheet": "T2_sheet02of06",
+    "parts": [
+     "T2-D2",
+     "T2-R1B"
+    ],
+    "cut_m": 3.27,
+    "engrave_m": 0.2,
+    "fill": 0.733
+   },
+   {
+    "sheet": "T2_sheet03of06",
+    "parts": [
+     "T2-D1",
+     "T2-S1"
+    ],
+    "cut_m": 2.61,
+    "engrave_m": 0.16,
+    "fill": 0.532
+   },
+   {
+    "sheet": "T2_sheet04of06",
+    "parts": [
+     "T2-W",
+     "T2-S4",
+     "T2-S2"
+    ],
+    "cut_m": 4.12,
+    "engrave_m": 0.21,
+    "fill": 0.694
+   },
+   {
+    "sheet": "T2_sheet05of06",
+    "parts": [
+     "T2-R2B",
+     "T2-S3",
+     "T2-R2A",
+     "T2-R0A"
+    ],
+    "cut_m": 5.15,
+    "engrave_m": 0.35,
+    "fill": 0.518
+   },
+   {
+    "sheet": "T2_sheet06of06",
+    "parts": [
+     "T2-R1A"
+    ],
+    "cut_m": 1.32,
+    "engrave_m": 0.09,
+    "fill": 0.08
+   }
+  ],
+  "T3": [
+   {
+    "sheet": "T3_sheet01of07",
+    "parts": [
+     "T3-D3",
+     "T3-S1"
+    ],
+    "cut_m": 3.07,
+    "engrave_m": 0.17,
+    "fill": 0.752
+   },
+   {
+    "sheet": "T3_sheet02of07",
+    "parts": [
+     "T3-D2"
+    ],
+    "cut_m": 2.13,
+    "engrave_m": 0.11,
+    "fill": 0.617
+   },
+   {
+    "sheet": "T3_sheet03of07",
+    "parts": [
+     "T3-W",
+     "T3-S2"
+    ],
+    "cut_m": 3.05,
+    "engrave_m": 0.14,
+    "fill": 0.75
+   },
+   {
+    "sheet": "T3_sheet04of07",
+    "parts": [
+     "T3-D1",
+     "T3-R1B"
+    ],
+    "cut_m": 3.27,
+    "engrave_m": 0.19,
+    "fill": 0.727
+   },
+   {
+    "sheet": "T3_sheet05of07",
+    "parts": [
+     "T3-S4",
+     "T3-S3"
+    ],
+    "cut_m": 3.13,
+    "engrave_m": 0.14,
+    "fill": 0.723
+   },
+   {
+    "sheet": "T3_sheet06of07",
+    "parts": [
+     "T3-R2B",
+     "T3-R0B"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.22,
+    "fill": 0.456
+   },
+   {
+    "sheet": "T3_sheet07of07",
+    "parts": [
+     "T3-R2A",
+     "T3-R1A",
+     "T3-R0A"
+    ],
+    "cut_m": 4.55,
+    "engrave_m": 0.3,
+    "fill": 0.435
+   }
+  ],
+  "C": [
+   {
+    "sheet": "C_sheet01of08",
+    "parts": [
+     "C-D3",
+     "C-S1"
+    ],
+    "cut_m": 3.08,
+    "engrave_m": 0.13,
+    "fill": 0.758
+   },
+   {
+    "sheet": "C_sheet02of08",
+    "parts": [
+     "C-D2"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.08,
+    "fill": 0.617
+   },
+   {
+    "sheet": "C_sheet03of08",
+    "parts": [
+     "C-W",
+     "C-S2"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "C_sheet04of08",
+    "parts": [
+     "C-D1",
+     "C-R1B"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "C_sheet05of08",
+    "parts": [
+     "C-S4",
+     "C-S3"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "C_sheet06of08",
+    "parts": [
+     "C-R0B",
+     "C-R1A"
+    ],
+    "cut_m": 3.08,
+    "engrave_m": 0.18,
+    "fill": 0.424
+   },
+   {
+    "sheet": "C_sheet07of08",
+    "parts": [
+     "C-R2B",
+     "C-R2A"
+    ],
+    "cut_m": 3.09,
+    "engrave_m": 0.17,
+    "fill": 0.424
+   },
+   {
+    "sheet": "C_sheet08of08",
+    "parts": [
+     "C-R0A"
+    ],
+    "cut_m": 1.56,
+    "engrave_m": 0.1,
+    "fill": 0.163
+   }
+  ],
+  "KEYS": [
+   {
+    "sheet": "KEYS_sheet01of01",
+    "parts": [
+     "K#1",
+     "K#2",
+     "K#3",
+     "K#4",
+     "K#5",
+     "K#6",
+     "K#7",
+     "K#8",
+     "K#9",
+     "K#10",
+     "K#11",
+     "K#12",
+     "K#13",
+     "K#14",
+     "K#15",
+     "K#16",
+     "K#17",
+     "K#18",
+     "K#19",
+     "K#20",
+     "K#21",
+     "K#22",
+     "K#23",
+     "K#24",
+     "K#25",
+     "K#26",
+     "K#27",
+     "K#28",
+     "K#29",
+     "K#30",
+     "K#31",
+     "K#32",
+     "K#33"
+    ],
+    "cut_m": 5.81,
+    "engrave_m": 0.52,
+    "fill": 0.177
+   }
+  ],
+  "00_TEST": [
+   {
+    "sheet": "00_TEST_sheet01of01",
+    "parts": [
+     "TEST-SLOTS",
+     "TEST-POCKET",
+     "TEST-KNOB-M",
+     "TEST-STRIP",
+     "TEST-KNOB-F",
+     "TEST-KEY"
+    ],
+    "cut_m": 2.58,
+    "engrave_m": 0.36,
+    "fill": 0.103
+   }
+  ],
+  "HAIRPIN_180_ALL": [
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet01of73",
+    "parts": [
+     "T3-D3#1",
+     "C-S1#1",
+     "T1-S3#1",
+     "K#1",
+     "K#2",
+     "K#3",
+     "K#4",
+     "K#5",
+     "K#6",
+     "K#7"
+    ],
+    "cut_m": 4.81,
+    "engrave_m": 0.33,
+    "fill": 0.82
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet02of73",
+    "parts": [
+     "T3-D3#2",
+     "C-S1#2",
+     "T1-S3#2",
+     "K#8",
+     "K#9",
+     "K#10",
+     "K#11",
+     "K#12",
+     "K#13",
+     "K#14"
+    ],
+    "cut_m": 4.81,
+    "engrave_m": 0.33,
+    "fill": 0.82
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet03of73",
+    "parts": [
+     "C-D3#1",
+     "C-S1#3",
+     "T1-S4#1",
+     "K#15",
+     "K#16",
+     "K#17",
+     "K#18",
+     "K#19",
+     "K#20"
+    ],
+    "cut_m": 4.74,
+    "engrave_m": 0.29,
+    "fill": 0.824
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet04of73",
+    "parts": [
+     "C-D3#2",
+     "C-S1#4",
+     "T1-S4#2",
+     "K#21",
+     "K#22",
+     "K#23",
+     "K#24",
+     "K#25",
+     "K#26"
+    ],
+    "cut_m": 4.74,
+    "engrave_m": 0.29,
+    "fill": 0.824
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet05of73",
+    "parts": [
+     "C-D3#3",
+     "C-S1#5",
+     "K#27",
+     "K#28",
+     "K#29",
+     "K#30",
+     "K#31",
+     "K#32",
+     "K#33"
+    ],
+    "cut_m": 4.31,
+    "engrave_m": 0.24,
+    "fill": 0.796
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet06of73",
+    "parts": [
+     "C-D3#4",
+     "C-S1#6"
+    ],
+    "cut_m": 3.08,
+    "engrave_m": 0.13,
+    "fill": 0.758
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet07of73",
+    "parts": [
+     "C-D3#5",
+     "T3-S1#1"
+    ],
+    "cut_m": 3.07,
+    "engrave_m": 0.14,
+    "fill": 0.751
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet08of73",
+    "parts": [
+     "C-D3#6",
+     "T3-S1#2"
+    ],
+    "cut_m": 3.07,
+    "engrave_m": 0.14,
+    "fill": 0.751
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet09of73",
+    "parts": [
+     "T2-D3#1",
+     "T2-R0B#1"
+    ],
+    "cut_m": 3.21,
+    "engrave_m": 0.22,
+    "fill": 0.743
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet10of73",
+    "parts": [
+     "T2-D3#2",
+     "T2-R0B#2"
+    ],
+    "cut_m": 3.21,
+    "engrave_m": 0.22,
+    "fill": 0.743
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet11of73",
+    "parts": [
+     "T1-D3#1",
+     "T1-R2B#1"
+    ],
+    "cut_m": 3.01,
+    "engrave_m": 0.19,
+    "fill": 0.736
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet12of73",
+    "parts": [
+     "T1-D3#2",
+     "T1-R2B#2"
+    ],
+    "cut_m": 3.01,
+    "engrave_m": 0.19,
+    "fill": 0.736
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet13of73",
+    "parts": [
+     "C-D2#1",
+     "T2-R1B#1",
+     "T1-R1#1",
+     "T1-R1#2"
+    ],
+    "cut_m": 4.87,
+    "engrave_m": 0.26,
+    "fill": 0.774
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet14of73",
+    "parts": [
+     "C-D2#2",
+     "T2-R1B#2"
+    ],
+    "cut_m": 3.27,
+    "engrave_m": 0.17,
+    "fill": 0.739
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet15of73",
+    "parts": [
+     "C-D2#3",
+     "T2-S1#1",
+     "T2-S1#2"
+    ],
+    "cut_m": 3.74,
+    "engrave_m": 0.21,
+    "fill": 0.694
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet16of73",
+    "parts": [
+     "C-D2#4"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.08,
+    "fill": 0.617
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet17of73",
+    "parts": [
+     "C-D2#5"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.08,
+    "fill": 0.617
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet18of73",
+    "parts": [
+     "C-D2#6"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.08,
+    "fill": 0.617
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet19of73",
+    "parts": [
+     "C-W#1",
+     "C-S2#1"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet20of73",
+    "parts": [
+     "C-W#2",
+     "C-S2#2"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet21of73",
+    "parts": [
+     "C-W#3",
+     "C-S2#3"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet22of73",
+    "parts": [
+     "C-W#4",
+     "C-S2#4"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet23of73",
+    "parts": [
+     "C-W#5",
+     "C-S2#5"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet24of73",
+    "parts": [
+     "C-W#6",
+     "C-S2#6"
+    ],
+    "cut_m": 3.14,
+    "engrave_m": 0.11,
+    "fill": 0.809
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet25of73",
+    "parts": [
+     "T3-D2#1"
+    ],
+    "cut_m": 2.13,
+    "engrave_m": 0.11,
+    "fill": 0.617
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet26of73",
+    "parts": [
+     "T3-D2#2"
+    ],
+    "cut_m": 2.13,
+    "engrave_m": 0.11,
+    "fill": 0.617
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet27of73",
+    "parts": [
+     "T2-D2#1"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.11,
+    "fill": 0.611
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet28of73",
+    "parts": [
+     "T2-D2#2"
+    ],
+    "cut_m": 2.12,
+    "engrave_m": 0.11,
+    "fill": 0.611
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet29of73",
+    "parts": [
+     "T1-D2#1"
+    ],
+    "cut_m": 1.87,
+    "engrave_m": 0.1,
+    "fill": 0.611
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet30of73",
+    "parts": [
+     "T1-D2#2"
+    ],
+    "cut_m": 1.87,
+    "engrave_m": 0.1,
+    "fill": 0.611
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet31of73",
+    "parts": [
+     "T3-W#1",
+     "T3-S2#1"
+    ],
+    "cut_m": 3.05,
+    "engrave_m": 0.14,
+    "fill": 0.75
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet32of73",
+    "parts": [
+     "T3-W#2",
+     "T3-S2#2"
+    ],
+    "cut_m": 3.05,
+    "engrave_m": 0.14,
+    "fill": 0.75
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet33of73",
+    "parts": [
+     "C-D1#1",
+     "C-R1B#1"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet34of73",
+    "parts": [
+     "C-D1#2",
+     "C-R1B#2"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet35of73",
+    "parts": [
+     "C-D1#3",
+     "C-R1B#3"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet36of73",
+    "parts": [
+     "C-D1#4",
+     "C-R1B#4"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet37of73",
+    "parts": [
+     "C-D1#5",
+     "C-R1B#5"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet38of73",
+    "parts": [
+     "C-D1#6",
+     "C-R1B#6"
+    ],
+    "cut_m": 3.32,
+    "engrave_m": 0.15,
+    "fill": 0.746
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet39of73",
+    "parts": [
+     "T3-D1#1",
+     "T3-R1B#1"
+    ],
+    "cut_m": 3.27,
+    "engrave_m": 0.19,
+    "fill": 0.727
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet40of73",
+    "parts": [
+     "T3-D1#2",
+     "T3-R1B#2"
+    ],
+    "cut_m": 3.27,
+    "engrave_m": 0.19,
+    "fill": 0.727
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet41of73",
+    "parts": [
+     "T1-D1#1"
+    ],
+    "cut_m": 1.56,
+    "engrave_m": 0.09,
+    "fill": 0.496
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet42of73",
+    "parts": [
+     "T1-D1#2"
+    ],
+    "cut_m": 1.56,
+    "engrave_m": 0.09,
+    "fill": 0.496
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet43of73",
+    "parts": [
+     "T2-D1#1"
+    ],
+    "cut_m": 1.8,
+    "engrave_m": 0.1,
+    "fill": 0.494
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet44of73",
+    "parts": [
+     "T2-D1#2"
+    ],
+    "cut_m": 1.8,
+    "engrave_m": 0.1,
+    "fill": 0.494
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet45of73",
+    "parts": [
+     "C-S4#1",
+     "C-S3#1"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet46of73",
+    "parts": [
+     "C-S4#2",
+     "C-S3#2"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet47of73",
+    "parts": [
+     "C-S4#3",
+     "C-S3#3"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet48of73",
+    "parts": [
+     "C-S4#4",
+     "C-S3#4"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet49of73",
+    "parts": [
+     "C-S4#5",
+     "C-S3#5"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet50of73",
+    "parts": [
+     "C-S4#6",
+     "C-S3#6"
+    ],
+    "cut_m": 3.24,
+    "engrave_m": 0.12,
+    "fill": 0.793
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet51of73",
+    "parts": [
+     "T3-S4#1",
+     "T3-S3#1"
+    ],
+    "cut_m": 3.13,
+    "engrave_m": 0.14,
+    "fill": 0.723
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet52of73",
+    "parts": [
+     "T3-S4#2",
+     "T3-S3#2"
+    ],
+    "cut_m": 3.13,
+    "engrave_m": 0.14,
+    "fill": 0.723
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet53of73",
+    "parts": [
+     "T2-W#1",
+     "T2-W#2",
+     "T2-R0A#1"
+    ],
+    "cut_m": 4.32,
+    "engrave_m": 0.22,
+    "fill": 0.784
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet54of73",
+    "parts": [
+     "C-R0B#1",
+     "T2-S4#1",
+     "T2-R0A#2",
+     "T1-R2A#1"
+    ],
+    "cut_m": 5.02,
+    "engrave_m": 0.32,
+    "fill": 0.562
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet55of73",
+    "parts": [
+     "C-R0B#2",
+     "T2-S4#2",
+     "T1-R2A#2"
+    ],
+    "cut_m": 3.97,
+    "engrave_m": 0.24,
+    "fill": 0.524
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet56of73",
+    "parts": [
+     "C-R0B#3",
+     "T3-R0B#1"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.22,
+    "fill": 0.456
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet57of73",
+    "parts": [
+     "C-R0B#4",
+     "T3-R0B#2"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.22,
+    "fill": 0.456
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet58of73",
+    "parts": [
+     "C-R0B#5",
+     "T2-R2B#1"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.21,
+    "fill": 0.455
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet59of73",
+    "parts": [
+     "C-R0B#6",
+     "T2-R2B#2"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.21,
+    "fill": 0.455
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet60of73",
+    "parts": [
+     "C-R2B#1",
+     "T1-W#1"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.15,
+    "fill": 0.435
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet61of73",
+    "parts": [
+     "C-R2B#2",
+     "T1-W#2"
+    ],
+    "cut_m": 2.89,
+    "engrave_m": 0.15,
+    "fill": 0.435
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet62of73",
+    "parts": [
+     "C-R2B#3",
+     "T2-S3#1",
+     "T2-R2A#1"
+    ],
+    "cut_m": 4.27,
+    "engrave_m": 0.26,
+    "fill": 0.547
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet63of73",
+    "parts": [
+     "C-R2B#4",
+     "T2-S3#2",
+     "T2-R2A#2"
+    ],
+    "cut_m": 4.27,
+    "engrave_m": 0.26,
+    "fill": 0.547
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet64of73",
+    "parts": [
+     "C-R2B#5",
+     "C-R1A#1",
+     "T2-R1A#1"
+    ],
+    "cut_m": 4.39,
+    "engrave_m": 0.26,
+    "fill": 0.504
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet65of73",
+    "parts": [
+     "C-R2B#6",
+     "C-R1A#2",
+     "T2-R1A#2"
+    ],
+    "cut_m": 4.39,
+    "engrave_m": 0.26,
+    "fill": 0.504
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet66of73",
+    "parts": [
+     "T3-R2B#1",
+     "C-R1A#3"
+    ],
+    "cut_m": 3.08,
+    "engrave_m": 0.18,
+    "fill": 0.424
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet67of73",
+    "parts": [
+     "T3-R2B#2",
+     "C-R1A#4"
+    ],
+    "cut_m": 3.08,
+    "engrave_m": 0.18,
+    "fill": 0.424
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet68of73",
+    "parts": [
+     "C-R1A#5",
+     "C-R1A#6",
+     "C-R2A#1",
+     "T2-S2#1"
+    ],
+    "cut_m": 5.72,
+    "engrave_m": 0.31,
+    "fill": 0.585
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet69of73",
+    "parts": [
+     "C-R2A#2",
+     "C-R2A#3",
+     "C-R2A#4",
+     "T3-R0A#1"
+    ],
+    "cut_m": 6.15,
+    "engrave_m": 0.36,
+    "fill": 0.609
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet70of73",
+    "parts": [
+     "C-R2A#5",
+     "C-R2A#6",
+     "C-R0A#1",
+     "T3-R0A#2"
+    ],
+    "cut_m": 6.15,
+    "engrave_m": 0.38,
+    "fill": 0.609
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet71of73",
+    "parts": [
+     "C-R0A#2",
+     "C-R0A#3",
+     "C-R0A#4",
+     "T2-S2#2"
+    ],
+    "cut_m": 5.75,
+    "engrave_m": 0.37,
+    "fill": 0.583
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet72of73",
+    "parts": [
+     "C-R0A#5",
+     "C-R0A#6",
+     "T3-R2A#1"
+    ],
+    "cut_m": 4.69,
+    "engrave_m": 0.29,
+    "fill": 0.488
+   },
+   {
+    "sheet": "HAIRPIN_180_ALL_sheet73of73",
+    "parts": [
+     "T3-R2A#2",
+     "T3-R1A#1",
+     "T3-R1A#2"
+    ],
+    "cut_m": 4.61,
+    "engrave_m": 0.28,
+    "fill": 0.466
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "T1-R1",
+   "module": "T1",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 0.80 deg",
+   "size_mm": [
+    382.6,
+    17.8
+   ],
+   "area_cm2": 42.1,
+   "mass_g": 19.0,
+   "cut_m": 0.798,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-R2A",
+   "module": "T1",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 3.00 deg",
+   "size_mm": [
+    452.6,
+    36.1
+   ],
+   "area_cm2": 89.7,
+   "mass_g": 40.0,
+   "cut_m": 1.009,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-R2B",
+   "module": "T1",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 3.00 deg",
+   "size_mm": [
+    395.4,
+    51.1
+   ],
+   "area_cm2": 154.8,
+   "mass_g": 70.0,
+   "cut_m": 1.031,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-S3",
+   "module": "T1",
+   "kind": "stringer",
+   "note": "stringer at 1960 mm from the corner centre",
+   "size_mm": [
+    216.6,
+    39.2
+   ],
+   "area_cm2": 54.9,
+   "mass_g": 25.0,
+   "cut_m": 0.488,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-S4",
+   "module": "T1",
+   "kind": "stringer",
+   "note": "stringer at 2140 mm from the corner centre",
+   "size_mm": [
+    272.5,
+    48.1
+   ],
+   "area_cm2": 79.8,
+   "mass_g": 36.0,
+   "cut_m": 0.606,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-W",
+   "module": "T1",
+   "kind": "wall",
+   "note": "outer guard wall",
+   "size_mm": [
+    571.7,
+    107.4
+   ],
+   "area_cm2": 419.0,
+   "mass_g": 189.0,
+   "cut_m": 1.362,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-D1",
+   "module": "T1",
+   "kind": "deck",
+   "note": "deck panel, band 1",
+   "size_mm": [
+    402.2,
+    363.3
+   ],
+   "area_cm2": 1189.8,
+   "mass_g": 535.0,
+   "cut_m": 1.56,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-D2",
+   "module": "T1",
+   "kind": "deck",
+   "note": "deck panel, band 2",
+   "size_mm": [
+    489.3,
+    365.3
+   ],
+   "area_cm2": 1465.4,
+   "mass_g": 659.0,
+   "cut_m": 1.866,
+   "fits_bed": true
+  },
+  {
+   "id": "T1-D3",
+   "module": "T1",
+   "kind": "deck",
+   "note": "deck panel, band 3",
+   "size_mm": [
+    574.0,
+    317.0
+   ],
+   "area_cm2": 1612.1,
+   "mass_g": 725.0,
+   "cut_m": 1.983,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R0A",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 3.00 deg",
+   "size_mm": [
+    457.4,
+    36.8
+   ],
+   "area_cm2": 91.5,
+   "mass_g": 41.0,
+   "cut_m": 1.056,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R0B",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 3.00 deg",
+   "size_mm": [
+    396.0,
+    52.0
+   ],
+   "area_cm2": 158.0,
+   "mass_g": 71.0,
+   "cut_m": 1.037,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R1A",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 6.00 deg",
+   "size_mm": [
+    533.2,
+    67.7
+   ],
+   "area_cm2": 191.5,
+   "mass_g": 86.0,
+   "cut_m": 1.316,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R1B",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 6.00 deg",
+   "size_mm": [
+    383.3,
+    100.5
+   ],
+   "area_cm2": 293.0,
+   "mass_g": 132.0,
+   "cut_m": 1.145,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R2A",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 9.00 deg",
+   "size_mm": [
+    558.9,
+    99.0
+   ],
+   "area_cm2": 287.5,
+   "mass_g": 129.0,
+   "cut_m": 1.463,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-R2B",
+   "module": "T2",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 9.00 deg",
+   "size_mm": [
+    401.3,
+    154.1
+   ],
+   "area_cm2": 465.1,
+   "mass_g": 209.0,
+   "cut_m": 1.361,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-S1",
+   "module": "T2",
+   "kind": "stringer",
+   "note": "stringer at 1450 mm from the corner centre",
+   "size_mm": [
+    364.3,
+    39.0
+   ],
+   "area_cm2": 92.2,
+   "mass_g": 42.0,
+   "cut_m": 0.807,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-S2",
+   "module": "T2",
+   "kind": "stringer",
+   "note": "stringer at 1705 mm from the corner centre",
+   "size_mm": [
+    450.6,
+    78.9
+   ],
+   "area_cm2": 228.9,
+   "mass_g": 103.0,
+   "cut_m": 1.058,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-S3",
+   "module": "T2",
+   "kind": "stringer",
+   "note": "stringer at 1960 mm from the corner centre",
+   "size_mm": [
+    520.2,
+    118.5
+   ],
+   "area_cm2": 399.8,
+   "mass_g": 180.0,
+   "cut_m": 1.276,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-S4",
+   "module": "T2",
+   "kind": "stringer",
+   "note": "stringer at 2140 mm from the corner centre",
+   "size_mm": [
+    571.4,
+    146.3
+   ],
+   "area_cm2": 542.3,
+   "mass_g": 244.0,
+   "cut_m": 1.431,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-W",
+   "module": "T2",
+   "kind": "wall",
+   "note": "outer guard wall",
+   "size_mm": [
+    571.7,
+    211.4
+   ],
+   "area_cm2": 894.7,
+   "mass_g": 403.0,
+   "cut_m": 1.633,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-D1",
+   "module": "T2",
+   "kind": "deck",
+   "note": "deck panel, band 1",
+   "size_mm": [
+    403.4,
+    366.0
+   ],
+   "area_cm2": 1185.7,
+   "mass_g": 534.0,
+   "cut_m": 1.798,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-D2",
+   "module": "T2",
+   "kind": "deck",
+   "note": "deck panel, band 2",
+   "size_mm": [
+    493.0,
+    367.8
+   ],
+   "area_cm2": 1466.9,
+   "mass_g": 660.0,
+   "cut_m": 2.124,
+   "fits_bed": true
+  },
+  {
+   "id": "T2-D3",
+   "module": "T2",
+   "kind": "deck",
+   "note": "deck panel, band 3",
+   "size_mm": [
+    580.8,
+    319.6
+   ],
+   "area_cm2": 1624.2,
+   "mass_g": 731.0,
+   "cut_m": 2.172,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R0A",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 9.00 deg",
+   "size_mm": [
+    559.5,
+    99.8
+   ],
+   "area_cm2": 290.1,
+   "mass_g": 131.0,
+   "cut_m": 1.467,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R0B",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 9.00 deg",
+   "size_mm": [
+    401.3,
+    155.1
+   ],
+   "area_cm2": 468.2,
+   "mass_g": 211.0,
+   "cut_m": 1.365,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R1A",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 11.20 deg",
+   "size_mm": [
+    569.5,
+    123.0
+   ],
+   "area_cm2": 364.5,
+   "mass_g": 164.0,
+   "cut_m": 1.522,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R1B",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 11.20 deg",
+   "size_mm": [
+    383.3,
+    190.0
+   ],
+   "area_cm2": 547.8,
+   "mass_g": 247.0,
+   "cut_m": 1.452,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R2A",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 12.00 deg",
+   "size_mm": [
+    572.4,
+    131.9
+   ],
+   "area_cm2": 390.3,
+   "mass_g": 176.0,
+   "cut_m": 1.563,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-R2B",
+   "module": "T3",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 12.00 deg",
+   "size_mm": [
+    401.3,
+    208.1
+   ],
+   "area_cm2": 626.1,
+   "mass_g": 282.0,
+   "cut_m": 1.528,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-S1",
+   "module": "T3",
+   "kind": "stringer",
+   "note": "stringer at 1450 mm from the corner centre",
+   "size_mm": [
+    381.0,
+    52.9
+   ],
+   "area_cm2": 173.2,
+   "mass_g": 78.0,
+   "cut_m": 0.902,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-S2",
+   "module": "T3",
+   "kind": "stringer",
+   "note": "stringer at 1705 mm from the corner centre",
+   "size_mm": [
+    448.1,
+    107.5
+   ],
+   "area_cm2": 421.6,
+   "mass_g": 190.0,
+   "cut_m": 1.183,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-S3",
+   "module": "T3",
+   "kind": "stringer",
+   "note": "stringer at 1960 mm from the corner centre",
+   "size_mm": [
+    515.3,
+    162.2
+   ],
+   "area_cm2": 736.5,
+   "mass_g": 331.0,
+   "cut_m": 1.464,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-S4",
+   "module": "T3",
+   "kind": "stringer",
+   "note": "stringer at 2140 mm from the corner centre",
+   "size_mm": [
+    562.7,
+    200.8
+   ],
+   "area_cm2": 998.9,
+   "mass_g": 449.0,
+   "cut_m": 1.663,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-W",
+   "module": "T3",
+   "kind": "wall",
+   "note": "outer guard wall",
+   "size_mm": [
+    571.7,
+    264.4
+   ],
+   "area_cm2": 1377.6,
+   "mass_g": 620.0,
+   "cut_m": 1.862,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-D1",
+   "module": "T3",
+   "kind": "deck",
+   "note": "deck panel, band 1",
+   "size_mm": [
+    402.5,
+    370.0
+   ],
+   "area_cm2": 1197.9,
+   "mass_g": 539.0,
+   "cut_m": 1.818,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-D2",
+   "module": "T3",
+   "kind": "deck",
+   "note": "deck panel, band 2",
+   "size_mm": [
+    489.8,
+    372.5
+   ],
+   "area_cm2": 1479.7,
+   "mass_g": 666.0,
+   "cut_m": 2.127,
+   "fits_bed": true
+  },
+  {
+   "id": "T3-D3",
+   "module": "T3",
+   "kind": "deck",
+   "note": "deck panel, band 3",
+   "size_mm": [
+    574.7,
+    324.1
+   ],
+   "area_cm2": 1631.9,
+   "mass_g": 734.0,
+   "cut_m": 2.17,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R0A",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 12.00 deg",
+   "size_mm": [
+    572.4,
+    131.9
+   ],
+   "area_cm2": 390.3,
+   "mass_g": 176.0,
+   "cut_m": 1.563,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R0B",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 0 deg, bank 12.00 deg",
+   "size_mm": [
+    401.3,
+    208.1
+   ],
+   "area_cm2": 626.2,
+   "mass_g": 282.0,
+   "cut_m": 1.528,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R1A",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 12.00 deg",
+   "size_mm": [
+    572.4,
+    131.9
+   ],
+   "area_cm2": 392.3,
+   "mass_g": 177.0,
+   "cut_m": 1.549,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R1B",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 7.5 deg, bank 12.00 deg",
+   "size_mm": [
+    383.3,
+    204.3
+   ],
+   "area_cm2": 588.8,
+   "mass_g": 265.0,
+   "cut_m": 1.501,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R2A",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 12.00 deg",
+   "size_mm": [
+    572.4,
+    131.9
+   ],
+   "area_cm2": 390.3,
+   "mass_g": 176.0,
+   "cut_m": 1.563,
+   "fits_bed": true
+  },
+  {
+   "id": "C-R2B",
+   "module": "C",
+   "kind": "rib",
+   "note": "rib at 15 deg, bank 12.00 deg",
+   "size_mm": [
+    401.3,
+    208.1
+   ],
+   "area_cm2": 626.2,
+   "mass_g": 282.0,
+   "cut_m": 1.528,
+   "fits_bed": true
+  },
+  {
+   "id": "C-S1",
+   "module": "C",
+   "kind": "stringer",
+   "note": "stringer at 1450 mm from the corner centre",
+   "size_mm": [
+    381.0,
+    52.9
+   ],
+   "area_cm2": 190.0,
+   "mass_g": 85.0,
+   "cut_m": 0.918,
+   "fits_bed": true
+  },
+  {
+   "id": "C-S2",
+   "module": "C",
+   "kind": "stringer",
+   "note": "stringer at 1705 mm from the corner centre",
+   "size_mm": [
+    448.1,
+    107.5
+   ],
+   "area_cm2": 462.4,
+   "mass_g": 208.0,
+   "cut_m": 1.216,
+   "fits_bed": true
+  },
+  {
+   "id": "C-S3",
+   "module": "C",
+   "kind": "stringer",
+   "note": "stringer at 1960 mm from the corner centre",
+   "size_mm": [
+    515.3,
+    162.2
+   ],
+   "area_cm2": 807.8,
+   "mass_g": 364.0,
+   "cut_m": 1.514,
+   "fits_bed": true
+  },
+  {
+   "id": "C-S4",
+   "module": "C",
+   "kind": "stringer",
+   "note": "stringer at 2140 mm from the corner centre",
+   "size_mm": [
+    562.7,
+    200.8
+   ],
+   "area_cm2": 1095.6,
+   "mass_g": 493.0,
+   "cut_m": 1.724,
+   "fits_bed": true
+  },
+  {
+   "id": "C-W",
+   "module": "C",
+   "kind": "wall",
+   "note": "outer guard wall",
+   "size_mm": [
+    571.7,
+    264.4
+   ],
+   "area_cm2": 1480.1,
+   "mass_g": 666.0,
+   "cut_m": 1.925,
+   "fits_bed": true
+  },
+  {
+   "id": "C-D1",
+   "module": "C",
+   "kind": "deck",
+   "note": "deck panel, band 1",
+   "size_mm": [
+    401.9,
+    370.2
+   ],
+   "area_cm2": 1201.3,
+   "mass_g": 541.0,
+   "cut_m": 1.819,
+   "fits_bed": true
+  },
+  {
+   "id": "C-D2",
+   "module": "C",
+   "kind": "deck",
+   "note": "deck panel, band 2",
+   "size_mm": [
+    488.1,
+    372.3
+   ],
+   "area_cm2": 1481.1,
+   "mass_g": 666.0,
+   "cut_m": 2.124,
+   "fits_bed": true
+  },
+  {
+   "id": "C-D3",
+   "module": "C",
+   "kind": "deck",
+   "note": "deck panel, band 3",
+   "size_mm": [
+    571.5,
+    324.0
+   ],
+   "area_cm2": 1630.0,
+   "mass_g": 734.0,
+   "cut_m": 2.163,
+   "fits_bed": true
+  },
+  {
+   "id": "K",
+   "module": "joint",
+   "kind": "key",
+   "note": "bow-tie key across a module joint",
+   "size_mm": [
+    56.0,
+    30.0
+   ],
+   "area_cm2": 12.9,
+   "mass_g": 6.0,
+   "cut_m": 0.175,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-SLOTS",
+   "module": "test",
+   "kind": "test",
+   "note": "",
+   "size_mm": [
+    210.0,
+    78.0
+   ],
+   "area_cm2": 145.1,
+   "mass_g": 65.0,
+   "cut_m": 1.24,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-STRIP",
+   "module": "test",
+   "kind": "test",
+   "note": "",
+   "size_mm": [
+    90.0,
+    20.0
+   ],
+   "area_cm2": 18.0,
+   "mass_g": 8.0,
+   "cut_m": 0.22,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-KNOB-M",
+   "module": "test",
+   "kind": "test",
+   "note": "",
+   "size_mm": [
+    56.0,
+    50.0
+   ],
+   "area_cm2": 18.9,
+   "mass_g": 9.0,
+   "cut_m": 0.214,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-KNOB-F",
+   "module": "test",
+   "kind": "test",
+   "note": "",
+   "size_mm": [
+    50.0,
+    40.0
+   ],
+   "area_cm2": 16.1,
+   "mass_g": 7.0,
+   "cut_m": 0.234,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-KEY",
+   "module": "test",
+   "kind": "test",
+   "note": "bow-tie key across a module joint",
+   "size_mm": [
+    56.0,
+    30.0
+   ],
+   "area_cm2": 12.9,
+   "mass_g": 6.0,
+   "cut_m": 0.175,
+   "fits_bed": true
+  },
+  {
+   "id": "TEST-POCKET",
+   "module": "test",
+   "kind": "test",
+   "note": "",
+   "size_mm": [
+    90.0,
+    70.0
+   ],
+   "area_cm2": 50.1,
+   "mass_g": 23.0,
+   "cut_m": 0.495,
+   "fits_bed": true
+  }
+ ],
+ "checks": {
+  "bed_fit": {
+   "all_fit": true,
+   "too_big": []
+  },
+  "flattening": {
+   "T1-D1": {
+    "max_edge_err_mm": 0.0018,
+    "max_strain_pct": 0.0283
+   },
+   "T1-D2": {
+    "max_edge_err_mm": 0.0009,
+    "max_strain_pct": 0.0143
+   },
+   "T1-D3": {
+    "max_edge_err_mm": 0.0005,
+    "max_strain_pct": 0.0071
+   },
+   "T2-D1": {
+    "max_edge_err_mm": 0.0054,
+    "max_strain_pct": 0.0907
+   },
+   "T2-D2": {
+    "max_edge_err_mm": 0.0027,
+    "max_strain_pct": 0.0434
+   },
+   "T2-D3": {
+    "max_edge_err_mm": 0.0013,
+    "max_strain_pct": 0.0192
+   },
+   "T3-D1": {
+    "max_edge_err_mm": 0.0018,
+    "max_strain_pct": 0.029
+   },
+   "T3-D2": {
+    "max_edge_err_mm": 0.0009,
+    "max_strain_pct": 0.0147
+   },
+   "T3-D3": {
+    "max_edge_err_mm": 0.0005,
+    "max_strain_pct": 0.0073
+   },
+   "C-D1": {
+    "max_edge_err_mm": 0.0,
+    "max_strain_pct": 0.0
+   },
+   "C-D2": {
+    "max_edge_err_mm": 0.0,
+    "max_strain_pct": 0.0
+   },
+   "C-D3": {
+    "max_edge_err_mm": 0.0,
+    "max_strain_pct": 0.0
+   }
+  },
+  "support_gaps_mm": {
+   "T1": {
+    "R1": {
+     "min": 0.0,
+     "max": 0.556
+    },
+    "R2": {
+     "min": 0.0,
+     "max": 0.972
+    },
+    "S3": {
+     "min": 0.0,
+     "max": 0.198
+    },
+    "S4": {
+     "min": 0.0,
+     "max": 0.184
+    }
+   },
+   "T2": {
+    "R0": {
+     "min": 0.0,
+     "max": 0.979
+    },
+    "R1": {
+     "min": 0.0,
+     "max": 1.124
+    },
+    "R2": {
+     "min": 0.0,
+     "max": 0.999
+    },
+    "S1": {
+     "min": 0.0,
+     "max": 0.884
+    },
+    "S2": {
+     "min": 0.0,
+     "max": 0.85
+    },
+    "S3": {
+     "min": 0.0,
+     "max": 0.824
+    },
+    "S4": {
+     "min": 0.0,
+     "max": 0.81
+    }
+   },
+   "T3": {
+    "R0": {
+     "min": 0.0,
+     "max": 0.996
+    },
+    "R1": {
+     "min": 0.0,
+     "max": 0.578
+    },
+    "R2": {
+     "min": 0.0,
+     "max": 0.005
+    },
+    "S1": {
+     "min": 0.0,
+     "max": 1.264
+    },
+    "S2": {
+     "min": 0.0,
+     "max": 1.263
+    },
+    "S3": {
+     "min": 0.0,
+     "max": 1.263
+    },
+    "S4": {
+     "min": 0.0,
+     "max": 1.263
+    }
+   },
+   "C": {
+    "R0": {
+     "min": 0.0,
+     "max": 0.003
+    },
+    "R1": {
+     "min": 0.0,
+     "max": 0.001
+    },
+    "R2": {
+     "min": 0.0,
+     "max": 0.003
+    },
+    "S1": {
+     "min": 0.0,
+     "max": 1.275
+    },
+    "S2": {
+     "min": 0.0,
+     "max": 1.275
+    },
+    "S3": {
+     "min": 0.0,
+     "max": 1.275
+    },
+    "S4": {
+     "min": 0.0,
+     "max": 1.275
+    }
+   }
+  },
+  "interference_in_module_mm3": {
+   "T1": [
+    [
+     "T1-D1",
+     "T1-D2",
+     4.3,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ],
+    [
+     "T1-D2",
+     "T1-D3",
+     3.8,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ]
+   ],
+   "T2": [
+    [
+     "T2-R1B",
+     "T2-S4",
+     29.1,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T2-R1B",
+     "T2-S3",
+     23.5,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T2-R1A",
+     "T2-S2",
+     15.5,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T2-R1A",
+     "T2-S1",
+     7.4,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T2-D1",
+     "T2-D2",
+     5.2,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ],
+    [
+     "T2-D2",
+     "T2-D3",
+     4.7,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ]
+   ],
+   "T3": [
+    [
+     "T3-R1B",
+     "T3-S4",
+     55.0,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T3-R1B",
+     "T3-S3",
+     44.4,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T3-R1A",
+     "T3-S2",
+     29.2,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T3-R1A",
+     "T3-S1",
+     14.1,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "T3-D1",
+     "T3-D2",
+     4.2,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ],
+    [
+     "T3-D2",
+     "T3-D3",
+     4.1,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ]
+   ],
+   "C": [
+    [
+     "C-R1B",
+     "C-S4",
+     59.1,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "C-R1B",
+     "C-S3",
+     47.7,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "C-R1A",
+     "C-S2",
+     31.4,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "C-R1A",
+     "C-S1",
+     15.1,
+     "half-lap press fit (intended)"
+    ],
+    [
+     "C-D1",
+     "C-D2",
+     4.2,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ],
+    [
+     "C-D2",
+     "C-D3",
+     3.3,
+     "deck seam mesh sliver (meshing, not geometry)"
+    ]
+   ]
+  },
+  "interference_across_joints_mm3": {
+   "0-1": [
+    [
+     "00T1:T1-D2",
+     "01T2:T2-D2",
+     1.4,
+     "deck seam mesh sliver"
+    ],
+    [
+     "00T1:T1-D3",
+     "01T2:T2-D3",
+     10.2,
+     "deck seam mesh sliver"
+    ]
+   ],
+   "1-2": [
+    [
+     "01T2:T2-D2",
+     "02T3:T3-D2",
+     2.5,
+     "deck seam mesh sliver"
+    ],
+    [
+     "01T2:T2-D3",
+     "02T3:T3-D3",
+     12.1,
+     "deck seam mesh sliver"
+    ]
+   ],
+   "2-3": [
+    [
+     "02T3:T3-D2",
+     "03C:C-D2",
+     2.9,
+     "deck seam mesh sliver"
+    ],
+    [
+     "02T3:T3-D3",
+     "03C:C-D3",
+     1.1,
+     "deck seam mesh sliver"
+    ]
+   ],
+   "3-4": [],
+   "8-9": [
+    [
+     "08C:C-D2",
+     "09T3':T3-D2",
+     2.6,
+     "deck seam mesh sliver"
+    ],
+    [
+     "08C:C-D3",
+     "09T3':T3-D3",
+     1.2,
+     "deck seam mesh sliver"
+    ]
+   ],
+   "9-10": [
+    [
+     "09T3':T3-D2",
+     "10T2':T2-D2",
+     2.5,
+     "deck seam mesh sliver"
+    ],
+    [
+     "09T3':T3-D3",
+     "10T2':T2-D3",
+     12.1,
+     "deck seam mesh sliver"
+    ]
+   ],
+   "10-11": [
+    [
+     "10T2':T2-D2",
+     "11T1':T1-D2",
+     1.4,
+     "deck seam mesh sliver"
+    ],
+    [
+     "10T2':T2-D3",
+     "11T1':T1-D3",
+     10.2,
+     "deck seam mesh sliver"
+    ]
+   ]
+  },
+  "deck_continuity": {
+   "floor->T1": {
+    "step_mm": 0.0,
+    "surface_kink_deg_max": 0.0
+   },
+   "T1->T2": {
+    "step_mm": 0.0,
+    "surface_kink_deg_max": 0.0
+   },
+   "T2->T3": {
+    "step_mm": 0.0,
+    "surface_kink_deg_max": 0.0
+   },
+   "T3->C": {
+    "step_mm": 0.0,
+    "surface_kink_deg_max": 0.0
+   },
+   "C->C": {
+    "step_mm": 0.0,
+    "surface_kink_deg_max": 0.0
+   }
+  },
+  "cars": {
+   "r0": {
+    "drive": {
+     "warp_max": 20.67,
+     "clearance_min": 18.03,
+     "grade_max": 9.35,
+     "roll_max": 11.99
+    },
+    "warp_formula_peak": {
+     "warp_mm": 20.4,
+     "diag_load_change_N": 1.9,
+     "pct_of_wheel_load": 29.2
+    },
+    "corner_speed_R1700": {
+     "v_flat": 3.62,
+     "v_banked": 4.47,
+     "gain_pct": 23.5,
+     "v_neutral": 1.88
+    },
+    "turn_radius_ok": true,
+    "static_roll_margin": {
+     "tan_bank": 0.213,
+     "rollover_t_over_2h": 1.98
+    }
+   },
+   "b26": {
+    "drive": {
+     "warp_max": 11.11,
+     "clearance_min": 4.24,
+     "grade_max": 9.42,
+     "roll_max": 11.99
+    },
+    "warp_formula_peak": {
+     "warp_mm": 10.8
+    },
+    "corner_speed_R1700": {
+     "v_flat": 3.63,
+     "v_banked": 4.48,
+     "gain_pct": 23.5,
+     "v_neutral": 1.88
+    },
+    "turn_radius_ok": true,
+    "static_roll_margin": {
+     "tan_bank": 0.213,
+     "rollover_t_over_2h": 1.68
+    }
+   }
+  },
+  "deck_load": {
+   "wheel_load_N": 36.8,
+   "cell_mm": [
+    274.1,
+    184.0
+   ],
+   "deflection_mm": 0.27,
+   "stress_MPa": 1.96,
+   "safety_factor": 15.3,
+   "oneway_bound_deflection_mm": 2.87
+  },
+  "module_mass_kg": {
+   "T1": 2.3,
+   "T2": 3.56,
+   "T3": 4.82,
+   "C": 5.11
+  }
+ },
+ "build_s": 185.8
+}
